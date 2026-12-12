@@ -781,3 +781,10 @@ ab\n\nc dc	0,0	x u <C-r> <C-r>
    a\n  b\n c\n    d	2,1	3dd u <C-r> u <C-r>
    a\n  b\n c\n    d	3,4	3dd u <C-r> u <C-r>
    a\n  b\n c\n    d	0,3	3dd u <C-r> u <C-r>
+# a counted dot whose command fails leaves the count as it was
+  [ (1b{\nb}	1,1	1daw 2. . 1d{
+x\nb}	1,1	daw 2. .
+x\nb}	1,1	daw 2. . u
+ab cd\nef	0,0	2x 9. .
+ab cd ef	0,0	dw 7. . .
+ab cd ef\ngh	0,0	"adw 3. "ap

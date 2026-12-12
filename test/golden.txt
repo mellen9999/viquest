@@ -14773,3 +14773,9 @@ a  ,a[] [.\n	1,0	G	a  ,a[] [.\n	1,0
    ccbb_,	0,0	I<F5>b<Esc>	   bccbb_,	0,3
     \n,x b_  _a\n\n ]   _ ,\n	2,0	2c2aw<F5><Space>.<Esc> "aytx	    \n,x b_  _a\n\n ]   _ ,\n	4,0
   '  a' "\n")xb >'a\n" a""a'  \n"  "'a \n	4,0	u 1P dW	  '  a' "\n")xb >'a\n" a""a'  \n"  "'a \n	4,0
+  [ (1b{\nb}	1,1	1daw 2. . 1d{		0,0
+x\nb}	1,1	daw 2. .	x\n	1,0
+x\nb}	1,1	daw 2. . u	x\nb	1,0
+ab cd\nef	0,0	2x 9. .	\nef	0,0
+ab cd ef	0,0	dw 7. . .		0,0
+ab cd ef\ngh	0,0	"adw 3. "ap	\ncd ef\ngh	1,0

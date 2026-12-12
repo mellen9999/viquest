@@ -241,16 +241,17 @@ static int operate(Vi *v, int op, Mo m) {
   return vi_finish(v, ev);
 }
 
-// . : the last change again. a count given here replaces the one it had
+// . : the last change again. a count given here replaces the one it had, for good if the command runs
 static int again(Vi *v, int n, bool counted) {
   if (!v->dot.n) return vi_finish(v, EV_BELL);
-  Rec d = v->dot;
+  Rec was = v->dot, d = was;
   if (counted) d.count = n;
   if (d.reg >= 1 && d.reg < 9) d.reg++; // "1p then . walks back through the cuts
   vi_reset(v);
   v->count = d.count;
   v->reg = d.reg;
   v->reg_up = d.up;
+  v->dot.n = 0; // set again by the command, if it gets as far as being a change
   int ev = 0;
   for (int i = 0; i < d.n; i++) {
     if (d.ins && i == d.ins && v->mode != MODE_INSERT) { // the command failed this time: its text is not typed
@@ -261,7 +262,7 @@ static int again(Vi *v, int n, bool counted) {
   }
   if (v->mode != MODE_NORMAL) ev |= vi_key(v, K_ESC);
   vi_finish(v, 0);
-  v->dot = d;
+  v->dot = v->dot.n ? d : was; // the new count and register stay only when the command ran, like vim
   v->locked = -1;
   return ev & (EV_MOVED | EV_CHANGED | EV_BELL);
 }
