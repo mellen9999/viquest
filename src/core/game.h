@@ -25,7 +25,7 @@ typedef struct {
   Thing th[MAX_THING]; // things on this screen, by cell id. 0 is unused
   int nth;
   int scr, hearts, max_hearts, flow;
-  long tick, last_kill;
+  long tick, last_kill, last_hurt; // last_hurt: the tick a heart was lost, for the hud
   uint32_t items;
   Pos entry;                // where the hero came in. the void drops them back here
   int entry_door;

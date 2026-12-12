@@ -89,6 +89,26 @@ hasnt "the hut" "hangup leaves the alternate screen"
 $S kill-server 2>/dev/null || true
 
 n=$((n + 1))
+# the whole game, typed into the real binary: every replay line from the data, then the last card
+start 60 20 $UTF
+grep '^replay ' data/90-replay.scr | cut -d' ' -f2- | while IFS= read -r line; do
+  while [ -n "$line" ]; do
+    case $line in
+      "<CR>"*) $S send-keys -t s Enter </dev/null; line=${line#"<CR>"} ;;
+      ";"*) $S send-keys -t s -l '\;' </dev/null; line=${line#?} ;; # tmux reads a bare ; as its own separator
+      *) rest=${line#?}; $S send-keys -t s -l -- "${line%"$rest"}" </dev/null; line=$rest ;;
+    esac
+  done
+done
+sleep 0.5
+has "under the land" "the replay, typed by hand, reaches the last screen"
+keys ":q"
+enter
+has "EXITED 0" "and quits cleanly after it"
+n=$((n + 1))
+grep -q '^ended$' "$STATE/viquest/save" || fail "the save remembers the game was finished"
+rm -rf "$STATE/viquest"
+
 start 80 24 $UTF HOME=/nonexistent XDG_STATE_HOME=/proc/nowhere
 enter
 has "no save this run" "a save that cannot be written is a notice, not a crash"

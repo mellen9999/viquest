@@ -8,7 +8,7 @@ bool game_init(Game *g) {
   if (!world_parse(&g->w, world_src)) return false;
   g->state = ST_TITLE;
   g->scr = -1;
-  g->last_kill = -1;
+  g->last_kill = g->last_hurt = -1;
   g->hearts = g->max_hearts = START_HEARTS;
   g->items = 1u << IT_HANDS | 1u << IT_KNIFE;
   return true;

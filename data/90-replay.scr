@@ -17,7 +17,7 @@ replay w<CR>$
 replay 03jwj2w<CR>0kll
 replay 03k^
 # the hanging halls
-replay 3j2w
+replay 3j
 replay w<CR>f>
 replay fo;;;f>
 replay fo;,,F>
@@ -29,9 +29,9 @@ replay fv
 replay w<CR>G
 replay 3Gx5G
 # the briar
-replay 3Gx5Gxkf>
+replay wxGxkf>
 replay w<CR>wdw
-replay wD2jw
+replay wDk$
 replay j3dd
 replay wdtawdt>
 replay 2j3ddj
@@ -40,5 +40,6 @@ replay w<CR>w
 replay G<CR>6kf>
 replay 2j5ddj
 replay w<CR>5}
-replay w<CR>w%l%l%w
-replay }}j5dd}<CR>
+replay w<CR>%l%l%l
+replay }}j5dd}
+replay G<CR>

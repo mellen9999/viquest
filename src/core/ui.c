@@ -106,8 +106,11 @@ static void hud(const Game *g, Screen *s) {
   int flow_w = g->flow > 1 ? snprintf(buf, sizeof buf, " flow x%d", g->flow) : 0;
   c = SCR_W - 2 - g->max_hearts - flow_w - 1;
   put(s, 0, c++, ' ', C_WHITE, 0);
-  for (int i = 0; i < g->max_hearts; i++)
-    put(s, 0, c++, i < g->hearts ? G_HEART : G_DOT, i < g->hearts ? C_RED : C_WHITE, i < g->hearts ? A_BOLD : 0);
+  for (int i = 0; i < g->max_hearts; i++) {
+    bool lost_now = i == g->hearts && g->last_hurt == g->tick; // the heart just lost blinks until the next key
+    put(s, 0, c++, i < g->hearts ? G_HEART : lost_now ? 'x' : G_DOT, i < g->hearts || lost_now ? C_RED : C_WHITE,
+        i < g->hearts ? A_BOLD : lost_now ? A_BOLD | A_BLINK : 0);
+  }
   if (flow_w) c = text(s, 0, c, buf, C_YELLOW, A_BOLD);
   put(s, 0, c, ' ', C_WHITE, 0);
 

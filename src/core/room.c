@@ -118,6 +118,7 @@ void room_enter(Game *g, int scr, int door) {
 static void hurt(Game *g, const char *why, const char *who) {
   g->hearts--;
   g->flow = 0;
+  g->last_hurt = g->tick;
   game_say(g, why, who);
 }
 
@@ -395,6 +396,7 @@ void room_tick(Game *g, Pos before, Cell under) {
   const ScrDef *d = &g->w.scr[g->scr];
   g->steps++;
   g->tick++;
+  if (g->flow && g->tick - g->last_kill > FLOW_GAP) g->flow = 0; // the chain went cold
   census(g);
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur);
   bool fresh = !same(before, g->vi.cur) || (now && (now->kind != under.kind || now->id != under.id));

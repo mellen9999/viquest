@@ -5,21 +5,21 @@ screen ring1
 title the hanging halls
 zone rings
 say the floor is gone below you. a number works with any move, not just w.
-hint 3j drops three rows in one go, over the void. then 2w to the door.
+hint 3j drops three rows in one go, over the void, and the door is straight below.
 map
 |  <
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|            r           >
+|  >           r
 tag
 |  1
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
-|            W           2
+|  2           W
 door 1 fork 2
 door 2 ring2 1
 far 2
-proof 1 2 4 3j2w
+proof 1 2 2 3j
 
 screen ring2
 title the ring loft

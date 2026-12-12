@@ -72,31 +72,35 @@ screen stones
 title the twin stones
 zone surface
 say stones that come in pairs, and a chest that knows the way from one to its twin.
-hint take the chest. w to the ( and press %. step onto the [ beside it, % again. and again from the {.
+hint take the chest. % finds the next bracket in your row and leaps to its partner. step onto the [ beside you: % again. and again.
 map
 |  <   [twin]   (~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~)[~~~~
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|~~~~~~~~]{~~~~~~~~~~~~~~~~~~~} >~~~~~~~~~~~~
+|~~~~~~~~]{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~}>~~~~~~~~~~~~~~~~~~
 tag
 |  1   CCCCCC   SVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVSSVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
-|VVVVVVVVSSVVVVVVVVVVVVVVVVVVVS 2VVVVVVVVVVVV
+|VVVVVVVVSSVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVS2VVVVVVVVVVVVVVVVVV
 door 1 cairns 2
 door 2 seam 1
 chest twin
 far 2
-proof 1 2 8 w<CR>w%l%l%w
+proof 1 2 7 w<CR>%l%l%l
 
 screen seam
 title the seam
 zone surface
 ragged
 say the land ends at a seam, five stitches deep. something is written under it.
-hint } and } reach the bare row above the seam. j, then 5dd cuts every stitch in one stroke. } again.
+hint } and } reach the bare row above the seam. j, then 5dd cuts every stitch in one stroke. } again for the way down.
 map
 |  <
 |
@@ -109,7 +113,7 @@ map
 |      seam
 |      seam
 |
-|      heart
+|      v
 tag
 |  1
 |
@@ -122,9 +126,33 @@ tag
 |      BBBB
 |      BBBB
 |
-|      HHHHH
+|      2
 door 1 stones 2
+door 2 under 1 slay
 regrow 1
+far 2
+proof 1 2 7 }}j5dd}
+
+screen under
+title under the land
+zone surface
+ragged
+say it was text all along. every wall, every rat. take the heart: the next part starts here.
+hint G, or just walk. nothing bites down here.
+map
+|  ^
+|
+|  the land was never stone.
+|  it was written.
+|
+|  heart
+tag
+|  1
+|
+|
+|
+|
+|  HHHHH
+door 1 seam 2
 end
-far heart
-proof 1 0 7 }}j5dd}
+proof 1 0 1 G
