@@ -260,6 +260,71 @@ static void test_gates(void) {
   }
 }
 
+// put the hero in a screen holding every item, then type
+static void in_room(const char *name, const char *keys) {
+  game_init(&g);
+  g.items = ~0u;
+  g.state = ST_PLAY;
+  int i = world_find(&g.w, name);
+  room_enter(&g, i, g.w.scr[i].door[1].used && strcmp(name, "hut") ? 1 : 0);
+  feed(keys);
+}
+
+static int cells_of(int kind) {
+  int n = 0;
+  for (int r = 0; r < g.vi.buf.n; r++)
+    for (int c = 0; c < g.vi.buf.row[r].len; c++) n += g.vi.buf.row[r].c[c].kind == kind;
+  return n;
+}
+
+// the promises the new keys must not break: nothing can be copied into being, taken twice, or farmed
+static void test_rules(void) {
+  in_room("hut", "2jyyP");
+  CHECK(g.vi.buf.n == 6 && cells_of(KD_DOOR) == 1, "rules: a door was copied by yy and P (%d doors)", cells_of(KD_DOOR));
+  in_room("hut", "wyiwP");
+  CHECK(room_foes(&g) == 1 && g.th[1].hp == g.th[1].hp0, "rules: a monster grew from its own copy (%d of %d)", g.th[1].hp, g.th[1].hp0);
+
+  in_room("under", "4j0jxl<CR>");
+  int had = g.max_hearts;
+  feed("ulll0lll");
+  CHECK(had == START_HEARTS + 1 && g.max_hearts == had && cells_of(KD_HEART) == 0, "rules: u brought a taken heart back (%d hearts)", g.max_hearts);
+
+  in_room("hut", "wdw");
+  CHECK(room_foes(&g) == 0 && g.flow == 1, "rules: dw did not kill the straw");
+  feed("u");
+  CHECK(room_foes(&g) == 1 && g.th[1].hp == g.th[1].hp0, "rules: u did not bring the straw back to life");
+  feed("dw");
+  CHECK(room_foes(&g) == 0 && g.flow == 1, "rules: a kill made twice gave flow (x%d)", g.flow);
+
+  in_room("hut", "2j5la");
+  int hut = g.scr;
+  feed("x<Esc>");
+  CHECK(g.scr == hut && g.vi.mode == MODE_NORMAL, "rules: writing next to a door walked through it");
+  feed("ll");
+  CHECK(g.scr != hut, "rules: the door stopped working after writing beside it");
+
+  in_room("page1", "Gwdw");
+  CHECK(room_locks(&g, true) == 1 && room_clear(&g), "rules: a mended lock does not read true");
+  feed("u");
+  CHECK(room_locks(&g, true) == 0, "rules: u did not turn the lock back");
+  in_room("page1", "Gx");
+  CHECK(room_locks(&g, true) == 0 && strstr(g.msg[2], "post"), "rules: cutting a lock's post went unsaid: %s", g.msg[2]);
+  feed("u");
+  CHECK(!g.warned && cells_of(KD_LOCK) == 2, "rules: u did not mend the cut post");
+  in_room("page3", "4jjA<Space>open<Space><Space><Esc>jIit<Space><Esc>0i<Space><Space><Esc>");
+  CHECK(room_locks(&g, true) == 1, "rules: blanks at the ends of a lock's rows were counted");
+  in_room("page6", "3jdd");
+  CHECK(g.hearts == START_HEARTS - 2, "rules: two blots left standing did not strike back (%d hearts)", g.hearts);
+
+  // u after a walker has moved on: it must not be there twice, and the stale copy is not a kill
+  in_room("field", "x");
+  int rats = room_foes(&g);
+  feed("jjkku");
+  int now = 0;
+  for (int i = 1; i <= g.nth; i++) now += g.th[i].kind == KD_WALKER && g.th[i].hp > 0;
+  CHECK(cells_of(KD_WALKER) == now && room_foes(&g) <= rats, "rules: u left a walker in two places (%d cells, %d alive)", cells_of(KD_WALKER), now);
+}
+
 static void test_replay(void) {
   CHECK(game_selfcheck(&g), "replay: stopped in %s, state %d", g.scr >= 0 ? g.w.scr[g.scr].name : "title", g.state);
   CHECK(g.deaths == 0, "replay: died %d times", g.deaths);
@@ -655,6 +720,7 @@ int main(int argc, char **argv) {
     test_golden(argc > 1 ? argv[1] : "test/golden.txt");
     test_proofs();
     test_gates();
+    test_rules();
     test_replay();
     test_save();
     test_fuzz(400000);

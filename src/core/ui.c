@@ -196,6 +196,8 @@ static void codex(const Game *g, Screen *s) {
     for (int c = 1; c < SCR_W - 1; c++) put(s, r, c, r == 2 ? G_H : ' ', C_WHITE, 0);
   put(s, 2, 0, G_LT, C_WHITE, 0);
   put(s, 2, SCR_W - 1, G_RT, C_WHITE, 0);
+  put(s, RULE_LO, 0, G_V, C_WHITE, 0); // the lower rule is covered: its ends are plain wall again
+  put(s, RULE_LO, SCR_W - 1, G_V, C_WHITE, 0);
   text(s, 1, 2, "the keys you hold", C_YELLOW, A_BOLD);
   int r = 3, skip = g->card_arg, left = 0;
   for (int i = 0; i < SK_N; i++) {

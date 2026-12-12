@@ -51,7 +51,7 @@ the keys do exactly what they do in vim. the engine is checked against real vim'
 ## dev
 
 ```sh
-make test      # engine vs vim's answers, room proofs, gate checks, full replay, save round trip, fuzz
+make test      # engine vs vim's answers, room proofs, gate and rule checks, full replay, save round trip, fuzz
 make smoke     # drives the real binary in tmux: sizes, terminals, the save file, the whole game typed in
 make lint      # core stays pure, ansi 0-7 only, data is ascii
 make golden    # re-ask vim (nvim here, or on $VIQUEST_ORACLE over ssh; default titan)
