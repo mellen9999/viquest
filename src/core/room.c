@@ -231,14 +231,17 @@ static void hurt(Game *g, const char *why, const char *who) {
   game_say(g, why, who);
 }
 
-static void killed(Game *g, Thing *t) {
+// quiet: one of many felled by the same stroke. the stroke gets one line for all of them
+static void killed(Game *g, Thing *t, bool quiet) {
   bool again = t->slain || g->rewound; // no flow for a kill made twice, or made by turning time back
   t->slain = true;
   if (!again) {
     g->flow = g->last_kill >= 0 && g->tick - g->last_kill <= FLOW_GAP ? g->flow + 1 : 1;
     g->last_kill = g->tick;
   }
-  if (again) {
+  if (quiet) {
+    if (!again && g->flow >= FLOW_HEAL && g->hearts < g->max_hearts) g->hearts++;
+  } else if (again) {
     game_say(g, g->rewound ? "the %s is gone, as if it never came." : "the %s dies again.", t->name);
   } else if (g->flow >= FLOW_HEAL && g->hearts < g->max_hearts) {
     g->hearts++;
@@ -346,17 +349,21 @@ static void census(Game *g) {
     was[i] = g->th[i].hp;
     g->th[i].hp = (uint8_t)(cnt[i] > 250 ? 250 : cnt[i]);
   }
-  int back = 0; // foes that u brought back to life
+  int back = 0, fell = 0; // foes that u brought back to life, foes this key felled
   const Thing *first = NULL;
+  for (int i = 1; i <= g->nth; i++) fell += is_foe(g->th[i].kind) && was[i] && !g->th[i].hp;
+  int hearts = g->hearts;
   for (int i = 1; i <= g->nth; i++) {
     Thing *t = &g->th[i];
     if (!was[i] && t->hp && is_foe(t->kind) && !back++) first = t;
     if (t->hp >= was[i]) continue;
     if (t->kind == KD_FRIEND) hurt(g, "you cut the %s. it was no foe of yours.", t->name);
     else if (!is_foe(t->kind)) continue;
-    else if (t->hp == 0) killed(g, t), shade_killed(g, i);
+    else if (t->hp == 0) killed(g, t, fell > 2), shade_killed(g, i);
     else game_say(g, "the %s is cut. %d left.", t->name, t->hp);
   }
+  if (fell > 2 && g->rewound) game_say(g, "%d are gone, as if they never came.", fell);
+  else if (fell > 2) game_say(g, g->hearts > hearts ? "%d fall to one stroke. flow x%d: hearts return." : "%d fall to one stroke. flow x%d.", fell, g->flow);
   if (back > 1) game_say(g, "the %s is back, and %d more with it.", first->name, back - 1);
   else if (back) game_say(g, "the %s is back.", first->name);
   const char *lost = NULL;

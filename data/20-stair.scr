@@ -136,7 +136,7 @@ title the rat king
 zone stair
 at 1 0
 say the rat king. cut letters grow back. cut all seven in one stroke.
-hint 3k lands you in it. b takes you to its first letter. then 7x: seven cuts, one stroke, before any can grow back.
+hint b lands on the rat, b again on the king: 7x. he comes back twice. on the ledge, 2w leaps the pit. in two halves, 8x: the gap is a cell too.
 map
 |
 |          r
@@ -153,9 +153,44 @@ tag
 |
 |                                              W
 |                            3
+door 3 slay
 door 4 slay
 regrow 3
-proof 3 4 9 bxb7xbbxw
+proof 3 4 28 bxb7xbbx2w7x2jwxbb8xwwxwx3kb
+then the king is not dead. he is up on the ledge, and the floor under it is gone.
+map
+|
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ratking
+|                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|
+|
+|          r
+|
+tag
+|
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV BBBBBBB
+|                              VVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|
+|
+|          W
+|
+then half a king is still a king. rat and king, two things now, and one stroke must take both.
+map
+|
+|
+|
+|
+|~~~~~~~~~~~~~~~~~~~~~~~~~~
+|        rat king
+|                                        r           r
+tag
+|
+|
+|
+|
+|VVVVVVVVVVVVVVVVVVVVVVVVVV
+|        BBB bbbb
+|                                        W           w
 
 screen stair7
 title the king's hoard
