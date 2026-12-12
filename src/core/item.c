@@ -1,7 +1,7 @@
 #include "item.h"
 #include <string.h>
 
-#define KEY(id, item, keys, bar, cmds, help, plain)
+#define KEY(id, item, keys, bar, cmds, help)
 #define ITEM(id, name, blurb) name,
 const char *const item_name[IT_N] = {
 #include "keymap.def"
@@ -15,32 +15,27 @@ const char *const item_blurb[IT_N] = {
 #undef KEY
 
 #define ITEM(id, name, blurb)
-#define KEY(id, item, keys, bar, cmds, help, plain) keys,
+#define KEY(id, item, keys, bar, cmds, help) keys,
 const char *const key_keys[SK_N] = {
 #include "keymap.def"
 };
 #undef KEY
-#define KEY(id, item, keys, bar, cmds, help, plain) bar,
+#define KEY(id, item, keys, bar, cmds, help) bar,
 const char *const key_bar[SK_N] = {
 #include "keymap.def"
 };
 #undef KEY
-#define KEY(id, item, keys, bar, cmds, help, plain) cmds,
+#define KEY(id, item, keys, bar, cmds, help) cmds,
 const char *const key_cmds[SK_N] = {
 #include "keymap.def"
 };
 #undef KEY
-#define KEY(id, item, keys, bar, cmds, help, plain) help,
+#define KEY(id, item, keys, bar, cmds, help) help,
 const char *const key_help[SK_N] = {
 #include "keymap.def"
 };
 #undef KEY
-#define KEY(id, item, keys, bar, cmds, help, plain) plain,
-const char *const key_plain[SK_N] = {
-#include "keymap.def"
-};
-#undef KEY
-#define KEY(id, item, keys, bar, cmds, help, plain) IT_##item,
+#define KEY(id, item, keys, bar, cmds, help) IT_##item,
 const uint8_t key_item[SK_N] = {
 #include "keymap.def"
 };

@@ -5,7 +5,6 @@
 #include <string.h>
 
 enum { MAP_R = 3, MAP_C = 2, MAP_H = RM_ROWS, MAP_W = RM_COLS, RULE_LO = MAP_R + MAP_H, LAST = SCR_H - 1 };
-enum { CARD_LINES = MAP_H - 3 }; // the most a card can hold: the pane, less its frame and the go line
 
 static void put(Screen *s, int r, int c, int ch, int fg, int attr) {
   if (r < 0 || r >= SCR_H || c < 0 || c >= SCR_W) return;
@@ -177,8 +176,8 @@ static void hud(const Game *g, Screen *s) {
   put(s, LAST, c, ' ', C_WHITE, 0);
 }
 
-// a box over the map. the first line is the headline. quiet: a bit per line that is an aside
-static void card(Screen *s, const char lines[][52], int n, const char *go, unsigned quiet) {
+// a box over the map. the first line is the headline
+static void card(Screen *s, const char lines[][52], int n, const char *go) {
   int top = MAP_R + 1, h = n + 4, left = 3, right = SCR_W - 4;
   if (top + h > RULE_LO) top = MAP_R, h = n + 3; // a long one fills the pane and drops its empty line
   for (int r = top; r < top + h; r++)
@@ -187,11 +186,11 @@ static void card(Screen *s, const char lines[][52], int n, const char *go, unsig
       int ch = edge_r && edge_c ? (r == top ? (c == left ? G_TL : G_TR) : (c == left ? G_BL : G_BR)) : edge_r ? G_H : edge_c ? G_V : ' ';
       put(s, r, c, ch, C_WHITE, 0);
     }
-  for (int i = 0; i < n; i++) text(s, top + 1 + i, left + 2, lines[i], !i ? C_YELLOW : quiet >> i & 1 ? C_CYAN : C_WHITE, i ? 0 : A_BOLD);
+  for (int i = 0; i < n; i++) text(s, top + 1 + i, left + 2, lines[i], i ? C_WHITE : C_YELLOW, i ? 0 : A_BOLD);
   text(s, top + h - 2, right - 1 - (int)strlen(go), go, C_GREEN, A_BOLD);
 }
 
-// every key the hero holds, one line each, and under it the way round where a small vi lacks the key
+// every key the hero holds, one line each
 static void codex(const Game *g, Screen *s) {
   for (int r = 1; r < LAST; r++)
     for (int c = 1; c < SCR_W - 1; c++) put(s, r, c, r == 2 ? G_H : ' ', C_WHITE, 0);
@@ -200,33 +199,31 @@ static void codex(const Game *g, Screen *s) {
   put(s, RULE_LO, 0, G_V, C_WHITE, 0); // the lower rule is covered: its ends are plain wall again
   put(s, RULE_LO, SCR_W - 1, G_V, C_WHITE, 0);
   text(s, 1, 2, "the keys you hold", C_YELLOW, A_BOLD);
-  int r = 3, skip = g->card_arg, show = game_codex_page(g, skip), held = 0;
+  int r = 3, skip = g->card_arg, left = 0;
   for (int i = 0; i < SK_N; i++) {
-    if (!(g->vi.keys & (1u << i))) continue;
-    if (held++ < skip || held > skip + show) continue;
+    if (!(g->vi.keys & (1u << i)) || skip-- > 0) continue;
+    if (r >= 3 + CODEX_ROWS) {
+      left++;
+      continue;
+    }
     text(s, r, 2, key_keys[i], C_WHITE, A_BOLD);
     text(s, r++, 13, key_help[i], C_WHITE, 0);
-    if (key_plain[i][0]) text(s, r++, 13, key_plain[i], C_CYAN, 0);
   }
-  bool more = skip + show < held;
-  text(s, LAST - 1, SCR_W - (more ? 13 : 8), more ? "enter more" : "enter", C_GREEN, A_BOLD);
+  text(s, LAST - 1, SCR_W - (left ? 13 : 8), left ? "enter more" : "enter", C_GREEN, A_BOLD);
 }
 
 static void cards(const Game *g, Screen *s) {
-  char l[CARD_LINES][52] = {{0}};
+  char l[10][52] = {{0}};
   int n = 0;
-  unsigned quiet = 0;
   const char *go = "enter";
   switch (g->card) {
   case CARD_ITEM:
     snprintf(l[n++], 52, "you found the %s. %s.", item_name[g->card_arg], item_blurb[g->card_arg]);
-    for (int i = 0; i < SK_N; i++) {
-      bool plain = key_plain[i][0];
-      if (key_item[i] != g->card_arg || n + 2 + plain > CARD_LINES) continue;
-      snprintf(l[n++], 52, "%s", key_keys[i]);
-      snprintf(l[n++], 52, "  %.48s", key_help[i]);
-      if (plain) quiet |= 1u << n, snprintf(l[n++], 52, "  %.48s", key_plain[i]);
-    }
+    for (int i = 0; i < SK_N && n < 9; i++)
+      if (key_item[i] == g->card_arg) {
+        snprintf(l[n++], 52, "%s", key_keys[i]);
+        snprintf(l[n++], 52, "  %.49s", key_help[i]);
+      }
     break;
   case CARD_HEART:
     snprintf(l[n++], 52, "a heart.");
@@ -255,7 +252,7 @@ static void cards(const Game *g, Screen *s) {
     break;
   }
   }
-  card(s, l, n, go, quiet);
+  card(s, l, n, go);
 }
 
 static void title(const Game *g, Screen *s) {

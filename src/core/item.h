@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 #define ITEM(id, name, blurb) IT_##id,
-#define KEY(id, item, keys, bar, cmds, help, plain)
+#define KEY(id, item, keys, bar, cmds, help)
 enum {
 #include "keymap.def"
   IT_N
@@ -12,7 +12,7 @@ enum {
 #undef KEY
 
 #define ITEM(id, name, blurb)
-#define KEY(id, item, keys, bar, cmds, help, plain) SK_##id,
+#define KEY(id, item, keys, bar, cmds, help) SK_##id,
 enum {
 #include "keymap.def"
   SK_N
@@ -22,7 +22,6 @@ enum {
 
 extern const char *const item_name[IT_N], *const item_blurb[IT_N];
 extern const char *const key_keys[SK_N], *const key_bar[SK_N], *const key_cmds[SK_N], *const key_help[SK_N];
-extern const char *const key_plain[SK_N]; // "" or: which of these keys a small vi lacks, and the way round
 extern const uint8_t key_item[SK_N];
 
 uint32_t item_keys(uint32_t items); // set of items -> set of keys

@@ -39,19 +39,6 @@ static void look(Game *g) {
   else hint(g);
 }
 
-// how many of the held keys one page of the codex shows, starting after the first skip of them.
-// a key with a plain way takes two rows and is never split over pages
-int game_codex_page(const Game *g, int skip) {
-  int rows = 0, n = 0;
-  for (int i = 0; i < SK_N; i++) {
-    if (!(g->vi.keys & (1u << i)) || skip-- > 0) continue;
-    rows += key_plain[i][0] ? 2 : 1;
-    if (rows > CODEX_ROWS) break;
-    n++;
-  }
-  return n;
-}
-
 static void run_cmd(Game *g) {
   const char *c = g->cmdline;
   static const char *const quit[] = {"q", "q!", "wq", "x", "qa", "qa!"};
@@ -158,10 +145,10 @@ void game_key(Game *g, int k) {
     }
     if (k != K_ENTER && !(g->card == CARD_KEYS && k == K_ESC)) break;
     if (g->card == CARD_KEYS && k == K_ENTER) { // the codex has a second page once the hero holds enough
-      int held = 0, next = g->card_arg + game_codex_page(g, g->card_arg);
+      int held = 0;
       for (int i = 0; i < SK_N; i++) held += (g->vi.keys >> i) & 1;
-      if (next < held) {
-        g->card_arg = next;
+      if (g->card_arg + CODEX_ROWS < held) {
+        g->card_arg += CODEX_ROWS;
         break;
       }
     }
