@@ -21,13 +21,20 @@ replay w<CR>$
 replay 3j^
 replay j0jj$<CR>03k^
 replay 6k
-# the hanging halls
-replay 3j
-replay w<CR>f>
-replay fo;;;f>
-replay fo;,,F>
-replay fsx;xf>
-replay fo;;,,,t<3j
+# the hanging halls: east for the sigil, west for the hook, back for the chart behind the hook door
+replay k2k$
+replay w2w0
+replay 0
+replay b<CR>$
+replay 2kkf^
+replay 3kfc3j^
+replay j2j0
+replay 3kF^
+# north: the lamp walk, the back swing, the watchers, the dark, the lamp room
+replay k02kfo;;;3kF^
+replay 3kfo;,,f>
+replay fsx;x3k
+replay 3kfo;;,,,f>
 replay w<CR>w
 # the fork again, the hanging door, the dry well, the shelves
 replay 3jf>

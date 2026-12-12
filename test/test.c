@@ -235,6 +235,7 @@ static void test_proofs(void) {
     CHECK(d->chest < 0 || g.chest_taken[i], "%s: proof left the chest shut", d->name);
     CHECK(!d->pick || g.picked[i], "%s: proof left what lies here", d->name);
     CHECK(g.hearts >= START_HEARTS && g.deaths == 0, "%s: proof got hurt", d->name);
+    CHECK(g.shade.told == 0, "%s: the shade knows shorter keys than the proof: %s", d->name, g.shade.tip);
     n++;
   }
   printf("proofs: %d screens\n", n);
@@ -299,8 +300,10 @@ static void test_gates(void) {
           CHECK(seen[r][c] != want_far, "%s: door %c %s on foot", d->name, t, want_far ? "can be reached" : "cannot be reached");
         } else if (kind == KD_HEART) {
           CHECK(seen[r][c] != d->far_heart, "%s: the heart %s on foot", d->name, d->far_heart ? "can be reached" : "cannot be reached");
-        } else if (kind == KD_CHEST || kind == KD_PICK) {
-          CHECK(seen[r][c], "%s: the %s cannot be reached on foot", d->name, kind == KD_CHEST ? "chest" : "pick");
+        } else if (kind == KD_PICK) {
+          CHECK(seen[r][c] != d->far_pick, "%s: the pick %s on foot", d->name, d->far_pick ? "can be reached" : "cannot be reached");
+        } else if (kind == KD_CHEST) {
+          CHECK(seen[r][c], "%s: the chest cannot be reached on foot", d->name);
         }
       }
   }

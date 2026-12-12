@@ -11,7 +11,8 @@ enum {
   EV_BELL = 4,    // the command could not do what it was asked
   EV_LOCKED = 8,  // the hero does not own that key yet (see vi.locked). costs no tick
   EV_NOKEY = 16,  // not a vi key here at all. costs no tick
-  EV_PENDING = 32 // waiting for the rest of the command
+  EV_PENDING = 32, // waiting for the rest of the command
+  EV_YANKED = 64   // text was copied into a register, and the page is as it was
 };
 
 enum { WANT_END = 1 << 20 }; // the aimed column after $: the end of whatever row comes next

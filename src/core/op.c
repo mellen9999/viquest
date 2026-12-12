@@ -94,7 +94,7 @@ int op_run(Vi *v, int op, Range g) {
   if (op == 'y') {
     v->cur = a;
     rest(v);
-    return moved(v, from);
+    return moved(v, from) | EV_YANKED;
   }
 
   bool changed = false;

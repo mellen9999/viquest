@@ -230,8 +230,9 @@ bool world_parse(World *w, const char *src) {
     else if (!strcmp(key, "far")) {
       word(s, arg, sizeof arg);
       if (!strcmp(arg, "heart")) d->far_heart = true;
+      else if (!strcmp(arg, "pick")) d->far_pick = true;
       else if (arg[0] >= '1' && arg[0] <= '0' + MAX_DOOR) d->far |= 1 << (arg[0] - '0');
-      else return fail(w, d, "far wants a door number or heart");
+      else return fail(w, d, "far wants a door number, heart or pick");
     }
     else if (!strcmp(key, "chest")) {
       word(s, arg, sizeof arg);

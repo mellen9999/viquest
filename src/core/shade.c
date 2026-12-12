@@ -66,6 +66,7 @@ static void relax(Search *q, Pos from, int d, Step s) {
   q->v->cur = from;
   q->v->want = from.r * BUF_COLS + from.c == q->start ? q->want : from.c;
   if (!vi_peek(q->v, s.cmd, s.n ? s.n : 1, s.n != 0, s.ch, &to)) return;
+  if (s.n && to.r != from.r && strchr("wbeWBE", s.cmd)) return; // a counted hop is read off one row. across rows it is a guess
   int t = to.r * BUF_COLS + to.c, nd = d + cost(s);
   if (nd > q->max || nd >= q->dist[t] || (q->goal[t] && q->hook && !finds(s.cmd))) return;
   q->dist[t] = (uint8_t)nd;
@@ -200,6 +201,8 @@ static void tally(const Buf *b, Tally *t) {
     }
 }
 
+static bool foe(int kind) { return kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS || kind == KD_SPIT || kind == KD_GROW; }
+
 // a foe died. say so if the stretch that killed it could have been shorter
 void shade_killed(Game *g, int id) {
   Shade *s = &g->shade;
@@ -207,8 +210,9 @@ void shade_killed(Game *g, int id) {
   bool was_over = s->over;
   s->over = true;
   if (was_over || g->rewound || n <= WASTE) return; // a kill made by turning time back is no kill to better
-  Tally had, has;
+  static Tally had, has, now;
   tally(&s->buf, &had);
+  tally(&g->vi.buf, &now);
   int hp = had.n[kind][id];
   if (!hp) return; // it was not here when the stretch began: u brought it back
   Pos first = {-1, 0};
@@ -248,9 +252,10 @@ void shade_killed(Game *g, int id) {
       for (const char *k = keys; *k && ok; k++) ok = !(vi_key(v, (unsigned char)*k) & (EV_BELL | EV_LOCKED | EV_NOKEY));
       if (!ok || !vi_idle(v) || v->mode != MODE_NORMAL) continue;
       tally(&v->buf, &has);
-      if (has.n[kind][id]) continue; // some of it still stands
-      has.n[kind][id] = had.n[kind][id];
-      if (memcmp(&had, &has, sizeof had)) continue; // it took something else with it
+      for (int k = 0; k <= KD_PICK && ok; k++) // every foe the hero's stroke felled must fall: a beast of three rows is not one row
+        for (int i = 0; foe(k) && i < MAX_THING && ok; i++)
+          if (had.n[k][i] && !now.n[k][i]) ok = !has.n[k][i], has.n[k][i] = had.n[k][i];
+      if (!ok || memcmp(&had, &has, sizeof had)) continue; // some of it still stands, or it took something else with it
       best_len = len;
       snprintf(best, sizeof best, "%.*s", SHADE_TIP - 1, keys);
       snprintf(best_show, sizeof best_show, "%.*s%s%.*s", 2 * SHADE_TIP - 1, pre_show[p], p ? " " : "", SHADE_TIP - 1, cmd[c]);
@@ -262,15 +267,15 @@ void shade_killed(Game *g, int id) {
 void shade_typed(Game *g, int ev) {
   Shade *s = &g->shade;
   s->keys++;
-  s->cut_now = (ev & EV_CHANGED) && !s->cut;
-  if (ev & EV_CHANGED) s->cut = true;
+  bool deed = ev & (EV_CHANGED | EV_YANKED); // a yank is a deed too: the keys that led to it were not a walk
+  s->cut_now = deed && !s->cut;
+  if (deed) s->cut = true;
 }
 
 static bool wounded(const Game *g) {
   for (int i = 1; i <= g->nth; i++) {
     const Thing *t = &g->th[i];
-    bool foe = t->kind == KD_FOE || t->kind == KD_WALKER || t->kind == KD_BOSS || t->kind == KD_SPIT || t->kind == KD_GROW;
-    if (foe && t->hp && t->hp < t->hp0) return true;
+    if (foe(t->kind) && t->hp && t->hp < t->hp0) return true;
   }
   return false;
 }

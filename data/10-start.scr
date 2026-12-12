@@ -15,8 +15,8 @@
 #     hook: hangs over the void, holds only a hero who came by f t ; ,
 #     sigil: sealed until a sigil is spent on it, from either side. out: one way
 # pick sigil | chart       what the K cells are
-# far N | far heart        that door / the heart must NOT be reachable from the way in with what every
-#                          hero holds: h j k l, and in an arena the boots' w b e. the tests check it
+# far N | far heart | far pick   that door / the heart / the pick must NOT be reachable from the way in with
+#                          what every hero holds: h j k l, and in an arena the boots' w b e. the tests check it
 # kit ITEM...              what the hero is sure to hold from here on. a chest adds its item by itself
 # ragged                   rows keep their own lengths; an empty row is really empty
 #                          a tag row may run past its map row: _ there lays bare ground to walk on
