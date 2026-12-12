@@ -316,6 +316,9 @@ static void test_rules(void) {
   in_room("page6", "3jdd");
   CHECK(g.hearts == START_HEARTS - 2, "rules: two blots left standing did not strike back (%d hearts)", g.hearts);
 
+  in_room("hut", "wK");
+  CHECK(strstr(g.msg[1], "hit point") || strstr(g.msg[2], "hit point"), "rules: K on a monster does not say what it is: %s", g.msg[2]);
+
   // u after a walker has moved on: it must not be there twice, and the stale copy is not a kill
   in_room("field", "x");
   int rats = room_foes(&g);

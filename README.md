@@ -41,9 +41,9 @@ from a phone: ssh to the machine, then `viquest`.
 - `u` takes back your last change and what it brings back lives again, but a door that has opened stays open, and a kill made twice gives no flow
 - writing is not walking: nothing you pass in insert mode is landed on, and the world still moves once per key. what you write is plain text. it stops a spitter's sight like any other
 - each dungeon holds one item, and an item is a set of vi keys. gaps you cannot cross yet open up when you come back with it
-- every room has a par. match it for gold, beat it for a star
+- every room has a par. match it for gold, beat it for a star. below the land the pars are the best routes found by hand, so stars are there to be had
 - die and you wake at the door of the place with three hearts. what you carry stays
-- `K` what is under you, or a hint · `:h` the hint · `:keys` every key you hold · `:e!` wind the room back · `:q` quit
+- `K` what you stand on, or a hint · `:h` the hint · `:keys` every key you hold · `:e!` wind the room back · `:q` quit
 - it saves itself as you go, to `~/.local/state/viquest/save` (or `$XDG_STATE_HOME/viquest/save`)
 
 the keys do exactly what they do in vim. the engine is checked against real vim's answers on every test run.

@@ -22,8 +22,20 @@ static void hint(Game *g) {
 
 // K looks at what is under the hero first, the way K looks up the word under the cursor
 static void look(Game *g) {
+  static const char *const what[] = {
+    [KD_FOE] = "it stays where it is. every letter is a hit point: x cuts one, a bigger cut takes more.",
+    [KD_WALKER] = "it steps toward you with every key. beside you it rears, then bites. standing on it pins it: x.",
+    [KD_BOSS] = "it grows its letters back, and all of its kind here are one beast: cut one alone and the rest strike. take them in one stroke.",
+    [KD_SPIT] = "it spits down its row at whoever stays in its sight for three keys. text in the way blinds it. here, on top of it, you are safe.",
+    [KD_GROW] = "a thorn. it grows a letter back with every key. cut the whole word in one stroke.",
+    [KD_FRIEND] = "no foe of yours. cutting it costs you a heart.",
+    [KD_RING] = "a lamp on a ring. it holds only a hero who came by f t ; or ,",
+    [KD_SCENE] = "only a thing to dash to. it does nothing.",
+  };
   int id = room_lock_at(g, g->vi.cur);
+  const Cell *x = buf_at(&g->vi.buf, g->vi.cur);
   if (id) room_tell(g, id);
+  else if (x && x->kind < sizeof what / sizeof *what && what[x->kind]) game_say(g, "%s", what[x->kind]);
   else hint(g);
 }
 
