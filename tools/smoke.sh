@@ -103,7 +103,7 @@ grep '^replay ' data/90-replay.scr | cut -d' ' -f2- | while IFS= read -r line; d
   done
 done
 sleep 0.5
-has "the cellar floor" "the replay, typed by hand, reaches the last screen"
+has "the still place" "the replay, typed by hand, reaches the last screen"
 keys ":q"
 enter
 has "EXITED 0" "and quits cleanly after it"

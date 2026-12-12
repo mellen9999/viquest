@@ -36,6 +36,7 @@ typedef struct {
   int resp_scr, resp_door;  // where death, or the next start, puts them
   int steps;                // keys spent on this visit
   bool cmd;                 // typing a : line
+  bool rewound;             // this key was a u or a ^R that put rows back
   bool warned;              // told once that a door or a lock's post was cut away
   int in_lock;              // the lock the hero stands in, 0 none: stepping into one makes it speak
   bool resumed;             // this game came from a save

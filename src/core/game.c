@@ -91,7 +91,8 @@ static void play_key(Game *g, int k) {
   }
   int ev = vi_key(&g->vi, k);
   if (g->vi.full) game_say(g, "the page is full. nothing more fits here.");
-  g->vi.full = g->vi.wart = false;
+  g->rewound = g->vi.rewound;
+  g->vi.full = g->vi.wart = g->vi.rewound = false;
   if (ev & EV_LOCKED) {
     game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);
   } else if (ev & EV_NOKEY) {

@@ -43,6 +43,9 @@ typedef struct {
   bool wart;           // . repeated a change whose command failed this time. vim would then run the typed text
                        // as commands. this engine types nothing, on purpose. whoever reads it clears it
 
+  bool rewound;        // u or ^R just put rows back, back_rows of them from row back_top. whoever reads it clears it
+  int back_top, back_rows;
+
   int reg;             // the register named for this command, REG_NONE when none was
   bool reg_up;         // named in capitals: add to it
   int reg_last;        // the register p uses when none is named

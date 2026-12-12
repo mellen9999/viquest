@@ -145,22 +145,22 @@ screen jar6
 title the cellar floor
 zone cellar
 ragged
-say the last jar is empty, and it is yours. a heart.
-hint G, or walk.
+say the last jar is empty, and it is yours. a heart. below, something answers every step.
+hint G, or walk. then $ for the >.
 map
 |  <
 |
 |  nothing you cut is lost.
 |  it waits in a bottle.
 |
-|  heart
+|  heart                         >
 tag
 |  1
 |
 |
 |
 |
-|  HHHHH
+|  HHHHH                         2
 door 1 jar5 2
-end
+door 2 hollow1 1
 proof 1 0 1 G

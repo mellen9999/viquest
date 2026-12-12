@@ -1,0 +1,106 @@
+# dungeon 7: the hollow. its item is the echo: . repeats the last change, u takes one back, ^R does it again
+# what u brings back lives again. a door that has opened stays open.
+
+screen hollow1
+title the first echo
+zone hollow
+ragged
+say a chest, and three locks with the same wrong word. do the work once. the echo does it again.
+hint take the chest. 2j, then ci[ and open, esc. then j and a dot. and again.
+map
+|  <    [echo]
+|
+|  [shut]
+|  [shut]
+|  [shut]
+|
+|  >
+tag
+|  1    CCCCCC
+|
+|  L    L
+|  L    L
+|  L    L
+|
+|  2
+door 1 jar6 2
+door 2 hollow2 1 slay
+chest echo
+lock open
+lock open
+lock open
+proof 1 2 16 w<CR>2jci[open<Esc>j.j.G
+
+screen hollow2
+title the stutter
+zone hollow
+ragged
+say briar, three times in one line. ; finds the next of what f found. the dot does again what you did.
+hint 2j, then fb and daw. now ; and a dot. and again: ; and a dot.
+map
+|  <
+|
+|  [the briar gate briar is briar open]
+|
+|  >
+tag
+|  1
+|
+|  L    GGGGG      GGGGG    GGGGG     L
+|
+|  2
+door 1 hollow1 2
+door 2 hollow3 1 slay
+lock the gate is open
+proof 1 2 12 2jfbdaw;.;.G
+
+screen hollow3
+title the coil
+zone hollow
+ragged
+say five coils, one beast, and it holds the door in its middle. a stroke that kills it all takes the door too.
+hint 2j, then 5dd. the beast dies, the door opens, and the door is gone. u takes the stroke back. an opened door stays open: 2j and $.
+map
+|  <
+|
+|  coil
+|  coil
+|  coil      >
+|  coil
+|  coil
+tag
+|  1
+|
+|  BBBB
+|  BBBB
+|  BBBB      2
+|  BBBB
+|  BBBB
+door 1 hollow2 2
+door 2 hollow4 1 slay
+regrow 1
+proof 1 2 9 2j5ddu2j$
+
+screen hollow4
+title the still place
+zone hollow
+ragged
+say no echo here. a heart. you can take back what you did, and do again what you did. few need more.
+hint G, or walk.
+map
+|  <
+|
+|  what is done can be undone.
+|  what is done can be done again.
+|
+|  heart
+tag
+|  1
+|
+|
+|
+|
+|  HHHHH
+door 1 hollow3 2
+end
+proof 1 0 1 G

@@ -194,14 +194,14 @@ static void hurt(Game *g, const char *why, const char *who) {
 }
 
 static void killed(Game *g, Thing *t) {
-  bool again = t->slain;
+  bool again = t->slain || g->rewound; // no flow for a kill made twice, or made by turning time back
   t->slain = true;
   if (!again) {
     g->flow = g->last_kill >= 0 && g->tick - g->last_kill <= FLOW_GAP ? g->flow + 1 : 1;
     g->last_kill = g->tick;
   }
   if (again) {
-    game_say(g, "the %s dies again.", t->name);
+    game_say(g, g->rewound ? "the %s is gone, as if it never came." : "the %s dies again.", t->name);
   } else if (g->flow >= FLOW_HEAL && g->hearts < g->max_hearts) {
     g->hearts++;
     game_say(g, "the %s dies. flow x%d: a heart returns.", t->name, g->flow);
@@ -232,19 +232,33 @@ static void census(Game *g) {
       if (is_thing(x->kind)) cnt[x->id]++;
       if (x->kind == KD_DOOR && x->id <= MAX_DOOR) door[x->id] = true;
     }
+  // u and ^R put old rows back, and a walker that has moved since may stand in them a second time.
+  // the living keep their place: the copies in the rows put back go
+  for (int r = g->vi.back_top; g->rewound && r < g->vi.back_top + g->vi.back_rows && r < b->n; r++)
+    for (int c = 0; c < b->row[r].len; c++) {
+      Cell *x = &b->row[r].c[c];
+      if (x->kind != KD_WALKER || !g->th[x->id].hp || cnt[x->id] <= g->th[x->id].hp) continue;
+      cnt[x->id]--;
+      *x = (Cell){' ', KD_NONE, 0};
+    }
   for (int i = 1; i <= g->nth; i++) {
     was[i] = g->th[i].hp;
     g->th[i].hp = (uint8_t)(cnt[i] > 250 ? 250 : cnt[i]);
   }
+  int back = 0; // foes that u brought back to life
+  const Thing *first = NULL;
   for (int i = 1; i <= g->nth; i++) {
     Thing *t = &g->th[i];
-    if (!was[i] && t->hp && is_foe(t->kind)) game_say(g, "the %s is back.", t->name);
+    if (!was[i] && t->hp && is_foe(t->kind) && !back++) first = t;
     if (t->hp >= was[i]) continue;
     if (t->kind == KD_FRIEND) hurt(g, "you cut the %s. it was no foe of yours.", t->name);
     else if (!is_foe(t->kind)) continue;
     else if (t->hp == 0) killed(g, t);
     else game_say(g, "the %s is cut. %d left.", t->name, t->hp);
   }
+  if (back > 1) game_say(g, "the %s is back, and %d more with it.", first->name, back - 1);
+  else if (back) game_say(g, "the %s is back.", first->name);
+  const char *lost = NULL;
   for (int i = 1; i <= g->nth; i++) {
     Thing *t = &g->th[i];
     if (t->kind != KD_LOCK) continue;
@@ -255,16 +269,13 @@ static void census(Game *g) {
       else game_say(g, "the lock reads true.");
     }
     t->wound = ok;
-    if (t->hp < 2 && !g->warned) {
-      g->warned = true;
-      game_say(g, "you cut a lock's post out of the world. :e! winds the room back.");
-    }
+    if (t->hp < 2) lost = "a lock's post";
   }
-  for (int k = 1; k <= MAX_DOOR && !g->warned; k++)
-    if (d->door[k].used && !door[k]) {
-      g->warned = true;
-      game_say(g, "you cut a door out of the world. :e! winds the room back.");
-    }
+  for (int k = 1; k <= MAX_DOOR; k++)
+    if (d->door[k].used && !door[k]) lost = "a door";
+  if (lost && !g->warned)
+    game_say(g, "you cut %s out of the world. %s", lost, g->items >> IT_ECHO & 1 ? "u takes it back." : ":e! winds the room back.");
+  g->warned = lost != NULL; // told once, and again if it happens after being mended
 }
 
 // what a lock wants, in one line. a row end reads as " / "

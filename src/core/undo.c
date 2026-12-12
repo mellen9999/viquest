@@ -74,6 +74,9 @@ bool undo_step(Vi *v, bool redo) {
     s += (size_t)l->len * sizeof(Cell);
   }
   int back = e->nold; // rows put back
+  v->rewound = true;
+  v->back_top = e->top;
+  v->back_rows = back;
   b->bare = e->bare_old;
 
   // and the record keeps what was taken out
