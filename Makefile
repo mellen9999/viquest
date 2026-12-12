@@ -1,6 +1,6 @@
 # viquest. targets: all (default, debug + tests built) test lint smoke static release golden install clean
 # CC, CFLAGS and LDFLAGS from the command line are honoured as given.
-VERSION := 0.4.0
+VERSION := 0.5.0
 COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 PREFIX ?= $(HOME)/.local
 
