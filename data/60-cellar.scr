@@ -1,0 +1,166 @@
+# dungeon 6: the cellar. its item is the bottle: y p P and the registers
+# what a bottle pours is plain text: letters, never the thing they were cut from.
+
+screen jar1
+title the first bottle
+zone cellar
+ragged
+say a chest. a rune no hand would want to write out. and an empty lock that wants it.
+hint take the chest. 2j and $ reach the rune: yiw fills your bottle. G, then p pours it after the post.
+map
+|  <    [bottle]
+|
+|  the cellar rune is  zq7Xk2vW9
+|
+|  []                            >
+tag
+|  1    CCCCCCCC
+|
+|
+|
+|  LL                            2
+door 1 glass6 2
+door 2 jar2 1 slay
+chest bottle
+lock zq7Xk2vW9
+proof 1 2 10 w<CR>2j$yiwGp$
+
+screen jar2
+title the shaken shelf
+zone cellar
+ragged
+say things out of order. what you cut goes into your bottle too: so x then p swaps two letters, and dd then p two rows.
+hint 2j, fe, then xp. 4j, then ddp. G for the door.
+map
+|  <
+|
+|  [oepn]
+|
+|{
+|  the gate
+|  open
+|  is
+|}
+|  >
+tag
+|  1
+|
+|  L    L
+|
+|L
+|
+|
+|
+|L
+|  2
+door 1 jar1 2
+door 2 jar3 1 slay
+lock open
+lock the gate / is / open
+proof 1 2 12 2jfexp4jddpG
+
+screen jar3
+title the knocking door
+zone cellar
+ragged
+say this door wants three knocks, and there is one. yy bottles the whole row. a number before p pours that many.
+hint 3j, then yy and 2p. G for the door.
+map
+|  <
+|
+|{
+|  knock
+|}
+|  >
+tag
+|  1
+|
+|L
+|
+|L
+|  2
+door 1 jar2 2
+door 2 jar4 1 slay
+lock knock / knock / knock
+proof 1 2 7 3jyy2pG
+
+screen jar4
+title the dusty lock
+zone cellar
+ragged
+say the lock is full of dust. cut the dust and your bottle holds dust. what you last copied waits in bottle 0.
+hint 2j and $, then yiw. G, then f] and di[ empties the lock. "0P pours bottle 0 before the post.
+map
+|  <
+|
+|  the rune is  Kq2zzV7mWx9bT4
+|
+|  [dust]                        >
+tag
+|  1
+|
+|
+|
+|  L    L                        2
+door 1 jar3 2
+door 2 jar5 1 slay
+lock Kq2zzV7mWx9bT4
+proof 1 2 16 2j$yiwGf]di["0P$
+
+screen jar5
+title the beast in the jar
+zone cellar
+ragged
+say graumok, three rows of it, one beast. the jar wants its name. what you cut is not gone: it is in your bottle.
+hint 2j, then 3dd: the beast dies in one stroke, into your bottle. j onto the jar, then p. if you cut a rat first: "1p.
+map
+|  <
+|
+|  graumok
+|  graumok
+|  graumok
+|
+|{
+|}
+|
+|  r                             >
+tag
+|  1
+|____________________________________
+|  BBBBBBB
+|  BBBBBBB
+|  BBBBBBB
+|____________________________________
+|L
+|L___________________________________
+|____________________________________
+|  W                             2
+door 1 jar4 2
+door 2 jar6 1 slay
+lock graumok / graumok / graumok
+regrow 1
+proof 1 2 11 2j3ddjp3jxG
+
+screen jar6
+title the cellar floor
+zone cellar
+ragged
+say the last jar is empty, and it is yours. a heart.
+hint G, or walk.
+map
+|  <
+|
+|  nothing you cut is lost.
+|  it waits in a bottle.
+|
+|  heart
+tag
+|  1
+|
+|
+|
+|
+|  HHHHH
+door 1 jar5 2
+end
+proof 1 0 1 G

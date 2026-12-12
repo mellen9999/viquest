@@ -3,7 +3,7 @@
 #pragma once
 #include <stdbool.h>
 
-enum { RM_ROWS = 12, RM_COLS = 56, MAX_SCR = 48, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64 };
+enum { RM_ROWS = 12, RM_COLS = 56, MAX_SCR = 96, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64 };
 
 // what a cell is. the tag layer letter is in the comment. a run of one letter is one thing;
 // the small letter is the same kind, for when two things touch

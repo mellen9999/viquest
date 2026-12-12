@@ -58,4 +58,11 @@ replay 2jci"come<Space>in<Esc>ci(once<Esc>G
 replay 2jdawfbdawG
 replay 5jdapG
 replay 2jci{shut<Esc>G
+replay G<CR>$
+# the cellar
+replay w<CR>2j$yiwGp$
+replay 2jfexp4jddpG
+replay 3jyy2pG
+replay 2j$yiwGf]di["0P$
+replay 2j3ddjp3jxG
 replay G<CR>

@@ -141,22 +141,22 @@ screen glass6
 title the last leaf
 zone lens
 ragged
-say the page goes still. what you hold now, most who use vi never learn.
-hint G, or walk.
+say a heart for the one who sees a word, a pair, a block of rows as one thing. stairs lead down.
+hint G, or walk. then $ for the >.
 map
 |  <
 |
 |  a word. a pair. a block of rows.
 |  each one a thing you can take whole.
 |
-|  heart
+|  heart                         >
 tag
 |  1
 |
 |
 |
 |
-|  HHHHH
+|  HHHHH                         2
 door 1 glass5 2
-end
+door 2 jar1 1
 proof 1 0 1 G

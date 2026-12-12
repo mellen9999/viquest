@@ -2,7 +2,7 @@
 
 a dungeon made of text. you are the cursor, and you walk and fight with real vi keys. every key you press, the world moves once, so `3w` beats `www`.
 
-working title. written so far: the surface (three dungeons, four finds along the road), then under it the scriptorium and the lens, where you start to write.
+working title. written so far: the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens and the cellar, where you write, take things whole, and carry text.
 
 | item | keys |
 |---|---|
@@ -16,6 +16,7 @@ working title. written so far: the surface (three dungeons, four finds along the
 | twin | `%` |
 | quill | `i a I A` `o O` `c C s S` `r ~ J` |
 | lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` |
+| bottle | `y` + any move, `yy Y`, `p P`, and the registers: `"a` `"0` `"1` |
 
 ## play
 
@@ -35,6 +36,7 @@ from a phone: ssh to the machine, then `viquest`.
 - underlined ones spit down their row if you stay in sight. purple ones grow cut letters back, so cut them whole
 - yellow `o` is a lamp on a ring. only `f` and its letter can land on one. a sealed door wants them all lit
 - under the land, doors listen to locks. a lock is two yellow posts, `[like this]`, and the text between them has to read as the lock wants. stand in one and it tells you. green means it reads true. cut a post and the lock is lost: `:e!`
+- what you cut or copy waits in a bottle (a register), and `p` pours it out as plain text: the letters, never the monster, door or heart they were
 - writing is not walking: nothing you pass in insert mode is landed on, and the world still moves once per key. what you write is plain text. it stops a spitter's sight like any other
 - each dungeon holds one item, and an item is a set of vi keys. gaps you cannot cross yet open up when you come back with it
 - every room has a par. match it for gold, beat it for a star
