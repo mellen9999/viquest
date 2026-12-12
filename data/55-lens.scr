@@ -1,0 +1,162 @@
+# dungeon 5: the lens. its item is the text objects: iw aw  i( a(  i[ a[  i{ a{  i< a<  i" a"  i' a'  ip ap
+# after d or c: i takes what is inside a thing, a takes all of it. from anywhere in it.
+
+screen glass1
+title the reading room
+zone lens
+ragged
+say a chest. and a lock with one wrong word, right under it.
+hint take the chest, then 4j: you stand in the middle of locked. ciw, open, esc. iw is the word you stand in, all of it.
+map
+|  <    [lens]
+|
+|  seen through glass, a word is one thing.
+|
+|  [my locked gate]
+|
+|  >
+tag
+|  1    CCCCCC
+|
+|
+|
+|  L              L
+|
+|  2
+door 1 colophon 2
+door 2 glass2 1 slay
+chest lens
+lock my open gate
+proof 1 2 12 w<CR>4jciwopen<Esc>G
+
+screen glass2
+title the far sight
+zone lens
+ragged
+say quotes and brackets are things too. the lens finds them from where you stand in the row.
+hint 2j. then ci" and come in, esc: i" is what the quotes hold. then ci( and once, esc.
+map
+|  <
+|
+|  [the sign says "keep out" (twice)]
+|
+|  >
+tag
+|  1
+|
+|  L                                L
+|
+|  2
+door 1 glass1 2
+door 2 glass3 1 slay
+lock the sign says "come in" (once)
+proof 1 2 22 2jci"come<Space>in<Esc>ci(once<Esc>G
+
+screen glass3
+title the overgrown line
+zone lens
+ragged
+say thorns have grown into the lock. a thorn cut in part grows back. aw is a word and the gap beside it.
+hint 2j drops you into the first thorn: daw. then fb, and daw again.
+map
+|       <
+|
+|  [the thorn gate is briar open]
+|
+|  >
+tag
+|       1
+|
+|  L    GGGGG         GGGGG     L
+|
+|  2
+door 1 glass2 2
+door 2 glass4 1 slay
+lock the gate is open
+proof 1 2 11 2jdawfbdawG
+
+screen glass4
+title the crowded page
+zone lens
+ragged
+say a page lock, with rows that do not belong. ip is a block of rows. ap takes the empty row after it too.
+hint 5j stands in the block that is wrong. dap: the block and one empty row go. dip would leave two.
+map
+|  <
+|
+|{
+|  the gate is open
+|
+|  the gate is shut
+|  the gate is barred
+|
+|  now go
+|}
+|  >
+tag
+|  1
+|
+|L
+|
+|
+|
+|
+|
+|
+|L
+|  2
+door 1 glass3 2
+door 2 glass5 1 slay
+lock the gate is open /  / now go
+proof 1 2 6 5jdapG
+
+screen glass5
+title the eye
+zone lens
+ragged
+say eight eyes, one beast, and it looks out through the lock. the scribes are no foes of yours: spare them.
+hint 2j, then ci{: all that the braces ahead hold goes in one stroke, and nothing else. shut, esc.
+map
+|  <
+|
+|  scribe {eye eye
+|  eye eye eye
+|  eye eye} scribe
+|
+|  >
+tag
+|  1
+|
+|  PPPPPP LBBB BBB
+|  BBB BBB BBB
+|  BBB BBBL PPPPPP
+|
+|  2
+door 1 glass4 2
+door 2 glass6 1 slay
+lock shut
+proof 1 2 11 2jci{shut<Esc>G
+
+screen glass6
+title the last leaf
+zone lens
+ragged
+say the page goes still. what you hold now, most who use vi never learn.
+hint G, or walk.
+map
+|  <
+|
+|  a word. a pair. a block of rows.
+|  each one a thing you can take whole.
+|
+|  heart
+tag
+|  1
+|
+|
+|
+|
+|  HHHHH
+door 1 glass5 2
+end
+proof 1 0 1 G

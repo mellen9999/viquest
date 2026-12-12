@@ -3,7 +3,7 @@
 #pragma once
 #include <stdbool.h>
 
-enum { RM_ROWS = 12, RM_COLS = 56, MAX_SCR = 48, MAX_DOOR = 6, TEXT_MAX = 170 };
+enum { RM_ROWS = 12, RM_COLS = 56, MAX_SCR = 48, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64 };
 
 // what a cell is. the tag layer letter is in the comment. a run of one letter is one thing;
 // the small letter is the same kind, for when two things touch
@@ -20,7 +20,8 @@ enum {
   KD_RING,   // O    a lamp on a ring: holds only a hero who came by f t ; , and lights when touched
   KD_FRIEND, // P p  not a monster. cutting it costs a heart
   KD_SPIT,   // T t  a monster that spits down its row at a hero who lingers there
-  KD_GROW    // G g  a monster that grows a letter back every tick
+  KD_GROW,   // G g  a monster that grows a letter back every tick
+  KD_LOCK    // L    a lock's post. posts pair up in reading order, and the text between two must read as the lock wants
 };
 
 typedef struct {
@@ -44,6 +45,8 @@ typedef struct {
   bool ragged;                // rows keep their own lengths (an empty row is a real empty row)
   int regrow;                 // a boss here grows a letter back every this many ticks
   int dark;                   // a lit lamp here goes out after this many ticks, 0 never
+  char want[MAX_LOCK][WANT_MAX]; // what each lock must read, in the order the locks come. \n between rows
+  int nlock;
   unsigned kit;               // items the hero is sure to hold here, beyond hands and knife. proofs may use only these
   // proof: come in by door `enter` (0 = the @), type `solve`, leave by door `leave` in `par` keys
   int enter, leave, par;

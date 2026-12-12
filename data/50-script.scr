@@ -1,0 +1,201 @@
+# dungeon 4: the scriptorium. its item is the quill: i a I A  o O  c C s S  r ~ J
+# down here doors listen to locks. a lock is two posts, and the text between them must read as it wants.
+#   L in the tag layer marks a post. posts pair up in reading order.
+# lock TEXT                what the next lock must read. " / " stands for a row end. blanks at the ends
+#                          of a row do not count, so a lock may be indented, or stand on rows of its own
+
+screen page1
+title the first page
+zone script
+ragged
+say a lock: two posts and the words between. stand in it and it says what it wants to read.
+hint G, then w onto the word that should not be there. dw cuts it. the door hears the lock and opens.
+map
+|  ^
+|
+|  under the land, doors listen to what is written.
+|
+|  [not open]                    >
+tag
+|  1
+|
+|
+|
+|  L        L                    2
+door 1 under 2
+door 2 page2 1 slay
+lock open
+proof 1 2 5 Gwdw$
+
+screen page2
+title the inkwell
+zone script
+ragged
+say a chest, and a lock that is one letter short. cutting will not mend it.
+hint take the chest. G, then 2w puts you on the p. i, then o, then esc: the letter goes in before you.
+map
+|  <    [quill]
+|
+|  what is written can be written again.
+|
+|  [now pen]                     >
+tag
+|  1    CCCCCCC
+|
+|
+|
+|  L       L                     2
+door 1 page1 2
+door 2 page3 1 slay
+chest quill
+lock now open
+proof 1 2 8 w<CR>G2wio<Esc>$
+
+screen page3
+title the margin
+zone script
+ragged
+say i writes before you. a writes after you. A writes at the end of the row, I at its start.
+hint 2j, e, then a n esc. on the next lock's first row: A, a space, open, esc. on its second: I, it, a space, esc.
+map
+|  <
+|
+|  [ope]
+|
+|  {
+|    the gate is
+|    is open
+|  }
+|                                >
+tag
+|  1
+|
+|  L   L
+|
+|  L
+|
+|
+|  L
+|                                2
+door 1 page2 2
+door 2 page4 1 slay
+lock open
+lock the gate is open / it is open
+proof 1 2 22 2jean<Esc>3jA<Space>open<Esc>jIit<Space><Esc>G
+
+screen page4
+title the torn leaf
+zone script
+ragged
+say rows are missing here, and one is torn in two. o opens a row below you, O above. J joins the row below onto yours.
+hint on the two: O, one, esc. on the gate: J. on the now: o, then, esc.
+map
+|  <
+|  {
+|    two
+|  }
+|
+|  {
+|    the gate
+|    is open
+|    now
+|  }                             >
+tag
+|  1
+|  L
+|
+|  L
+|
+|  L
+|
+|
+|
+|  L                             2
+door 1 page3 2
+door 2 page5 1 slay
+lock one / two
+lock the gate is open / now / then
+proof 1 2 19 2jOone<Esc>5jJjothen<Esc>G$
+
+screen page5
+title the corrector
+zone script
+ragged
+say three small wrongs. c and a move: cut, then write. r and a letter: swap one. ~: turn its case.
+hint 4w lands on shut: cw, open, esc. on the m: r, then n. on the o of open: 4~.
+map
+|  <
+|
+|  [the gate is shut]
+|
+|  [opem]
+|
+|  [open sesame]                 >
+tag
+|  1
+|
+|  L                L
+|
+|  L    L
+|
+|  L           L                 2
+door 1 page4 2
+door 2 page6 1 slay
+lock the gate is open
+lock open
+lock OPEN sesame
+proof 1 2 22 2j4wcwopen<Esc>2jhrn2jb4~$
+
+screen page6
+title the blot
+zone script
+ragged
+say three blots on one page, and they are one beast: cut one alone and the rest strike. the lock wants other words.
+hint 3j, then 3cc: three rows go in one stroke and you are writing. the end, esc. then the rats: stand on one and x.
+map
+|  <
+|
+|{
+|  blot
+|  blot
+|  blot
+|}
+|
+|  r                        r    >
+tag
+|  1
+|__________________________________
+|L
+|  BBBB
+|  BBBB
+|  BBBB
+|L_________________________________
+|__________________________________
+|  W                        W    2
+door 1 page5 2
+door 2 colophon 1 slay
+lock the end
+regrow 1
+proof 1 2 19 3j3ccthe<Space>end<Esc>jxjwx$
+
+screen colophon
+title the colophon
+zone script
+ragged
+say the scribe's last line. a heart for the one who can write.
+hint G, or walk. the way on is the >.
+map
+|  <
+|
+|  written by hand, and by hand unwritten.
+|
+|  heart                         >
+tag
+|  1
+|
+|
+|
+|  HHHHH                         2
+door 1 page6 2
+door 2 glass1 1
+proof 1 0 1 G

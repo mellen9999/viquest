@@ -36,7 +36,8 @@ typedef struct {
   int resp_scr, resp_door;  // where death, or the next start, puts them
   int steps;                // keys spent on this visit
   bool cmd;                 // typing a : line
-  bool warned;              // told once that a door was cut away
+  bool warned;              // told once that a door or a lock's post was cut away
+  int in_lock;              // the lock the hero stands in, 0 none: stepping into one makes it speak
   bool resumed;             // this game came from a save
   char cmdline[20];
   char msg[3][SCR_W - 3];   // a three line log, newest last
@@ -63,5 +64,9 @@ void room_tick(Game *g);                  // one key went by: g->feet and g->gro
 void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 int room_foes(const Game *g);
 int room_lamps(const Game *g, bool lit);
+int room_locks(const Game *g, bool done);
+int room_lock_at(const Game *g, Pos p);          // the lock around a cell, 0 none
+const char *room_want(const Game *g, int id);    // what that lock must read
+void room_tell(Game *g, int id);                 // say it
 bool room_clear(const Game *g);
 bool room_sealed(const Game *g, int door);

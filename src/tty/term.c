@@ -5,13 +5,14 @@
 #include <poll.h>
 #include <signal.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/ioctl.h>
 #include <termios.h>
 #include <unistd.h>
 
 static struct termios saved;
 static volatile sig_atomic_t raw, resized;
-static int pushed = -1;
+static int pushed = -1, pushed2 = -1; // bytes read ahead and handed back
 
 static void put(const char *s, size_t n) {
   while (n) {
@@ -88,7 +89,8 @@ void term_size(int *w, int *h) {
 static int byte(int ms) {
   if (pushed >= 0) {
     int c = pushed;
-    pushed = -1;
+    pushed = pushed2;
+    pushed2 = -1;
     return c;
   }
   if (ms >= 0) {
@@ -115,6 +117,13 @@ int term_key(void) {
       if (d < 0) return K_ESC;
       if (d != '[' && d != 'O') {
         pushed = d;
+        return K_ESC;
+      }
+      if (d == 'O') { // esc then O is also what a writer types. only the few keys a terminal sends this way count
+        int e = byte(40);
+        if (e > 0 && strchr("ABCDHFPQRS", e)) return K_OTHER;
+        pushed = 'O';
+        pushed2 = e > 0 ? e : -1;
         return K_ESC;
       }
       while ((d = byte(40)) >= 0 && (d < 0x40 || d > 0x7e)) {}

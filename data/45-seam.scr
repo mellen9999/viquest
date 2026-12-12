@@ -137,22 +137,22 @@ screen under
 title under the land
 zone surface
 ragged
-say it was text all along. every wall, every rat. take the heart: the next part starts here.
-hint G, or just walk. nothing bites down here.
+say it was text all along. every wall, every rat. take the heart. the way on is down, by the v.
+hint G, or just walk. nothing bites down here. then $ for the v.
 map
 |  ^
 |
 |  the land was never stone.
 |  it was written.
 |
-|  heart
+|  heart        v
 tag
 |  1
 |
 |
 |
 |
-|  HHHHH
+|  HHHHH        2
 door 1 seam 2
-end
+door 2 page1 1
 proof 1 0 1 G

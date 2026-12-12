@@ -95,13 +95,15 @@ grep '^replay ' data/90-replay.scr | cut -d' ' -f2- | while IFS= read -r line; d
   while [ -n "$line" ]; do
     case $line in
       "<CR>"*) $S send-keys -t s Enter </dev/null; line=${line#"<CR>"} ;;
+      "<Esc>"*) $S send-keys -t s Escape </dev/null; line=${line#"<Esc>"} ;;
+      "<Space>"*) $S send-keys -t s -l ' ' </dev/null; line=${line#"<Space>"} ;;
       ";"*) $S send-keys -t s -l '\;' </dev/null; line=${line#?} ;; # tmux reads a bare ; as its own separator
       *) rest=${line#?}; $S send-keys -t s -l -- "${line%"$rest"}" </dev/null; line=$rest ;;
     esac
   done
 done
 sleep 0.5
-has "under the land" "the replay, typed by hand, reaches the last screen"
+has "the last leaf" "the replay, typed by hand, reaches the last screen"
 keys ":q"
 enter
 has "EXITED 0" "and quits cleanly after it"

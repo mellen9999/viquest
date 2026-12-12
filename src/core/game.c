@@ -20,6 +20,13 @@ static void hint(Game *g) {
   game_say(g, "%s", *h ? h : "nothing more to say about this place.");
 }
 
+// K looks at what is under the hero first, the way K looks up the word under the cursor
+static void look(Game *g) {
+  int id = room_lock_at(g, g->vi.cur);
+  if (id) room_tell(g, id);
+  else hint(g);
+}
+
 static void run_cmd(Game *g) {
   const char *c = g->cmdline;
   static const char *const quit[] = {"q", "q!", "wq", "x", "qa", "qa!"};
@@ -70,7 +77,7 @@ static void play_key(Game *g, int k) {
     return;
   }
   if (vi_idle(&g->vi) && k == 'K') {
-    hint(g);
+    look(g);
     return;
   }
   if (k >= K_OTHER) {

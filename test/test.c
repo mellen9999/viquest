@@ -156,6 +156,11 @@ static void test_world(void) {
     CHECK(lines_needed(d->hint) <= 3, "%s: hint does not fit the three message lines", d->name);
     CHECK(strlen(d->title) <= 22, "%s: title is too long for the top bar", d->name);
     CHECK(d->rows <= RM_ROWS && d->cols <= RM_COLS, "%s: %dx%d does not fit the map pane", d->name, d->cols, d->rows);
+    for (int r = 0; r < d->rows; r++)
+      for (int c = 0; c < d->cols && d->map[r][c]; c++)
+        if (tag_kind(d->tag[r][c]) == KD_LOCK)
+          CHECK(strchr("[](){}<>\"'`", d->map[r][c]) != NULL, "%s: the lock post at %d,%d is not a bracket or a quote: %c", d->name, r, c, d->map[r][c]);
+    for (int k = 0; k < d->nlock; k++) CHECK(strlen(d->want[k]) <= 30, "%s: lock %d wants more than fits in one message", d->name, k + 1);
     for (int k = 1; k <= MAX_DOOR; k++) {
       const DoorDef *o = &d->door[k];
       if (!o->used) continue;
@@ -339,8 +344,23 @@ static void show(void) {
   printf("   %s\n   %s\n   %s\n", g.msg[0], g.msg[1], g.msg[2]);
 }
 
+// the picture a frontend would get, as plain text
+static void picture(void) {
+  static Screen s;
+  game_draw(&g, &s);
+  for (int r = 0; r < SCR_H; r++) {
+    for (int c = 0; c < SCR_W; c++) {
+      unsigned ch = s.px[r][c].ch;
+      if (ch < 128) putchar((int)ch);
+      else if (ch < 0x800) printf("%c%c", (int)(0xc0 | ch >> 6), (int)(0x80 | (ch & 63)));
+      else printf("%c%c%c", (int)(0xe0 | ch >> 12), (int)(0x80 | (ch >> 6 & 63)), (int)(0x80 | (ch & 63)));
+    }
+    putchar('\n');
+  }
+}
+
 static int play(int argc, char **argv) {
-  if (argc < 4 || !game_init(&g)) return puts("usage: play SCREEN KEYS [trace]"), 2;
+  if (argc < 4 || !game_init(&g)) return puts("usage: play SCREEN KEYS [trace|picture]"), 2;
   int i = world_find(&g.w, argv[2]);
   if (i < 0) return puts("no such screen"), 2;
   g.items = kit_of(&g.w.scr[i]);
@@ -349,9 +369,10 @@ static int play(int argc, char **argv) {
   show();
   for (const char *s = argv[3]; *s;) {
     game_key(&g, keys_next(&s));
-    if (argc > 4) show();
+    if (argc > 4 && !strcmp(argv[4], "trace")) show();
   }
-  show();
+  if (argc > 4 && !strcmp(argv[4], "picture")) picture();
+  else show();
   return 0;
 }
 

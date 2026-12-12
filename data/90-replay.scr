@@ -43,3 +43,19 @@ replay w<CR>5}
 replay w<CR>%l%l%l
 replay }}j5dd}
 replay G<CR>
+# under the land: the scriptorium
+replay $
+replay Gwdw$
+replay w<CR>G2wio<Esc>$
+replay 2jean<Esc>3jA<Space>open<Esc>jIit<Space><Esc>G
+replay 2jOone<Esc>5jJjothen<Esc>G$
+replay 2j4wcwopen<Esc>2jhrn2jb4~$
+replay 3j3ccthe<Space>end<Esc>jxjwx$
+replay G<CR>$
+# the lens
+replay w<CR>4jciwopen<Esc>G
+replay 2jci"come<Space>in<Esc>ci(once<Esc>G
+replay 2jdawfbdawG
+replay 5jdapG
+replay 2jci{shut<Esc>G
+replay G<CR>

@@ -17,6 +17,7 @@ int tag_kind(char t) {
   case 'P': case 'p': return KD_FRIEND;
   case 'T': case 't': return KD_SPIT;
   case 'G': case 'g': return KD_GROW;
+  case 'L': return KD_LOCK;
   }
   return t >= '1' && t <= '0' + MAX_DOOR ? KD_DOOR : KD_NONE;
 }
@@ -75,17 +76,20 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
     if (ml > d->cols) d->cols = ml;
     if (tl > d->cols) d->cols = tl;
   }
+  int posts = 0;
   for (int r = 0; r < d->rows; r++) {
     int ml = (int)strlen(d->map[r]);
-    if (d->ragged && (int)strlen(d->tag[r]) > ml) return fail(w, d, "a tag row is longer than its map row");
-    for (int c = ml; c < d->cols; c++) d->map[r][c] = d->ragged ? 0 : ' ';
+    int tl = (int)strlen(d->tag[r]); // a ragged row ends where its map ends, or where its tags do: _ tags lay bare ground
+    for (int c = ml; c < d->cols; c++) d->map[r][c] = d->ragged && c >= tl ? 0 : ' ';
     for (int c = (int)strlen(d->tag[r]); c < d->cols; c++) d->tag[r][c] = ' ';
     d->map[r][d->cols] = d->tag[r][d->cols] = 0;
     for (int c = 0; c < d->cols && d->map[r][c]; c++) {
       if ((unsigned char)d->map[r][c] < 32 || (unsigned char)d->map[r][c] > 126) return fail(w, d, "map is not plain ascii");
       if (tag_kind(d->tag[r][c]) == KD_DOOR && !d->door[d->tag[r][c] - '0'].used) return fail(w, d, "a door in the tag layer has no door line");
+      posts += tag_kind(d->tag[r][c]) == KD_LOCK;
     }
   }
+  if (posts != 2 * d->nlock) return fail(w, d, "every lock line needs two L posts in the tag layer");
   return true;
 }
 
@@ -140,6 +144,14 @@ bool world_parse(World *w, const char *src) {
     else if (!strcmp(key, "ragged")) d->ragged = true;
     else if (!strcmp(key, "regrow")) d->regrow = number(&s);
     else if (!strcmp(key, "dark")) d->dark = number(&s);
+    else if (!strcmp(key, "lock")) { // lock TEXT: what the next lock must read. " / " stands for a row end
+      if (d->nlock >= MAX_LOCK || strlen(s) >= WANT_MAX) return fail(w, d, "too many locks, or one wants too much");
+      char *o = d->want[d->nlock++];
+      for (; *s; s++) {
+        if (!strncmp(s, " / ", 3)) *o++ = '\n', s += 2;
+        else *o++ = *s;
+      }
+    }
     else if (!strcmp(key, "kit")) {
       kit = 0;
       while (*s) {

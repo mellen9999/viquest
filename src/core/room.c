@@ -36,7 +36,8 @@ void game_say(Game *g, const char *fmt, ...) {
 }
 
 static bool is_foe(int kind) { return kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS || kind == KD_SPIT || kind == KD_GROW; }
-static bool is_thing(int kind) { return is_foe(kind) || kind == KD_RING || kind == KD_FRIEND; }
+static bool is_thing(int kind) { return is_foe(kind) || kind == KD_RING || kind == KD_FRIEND || kind == KD_LOCK; }
+static bool blank(int ch) { return ch == ' ' || ch == '\t'; }
 static bool same(Pos a, Pos b) { return a.r == b.r && a.c == b.c; }
 
 int room_foes(const Game *g) {
@@ -51,8 +52,60 @@ int room_lamps(const Game *g, bool lit) {
   return n;
 }
 
-// nothing left to kill and nothing left to light
-bool room_clear(const Game *g) { return room_foes(g) == 0 && room_lamps(g, false) == 0; }
+int room_locks(const Game *g, bool done) {
+  int n = 0;
+  for (int i = 1; i <= g->nth; i++) n += g->th[i].kind == KD_LOCK && g->th[i].wound == done;
+  return n;
+}
+
+// nothing left to kill, nothing left to light, nothing left to set right
+bool room_clear(const Game *g) { return room_foes(g) == 0 && room_lamps(g, false) == 0 && room_locks(g, false) == 0; }
+
+// a lock's two posts, in reading order. false: one of them has been cut away
+static bool posts(const Game *g, int id, Pos *a, Pos *z) {
+  const Buf *b = &g->vi.buf;
+  int n = 0;
+  for (int r = 0; r < b->n && n < 2; r++)
+    for (int c = 0; c < b->row[r].len && n < 2; c++)
+      if (b->row[r].c[c].kind == KD_LOCK && b->row[r].c[c].id == id) *(n++ ? z : a) = (Pos){r, c};
+  return n == 2;
+}
+
+// the lock the hero stands in: on a post, or anywhere between the two. 0 none
+int room_lock_at(const Game *g, Pos p) {
+  Pos a, z;
+  for (int i = 1; i <= g->nth; i++)
+    if (g->th[i].kind == KD_LOCK && posts(g, i, &a, &z) && (p.r > a.r || (p.r == a.r && p.c >= a.c)) &&
+        (p.r < z.r || (p.r == z.r && p.c <= z.c)))
+      return i;
+  return 0;
+}
+
+const char *room_want(const Game *g, int id) { return g->w.scr[g->scr].want[g->th[id].charge]; }
+
+// does the text between a lock's posts read as it wants? blanks at either end of a row do not count,
+// and neither does an empty first or last row: posts may stand on rows of their own
+static bool reads_true(const Game *g, int id) {
+  const Buf *b = &g->vi.buf;
+  Pos a, z;
+  if (!posts(g, id, &a, &z)) return false;
+  char got[BUF_COLS * 2];
+  int n = 0;
+  bool first = true;
+  for (int r = a.r; r <= z.r; r++) {
+    const Line *l = &b->row[r];
+    int from = r == a.r ? a.c + 1 : 0, to = r == z.r ? z.c : l->len;
+    while (from < to && blank(l->c[from].ch)) from++;
+    while (to > from && blank(l->c[to - 1].ch)) to--;
+    if (from == to && a.r != z.r && (r == a.r || r == z.r)) continue;
+    if (n + (to - from) + 2 > (int)sizeof got) return false;
+    if (!first) got[n++] = '\n';
+    first = false;
+    for (int c = from; c < to; c++) got[n++] = l->c[c].ch;
+  }
+  got[n] = 0;
+  return !strcmp(got, room_want(g, id));
+}
 
 bool room_sealed(const Game *g, int door) {
   return g->w.scr[g->scr].door[door].slay && !g->opened[g->scr] && !room_clear(g);
@@ -71,6 +124,7 @@ void room_enter(Game *g, int scr, int door) {
   g->nth = 0;
   g->cmd = false;
   g->warned = false;
+  g->in_lock = 0;
   memset(g->th, 0, sizeof g->th);
   buf_clear(&g->vi.buf);
   vi_fresh(&g->vi); // a new place: nothing here to undo yet. what the hero carries in registers stays
@@ -78,6 +132,8 @@ void room_enter(Game *g, int scr, int door) {
 
   Pos start = {0, 0};
   bool found = false;
+  int open_lock = 0, locks = 0; // open_lock: below zero while its first post is the one being placed
+  int run = 0;                  // the thing a run of one tag letter is building
   for (int r = 0; r < d->rows; r++)
     for (int c = 0; c < d->cols && d->map[r][c]; c++) {
       char t = d->tag[r][c];
@@ -85,16 +141,28 @@ void room_enter(Game *g, int scr, int door) {
       if ((x.kind == KD_CHEST && g->chest_taken[scr]) || (x.kind == KD_HEART && g->heart_taken[scr]))
         x = (Cell){' ', KD_NONE, 0};
       if (x.kind == KD_DOOR) x.id = (uint8_t)(t - '0');
-      if (is_thing(x.kind)) {
-        bool joins = x.kind != KD_RING && c > 0 && d->tag[r][c - 1] == t;
-        if (!joins && g->nth + 1 < MAX_THING) g->nth++;
-        if (!joins && g->th[g->nth].kind) x.kind = KD_NONE; // out of slots: plain text, never a crash
+      if (x.kind == KD_LOCK) { // posts pair up in reading order: open, close, open, close
+        if (!open_lock && g->nth + 1 < MAX_THING && locks < d->nlock) {
+          open_lock = -(++g->nth);
+          g->th[g->nth] = (Thing){.kind = KD_LOCK, .charge = (uint8_t)locks++, .name = "lock"};
+        }
+        if (!open_lock) {
+          x.kind = KD_NONE;
+        } else {
+          x.id = (uint8_t)(open_lock < 0 ? -open_lock : open_lock);
+          g->th[x.id].hp0++, g->th[x.id].hp++;
+          open_lock = open_lock < 0 ? -open_lock : 0;
+        }
+      } else if (is_thing(x.kind)) {
+        bool joins = x.kind != KD_RING && c > 0 && d->tag[r][c - 1] == t && run;
+        if (!joins) run = g->nth + 1 < MAX_THING ? ++g->nth : 0; // out of slots: plain text, never a crash
+        if (!run) x.kind = KD_NONE;
         if (x.kind != KD_NONE) {
-          Thing *th = &g->th[g->nth];
+          Thing *th = &g->th[run];
           th->kind = x.kind;
           if (th->hp0 < sizeof th->name - 1) th->name[th->hp0] = x.ch;
           if (th->hp0 < 250) th->hp0++, th->hp++;
-          x.id = (uint8_t)g->nth;
+          x.id = (uint8_t)run;
         }
       }
       bool here = door ? (x.kind == KD_DOOR && x.id == door) : t == '@';
@@ -109,6 +177,8 @@ void room_enter(Game *g, int scr, int door) {
     for (unsigned k = 0; k < sizeof alias / sizeof *alias; k++)
       if (!strcmp(g->th[i].name, alias[k][0])) strcpy(g->th[i].name, alias[k][1]);
 
+  for (int i = 1; i <= g->nth; i++)
+    if (g->th[i].kind == KD_LOCK) g->th[i].wound = reads_true(g, i);
   g->vi.cur = g->entry = start;
   g->vi.want = start.c;
   g->vi.keys = item_keys(g->items);
@@ -175,11 +245,40 @@ static void census(Game *g) {
     else if (t->hp == 0) killed(g, t);
     else game_say(g, "the %s is cut. %d left.", t->name, t->hp);
   }
+  for (int i = 1; i <= g->nth; i++) {
+    Thing *t = &g->th[i];
+    if (t->kind != KD_LOCK) continue;
+    bool ok = reads_true(g, i);
+    if (ok && !t->wound) {
+      int wrong = room_locks(g, false) - 1;
+      if (wrong) game_say(g, "the lock reads true. %d more to set right.", wrong);
+      else game_say(g, "the lock reads true.");
+    }
+    t->wound = ok;
+    if (t->hp < 2 && !g->warned) {
+      g->warned = true;
+      game_say(g, "you cut a lock's post out of the world. :e! winds the room back.");
+    }
+  }
   for (int k = 1; k <= MAX_DOOR && !g->warned; k++)
     if (d->door[k].used && !door[k]) {
       g->warned = true;
       game_say(g, "you cut a door out of the world. :e! winds the room back.");
     }
+}
+
+// what a lock wants, in one line. a row end reads as " / "
+void room_tell(Game *g, int id) {
+  char line[3 * WANT_MAX];
+  int n = 0;
+  for (const char *w = room_want(g, id); *w && n + 16 < (int)sizeof line; w++) {
+    if (*w == '\n') n += snprintf(line + n, sizeof line - (size_t)n, w[1] == '\n' ? " / (empty)" : " / ");
+    else line[n++] = *w;
+  }
+  line[n] = 0;
+  if (g->th[id].wound) game_say(g, "this lock reads true.");
+  else if (!line[0]) game_say(g, "this lock wants to stand empty.");
+  else game_say(g, "this lock wants to read: %s", line);
 }
 
 static void blank_kind(Game *g, int kind) {
@@ -257,7 +356,8 @@ static bool land(Game *g) {
       return false;
     }
     if (room_sealed(g, x->id)) {
-      game_say(g, room_foes(g) ? "sealed. something here still lives." : "sealed. a lamp here is still dark.");
+      game_say(g, room_foes(g) ? "sealed. something here still lives."
+                  : room_lamps(g, false) ? "sealed. a lamp here is still dark." : "sealed. a lock here still reads wrong. K on it.");
       return false;
     }
     leave_by(g, x->id);
@@ -424,6 +524,9 @@ void room_tick(Game *g) {
   bool fresh = !same(g->feet, g->vi.cur) || (now && (now->kind != g->ground.kind || now->id != g->ground.id));
   if (g->vi.mode == MODE_INSERT) fresh = false; // writing, not walking: the landing comes at esc
   if (fresh && land(g)) return;
+  int in = g->vi.mode == MODE_INSERT ? g->in_lock : room_lock_at(g, g->vi.cur);
+  if (in && in != g->in_lock && !g->th[in].wound) room_tell(g, in); // stepping into a lock: it says what it wants
+  g->in_lock = in;
   foes_act(g);
   regrow(g);
   gutter(g);

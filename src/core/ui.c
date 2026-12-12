@@ -37,14 +37,17 @@ static void frame(Screen *s, bool panes) {
   }
 }
 
-// one cell of the room: the glyph is always the text itself, only blank ground is drawn as a dot
-static void cell(const Game *g, Screen *s, int r, int c, const Cell *x) {
+// one cell of the room: the glyph is always the text itself, only blank ground is drawn as a dot.
+// lock: the lock this cell lies in, 0 none. its text is yellow until it reads true, then green
+static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock) {
   int ch = x->ch, fg = C_WHITE, attr = 0;
   const Thing *t = &g->th[x->id < MAX_THING ? x->id : 0];
   switch (x->kind) {
   case KD_NONE:
     if (ch == ' ') ch = G_DOT, fg = C_BLUE;
+    else if (lock) fg = g->th[lock].wound ? C_GREEN : C_YELLOW;
     break;
+  case KD_LOCK: fg = t->wound ? C_GREEN : C_YELLOW; attr = A_BOLD; break;
   case KD_VOID: fg = C_BLUE; attr = A_REV; break;
   case KD_FOE: fg = C_RED; attr = A_BOLD; break;
   case KD_WALKER: fg = C_RED; attr = A_BOLD | (t->wound ? A_BLINK : 0); break;
@@ -72,8 +75,13 @@ static void map(const Game *g, Screen *s) {
   int left = 0, top = 0;
   if (p.c >= MAP_C + MAP_W - ox) ox = MAP_C, left = p.c >= MAP_W ? p.c - MAP_W + 1 : 0;
   if (p.r >= MAP_R + MAP_H - oy) oy = MAP_R, top = p.r >= MAP_H ? p.r - MAP_H + 1 : 0;
-  for (int r = top; r < b->n && oy + r - top < MAP_R + MAP_H; r++)
-    for (int c = left; c < b->row[r].len && ox + c - left < MAP_C + MAP_W; c++) cell(g, s, oy + r - top, ox + c - left, &b->row[r].c[c]);
+  int lock = 0; // rows above the pane still count: a lock may open up there
+  for (int r = 0; r < b->n && oy + r - top < MAP_R + MAP_H; r++)
+    for (int c = 0; c < b->row[r].len; c++) {
+      const Cell *x = &b->row[r].c[c];
+      if (x->kind == KD_LOCK) lock = lock == x->id ? 0 : lock ? lock : x->id;
+      if (r >= top && c >= left && ox + c - left < MAP_C + MAP_W) cell(g, s, oy + r - top, ox + c - left, x, x->kind == KD_LOCK ? 0 : lock);
+    }
   int ch = buf_ch(b, p);
   bool writing = g->vi.mode == MODE_INSERT; // the hero is where the next letter goes
   put(s, oy + p.r - top, ox + p.c - left, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD);
@@ -102,6 +110,10 @@ static void hud(const Game *g, Screen *s) {
   } else if (lit + dark) {
     snprintf(buf, sizeof buf, " lamps %d/%d ", lit, lit + dark);
     text(s, 0, c + 1, buf, C_YELLOW, dark ? 0 : A_BOLD);
+  } else if (room_locks(g, true) + room_locks(g, false)) {
+    int ok = room_locks(g, true), wrong = room_locks(g, false);
+    snprintf(buf, sizeof buf, " locks %d/%d ", ok, ok + wrong);
+    text(s, 0, c + 1, buf, wrong ? C_YELLOW : C_GREEN, wrong ? 0 : A_BOLD);
   }
 
   int flow_w = g->flow > 1 ? snprintf(buf, sizeof buf, " flow x%d", g->flow) : 0;
@@ -147,7 +159,7 @@ static void hud(const Game *g, Screen *s) {
     }
   }
   if (g->vi.mode == MODE_INSERT) { // : and K are letters now. say the one key that is not
-    text(s, LAST, SCR_W - 2 - 23, " esc: stop writing ", C_WHITE, 0);
+    text(s, LAST, SCR_W - 2 - 19, " esc: stop writing ", C_WHITE, 0);
     return;
   }
   static const char *const legend[] = {"K hint", ":keys", ":e! retry", ":q quit"};
@@ -231,7 +243,7 @@ static void cards(const Game *g, Screen *s) {
       rooms += g->w.scr[i].par > 0;
       gold += g->medal[i] >= MEDAL_GOLD;
     }
-    snprintf(l[n++], 52, "the land turns over. under it, there is text.");
+    snprintf(l[n++], 52, "the page goes still.");
     snprintf(l[n++], 52, "this is as far as the world is written, for now.");
     snprintf(l[n++], 52, "deaths %d   hearts %d   gold %d of %d rooms", g->deaths, g->max_hearts, gold, rooms);
     snprintf(l[n++], 52, "every room keeps its par. go back and beat them.");
