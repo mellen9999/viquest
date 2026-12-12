@@ -18,8 +18,9 @@ replay b<CR>b
 replay 2w<CR>w
 # the long hall, the fork, the nook and back
 replay w<CR>$
-replay 03jwj2w<CR>0kll
-replay 03k^
+replay 3j^
+replay j0jj$<CR>03k^
+replay 6k
 # the hanging halls
 replay 3j
 replay w<CR>f>
@@ -29,7 +30,7 @@ replay fsx;xf>
 replay fo;;,,,t<3j
 replay w<CR>w
 # the fork again, the hanging door, the dry well, the shelves
-replay fv
+replay 3jf>
 replay w<CR>G
 replay 3Gx5G
 # the briar

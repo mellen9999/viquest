@@ -16,7 +16,7 @@ tag
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |  2           W
-door 1 fork 2
+door 1 fork 1
 door 2 ring2 1
 far 2
 proof 1 2 2 3j
@@ -126,5 +126,5 @@ tag
 |  1     HHHHH     2
 |
 door 1 ring6 2
-door 2 fork 2 out
+door 2 fork 1 out
 proof 1 2 3 w<CR>w
