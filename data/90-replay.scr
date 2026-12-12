@@ -106,7 +106,12 @@ replay 2j$yiwGf]di["0P$
 replay 2j3ddjp3jxG
 replay G<CR>$
 # the hollow
-replay w<CR>2jci[open<Esc>j.j.G
+replay w<CR>2jci[open<Esc>j.j.3k0
+# west of the first echo for the sigil, east for the chart
+replay 2jA<Space>held<Esc>j.j.Ggg
+replay $
+replay 3joecho<Esc>..Ggg
+replay G
 replay 2jfbdw;.;.G
 replay 2jdGu3$
 replay G<CR>
