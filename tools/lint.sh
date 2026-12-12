@@ -19,6 +19,12 @@ no "data is not plain printable ascii" \
   env LC_ALL=C grep -nE '[^ -~]' data/*.scr
 no "build stamps that change between identical builds" \
   grep -nE '__DATE__|__TIME__|__TIMESTAMP__' -r src
+# the optimiser sees what the debug build cannot (a format that may not fit, a value that may not be set),
+# and the release and xos builds run it. so no file may warn at -O2 either
+for f in src/core/*.c src/tty/*.c; do
+  ${CC:-cc} -std=c11 -D_DEFAULT_SOURCE -Isrc/core -DVIQUEST_VERSION='"lint"' -DVIQUEST_COMMIT='"lint"' \
+    -Wall -Wextra -Wshadow -Wvla -Wstrict-prototypes -O2 -Werror -c -o /dev/null "$f" || bad=1
+done
 for f in tools/*.sh .githooks/pre-commit; do
   sh -n "$f" || bad=1
 done

@@ -234,15 +234,15 @@ void shade_killed(Game *g, int id) {
     int o = dot->count ? snprintf(cmd[12], SHADE_TIP, "%d", dot->count) : 0;
     for (int i = 0; i < dot->n && o < SHADE_TIP - 1; i++) cmd[12][o++] = (char)dot->key[i];
   }
-  char best[SHADE_TIP] = "", best_show[2 * SHADE_TIP] = "";
+  char best[SHADE_TIP] = "", best_show[3 * SHADE_TIP] = "";
   int best_len = n - WASTE + 1;
   Vi *v = &sv;
   for (int p = 0; p < pres; p++)
     for (int c = 0; c < 13; c++) {
       int len = (int)(strlen(pre[p]) + strlen(cmd[c]));
       if (!cmd[c][0] || len >= best_len || len >= SHADE_TIP || (s->live && len > 1)) continue;
-      char keys[SHADE_TIP];
-      snprintf(keys, sizeof keys, "%s%s", pre[p], cmd[c]);
+      char keys[2 * SHADE_TIP];
+      snprintf(keys, sizeof keys, "%.*s%.*s", SHADE_TIP - 1, pre[p], SHADE_TIP - 1, cmd[c]);
       scratch(g, v);
       bool ok = true;
       for (const char *k = keys; *k && ok; k++) ok = !(vi_key(v, (unsigned char)*k) & (EV_BELL | EV_LOCKED | EV_NOKEY));
@@ -252,8 +252,8 @@ void shade_killed(Game *g, int id) {
       has.n[kind][id] = had.n[kind][id];
       if (memcmp(&had, &has, sizeof had)) continue; // it took something else with it
       best_len = len;
-      snprintf(best, sizeof best, "%s", keys);
-      snprintf(best_show, sizeof best_show, "%s%s%s", pre_show[p], p ? " " : "", cmd[c]);
+      snprintf(best, sizeof best, "%.*s", SHADE_TIP - 1, keys);
+      snprintf(best_show, sizeof best_show, "%.*s%s%.*s", 2 * SHADE_TIP - 1, pre_show[p], p ? " " : "", SHADE_TIP - 1, cmd[c]);
     }
   if (best[0]) tell(g, TIP_KILL, best, best_show, best_len, n, first, id);
 }
