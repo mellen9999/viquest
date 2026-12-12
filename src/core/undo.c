@@ -53,6 +53,19 @@ void undo_close(Vi *v) {
   v->un[v->un_n++] = (Undo){(uint16_t)v->uused, (uint16_t)len, (uint8_t)top, (uint8_t)(eo - top), (uint8_t)(en - top), o->bare, n->bare, v->ucur};
   v->uused += len;
   v->un_at = v->un_n;
+  v->ufresh = true;
+}
+
+// u and ^R swap whole rows by number, so the record must know every row that came or went. a room that
+// reshapes the text after a command (an arena mends its walls) calls this, and the command's record is
+// taken again from the same beginning to the text as it now stands
+void undo_amend(Vi *v) {
+  if (!v->ufresh || v->uopen || !v->un_n) return;
+  v->un_n--;
+  v->un_at = v->un_n;
+  v->uused = v->un[v->un_n].off;
+  v->uopen = true;
+  undo_close(v);
 }
 
 bool undo_step(Vi *v, bool redo) {

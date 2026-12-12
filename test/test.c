@@ -1,9 +1,11 @@
 // tests for the core. no framework: every CHECK that fails prints a line and the run exits 1.
 //   viquest-test test/golden.txt        run everything
-//   viquest-test play SCREEN KEYS       show a screen after typing KEYS (for writing proofs)
+//   viquest-test play [+]SCREEN KEYS [trace|picture]   show a screen after typing KEYS (for writing proofs). +: hold every item
 //   viquest-test cases N                print N random engine cases for tools/golden.sh
-//   viquest-test solve SCREEN [KEYS] [DEPTH]   search for the shortest unhurt way through (finds par)
-//   viquest-test run KEYS|N [trace]     play from the title: KEYS, or the first N keys of the embedded replay
+//   viquest-test solve SCREEN [KEYS] [DEPTH]          the shortest unhurt way through, by full search
+//   viquest-test beam SCREEN KEYS [DEPTH] [WIDTH]     an unhurt way through a room too alive for that
+//   viquest-test run KEYS|N [trace|picture]           play from the title: KEYS, or the first N keys of the embedded replay
+//   viquest-test fuzz KEYS [SEED]       a longer soak of random keys
 #include "game.h"
 #include "item.h"
 #include <stddef.h>
@@ -12,6 +14,7 @@
 #include <string.h>
 
 static int fails, checks;
+static bool same_pos(Pos a, Pos b) { return a.r == b.r && a.c == b.c; }
 #define CHECK(cond, ...) \
   do { \
     checks++; \
@@ -121,9 +124,8 @@ static void feed(const char *keys) {
 // what the hero is sure to hold on a screen: the start kit plus what the data promises
 static uint32_t kit_of(const ScrDef *d) { return 1u << IT_HANDS | 1u << IT_KNIFE | d->kit; }
 
-// how many of the three message lines a text needs once wrapped by words
-static int lines_needed(const char *t) {
-  const size_t max = sizeof g.msg[0] - 1;
+// how many lines a text needs once wrapped by words to a width
+static int lines_needed(const char *t, size_t max) {
   int n = 0;
   while (*t) {
     size_t len = strlen(t), cut = len;
@@ -132,11 +134,22 @@ static int lines_needed(const char *t) {
       while (cut > 0 && t[cut] != ' ') cut--;
       if (cut == 0) cut = max;
     }
-    n++;
     t += cut;
     while (*t == ' ') t++;
+    n++;
   }
   return n;
+}
+
+// the longest run of one key in a key log: 4 for "jllllk"
+static int longest_run(const char *keys) {
+  int best = 0, run = 0, last = 0;
+  for (int k; (k = keys_next(&keys));) {
+    run = k == last ? run + 1 : 1;
+    last = k;
+    if (run > best) best = run;
+  }
+  return best;
 }
 
 static void test_world(void) {
@@ -152,10 +165,26 @@ static void test_world(void) {
     const ScrDef *d = &g.w.scr[i];
     CHECK(reach[i], "%s: no door leads here", d->name);
     CHECK(d->title[0] && d->zone[0] && d->say[0] && d->hint[0], "%s: needs title, zone, say and hint", d->name);
-    CHECK(lines_needed(d->say) <= 3, "%s: say does not fit the three message lines", d->name);
-    CHECK(lines_needed(d->hint) <= 3, "%s: hint does not fit the three message lines", d->name);
+    // the log is 3 rows of 56 under a tall page, and 8 rows of 38 beside the map under an arena
+    size_t log_w = d->arena ? 38 : 56;
+    int log_h = d->arena ? 5 : 3;
+    CHECK(lines_needed(d->say, log_w) <= log_h, "%s: say does not fit the log", d->name);
+    CHECK(lines_needed(d->hint, log_w) <= log_h, "%s: hint does not fit the log", d->name);
     CHECK(strlen(d->title) <= 22, "%s: title is too long for the top bar", d->name);
     CHECK(d->rows <= RM_ROWS && d->cols <= RM_COLS, "%s: %dx%d does not fit the map pane", d->name, d->cols, d->rows);
+    CHECK(longest_run(d->solve) < 4, "%s: its proof holds one key down %d times. no room may ask for that", d->name, longest_run(d->solve));
+    if (d->arena) { // doors sit in the middle of their walls, and nowhere else
+      static const int at_r[] = {0, 0, DOOR_ROW, ROOM_H - 1, DOOR_ROW}, at_c[] = {0, DOOR_COL, ROOM_W - 1, DOOR_COL, 0};
+      for (int r = 0; r < d->rows; r++)
+        for (int c = 0; c < d->cols; c++) {
+          int k = d->tag[r][c] - '0';
+          if (k >= DR_N && k <= DR_W) CHECK(r == at_r[k] && c == at_c[k], "%s: door %d is not in the middle of its wall (%d,%d)", d->name, k, r, c);
+        }
+      for (int k = DR_N; k <= DR_W; k++)
+        if (d->door[k].used) CHECK(d->tag[at_r[k]][at_c[k]] == '0' + k, "%s: door %d has a line but no cell in its wall", d->name, k);
+      for (int k = DR_N; k <= DR_W; k++) // the glyph the wall puts back when a row is mended
+        if (d->door[k].used) CHECK(d->map[at_r[k]][at_c[k]] == " ^>v<"[k], "%s: door %d is not drawn as %c", d->name, k, " ^>v<"[k]);
+    }
     for (int r = 0; r < d->rows; r++)
       for (int c = 0; c < d->cols && d->map[r][c]; c++)
         if (tag_kind(d->tag[r][c]) == KD_LOCK)
@@ -174,6 +203,15 @@ static void test_world(void) {
     CHECK(strlen(key_keys[i]) <= 9, "key name too long for the codex: %s", key_keys[i]);
   }
   for (int i = 0; i < IT_N; i++) CHECK(strlen(item_name[i]) + strlen(item_blurb[i]) <= 34, "item card headline too long: %s", item_name[i]);
+  for (int z = 0; z < g.w.nzone; z++) { // a sigil for every sigil door, so no door can be left shut for want of one
+    int sigils = 0, doors = 0;
+    for (int i = 0; i < g.w.n; i++) {
+      if (g.w.scr[i].zid != z) continue;
+      sigils += g.w.scr[i].pick == PK_SIGIL;
+      for (int k = 1; k <= MAX_DOOR; k++) doors += g.w.scr[i].door[k].used && g.w.scr[i].door[k].sigil;
+    }
+    CHECK(sigils * 2 >= doors, "zone %s: %d sigils for %d sides of sigil doors", g.w.zone[z], sigils, doors);
+  }
 }
 
 // every proof: the given keys clear the screen in exactly par keys, unhurt, with only what the hero would hold
@@ -186,31 +224,34 @@ static void test_proofs(void) {
     if (!d->solve[0]) continue;
     g.items = kit_of(d);
     g.state = ST_PLAY;
+    for (int z = 0; z < MAX_ZONE; z++) g.sigils[z] = 1; // a proof may walk through a sigil door
     room_enter(&g, i, d->enter);
-    feed(d->solve);
-    if (d->leave) {
-      CHECK(g.scr == d->door[d->leave].to_scr, "%s: proof did not leave by door %d (in %s, %d keys)", d->name, d->leave, g.w.scr[g.scr].name, g.steps);
-      CHECK(g.medal[i] == MEDAL_GOLD && g.best[i] == d->par, "%s: proof took %d keys, par says %d", d->name, g.best[i], d->par);
-    } else {
-      CHECK(g.state == ST_CARD && g.heart_taken[i] && g.steps == d->par, "%s: proof did not take the heart in %d keys (%d)", d->name, d->par, g.steps);
-    }
+    int typed = 0;
+    const char *s = d->solve;
+    for (int k; (k = keys_next(&s)); typed++) game_key(&g, k);
+    CHECK(typed == d->nkeys, "%s: proof is %d keys, its line says %d", d->name, typed, d->nkeys);
+    if (d->leave) CHECK(g.scr == d->door[d->leave].to_scr && g.scr != i, "%s: proof did not leave by door %d (in %s)", d->name, d->leave, g.w.scr[g.scr].name);
+    else CHECK(g.state == ST_CARD && g.heart_taken[i], "%s: proof did not take the heart", d->name);
+    CHECK(d->chest < 0 || g.chest_taken[i], "%s: proof left the chest shut", d->name);
+    CHECK(!d->pick || g.picked[i], "%s: proof left what lies here", d->name);
     CHECK(g.hearts >= START_HEARTS && g.deaths == 0, "%s: proof got hurt", d->name);
     n++;
   }
   printf("proofs: %d screens\n", n);
 }
 
-// what can be reached on foot from door 1 (or the @), never stepping on the void.
-// the real engine does the walking, so short rows and the column j and k remember count as they do in play
+// what can be reached from the way in, never stepping on the void, with the moves every hero holds there:
+// h j k l in the old rooms, and the boots' dashes too in an arena (their line wraps cross a careless pit).
+// the real engine does the moving, so short rows and the column j and k remember count as they do in play
 static void walkable(int scr, bool seen[RM_ROWS][RM_COLS]) {
   enum { W = RM_COLS + 1 };
   static bool done[RM_ROWS][RM_COLS][W + 1];
   static struct { Pos p; int want; } q[RM_ROWS * RM_COLS * (W + 1)];
   const ScrDef *d = &g.w.scr[scr];
-  g.items = 1u << IT_HANDS;
+  g.items = 1u << IT_HANDS | (d->arena ? 1u << IT_BOOTS : 0);
   g.state = ST_PLAY;
   g.scr = -1;
-  room_enter(&g, scr, d->door[1].used ? 1 : 0);
+  room_enter(&g, scr, d->solve[0] ? d->enter : d->door[1].used ? 1 : 0);
   memset(seen, 0, sizeof(bool) * RM_ROWS * RM_COLS);
   memset(done, 0, sizeof done);
   int head = 0, tail = 0;
@@ -221,14 +262,19 @@ static void walkable(int scr, bool seen[RM_ROWS][RM_COLS]) {
     Pos p = q[head].p;
     int want = q[head++].want;
     seen[p.r][p.c] = true;
-    for (const char *k = "hjkl"; *k; k++) {
+    for (const char *k = d->arena ? "hjklwbeWBE" : "hjkl"; *k; k++) {
       g.vi.cur = p;
       g.vi.want = want;
       vi_key(&g.vi, *k);
       Pos n = g.vi.cur;
       int nw = g.vi.want > W ? W : g.vi.want;
       const Cell *x = buf_at(&g.vi.buf, n);
-      if ((x && (x->kind == KD_VOID || x->kind == KD_RING)) || done[n.r][n.c][nw]) continue;
+      if (x && (x->kind == KD_VOID || x->kind == KD_RING)) continue;
+      if (x && x->kind == KD_DOOR && same_pos(n, p) == false && (d->door[x->id].sigil || d->door[x->id].hook)) { // a shut door is a wall
+        seen[n.r][n.c] = true;
+        continue;
+      }
+      if (done[n.r][n.c][nw]) continue;
       done[n.r][n.c][nw] = true;
       q[tail].p = n;
       q[tail++].want = nw;
@@ -249,12 +295,12 @@ static void test_gates(void) {
         int kind = tag_kind(t);
         if (kind == KD_DOOR) {
           bool far = d->far >> (t - '0') & 1;
-          bool want_far = far || d->door[t - '0'].hook;
+          bool want_far = far || (d->door[t - '0'].hook && !d->arena);
           CHECK(seen[r][c] != want_far, "%s: door %c %s on foot", d->name, t, want_far ? "can be reached" : "cannot be reached");
         } else if (kind == KD_HEART) {
           CHECK(seen[r][c] != d->far_heart, "%s: the heart %s on foot", d->name, d->far_heart ? "can be reached" : "cannot be reached");
-        } else if (kind == KD_CHEST) {
-          CHECK(seen[r][c], "%s: the chest cannot be reached on foot", d->name);
+        } else if (kind == KD_CHEST || kind == KD_PICK) {
+          CHECK(seen[r][c], "%s: the %s cannot be reached on foot", d->name, kind == KD_CHEST ? "chest" : "pick");
         }
       }
   }
@@ -266,7 +312,7 @@ static void in_room(const char *name, const char *keys) {
   g.items = ~0u;
   g.state = ST_PLAY;
   int i = world_find(&g.w, name);
-  room_enter(&g, i, g.w.scr[i].door[1].used && strcmp(name, "hut") ? 1 : 0);
+  room_enter(&g, i, g.w.scr[i].solve[0] ? g.w.scr[i].enter : g.w.scr[i].door[1].used ? 1 : 0);
   feed(keys);
 }
 
@@ -279,8 +325,8 @@ static int cells_of(int kind) {
 
 // the promises the new keys must not break: nothing can be copied into being, taken twice, or farmed
 static void test_rules(void) {
-  in_room("hut", "2jyyP");
-  CHECK(g.vi.buf.n == 6 && cells_of(KD_DOOR) == 1, "rules: a door was copied by yy and P (%d doors)", cells_of(KD_DOOR));
+  in_room("hut", "yyP");
+  CHECK(g.vi.buf.n == ROOM_H && cells_of(KD_DOOR) == 1, "rules: a door was copied by yy and P (%d doors)", cells_of(KD_DOOR));
   in_room("hut", "wyiwP");
   CHECK(room_foes(&g) == 1 && g.th[1].hp == g.th[1].hp0, "rules: a monster grew from its own copy (%d of %d)", g.th[1].hp, g.th[1].hp0);
 
@@ -296,7 +342,7 @@ static void test_rules(void) {
   feed("dw");
   CHECK(room_foes(&g) == 0 && g.flow == 1, "rules: a kill made twice gave flow (x%d)", g.flow);
 
-  in_room("hut", "2j5la");
+  in_room("hut", "ww26la");
   int hut = g.scr;
   feed("x<Esc>");
   CHECK(g.scr == hut && g.vi.mode == MODE_NORMAL, "rules: writing next to a door walked through it");
@@ -308,7 +354,7 @@ static void test_rules(void) {
   feed("u");
   CHECK(room_locks(&g, true) == 0, "rules: u did not turn the lock back");
   in_room("page1", "Gx");
-  CHECK(room_locks(&g, true) == 0 && strstr(g.msg[2], "post"), "rules: cutting a lock's post went unsaid: %s", g.msg[2]);
+  CHECK(room_locks(&g, true) == 0 && game_said(&g, "post"), "rules: cutting a lock's post went unsaid");
   feed("u");
   CHECK(!g.warned && cells_of(KD_LOCK) == 2, "rules: u did not mend the cut post");
   in_room("page3", "4jjA<Space>open<Space><Space><Esc>jIit<Space><Esc>0i<Space><Space><Esc>");
@@ -317,10 +363,10 @@ static void test_rules(void) {
   CHECK(g.hearts == START_HEARTS - 2, "rules: two blots left standing did not strike back (%d hearts)", g.hearts);
 
   in_room("hut", "wK");
-  CHECK(strstr(g.msg[1], "hit point") || strstr(g.msg[2], "hit point"), "rules: K on a monster does not say what it is: %s", g.msg[2]);
+  CHECK(game_said(&g, "hit point"), "rules: K on a monster does not say what it is");
 
   // u after a walker has moved on: it must not be there twice, and the stale copy is not a kill
-  in_room("field", "x");
+  in_room("field", "lx");
   int rats = room_foes(&g);
   feed("jjkku");
   int now = 0;
@@ -356,12 +402,92 @@ static void test_save(void) {
   CHECK(game_save(&h, b, sizeof b) == 0, "save: a game not yet started was saved");
 }
 
+// a save from before the grid still loads: its rooms count as seen, and the boots it holds bring the tally
+static void test_save_old(void) {
+  static Game h;
+  char t[400];
+  int n = snprintf(t, sizeof t, "viquest save 1\nhearts 4\ndeaths 2\nitem hands\nitem knife\nitem boots\nat field 1\nroom hut gold 8\nroom stair4 open chest\n");
+  unsigned sum = 2166136261u;
+  for (int i = 0; i < n; i++) sum = (sum ^ (unsigned char)t[i]) * 16777619u;
+  snprintf(t + n, sizeof t - (size_t)n, "sum %08x\n", sum);
+  game_init(&h);
+  CHECK(game_load(&h, t), "save: a save from the last version does not load");
+  CHECK((h.items >> IT_BOOTS & 1) && (h.items >> IT_TALLY & 1), "save: old boots did not bring the tally");
+  CHECK(h.max_hearts == 4 && h.deaths == 2, "save: an old save lost its hearts or deaths");
+  CHECK(h.seen[world_find(&h.w, "hut")] && h.chest_taken[world_find(&h.w, "stair4")], "save: an old save lost its rooms");
+  CHECK(h.resp_scr == 0 && h.resp_door == 0, "save: an old save woke at a door that is gone");
+}
+
+static void check_screen(const Screen *s);
+
+static bool whole_arena(void) {
+  const Buf *b = &g.vi.buf;
+  if (b->n != ROOM_H) return false;
+  for (int r = 0; r < ROOM_H; r++)
+    if (b->row[r].len != ROOM_W) return false;
+  return true;
+}
+
+// the grid's promises: walls that hold, doors that stay, sigils that open one door for good
+static void test_grid(void) {
+  static Buf first;
+  static Screen s;
+  in_room("stair1", "kk");
+  first = g.vi.buf;
+  feed("dd");
+  const Buf *b = &g.vi.buf;
+  CHECK(whole_arena(), "grid: dd took a row out of an arena");
+  CHECK(b->row[DOOR_ROW].c[0].kind == KD_DOOR && b->row[DOOR_ROW].c[ROOM_W - 1].kind == KD_DOOR && cells_of(KD_DOOR) == 4, "grid: dd took the wall doors with it (%d doors)", cells_of(KD_DOOR));
+  feed("u");
+  CHECK(b->n == first.n && !memcmp(b->row, first.row, sizeof(Line) * (size_t)first.n), "grid: u after dd did not give the room back as it was");
+  feed("<C-r>u");
+  CHECK(b->n == first.n && !memcmp(b->row, first.row, sizeof(Line) * (size_t)first.n), "grid: redo and undo of dd did not give the room back");
+  feed("x");
+  CHECK(whole_arena() && b->row[DOOR_ROW].c[ROOM_W - 1].kind == KD_DOOR, "grid: a cut in the door row moved the east door");
+  feed("Azzzz<Esc>");
+  CHECK(whole_arena() && b->row[DOOR_ROW].c[ROOM_W - 1].kind == KD_DOOR && g.scr == world_find(&g.w, "stair1"), "grid: writing at the east wall broke it");
+  feed("yy3p");
+  CHECK(whole_arena() && cells_of(KD_DOOR) == 3, "grid: pasted rows grew the arena or copied a door (%d doors)", cells_of(KD_DOOR)); // the stair went south, out of the world
+
+  in_room("stair1", "kkbkkk"); // the pillar, the plinth, the north door
+  int stair1 = g.scr, z = g.w.scr[stair1].zid;
+  CHECK(g.scr == stair1 && game_said(&g, "wants a sigil"), "grid: a sigil door let a hero with no sigil through");
+  g.sigils[z] = 1;
+  feed("jk");
+  int past = g.scr;
+  CHECK(past != stair1 && g.sigils[z] == 0 && game_said(&g, "the sigil fits"), "grid: a sigil did not open its door");
+  feed("kj");
+  CHECK(g.scr == stair1, "grid: the sigil door did not open from the far side");
+  feed("jk");
+  CHECK(g.scr == past && g.sigils[z] == 0, "grid: an opened sigil door asked for a sigil again");
+
+  in_room("stair3", "jb"); // b from the row below would wrap onto the chart, were the east pit not the last thing in its row
+  CHECK(!g.picked[g.scr] && game_said(&g, "you fall"), "grid: the ledge's chart can be had by a wrap");
+  in_room("stair3", "wkkwjjw");
+  int stair3 = g.scr;
+  CHECK(g.chart[z] && g.picked[stair3] && cells_of(KD_PICK) == 0, "grid: the chart was not picked up");
+  room_enter(&g, stair3, 4);
+  CHECK(cells_of(KD_PICK) == 0, "grid: a pick came back on coming in again");
+
+  feed(":map<CR>");
+  CHECK(g.state == ST_CARD && g.card == CARD_MAP, "grid: :map did not open the map");
+  game_draw(&g, &s);
+  check_screen(&s);
+  int rooms = 0;
+  for (int r = 0; r < SCR_H; r++)
+    for (int c = 0; c < SCR_W; c++) rooms += s.px[r][c].ch == G_ROOM || s.px[r][c].ch == '@' || s.px[r][c].ch == 'c' || s.px[r][c].ch == G_HEART;
+  CHECK(rooms >= 7, "grid: with the chart the map shows every room (%d drawn)", rooms);
+  feed("<Esc>");
+  CHECK(g.state == ST_PLAY, "grid: esc did not close the map");
+}
+
 static void check_screen(const Screen *s) {
   for (int r = 0; r < SCR_H; r++)
     for (int c = 0; c < SCR_W; c++) {
       Px p = s->px[r][c];
       bool glyph = (p.ch >= 32 && p.ch < 127) || p.ch == G_H || p.ch == G_V || p.ch == G_TL || p.ch == G_TR || p.ch == G_BL ||
-                   p.ch == G_BR || p.ch == G_LT || p.ch == G_RT || p.ch == G_HEART || p.ch == G_DOT;
+                   p.ch == G_BR || p.ch == G_LT || p.ch == G_RT || p.ch == G_TT || p.ch == G_BT || p.ch == G_HEART || p.ch == G_DOT ||
+                   p.ch == G_ROOM;
       if (!glyph || p.fg > 7 || p.bg > 7 || p.attr > 15) {
         CHECK(false, "draw: bad cell %d,%d ch %x fg %d bg %d attr %d", r, c, p.ch, p.fg, p.bg, p.attr);
         return;
@@ -392,6 +518,12 @@ static void test_fuzz(int rounds) {
         CHECK(false, "fuzz: round %d cursor %d,%d rows %d hearts %d/%d", i, p.r, p.c, b->n, g.hearts, g.max_hearts);
         return;
       }
+      bool whole = !g.w.scr[g.scr].arena || b->n == ROOM_H; // an arena keeps its shape whatever is typed
+      for (int r = 0; whole && r < b->n && g.w.scr[g.scr].arena; r++) whole = b->row[r].len == ROOM_W;
+      if (!whole) {
+        CHECK(false, "fuzz: round %d the arena %s lost its shape", i, g.w.scr[g.scr].name);
+        return;
+      }
     }
     if (i % 64 == 0) {
       game_draw(&g, &s);
@@ -409,7 +541,7 @@ static void show(void) {
     for (int c = 0; c < b->row[r].len; c++) putchar(g.vi.cur.r == r && g.vi.cur.c == c ? '@' : b->row[r].c[c].ch);
     puts("|");
   }
-  printf("   %s\n   %s\n   %s\n", g.msg[0], g.msg[1], g.msg[2]);
+  for (int i = MSG_N - 3; i < MSG_N; i++) printf("   %s\n", g.msg[i].text);
 }
 
 // the picture a frontend would get, as plain text
@@ -428,10 +560,11 @@ static void picture(void) {
 }
 
 static int play(int argc, char **argv) {
-  if (argc < 4 || !game_init(&g)) return puts("usage: play SCREEN KEYS [trace|picture]"), 2;
-  int i = world_find(&g.w, argv[2]);
+  if (argc < 4 || !game_init(&g)) return puts("usage: play [+]SCREEN KEYS [trace|picture]   + holds every item"), 2;
+  bool all = argv[2][0] == '+';
+  int i = world_find(&g.w, argv[2] + all);
   if (i < 0) return puts("no such screen"), 2;
-  g.items = kit_of(&g.w.scr[i]);
+  g.items = all ? ~0u : kit_of(&g.w.scr[i]);
   g.state = ST_PLAY;
   room_enter(&g, i, g.w.scr[i].solve[0] ? g.w.scr[i].enter : 1);
   show();
@@ -447,20 +580,21 @@ static int play(int argc, char **argv) {
 
 // play from the title: KEYS, or the embedded replay cut after N keys when KEYS is a number
 static int run(int argc, char **argv) {
-  if (argc < 3 || !game_init(&g)) return puts("usage: run KEYS|N [trace]"), 2;
+  if (argc < 3 || !game_init(&g)) return puts("usage: run KEYS|N [trace|picture]"), 2;
   const char *s = argv[2];
   int limit = atoi(s), n = 0;
   if (limit > 0) s = g.w.replay;
   for (int k; (k = keys_next(&s)) && (limit <= 0 || n < limit); n++) {
     game_key(&g, k);
-    if (argc > 3 && g.scr >= 0) show();
+    if (argc > 3 && !strcmp(argv[3], "trace") && g.scr >= 0) show();
   }
-  if (g.scr >= 0) show();
+  if (argc > 3 && !strcmp(argv[3], "picture")) picture();
+  else if (g.scr >= 0) show();
   printf("%d keys played, deaths %d, card %d\n", n, g.deaths, g.state == ST_CARD ? g.card : -1);
   return 0;
 }
 
-// ---- the par finder: breadth-first over every key sequence, shortest unhurt way out wins ----
+// ---- the way finder: breadth-first over every key sequence, shortest unhurt way out wins ----
 enum { MAX_NODE = 6000000, SEEN = 1 << 22 };
 static int *node_parent;
 static char *node_key;
@@ -481,7 +615,7 @@ static uint64_t state_hash(void) {
   MIX(g.vi.cur.r); MIX(g.vi.cur.c); MIX(g.vi.want); MIX(g.vi.count); MIX(g.hearts); MIX(g.flow);
   MIX(g.vi.opcount); MIX(g.vi.op); MIX(g.vi.wait); MIX(g.vi.find * 256 + g.vi.find_ch);
   MIX(g.tick - g.last_kill > FLOW_GAP ? 99 : g.tick - g.last_kill);
-  MIX(g.opened[g.scr]); MIX(g.items);
+  MIX(g.opened[g.scr]); MIX(g.items); MIX(g.picked[g.scr]); MIX(g.unlocked[g.scr]); MIX(g.chest_taken[g.scr]);
   MIX(g.w.scr[g.scr].regrow > 1 ? g.tick % g.w.scr[g.scr].regrow : 0);
   for (int i = 1; i <= g.nth; i++) {
     MIX(g.th[i].hp * 2 + g.th[i].wound);
@@ -522,6 +656,7 @@ static int solve(int argc, char **argv) {
   int enter = d->solve[0] ? d->enter : 1, leave = d->solve[0] ? d->leave : 2;
   g.items = kit_of(d);
   g.state = ST_PLAY;
+  for (int z = 0; z < MAX_ZONE; z++) g.sigils[z] = 1;
   room_enter(&g, scr, enter);
   static Game base, parent;
   base = g;
@@ -549,6 +684,8 @@ static int solve(int argc, char **argv) {
         game_key(&g, (unsigned char)*k);
         bool card = g.state == ST_CARD && g.card != CARD_DEAD;
         bool won = leave ? g.scr == d->door[leave].to_scr && g.scr != scr : card && g.heart_taken[scr];
+        won = won && (d->chest < 0 || g.chest_taken[scr]) && (!d->pick || g.picked[scr]);
+        if (leave && g.scr != scr && !won) continue; // out by a door, but not done here
         if (card) game_key(&g, K_ENTER);
         if (g.hearts < START_HEARTS || g.state != ST_PLAY || (g.scr != scr && !won)) continue;
         if (!won && (level >= SEEN / 2 || !seen_add(state_hash()))) continue;
@@ -559,7 +696,7 @@ static int solve(int argc, char **argv) {
           char out[96];
           int o = 0;
           for (int q = n; node_parent[q] >= 0; q = node_parent[q]) out[o++] = node_key[q];
-          printf("%s: par %d  ", d->name, depth);
+          printf("%s: %d keys  ", d->name, depth);
           while (o--) putchar(out[o]);
           putchar('\n');
           return 0;
@@ -574,6 +711,97 @@ static int solve(int argc, char **argv) {
     if (lo == hi) break;
   }
   return printf("%s: no unhurt way out within %d keys\n", d->name, depth_max), 1;
+}
+
+// ---- the beam: for rooms too alive for the full search. keeps the WIDTH most promising lines at each
+// depth, so what it finds is a way, not the shortest way. it never holds one key four times running ----
+typedef struct {
+  int score;
+  char path[96];
+} Lead;
+
+static int lead_cmp(const void *a, const void *b) { return ((const Lead *)a)->score - ((const Lead *)b)->score; }
+
+// how far this state is from done: what is still owed, then the walk to the nearest of it
+static int promise(const ScrDef *d, int scr, int leave) {
+  const Buf *b = &g.vi.buf;
+  Pos me = g.vi.cur;
+  bool chest = d->chest >= 0 && !g.chest_taken[scr], pick = d->pick && !g.picked[scr];
+  bool fight = room_foes(&g) && (!leave || room_sealed(&g, leave));
+  int near = 200;
+  for (int r = 0; r < b->n; r++)
+    for (int c = 0; c < b->row[r].len; c++) {
+      const Cell *x = &b->row[r].c[c];
+      bool foe = x->kind == KD_FOE || x->kind == KD_WALKER || x->kind == KD_BOSS || x->kind == KD_SPIT || x->kind == KD_GROW;
+      bool goal = fight ? foe
+                : chest ? x->kind == KD_CHEST
+                : pick ? x->kind == KD_PICK
+                : leave ? x->kind == KD_DOOR && x->id == leave : x->kind == KD_HEART;
+      if (!goal) continue;
+      int far = abs(r - me.r) * 3 + abs(c - me.c);
+      if (far < near) near = far;
+    }
+  return (fight ? room_foes(&g) * 1000 : 0) + chest * 600 + pick * 600 + near;
+}
+
+static int beam(int argc, char **argv) {
+  if (argc < 4 || !game_init(&g)) return puts("usage: beam SCREEN KEYS [DEPTH] [WIDTH]"), 2;
+  int scr = world_find(&g.w, argv[2]);
+  if (scr < 0) return puts("no such screen"), 2;
+  const ScrDef *d = &g.w.scr[scr];
+  const char *alpha = argv[3];
+  int depth_max = argc > 4 ? atoi(argv[4]) : 60, width = argc > 5 ? atoi(argv[5]) : 400;
+  int enter = d->solve[0] ? d->enter : 1, leave = d->solve[0] ? d->leave : 2;
+  int fan = (int)strlen(alpha);
+  if (depth_max > 95) depth_max = 95;
+  g.items = kit_of(d);
+  g.state = ST_PLAY;
+  for (int z = 0; z < MAX_ZONE; z++) g.sigils[z] = 1;
+  room_enter(&g, scr, enter);
+  static Game base, parent;
+  base = g;
+  Lead *now = calloc((size_t)width, sizeof *now), *next = calloc((size_t)width * (size_t)fan, sizeof *next);
+  seen = calloc(SEEN, sizeof *seen);
+  if (!now || !next || !seen) return puts("out of memory"), 2;
+  int n_now = 1;
+  for (int depth = 1; depth <= depth_max; depth++) {
+    int n_next = 0;
+    memset(seen, 0, sizeof *seen * SEEN);
+    for (int p = 0; p < n_now; p++) {
+      memcpy((char *)&g + dyn, (char *)&base + dyn, sizeof g - dyn);
+      for (int i = 0; i < depth - 1; i++) {
+        game_key(&g, (unsigned char)now[p].path[i]);
+        if (g.state == ST_CARD) game_key(&g, K_ENTER);
+      }
+      memcpy((char *)&parent + dyn, (char *)&g + dyn, sizeof g - dyn);
+      for (const char *k = alpha; *k; k++) {
+        const char *was = now[p].path;
+        if (depth > 3 && was[depth - 2] == *k && was[depth - 3] == *k && was[depth - 4] == *k) continue;
+        memcpy((char *)&g + dyn, (char *)&parent + dyn, sizeof g - dyn);
+        game_key(&g, (unsigned char)*k);
+        bool card = g.state == ST_CARD && g.card != CARD_DEAD;
+        bool won = leave ? g.scr == d->door[leave].to_scr && g.scr != scr : card && g.heart_taken[scr];
+        won = won && (d->chest < 0 || g.chest_taken[scr]) && (!d->pick || g.picked[scr]);
+        if (won) {
+          printf("%s: %d keys  %.*s%c\n", d->name, depth, depth - 1, was, *k);
+          return 0;
+        }
+        if (g.scr != scr) continue;
+        if (card) game_key(&g, K_ENTER);
+        if (g.hearts < START_HEARTS || g.state != ST_PLAY || !seen_add(state_hash())) continue;
+        Lead *l = &next[n_next++];
+        memcpy(l->path, was, (size_t)depth - 1);
+        l->path[depth - 1] = *k;
+        l->score = promise(d, scr, leave);
+      }
+    }
+    if (!n_next) break;
+    qsort(next, (size_t)n_next, sizeof *next, lead_cmp);
+    n_now = n_next < width ? n_next : width;
+    memcpy(now, next, (size_t)n_now * sizeof *now);
+    fprintf(stderr, "depth %d: best %d  %.*s\n", depth, now[0].score, depth, now[0].path);
+  }
+  return printf("%s: the beam found no unhurt way out within %d keys\n", d->name, depth_max), 1;
 }
 
 // random buffers and key sequences inside the grammar the engine claims to know.
@@ -725,6 +953,7 @@ int main(int argc, char **argv) {
   if (argc > 1 && !strcmp(argv[1], "play")) return play(argc, argv);
   if (argc > 2 && !strcmp(argv[1], "cases")) return cases(atoi(argv[2]));
   if (argc > 1 && !strcmp(argv[1], "solve")) return solve(argc, argv);
+  if (argc > 1 && !strcmp(argv[1], "beam")) return beam(argc, argv);
   if (argc > 1 && !strcmp(argv[1], "run")) return run(argc, argv);
   if (argc > 2 && !strcmp(argv[1], "fuzz")) { // a longer soak: fuzz KEYS [SEED]
     if (argc > 3) rng_state = (uint32_t)strtoul(argv[3], NULL, 0) | 1;
@@ -737,8 +966,10 @@ int main(int argc, char **argv) {
     test_proofs();
     test_gates();
     test_rules();
+    test_grid();
     test_replay();
     test_save();
+    test_save_old();
     test_fuzz(400000);
   }
   printf("%d checks, %d failed\n", checks, fails);

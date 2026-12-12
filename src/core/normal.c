@@ -368,6 +368,7 @@ static int normal(Vi *v, int k) {
 }
 
 int vi_key(Vi *v, int k) {
+  v->ufresh = false;
   v->locked = -1;
   v->via = 0;
   return v->mode == MODE_INSERT ? ins_key(v, k) : normal(v, k);

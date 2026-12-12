@@ -66,7 +66,7 @@ door 1 hedge 2
 door 2 stones 1
 chest stride
 far 2
-proof 1 2 3 w<CR>5}
+proof 1 2 4 w<CR>5}
 
 screen stones
 title the twin stones
@@ -93,7 +93,7 @@ door 1 cairns 2
 door 2 seam 1
 chest twin
 far 2
-proof 1 2 7 w<CR>%l%l%l
+proof 1 2 8 w<CR>%l%l%l
 
 screen seam
 title the seam

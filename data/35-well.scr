@@ -32,7 +32,7 @@ tag
 door 1 fork 4
 door 2 shelves 1
 chest ladder
-proof 1 2 2 w<CR>G
+proof 1 2 3 w<CR>G
 
 screen shelves
 title the shelves

@@ -1,16 +1,20 @@
 # one key log that plays the whole game as far as it is written. `viquest --selfcheck` runs it.
-# title, hut, rat field, stair head
-replay <CR>jjllllll
-replay llllllllllllllllllll
-replay lllllll
-# the sunken stair
-replay lllxlllxllllllll
-replay jjllllllllllllllj
-replay lllll<CR>2w
-replay 4wx2w
-replay 2wxw7xx2w
-replay w<CR>w
-# back at the stair head with the boots: the heart, then east
+# title, the hut and its chest, the rat field, the stair head
+replay <CR>kklll<CR>www
+replay bbxjjlljlxb
+replay w
+# the sunken stair: west for the sigil, east for the chart, north through the sigil door
+replay kkbb
+replay kbxbxejwxb
+replay www
+replay wkkwjjwkkbbjjb
+replay bbkkk
+# the cistern and the tally, the broken span, the rat king, the hoard
+replay kk<CR>4k
+replay 2wx3kkxx3bx2b
+replay bxb7xbbxw
+replay b<CR>b
+# back at the stair head with the tally: the heart past the void, then east
 replay 2w<CR>w
 # the long hall, the fork, the nook and back
 replay w<CR>$

@@ -1,110 +1,183 @@
-# dungeon 1: the sunken stair. its item is the boots: w b e and counts.
-# everything before the chest is beatable with hands and a knife. everything after needs the boots.
+# dungeon 1: the sunken stair. its item is the tally: a number before a key.
+# seven rooms on a grid. the way north is behind a sigil door, the sigil is west, a chart is east.
+# before the tally nothing asks for more than three of one key: holding a key down is not play.
 
 screen stair1
 title the sunken stair
 zone stair
-say the way on is sealed while anything here lives.
-hint two rats. walk at them. when one blinks, step onto it and x.
+at 1 3
+say three ways on. the door north is yellow: sealed, and it wants a sigil. the stair behind you leads back up.
+hint k k puts you on the pillar. from there b dashes west and w dashes east. the plinth in the middle is three steps under the north door.
 map
+|                            ^
+|            urn
 |
-|  ^    r      r   >
+|<                           plinth      pillar           >
+|
+|              urn                       #
 |
 tag
+|                            1
+|            SSS
 |
-|  1    W      W   2
+|4                           SSSSSS      SSSSSS           2
 |
-door 1 stairhead 2
-door 2 stair2 1 slay
-proof 1 2 16 lllxlllxllllllll
+|              SSS                       5
+|
+door 1 sigil
+door 5 stairhead 5
+proof 5 4 4 kkbb
 
 screen stair2
-title the narrow way
+title the rat run
 zone stair
-say one way through. the void is on both sides.
-hint down two, then along the middle row. the rat has nowhere to go but at you.
+at 0 3
+say the door shuts behind you. a sigil, at the far end. and rats that have seen you.
+hint the door opens when the rats are dead. let one come to you, step onto it, x. the sigil is yours after: b dashes west.
 map
-|  <  ~~~~~~~
-|     ~~~~~~~
-|              r
-|  ~~~~~~~~~~~   >
+|
+|                              r
+|            r
+|      sigil           bones                 rubble       >
+|
+|                                    r
+|
 tag
-|  1  VVVVVVV
-|     VVVVVVV
-|              W
-|  VVVVVVVVVVV   2
-door 1 stair1 2
-door 2 stair3 1
-proof 1 2 17 jjllllllllllllllj
+|
+|                              W
+|            W
+|      KKKKK           SSSSS                 SSSSSS       2
+|
+|                                    W
+|
+door 2 slay
+pick sigil
+proof 2 2 10 kbxbxejwxb
 
 screen stair3
-title the dry cistern
+title the ledge
 zone stair
-say a chest. past it, the void, and no way round.
-hint stand on the chest. then 2w: the second thing ahead is the door, and you never touch the void.
+at 2 3
+say two pits, and something between them. w lands on whatever comes next, and the void comes next.
+hint do not dash into a pit. w to the slab, k k up to the moss, w over to the plank, j j down, and w again. come back the way you went.
 map
-|                 ~~~~~
-|  <    [boots]   ~~~~~  >
-|                 ~~~~~
+|
+|      moss              plank
+|              ~~~~~~                                ~~~~~~
+|<     slab    ~~~~~~                    chart       ~~~~~~
+|              ~~~~~~                                ~~~~~~
+|
+|
 tag
-|                 VVVVV
-|  1    CCCCCCC   VVVVV  2
-|                 VVVVV
-door 1 stair2 2
-door 2 stair4 1
-chest boots
-far 2
-proof 1 2 7 lllll<CR>2w
+|
+|      SSSS              SSSSS
+|              VVVVVV                                VVVVVV
+|4     SSSS    VVVVVV                    KKKKK       VVVVVV
+|              VVVVVV                                VVVVVV
+|
+|
+pick chart
+proof 4 4 14 wkkwjjwkkbbjjb
 
 screen stair4
-title the broken span
+title the dry cistern
 zone stair
-say count the things ahead. a number, then w, and you land on that one.
-hint the rat is the 4th thing ahead: 4w puts you on it, x, then 2w to the door.
+at 1 2
+say a chest. past it the floor is gone, two rows deep, wall to wall.
+hint k k: the chest. then 4k: four rows up in one stroke. you never touch the pit, because you never land in it.
 map
-|      ~~~~         ~~~~         ~~~~
-|  <   ~~~~    o    ~~~~   r     ~~~~   >
-|      ~~~~         ~~~~         ~~~~
+|                            ^
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|
+|                            [tally]
+|          urn                                 urn
+|                            v
 tag
-|      VVVV         VVVV         VVVV
-|  1   VVVV    S    VVVV   W     VVVV   2
-|      VVVV         VVVV         VVVV
-door 1 stair3 2
-door 2 stair5 1 slay
-far 2
-proof 1 2 5 4wx2w
+|                            1
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|
+|                            CCCCCCC
+|          SSS                                 SSS
+|                            3
+chest tally
+far 1
+proof 3 1 5 kk<CR>4k
 
 screen stair5
-title the rat king
+title the broken span
 zone stair
-say the rat king. cut letters grow back. cut them all at once.
-hint land on its first letter, then 7x takes all seven before any grow back.
+at 1 1
+say the floor is in three pieces, with rats on the far ones. a number works with every move: 2w leaps what w would land on.
+hint count the things between you and where you want to land: a pit is one thing, a rat is one thing. that number, then w or b. the door north opens when the rats are dead.
 map
-|      ~~~~                      ~~~~
-|  <   ~~~~   r   ratking    r   ~~~~   >
-|      ~~~~                      ~~~~
+|                            ^
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|    r           ~~~~                  ~~~~          r
+|      stone     ~~~~      stone       ~~~~      stone
+|                ~~~~                  ~~~~
+|        urn     ~~~~                  ~~~~        urn
+|                ~~~~        v         ~~~~    r
 tag
-|      VVVV                      VVVV
-|  1   VVVV   W   BBBBBBB    W   VVVV   2
-|      VVVV                      VVVV
-door 1 stair4 2
-door 2 stair6 1 slay
-far 2
-proof 1 2 9 2wxw7xx2w
+|                            1
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|    W           VVVV                  VVVV          W
+|      SSSSS     VVVV      SSSSS       VVVV      SSSSS
+|                VVVV                  VVVV
+|        SSS     VVVV                  VVVV        SSS
+|                VVVV        3         VVVV    W
+door 1 slay
+far 1
+proof 3 1 13 2wx3kkxx3bx2b
 
 screen stair6
-title the king's hoard
+title the rat king
 zone stair
-say it kept this. the stair behind it climbs back to the light.
-hint w, then w.
+at 1 0
+say the rat king. cut letters grow back. cut all seven in one stroke.
+hint 3k lands you in it. b takes you to its first letter. then 7x: seven cuts, one stroke, before any can grow back.
 map
 |
-|  <     heart     ^
+|          r
+|
+|<                       ratking
+|
+|                                              r
+|                            v
+tag
+|
+|          W
+|
+|4                       BBBBBBB
+|
+|                                              W
+|                            3
+door 4 slay
+regrow 3
+proof 3 4 9 bxb7xbbxw
+
+screen stair7
+title the king's hoard
+zone stair
+at 0 0
+say it kept this. the stair climbs back to the light.
+hint b dashes back to the heart. b again: the stair.
+map
+|
+|
+|
+|        #                 heart                          >
+|
+|
 |
 tag
 |
-|  1     HHHHH     2
 |
-door 1 stair5 2
-door 2 stairhead 2 out
-proof 1 2 2 w<CR>w
+|
+|        5                 HHHHH                          2
+|
+|
+|
+door 5 stairhead 5 out
+proof 2 5 3 b<CR>b

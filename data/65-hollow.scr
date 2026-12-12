@@ -29,7 +29,7 @@ chest echo
 lock open
 lock open
 lock open
-proof 1 2 16 w<CR>2jci[open<Esc>j.j.G
+proof 1 2 17 w<CR>2jci[open<Esc>j.j.G
 
 screen hollow2
 title the stutter

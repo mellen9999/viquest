@@ -8,9 +8,9 @@
 
 enum { MAX_THING = 64, START_HEARTS = 3, FLOW_GAP = 6, FLOW_HEAL = 3, SPIT_AT = 3, SAVE_MAX = 8192 };
 enum { ST_TITLE, ST_PLAY, ST_CARD, ST_QUIT };
-enum { CARD_ITEM, CARD_HEART, CARD_DEAD, CARD_END, CARD_KEYS, CARD_NEW };
+enum { CARD_ITEM, CARD_HEART, CARD_DEAD, CARD_END, CARD_KEYS, CARD_NEW, CARD_MAP };
 enum { CODEX_ROWS = SCR_H - 6 }; // keys on one page of the codex
-enum { MEDAL_NONE, MEDAL_BRONZE, MEDAL_SILVER, MEDAL_GOLD, MEDAL_STAR }; // star: fewer keys than par
+enum { MSG_N = 8, MSG_PLAIN = 0, MSG_SHADE };
 
 typedef struct {
   uint8_t kind, hp0, hp, charge;
@@ -19,6 +19,12 @@ typedef struct {
   long t0;    // the tick a lamp was lit
   char name[16];
 } Thing;
+
+typedef struct {
+  char text[TEXT_MAX];
+  long seq;     // the key it was said on. the ones from the last key are drawn bold
+  uint8_t kind; // MSG_*
+} Msg;
 
 typedef struct {
   World w;
@@ -35,17 +41,20 @@ typedef struct {
   int entry_door;
   int resp_scr, resp_door;  // where death, or the next start, puts them
   int steps;                // keys spent on this visit
+  long seq;                 // keys pressed in all, for telling new messages from old
   bool cmd;                 // typing a : line
   bool rewound;             // this key was a u or a ^R that put rows back
+  bool wrote;               // this key changed the text
   bool warned;              // told once that a door or a lock's post was cut away
   int in_lock;              // the lock the hero stands in, 0 none: stepping into one makes it speak
   bool resumed;             // this game came from a save
   char cmdline[20];
-  char msg[3][SCR_W - 3];   // a three line log, newest last
-  int msg_new;              // how many of those lines are the newest message
+  Msg msg[MSG_N];           // the log, newest last. wrapped when drawn
   bool opened[MAX_SCR], chest_taken[MAX_SCR], heart_taken[MAX_SCR];
-  uint8_t medal[MAX_SCR];
-  int best[MAX_SCR];
+  bool picked[MAX_SCR], seen[MAX_SCR]; // the pick here was taken; the hero has been here
+  uint8_t unlocked[MAX_SCR];           // bit per door a sigil has opened
+  uint8_t sigils[MAX_ZONE];            // sigils in hand, per zone: one opens one door there
+  bool chart[MAX_ZONE];                // the chart of that zone is held
   bool ended;               // the last heart there is has been taken
   int deaths;
 } Game;
@@ -63,6 +72,8 @@ bool game_load(Game *g, const char *text);            // false: not a save this 
 void room_enter(Game *g, int scr, int door);
 void room_tick(Game *g);                  // one key went by: g->feet and g->ground are from before it
 void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+void game_whisper(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3))); // the shade's voice
+bool game_said(const Game *g, const char *part);  // one of the messages from the last key holds this text
 int room_foes(const Game *g);
 int room_lamps(const Game *g, bool lit);
 int room_locks(const Game *g, bool done);

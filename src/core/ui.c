@@ -4,7 +4,25 @@
 #include <stdio.h>
 #include <string.h>
 
-enum { MAP_R = 3, MAP_C = 2, MAP_H = RM_ROWS, MAP_W = RM_COLS, RULE_LO = MAP_R + MAP_H, LAST = SCR_H - 1 };
+enum { MAP_R = 3, MAP_C = 1, MAP_W = RM_COLS, LAST = SCR_H - 1 };
+enum { MINI_W = 17, MINI_C = SCR_W - 1 - MINI_W, CARD_LINES = 9 };
+
+// how this screen shares the picture: the room on top, then the log, and beside the log the map
+// when the room leaves it the rows. an arena is 7 rows; a tall page takes the pane whole
+typedef struct {
+  int pane_h, rule_lo, log_w;
+  bool mini;
+} Lay;
+
+static Lay layout(const Game *g) {
+  const ScrDef *d = &g->w.scr[g->scr];
+  Lay l;
+  l.pane_h = d->ragged ? RM_ROWS : d->rows < ROOM_H ? ROOM_H : d->rows;
+  l.rule_lo = MAP_R + l.pane_h;
+  l.mini = d->placed && LAST - 1 - l.rule_lo >= 7;
+  l.log_w = (l.mini ? MINI_C : SCR_W - 1) - 3;
+  return l;
+}
 
 static void put(Screen *s, int r, int c, int ch, int fg, int attr) {
   if (r < 0 || r >= SCR_H || c < 0 || c >= SCR_W) return;
@@ -22,7 +40,7 @@ static void rule(Screen *s, int r, int left, int right) {
   put(s, r, SCR_W - 1, right, C_WHITE, 0);
 }
 
-static void frame(Screen *s, bool panes) {
+static void frame(Screen *s) {
   for (int r = 0; r < SCR_H; r++)
     for (int c = 0; c < SCR_W; c++) put(s, r, c, ' ', C_WHITE, 0);
   for (int r = 1; r < LAST; r++) {
@@ -31,10 +49,26 @@ static void frame(Screen *s, bool panes) {
   }
   rule(s, 0, G_TL, G_TR);
   rule(s, LAST, G_BL, G_BR);
-  if (panes) {
-    rule(s, 2, G_LT, G_RT);
-    rule(s, RULE_LO, G_LT, G_RT);
+}
+
+// the rules above and below the room are its walls, and so is the frame left and right of it.
+// where an arena has a door, the wall has a gap
+static void walls(const Game *g, Screen *s, Lay l) {
+  const ScrDef *d = &g->w.scr[g->scr];
+  rule(s, 2, G_LT, G_RT);
+  rule(s, l.rule_lo, G_LT, G_RT);
+  if (l.mini) {
+    put(s, l.rule_lo, MINI_C, G_TT, C_WHITE, 0);
+    for (int r = l.rule_lo + 1; r < LAST; r++) put(s, r, MINI_C, G_V, C_WHITE, 0);
+    put(s, LAST, MINI_C, G_BT, C_WHITE, 0);
   }
+  if (!d->arena) return;
+  for (int c = -1; c <= 1; c++) {
+    if (d->door[DR_N].used) put(s, 2, MAP_C + DOOR_COL + c, ' ', C_WHITE, 0);
+    if (d->door[DR_S].used) put(s, l.rule_lo, MAP_C + DOOR_COL + c, ' ', C_WHITE, 0);
+  }
+  if (d->door[DR_W].used) put(s, MAP_R + DOOR_ROW, 0, ' ', C_WHITE, 0);
+  if (d->door[DR_E].used) put(s, MAP_R + DOOR_ROW, SCR_W - 1, ' ', C_WHITE, 0);
 }
 
 // one cell of the room: the glyph is always the text itself, only blank ground is drawn as a dot.
@@ -54,7 +88,7 @@ static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock
   case KD_SPIT: fg = C_RED; attr = A_BOLD | A_UNDER | (t->wound ? A_BLINK : 0); break;
   case KD_GROW: fg = C_MAGENTA; break;
   case KD_BOSS: fg = C_MAGENTA; attr = A_BOLD; break;
-  case KD_CHEST: fg = C_YELLOW; attr = A_BOLD; break;
+  case KD_CHEST: case KD_PICK: fg = C_YELLOW; attr = A_BOLD; break;
   case KD_HEART: fg = C_RED; attr = A_BOLD; break;
   case KD_DOOR: fg = room_sealed(g, x->id) ? C_YELLOW : C_GREEN; attr = A_BOLD; break;
   case KD_SCENE: fg = C_CYAN; break;
@@ -64,19 +98,19 @@ static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock
   put(s, r, c, ch, fg, attr);
 }
 
-static void map(const Game *g, Screen *s) {
+static void map(const Game *g, Screen *s, Lay l) {
   const Buf *b = &g->vi.buf;
   const ScrDef *d = &g->w.scr[g->scr];
   Pos p = g->vi.cur;
-  // the room sits in the middle of the pane, by its authored size so it does not drift as rows are cut.
+  // a room smaller than the pane sits in its middle, by its authored size so it does not drift as rows are cut.
   // a row joined longer than the pane scrolls sideways to keep the hero in view
   // and rows written past the foot of the pane scroll up the same way
-  int oy = MAP_R + (MAP_H - d->rows) / 2, ox = MAP_C + (MAP_W - d->cols) / 2;
+  int oy = MAP_R + (l.pane_h - d->rows) / 2, ox = MAP_C + (MAP_W - d->cols) / 2;
   int left = 0, top = 0;
   if (p.c >= MAP_C + MAP_W - ox) ox = MAP_C, left = p.c >= MAP_W ? p.c - MAP_W + 1 : 0;
-  if (p.r >= MAP_R + MAP_H - oy) oy = MAP_R, top = p.r >= MAP_H ? p.r - MAP_H + 1 : 0;
+  if (p.r >= MAP_R + l.pane_h - oy) oy = MAP_R, top = p.r >= l.pane_h ? p.r - l.pane_h + 1 : 0;
   int lock = 0; // rows above the pane still count: a lock may open up there
-  for (int r = 0; r < b->n && oy + r - top < MAP_R + MAP_H; r++)
+  for (int r = 0; r < b->n && oy + r - top < MAP_R + l.pane_h; r++)
     for (int c = 0; c < b->row[r].len; c++) {
       const Cell *x = &b->row[r].c[c];
       if (x->kind == KD_LOCK) lock = lock == x->id ? 0 : lock ? lock : x->id;
@@ -85,6 +119,83 @@ static void map(const Game *g, Screen *s) {
   int ch = buf_ch(b, p);
   bool writing = g->vi.mode == MODE_INSERT; // the hero is where the next letter goes
   put(s, oy + p.r - top, ox + p.c - left, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD);
+}
+
+// the zone as a grid of rooms, two cells a room: the room, and the door to its east. the row between
+// two rows of rooms holds the doors south. only rooms the hero has seen, until the chart is found
+static void minimap(const Game *g, Screen *s, int top, int left, int h, int w) {
+  const ScrDef *cur = &g->w.scr[g->scr];
+  int z = cur->zid, x0 = 99, x1 = -99, y0 = 99, y1 = -99;
+  for (int i = 0; i < g->w.n; i++) {
+    const ScrDef *d = &g->w.scr[i];
+    if (!d->placed || d->zid != z) continue;
+    if (d->gx < x0) x0 = d->gx;
+    if (d->gx > x1) x1 = d->gx;
+    if (d->gy < y0) y0 = d->gy;
+    if (d->gy > y1) y1 = d->gy;
+  }
+  int vw = (w + 1) / 2, vh = (h + 1) / 2; // rooms that fit. a bigger zone scrolls to keep the hero's room in view
+  if (x1 - x0 + 1 > vw) x0 = cur->gx - vw / 2 < x0 ? x0 : cur->gx - vw / 2 > x1 - vw + 1 ? x1 - vw + 1 : cur->gx - vw / 2;
+  if (y1 - y0 + 1 > vh) y0 = cur->gy - vh / 2 < y0 ? y0 : cur->gy - vh / 2 > y1 - vh + 1 ? y1 - vh + 1 : cur->gy - vh / 2;
+  // a zone that fits sits in the middle, and stays there: it is centred on its whole shape, seen or not
+  int ox = x1 - x0 + 1 > vw ? 0 : (w - (x1 - x0) * 2 - 1) / 2, oy = y1 - y0 + 1 > vh ? 0 : (h - (y1 - y0) * 2 - 1) / 2;
+#define MPUT(R, C, CH, FG, AT) \
+  do { \
+    if ((R) >= 0 && (R) < h && (C) >= 0 && (C) < w) put(s, top + (R), left + (C), CH, FG, AT); \
+  } while (0)
+  static const int dr[] = {0, -1, 0, 1, 0}, dc[] = {0, 0, 1, 0, -1};
+  for (int i = 0; i < g->w.n; i++) {
+    const ScrDef *d = &g->w.scr[i];
+    if (!d->placed || d->zid != z || !(g->seen[i] || g->chart[z])) continue;
+    int r = oy + (d->gy - y0) * 2, c = ox + (d->gx - x0) * 2;
+    for (int k = DR_N; k <= DR_W; k++) {
+      const DoorDef *o = &d->door[k];
+      if (!o->used || !g->w.scr[o->to_scr].placed || g->w.scr[o->to_scr].zid != z) continue;
+      bool shut = o->sigil && !(g->unlocked[i] >> k & 1);
+      MPUT(r + dr[k], c + dc[k], dr[k] ? G_V : G_H, shut ? C_YELLOW : C_WHITE, 0);
+    }
+  }
+  for (int i = 0; i < g->w.n; i++) { // rooms after doors: a room is never hidden by a door's stub
+    const ScrDef *d = &g->w.scr[i];
+    if (!d->placed || d->zid != z || !(g->seen[i] || g->chart[z])) continue;
+    int r = oy + (d->gy - y0) * 2, c = ox + (d->gx - x0) * 2;
+    if (i == g->scr) MPUT(r, c, '@', C_WHITE, A_REV | A_BOLD);
+    else if (d->chest >= 0 && !g->chest_taken[i]) MPUT(r, c, 'c', C_YELLOW, A_BOLD);
+    else if (d->has_heart && !g->heart_taken[i]) MPUT(r, c, G_HEART, C_RED, A_BOLD);
+    else MPUT(r, c, G_ROOM, g->seen[i] ? C_WHITE : C_BLUE, 0);
+  }
+#undef MPUT
+}
+
+// break a message into lines no wider than w, at spaces. returns how many
+static int wrap(const char *t, int w, char out[][SCR_W], int max) {
+  int n = 0;
+  while (*t && n < max) {
+    int len = (int)strlen(t), cut = len;
+    if (len > w) {
+      cut = w;
+      while (cut > 0 && t[cut] != ' ') cut--;
+      if (cut == 0) cut = w;
+    }
+    memcpy(out[n], t, (size_t)cut);
+    out[n++][cut] = 0;
+    t += cut;
+    while (*t == ' ') t++;
+  }
+  return n;
+}
+
+// the log fills from the bottom: the newest message last, what the last key said in bold
+static void logpane(const Game *g, Screen *s, Lay l) {
+  int row = LAST - 1;
+  for (int i = MSG_N - 1; i >= 0 && row > l.rule_lo; i--) {
+    const Msg *m = &g->msg[i];
+    char lines[8][SCR_W];
+    int n = wrap(m->text, l.log_w, lines, 8);
+    if (n > row - l.rule_lo && i < MSG_N - 1) break; // an older message shows whole or not at all
+    for (int k = n - 1; k >= 0 && row > l.rule_lo; k--)
+      text(s, row--, 2, lines[k], m->kind == MSG_SHADE ? C_CYAN : C_WHITE, m->seq == g->seq ? A_BOLD : 0);
+  }
 }
 
 static void hud(const Game *g, Screen *s) {
@@ -128,10 +239,9 @@ static void hud(const Game *g, Screen *s) {
   put(s, 0, c, ' ', C_WHITE, 0);
 
   int room = SCR_W - 4;
-  if (d->par > 0) {
-    static const char *const medal[] = {"", " bronze", " silver", " gold", " star"};
-    snprintf(buf, sizeof buf, "par %d%s", d->par, medal[g->medal[g->scr]]);
-    text(s, 1, SCR_W - 2 - (int)strlen(buf), buf, g->medal[g->scr] >= MEDAL_GOLD ? C_YELLOW : C_WHITE, 0);
+  if (g->sigils[d->zid]) {
+    snprintf(buf, sizeof buf, "sigil %d", g->sigils[d->zid]);
+    text(s, 1, SCR_W - 2 - (int)strlen(buf), buf, C_YELLOW, A_BOLD);
     room -= (int)strlen(buf) + 1;
   }
   // the key bar: when the hero holds more than fits, the oldest keys make way. :keys still lists them all
@@ -144,8 +254,6 @@ static void hud(const Game *g, Screen *s) {
   if (from) c = text(s, 1, c, "..", C_WHITE, 0) + 1;
   for (int i = from; i < SK_N; i++)
     if ((g->vi.keys & (1u << i)) && key_bar[i][0]) c = text(s, 1, c, key_bar[i], C_WHITE, A_BOLD) + 1;
-
-  for (int i = 0; i < 3; i++) text(s, RULE_LO + 1 + i, 2, g->msg[i], C_WHITE, i >= 3 - g->msg_new ? A_BOLD : 0);
 
   if (g->cmd) {
     snprintf(buf, sizeof buf, " :%s_ ", g->cmdline);
@@ -162,10 +270,10 @@ static void hud(const Game *g, Screen *s) {
     text(s, LAST, SCR_W - 2 - 19, " esc: stop writing ", C_WHITE, 0);
     return;
   }
-  static const char *const legend[] = {"K hint", ":keys", ":e! retry", ":q quit"};
-  c = SCR_W - 2 - 38;
+  static const char *const legend[] = {"K hint", ":keys", ":map", ":e!", ":q"};
+  c = SCR_W - 2 - 33;
   put(s, LAST, c++, ' ', C_WHITE, 0);
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 5; i++) {
     if (i) {
       put(s, LAST, c++, ' ', C_WHITE, 0);
       put(s, LAST, c++, G_DOT, C_WHITE, 0);
@@ -176,28 +284,28 @@ static void hud(const Game *g, Screen *s) {
   put(s, LAST, c, ' ', C_WHITE, 0);
 }
 
-// a box over the map. the first line is the headline
-static void card(Screen *s, const char lines[][52], int n, const char *go) {
-  int top = MAP_R + 1, h = n + 4, left = 3, right = SCR_W - 4;
-  if (top + h > RULE_LO) top = MAP_R, h = n + 3; // a long one fills the pane and drops its empty line
+// an empty box over the room, h rows from the top of the pane
+static void box(Screen *s, int top, int h) {
+  int left = 3, right = SCR_W - 4;
   for (int r = top; r < top + h; r++)
     for (int c = left; c <= right; c++) {
       bool edge_r = r == top || r == top + h - 1, edge_c = c == left || c == right;
       int ch = edge_r && edge_c ? (r == top ? (c == left ? G_TL : G_TR) : (c == left ? G_BL : G_BR)) : edge_r ? G_H : edge_c ? G_V : ' ';
       put(s, r, c, ch, C_WHITE, 0);
     }
-  for (int i = 0; i < n; i++) text(s, top + 1 + i, left + 2, lines[i], i ? C_WHITE : C_YELLOW, i ? 0 : A_BOLD);
-  text(s, top + h - 2, right - 1 - (int)strlen(go), go, C_GREEN, A_BOLD);
+}
+
+// a box of text. the first line is the headline
+static void card(Screen *s, const char lines[][52], int n, const char *go) {
+  int top = MAP_R, h = n + 4;
+  box(s, top, h);
+  for (int i = 0; i < n; i++) text(s, top + 1 + i, 5, lines[i], i ? C_WHITE : C_YELLOW, i ? 0 : A_BOLD);
+  text(s, top + h - 2, SCR_W - 5 - (int)strlen(go), go, C_GREEN, A_BOLD);
 }
 
 // every key the hero holds, one line each
 static void codex(const Game *g, Screen *s) {
-  for (int r = 1; r < LAST; r++)
-    for (int c = 1; c < SCR_W - 1; c++) put(s, r, c, r == 2 ? G_H : ' ', C_WHITE, 0);
-  put(s, 2, 0, G_LT, C_WHITE, 0);
-  put(s, 2, SCR_W - 1, G_RT, C_WHITE, 0);
-  put(s, RULE_LO, 0, G_V, C_WHITE, 0); // the lower rule is covered: its ends are plain wall again
-  put(s, RULE_LO, SCR_W - 1, G_V, C_WHITE, 0);
+  rule(s, 2, G_LT, G_RT);
   text(s, 1, 2, "the keys you hold", C_YELLOW, A_BOLD);
   int r = 3, skip = g->card_arg, left = 0;
   for (int i = 0; i < SK_N; i++) {
@@ -212,17 +320,35 @@ static void codex(const Game *g, Screen *s) {
   text(s, LAST - 1, SCR_W - (left ? 13 : 8), left ? "enter more" : "enter", C_GREEN, A_BOLD);
 }
 
+// the map takes the whole picture too: the place the hero is in, as far as they have seen it
+static void mapcard(const Game *g, Screen *s) {
+  const ScrDef *d = &g->w.scr[g->scr];
+  char buf[SCR_W];
+  rule(s, 2, G_LT, G_RT);
+  snprintf(buf, sizeof buf, "the map: %s", g->w.zone[d->zid]);
+  text(s, 1, 2, buf, C_YELLOW, A_BOLD);
+  if (d->placed) {
+    minimap(g, s, 4, 2, LAST - 7, SCR_W - 4);
+    int c = text(s, LAST - 1, 2, "@ you   c chest   ", C_WHITE, 0);
+    put(s, LAST - 1, c, G_HEART, C_RED, A_BOLD);
+    text(s, LAST - 1, c + 1, " heart", C_WHITE, 0);
+  } else {
+    text(s, 4, 2, "no one has drawn this place yet.", C_WHITE, 0);
+  }
+  text(s, LAST - 1, SCR_W - 8, "enter", C_GREEN, A_BOLD);
+}
+
 static void cards(const Game *g, Screen *s) {
-  char l[10][52] = {{0}};
+  char l[CARD_LINES][52] = {{0}};
   int n = 0;
   const char *go = "enter";
   switch (g->card) {
   case CARD_ITEM:
     snprintf(l[n++], 52, "you found the %s. %s.", item_name[g->card_arg], item_blurb[g->card_arg]);
-    for (int i = 0; i < SK_N && n < 9; i++)
+    for (int i = 0; i < SK_N && n + 2 <= CARD_LINES; i++)
       if (key_item[i] == g->card_arg) {
         snprintf(l[n++], 52, "%s", key_keys[i]);
-        snprintf(l[n++], 52, "  %.49s", key_help[i]);
+        snprintf(l[n++], 52, "  %.48s", key_help[i]);
       }
     break;
   case CARD_HEART:
@@ -239,18 +365,11 @@ static void cards(const Game *g, Screen *s) {
     snprintf(l[n++], 52, "the hero you have now is thrown away for good.");
     go = "y yes   enter no";
     break;
-  case CARD_END: {
-    int gold = 0, rooms = 0;
-    for (int i = 0; i < g->w.n; i++) {
-      rooms += g->w.scr[i].par > 0;
-      gold += g->medal[i] >= MEDAL_GOLD;
-    }
+  case CARD_END:
     snprintf(l[n++], 52, "the page goes still.");
     snprintf(l[n++], 52, "this is as far as the world is written, for now.");
-    snprintf(l[n++], 52, "deaths %d   hearts %d   gold %d of %d rooms", g->deaths, g->max_hearts, gold, rooms);
-    snprintf(l[n++], 52, "every room keeps its par. go back and beat them.");
+    snprintf(l[n++], 52, "deaths %d   hearts %d", g->deaths, g->max_hearts);
     break;
-  }
   }
   card(s, l, n, go);
 }
@@ -278,14 +397,22 @@ static void title(const Game *g, Screen *s) {
 
 void game_draw(const Game *g, Screen *s) {
   bool playing = g->scr >= 0 && g->state != ST_TITLE && !(g->state == ST_CARD && g->card == CARD_NEW);
-  frame(s, playing);
+  frame(s);
   if (!playing) {
     title(g, s);
     if (g->state == ST_CARD) cards(g, s);
     return;
   }
-  map(g, s);
+  if (g->state == ST_CARD && (g->card == CARD_KEYS || g->card == CARD_MAP)) { // these take the whole picture
+    if (g->card == CARD_KEYS) codex(g, s);
+    else mapcard(g, s);
+    return;
+  }
+  Lay l = layout(g);
+  walls(g, s, l);
+  map(g, s, l);
+  if (l.mini) minimap(g, s, l.rule_lo + 1, MINI_C + 2, LAST - 1 - l.rule_lo, MINI_W - 2);
+  logpane(g, s, l);
   hud(g, s);
-  if (g->state == ST_CARD && g->card == CARD_KEYS) codex(g, s);
-  else if (g->state == ST_CARD) cards(g, s);
+  if (g->state == ST_CARD) cards(g, s);
 }

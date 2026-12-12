@@ -38,7 +38,7 @@ tag
 door 1 briar1 2
 door 2 briar3 1 slay
 chest blade
-proof 1 2 4 w<CR>wdw
+proof 1 2 5 w<CR>wdw
 
 screen briar3
 title the long hedge
@@ -136,4 +136,4 @@ tag
 |
 door 1 briar6 2
 door 2 shelves 2 out
-proof 1 2 2 w<CR>w
+proof 1 2 3 w<CR>w

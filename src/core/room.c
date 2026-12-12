@@ -5,34 +5,33 @@
 #include <stdio.h>
 #include <string.h>
 
-static void copy(char *dst, size_t n, const char *src, size_t len) {
-  if (len > n - 1) len = n - 1;
-  memcpy(dst, src, len);
-  dst[len] = 0;
+// add a message to the log. the picture wraps it to whatever width the log has
+static void push(Game *g, int kind, const char *fmt, va_list ap) {
+  memmove(&g->msg[0], &g->msg[1], (MSG_N - 1) * sizeof g->msg[0]);
+  Msg *m = &g->msg[MSG_N - 1];
+  vsnprintf(m->text, sizeof m->text, fmt, ap);
+  m->seq = g->seq;
+  m->kind = (uint8_t)kind;
 }
 
-// add a message to the log. a long one wraps, by words, onto as many of the three lines as it needs
 void game_say(Game *g, const char *fmt, ...) {
-  char text[3 * sizeof g->msg[0]];
   va_list ap;
   va_start(ap, fmt);
-  vsnprintf(text, sizeof text, fmt, ap);
+  push(g, MSG_PLAIN, fmt, ap);
   va_end(ap);
-  const size_t max = sizeof g->msg[0] - 1;
-  g->msg_new = 0;
-  for (const char *s = text; *s && g->msg_new < 3;) {
-    size_t len = strlen(s), cut = len;
-    if (len > max) {
-      cut = max;
-      while (cut > 0 && s[cut] != ' ') cut--;
-      if (cut == 0) cut = max;
-    }
-    memmove(g->msg[0], g->msg[1], 2 * sizeof g->msg[0]);
-    copy(g->msg[2], sizeof g->msg[2], s, cut);
-    g->msg_new++;
-    s += cut;
-    while (*s == ' ') s++;
-  }
+}
+
+void game_whisper(Game *g, const char *fmt, ...) {
+  va_list ap;
+  va_start(ap, fmt);
+  push(g, MSG_SHADE, fmt, ap);
+  va_end(ap);
+}
+
+bool game_said(const Game *g, const char *part) {
+  for (int i = 0; i < MSG_N; i++)
+    if (g->msg[i].seq == g->seq && g->msg[i].text[0] && strstr(g->msg[i].text, part)) return true;
+  return false;
 }
 
 static bool is_foe(int kind) { return kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS || kind == KD_SPIT || kind == KD_GROW; }
@@ -108,7 +107,9 @@ static bool reads_true(const Game *g, int id) {
 }
 
 bool room_sealed(const Game *g, int door) {
-  return g->w.scr[g->scr].door[door].slay && !g->opened[g->scr] && !room_clear(g);
+  const DoorDef *o = &g->w.scr[g->scr].door[door];
+  if (o->sigil && !(g->unlocked[g->scr] >> door & 1)) return true;
+  return o->slay && !g->opened[g->scr] && !room_clear(g);
 }
 
 void room_enter(Game *g, int scr, int door) {
@@ -119,6 +120,7 @@ void room_enter(Game *g, int scr, int door) {
     g->resp_door = door;
   }
   g->scr = scr;
+  g->seen[scr] = true;
   g->entry_door = door;
   g->steps = 0;
   g->nth = 0;
@@ -138,7 +140,7 @@ void room_enter(Game *g, int scr, int door) {
     for (int c = 0; c < d->cols && d->map[r][c]; c++) {
       char t = d->tag[r][c];
       Cell x = {d->map[r][c], (uint8_t)tag_kind(t), 0};
-      if ((x.kind == KD_CHEST && g->chest_taken[scr]) || (x.kind == KD_HEART && g->heart_taken[scr]))
+      if ((x.kind == KD_CHEST && g->chest_taken[scr]) || (x.kind == KD_HEART && g->heart_taken[scr]) || (x.kind == KD_PICK && g->picked[scr]))
         x = (Cell){' ', KD_NONE, 0};
       if (x.kind == KD_DOOR) x.id = (uint8_t)(t - '0');
       if (x.kind == KD_LOCK) { // posts pair up in reading order: open, close, open, close
@@ -215,6 +217,63 @@ static void killed(Game *g, Thing *t) {
     if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0) hurt(g, "the %s lashes back. cut them all in one stroke.", g->th[i].name);
 }
 
+static const Pos wall_at[DR_W + 1] = {{0, 0}, {0, DOOR_COL}, {DOOR_ROW, ROOM_W - 1}, {ROOM_H - 1, DOOR_COL}, {DOOR_ROW, 0}};
+static bool wall_door(const Cell *x) { return x && x->kind == KD_DOOR && x->id >= DR_N && x->id <= DR_W; }
+
+// put an arena back in shape: 7 rows of 58, its wall doors lifted out and set back where the walls are
+static void reshape(Game *g) {
+  const ScrDef *d = &g->w.scr[g->scr];
+  static const int order[] = {DR_W, DR_N, DR_S, DR_E}; // west before east: both sit in one row
+  static const char face[] = " ^>v<";
+  Buf *b = &g->vi.buf;
+  Pos *cur = &g->vi.cur;
+  for (int r = 0; r < b->n; r++)
+    for (int c = b->row[r].len - 1; c >= 0; c--)
+      if (wall_door(&b->row[r].c[c])) buf_del(b, r, c, 1);
+  if (b->n > ROOM_H) buf_del_rows(b, ROOM_H, b->n - ROOM_H);
+  buf_ins_rows(b, b->n, ROOM_H - b->n);
+  b->bare = false;
+  for (int r = 0; r < ROOM_H; r++) {
+    Line *l = &b->row[r];
+    int want = ROOM_W;
+    for (int k = DR_N; k <= DR_W; k++) want -= d->door[k].used && wall_at[k].r == r;
+    if (l->len > want) l->len = want;
+    while (l->len < want) l->c[l->len++] = (Cell){' ', KD_NONE, 0};
+  }
+  for (int i = 0; i < 4; i++) {
+    int k = order[i];
+    if (d->door[k].used) buf_ins(b, wall_at[k].r, wall_at[k].c, (Cell){face[k], KD_DOOR, (uint8_t)k});
+  }
+  // the cursor stays inside too. writing may rest past the end of a row, but never past a door
+  if (cur->r >= ROOM_H) cur->r = ROOM_H - 1;
+  bool past = g->vi.mode == MODE_INSERT && !(d->door[DR_E].used && cur->r == DOOR_ROW);
+  if (cur->c > ROOM_W - !past) cur->c = ROOM_W - !past;
+}
+
+// an arena's walls hold. it is 58 wide and 7 deep whatever is cut or written: ground comes in from the
+// east and the south as the text closes up, what is pushed past a wall is gone, and a door in a wall
+// stays where the wall is while the row slides by. and only a hero's own step takes them through one:
+// when a change to the text leaves them standing in a doorway, they step aside
+static void mend(Game *g) {
+  const ScrDef *d = &g->w.scr[g->scr];
+  if (!d->arena) return;
+  Buf *b = &g->vi.buf;
+  Pos *cur = &g->vi.cur;
+  bool whole = b->n == ROOM_H && cur->r < ROOM_H && cur->c <= ROOM_W - (g->vi.mode != MODE_INSERT);
+  int doors = 0;
+  for (int r = 0; whole && r < ROOM_H; r++) {
+    whole = b->row[r].len == ROOM_W;
+    for (int c = 0; whole && c < ROOM_W; c++) doors += wall_door(&b->row[r].c[c]);
+  }
+  for (int k = DR_N; whole && k <= DR_W; k++) {
+    const Cell *x = &b->row[wall_at[k].r].c[wall_at[k].c];
+    if (d->door[k].used) whole = wall_door(x) && x->id == k && doors-- > 0;
+  }
+  if (!whole || doors) reshape(g); // most keys leave nothing to mend
+  const Cell *on = buf_at(b, *cur);
+  if (wall_door(on) && g->wrote && g->vi.mode != MODE_INSERT) cur->c += on->id == DR_W ? 1 : -1;
+}
+
 // recount every thing's letters. letters are hit points, so the text is always the truth: what u brings
 // back lives again. also notice a door cut out of the world, and keep what vi cannot know in step with it
 static void census(Game *g) {
@@ -226,7 +285,9 @@ static void census(Game *g) {
     for (int c = 0; c < b->row[r].len; c++) {
       Cell *x = &b->row[r].c[c];
       // a chest or a heart already taken stays taken, whatever u puts back
-      if ((x->kind == KD_CHEST && g->chest_taken[g->scr]) || (x->kind == KD_HEART && g->heart_taken[g->scr])) *x = (Cell){' ', KD_NONE, 0};
+      if ((x->kind == KD_CHEST && g->chest_taken[g->scr]) || (x->kind == KD_HEART && g->heart_taken[g->scr]) ||
+          (x->kind == KD_PICK && g->picked[g->scr]))
+        *x = (Cell){' ', KD_NONE, 0};
       if (is_thing(x->kind) && (x->id == 0 || x->id > g->nth)) *x = (Cell){x->ch, KD_NONE, 0}; // no such thing here
       if (x->kind == KD_RING) x->ch = g->th[x->id].wound ? '*' : 'o';
       if (is_thing(x->kind)) cnt[x->id]++;
@@ -300,15 +361,8 @@ static void blank_kind(Game *g, int kind) {
 }
 
 static void leave_by(Game *g, int door) {
-  const ScrDef *d = &g->w.scr[g->scr];
-  if (d->par > 0 && door == d->leave && g->entry_door == d->enter) {
-    int medal = g->steps < d->par ? MEDAL_STAR : g->steps == d->par ? MEDAL_GOLD : g->steps <= d->par + (d->par + 1) / 2 ? MEDAL_SILVER : MEDAL_BRONZE;
-    static const char *const name[] = {"", "bronze", "silver", "gold", "a star, under par"};
-    if (medal > g->medal[g->scr]) g->medal[g->scr] = (uint8_t)medal;
-    if (!g->best[g->scr] || g->steps < g->best[g->scr]) g->best[g->scr] = g->steps;
-    game_say(g, "%s: %s. %d keys, par %d.", d->title, name[medal], g->steps, d->par);
-  }
-  room_enter(g, d->door[door].to_scr, d->door[door].to_door);
+  const DoorDef *o = &g->w.scr[g->scr].door[door];
+  room_enter(g, o->to_scr, o->to_door);
 }
 
 // after a fall: back where the hero came in. if cutting has moved the ground since, the nearest
@@ -366,6 +420,16 @@ static bool land(Game *g) {
       fall(g, "this door hangs over the void. only f and its letter can reach it.%s");
       return false;
     }
+    if (d->door[x->id].sigil && !(g->unlocked[g->scr] >> x->id & 1)) {
+      if (!g->sigils[d->zid]) {
+        game_say(g, "sealed. this door wants a sigil. one lies somewhere in this place.");
+        return false;
+      }
+      g->sigils[d->zid]--; // spent for good: the door stays open, from both sides
+      g->unlocked[g->scr] |= (uint8_t)(1u << x->id);
+      g->unlocked[d->door[x->id].to_scr] |= (uint8_t)(1u << d->door[x->id].to_door);
+      game_say(g, "the sigil fits. this door stays open now.");
+    }
     if (room_sealed(g, x->id)) {
       game_say(g, room_foes(g) ? "sealed. something here still lives."
                   : room_lamps(g, false) ? "sealed. a lamp here is still dark." : "sealed. a lock here still reads wrong. K on it.");
@@ -373,6 +437,17 @@ static bool land(Game *g) {
     }
     leave_by(g, x->id);
     return true;
+  case KD_PICK:
+    g->picked[g->scr] = true;
+    blank_kind(g, KD_PICK);
+    if (d->pick == PK_SIGIL) {
+      g->sigils[d->zid]++;
+      game_say(g, "a sigil. it opens one sealed door in this place, for good.");
+    } else {
+      g->chart[d->zid] = true;
+      game_say(g, "a chart of this place. the map shows every room now, and what is still in them.");
+    }
+    return false;
   case KD_CHEST:
     g->chest_taken[g->scr] = true;
     g->items |= 1u << d->chest;
@@ -486,7 +561,7 @@ static void regrow(Game *g) {
       if (grew[x->id] || t->hp == 0 || t->hp >= t->hp0) continue;
       grew[x->id] = true; // this is its tail, whatever happens next
       if (x->kind == KD_BOSS && g->tick % every) continue;
-      bool room = c + 1 < l->len ? (l->c[c + 1].kind == KD_NONE && l->c[c + 1].ch == ' ') : l->len < BUF_COLS;
+      bool room = c + 1 < l->len ? (l->c[c + 1].kind == KD_NONE && l->c[c + 1].ch == ' ') : l->len < (g->w.scr[g->scr].arena ? ROOM_W : BUF_COLS);
       if (!room) continue;
       if (c + 1 == l->len) l->len++;
       l->c[c + 1] = (Cell){' ', x->kind, x->id};
@@ -529,6 +604,8 @@ void room_tick(Game *g) {
   g->steps++;
   g->tick++;
   if (g->flow && g->tick - g->last_kill > FLOW_GAP) g->flow = 0; // the chain went cold
+  mend(g);
+  undo_amend(&g->vi);
   census(g);
   if (dies(g)) return; // the cut itself was the end: no door, no chest after that
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur);

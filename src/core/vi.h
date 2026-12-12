@@ -59,6 +59,7 @@ typedef struct {
   int uused;
   Buf ubase;           // the text before the command now running
   bool uopen, uforce;  // uforce: the command counts as a change even if the text came out the same
+  bool ufresh;         // this key closed a command and its record is the newest: undo_amend may fold more into it
   Pos ucur;            // where undo puts the cursor back
 
   Rec rec, dot;        // the command being typed, and the last change, for .
@@ -115,6 +116,7 @@ bool pool_put(uint8_t *pool, int cap, int *used, int off, int old, const uint8_t
 void undo_open(Vi *v);                        // a command that may change the text begins
 void undo_close(Vi *v);                       // it is over: remember what it changed
 bool undo_step(Vi *v, bool redo);             // false: nothing to undo
+void undo_amend(Vi *v);                       // the world changed the text because of the command just over: its record takes that in
 
 // normal.c, for the other modes
 void vi_rec(Vi *v, int key);

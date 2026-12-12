@@ -1,72 +1,104 @@
-# the surface: where it starts. hands and a knife, nothing else.
+# the surface: where it starts. hands and a knife, and boots from the first chest.
 #
 # every screen: a map, and under it a tag layer of the same shape saying what each cell is.
 #   @ start   1-6 door   V void   C chest   H heart   S scenery   O lamp on a ring   P friend
 #   F foe that stays   W walker   T spitter   G thorn (regrows every tick)   B boss (regrows, linked)
+#   K a thing to pick up (the screen's `pick`)   L a lock's post
 #   a run of one letter is one thing. the small letter is the same kind, for two things that touch.
-# door N SCREEN M [slay] [hook] [out]
-#     door N leads to door M of SCREEN. slay: sealed until all monsters are dead and all lamps lit.
-#     hook: hangs over the void, holds only a hero who came by f t ; ,   out: one way
-# far N | far heart        that door / the heart must NOT be walkable from door 1. the tests check it
+# at X Y                   the screen's place on its zone's grid. x grows east, y grows south.
+#                          a placed screen that is not ragged is an arena: 58 by 7, short rows filled out,
+#                          doors 1 north, 2 east, 3 south, 4 west in the middle of their walls. a wall door
+#                          leads to the room next door and needs no door line unless it has a word to add
+# door N [SCREEN M] [slay] [hook] [sigil] [out]
+#     door N leads to door M of SCREEN. 5 and 6 are stairs: they always name where they lead.
+#     slay: sealed until all monsters are dead, all lamps lit, all locks true.
+#     hook: hangs over the void, holds only a hero who came by f t ; ,
+#     sigil: sealed until a sigil is spent on it, from either side. out: one way
+# pick sigil | chart       what the K cells are
+# far N | far heart        that door / the heart must NOT be reachable from the way in with what every
+#                          hero holds: h j k l, and in an arena the boots' w b e. the tests check it
 # kit ITEM...              what the hero is sure to hold from here on. a chest adds its item by itself
 # ragged                   rows keep their own lengths; an empty row is really empty
 #                          a tag row may run past its map row: _ there lays bare ground to walk on
 # regrow N   dark N        a boss regrows every N ticks / a lit lamp goes out after N ticks
-# proof ENTER LEAVE PAR KEYS   come in by door ENTER (0 = the @), type KEYS, be through door LEAVE
-#                              (0 = holding the heart) in exactly PAR keys, unhurt. the tests check it
+# proof ENTER LEAVE N KEYS   come in by door ENTER (0 = the @), type the N keys, be through door LEAVE
+#                            (0 = holding the heart) unhurt, with the chest and the pick taken. the tests
+#                            check it, and that no proof holds one key down four times running
 
 screen hut
 title the hut
 zone surface
-say h j k l walk. x cuts the letter under you. > is a door.
-hint j j, then l until you stand on the >. try x on the straw first.
+at 0 0
+say h j k l walk. a chest sits up and to the right. > is a door, far to the east.
+hint k twice, l three times: the chest. then w dashes from thing to thing: three of them and you are at the door. x cuts the letter under you: try the hay.
 map
+|                                            tree
+|       [boots]
 |
-|      straw
+|                 hay          well                       >
 |
-|        >
+|                                        fence
 |
 tag
+|                                            SSSS
+|       CCCCCCC
 |
-|  @   FFFFF
+|    @            FFF          SSSS                       2
 |
-|        1
+|                                        SSSSS
 |
-door 1 field 1
-proof 0 1 8 jjllllll
+chest boots
+proof 0 2 9 kklll<CR>www
 
 screen field
 title the rat field
 zone surface
-say red things bite. one next to you rears, then bites. stand on it and x.
-hint a rat that blinks is about to bite. step onto it, then x. or just keep walking: they only bite if you stand still.
+at 1 0
+say red things bite. one beside you rears, then bites. step onto it, then x. the way on opens when they are dead.
+hint do not stand still next to one that blinks. step onto it: it cannot bite what stands on it. then x.
 map
 |
-|  <       r        r  >
+|                      r                 stone
+|
+|<           log                             bush         >
+|
+|        reed                  r
 |
 tag
 |
-|  1       W        W  2
+|                      W                 SSSSS
 |
-door 1 hut 1
-door 2 stairhead 1
+|4           SSS                             SSSS         2
+|
+|        SSSS                  W
+|
+door 2 slay
+proof 4 2 11 bbxjjlljlxb
 
 screen stairhead
 title the stair head
 zone surface
-say ~ is the void. land on it and you fall back to the door. v leads down.
-hint the heart and the way east are past the void. nothing you hold can cross it yet. go down the v.
+at 2 0
+say ~ is the void. land in it and you fall back to the door. the # is a stair down.
+hint the heart and the way east are past the void, and w would land you in it. nothing you hold crosses it yet. take the stair: w.
 map
-|                  ~~~~~~
-|  <      v        ~~~~~~      heart      >
-|                  ~~~~~~
+|                        ~~~~
+|        cairn           ~~~~
+|                        ~~~~
+|<           #           ~~~~      heart                  >
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 tag
-|                  VVVVVV
-|  1      2        VVVVVV      HHHHH      3
-|                  VVVVVV
-door 1 field 2
-door 2 stair1 1
-door 3 hall 1
+|                        VVVV
+|        SSSSS           VVVV
+|                        VVVV
+|4           5           VVVV      HHHHH                  2
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+door 2 hall 1
+door 5 stair1 5
 far heart
-far 3
-proof 1 2 7 lllllll
+far 2
+proof 4 5 1 w

@@ -13,10 +13,10 @@ tag
 |
 |  1  CCCCCC   S   VVV   SS  VV  S   VVVV  S  VV   S   2
 |
-door 1 stairhead 3
+door 1 stairhead 2
 door 2 fork 1
 chest rail
-proof 1 2 2 w<CR>$
+proof 1 2 3 w<CR>$
 
 screen fork
 title the fork

@@ -56,6 +56,9 @@ static void run_cmd(Game *g) {
     g->state = ST_CARD;
     g->card = CARD_KEYS;
     g->card_arg = 0;
+  } else if (!strcmp(c, "map")) {
+    g->state = ST_CARD;
+    g->card = CARD_MAP;
   } else if (!strcmp(c, "w")) {
     game_say(g, "the game saves itself as you go.");
   } else if (*c) {
@@ -104,6 +107,7 @@ static void play_key(Game *g, int k) {
   int ev = vi_key(&g->vi, k);
   if (g->vi.full) game_say(g, "the page is full. nothing more fits here.");
   g->rewound = g->vi.rewound;
+  g->wrote = (ev & EV_CHANGED) != 0;
   g->vi.full = g->vi.wart = g->vi.rewound = false;
   if (ev & EV_LOCKED) {
     game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);
@@ -122,6 +126,7 @@ static void start(Game *g) {
 }
 
 void game_key(Game *g, int k) {
+  g->seq++;
   switch (g->state) {
   case ST_TITLE:
     if (k == K_ENTER) {
@@ -143,7 +148,7 @@ void game_key(Game *g, int k) {
       }
       break;
     }
-    if (k != K_ENTER && !(g->card == CARD_KEYS && k == K_ESC)) break;
+    if (k != K_ENTER && !((g->card == CARD_KEYS || g->card == CARD_MAP) && k == K_ESC)) break;
     if (g->card == CARD_KEYS && k == K_ENTER) { // the codex has a second page once the hero holds enough
       int held = 0;
       for (int i = 0; i < SK_N; i++) held += (g->vi.keys >> i) & 1;

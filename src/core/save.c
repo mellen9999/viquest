@@ -14,7 +14,6 @@ static unsigned sum(const char *s, size_t n) {
 
 size_t game_save(const Game *g, char *out, size_t n) {
   if (g->scr < 0) return 0;
-  static const char *const medal[] = {"none", "bronze", "silver", "gold", "star"};
   size_t o = 0;
 #define PUT(...) \
   do { \
@@ -22,30 +21,41 @@ size_t game_save(const Game *g, char *out, size_t n) {
     if (k < 0 || (size_t)k >= n - o) return 0; \
     o += (size_t)k; \
   } while (0)
-  PUT("viquest save 1\n");
+  PUT("viquest save 2\n");
   PUT("hearts %d\ndeaths %d\n", g->max_hearts, g->deaths);
   for (int i = 0; i < IT_N; i++)
     if (g->items & (1u << i)) PUT("item %s\n", item_name[i]);
   PUT("at %s %d\n", g->w.scr[g->resp_scr].name, g->resp_door);
   if (g->ended) PUT("ended\n");
   for (int i = 0; i < g->w.n; i++)
-    if (g->opened[i] || g->chest_taken[i] || g->heart_taken[i] || g->medal[i])
-      PUT("room %s %s %d%s%s%s\n", g->w.scr[i].name, medal[g->medal[i]], g->best[i], g->opened[i] ? " open" : "",
-          g->chest_taken[i] ? " chest" : "", g->heart_taken[i] ? " heart" : "");
+    if (g->seen[i] || g->opened[i] || g->chest_taken[i] || g->heart_taken[i] || g->picked[i] || g->unlocked[i])
+      PUT("room %s doors %d%s%s%s%s%s\n", g->w.scr[i].name, g->unlocked[i], g->seen[i] ? " seen" : "", g->opened[i] ? " open" : "",
+          g->chest_taken[i] ? " chest" : "", g->heart_taken[i] ? " heart" : "", g->picked[i] ? " pick" : "");
+  for (int i = 0; i < g->w.nzone; i++)
+    if (g->sigils[i] || g->chart[i]) PUT("zone %s sigils %d%s\n", g->w.zone[i], g->sigils[i], g->chart[i] ? " chart" : "");
   PUT("sum %08x\n", sum(out, o));
 #undef PUT
   return o;
 }
 
+// has the word, as a whole word
+static bool flag(const char *flags, const char *word) {
+  size_t n = strlen(word);
+  for (const char *p = flags; (p = strstr(p, word)); p += n)
+    if ((p == flags || p[-1] == ' ') && (p[n] == 0 || p[n] == ' ')) return true;
+  return false;
+}
+
 static bool apply(Game *g, const char *text) {
   const char *tail = strstr(text, "\nsum ");
   unsigned want = 0;
-  if (strncmp(text, "viquest save 1\n", 15) || !tail || sscanf(tail + 5, "%8x", &want) != 1) return false;
+  bool old = !strncmp(text, "viquest save 1\n", 15); // from before the grid: rooms had medals, the boots held the counts
+  if ((!old && strncmp(text, "viquest save 2\n", 15)) || !tail || sscanf(tail + 5, "%8x", &want) != 1) return false;
   if (sum(text, (size_t)(tail + 1 - text)) != want) return false;
 
   bool placed = false;
   for (const char *s = text; s < tail;) {
-    char line[80], a[20] = "", b[20] = "", flags[40] = "";
+    char line[120], a[20] = "", flags[80] = "";
     size_t len = strcspn(s, "\n");
     snprintf(line, sizeof line, "%.*s", (int)(len < sizeof line - 1 ? len : sizeof line - 1), s);
     s += len + 1;
@@ -57,6 +67,7 @@ static bool apply(Game *g, const char *text) {
       g->deaths = v < 0 ? 0 : v;
     } else if (sscanf(line, "item %19s", a) == 1) {
       if ((i = item_find(a)) >= 0) g->items |= 1u << i;
+      if (old && i == IT_BOOTS) g->items |= 1u << IT_TALLY;
     } else if (sscanf(line, "at %19s %d", a, &v) == 2) {
       if ((i = world_find(&g->w, a)) >= 0 && v >= 0 && v <= MAX_DOOR && (v == 0 || g->w.scr[i].door[v].used)) {
         g->resp_scr = i;
@@ -65,15 +76,21 @@ static bool apply(Game *g, const char *text) {
       }
     } else if (!strcmp(line, "ended")) {
       g->ended = true;
-    } else if (sscanf(line, "room %19s %19s %d%39[^\n]", a, b, &v, flags) >= 3) {
+    } else if (sscanf(line, "room %19s %79[^\n]", a, flags) >= 1) {
       if ((i = world_find(&g->w, a)) < 0) continue; // a screen this version no longer has
-      static const char *const medal[] = {"none", "bronze", "silver", "gold", "star"};
-      for (int m = 0; m < 5; m++)
-        if (!strcmp(b, medal[m])) g->medal[i] = (uint8_t)m;
-      g->best[i] = v < 0 ? 0 : v;
-      g->opened[i] = strstr(flags, " open") != NULL;
-      g->chest_taken[i] = strstr(flags, " chest") != NULL;
-      g->heart_taken[i] = strstr(flags, " heart") != NULL;
+      const char *doors = strstr(flags, "doors ");
+      if (doors && sscanf(doors, "doors %d", &v) == 1) g->unlocked[i] = (uint8_t)(v & 0x7e);
+      g->seen[i] = old || flag(flags, "seen");
+      g->opened[i] = flag(flags, "open");
+      g->chest_taken[i] = flag(flags, "chest");
+      g->heart_taken[i] = flag(flags, "heart");
+      g->picked[i] = flag(flags, "pick");
+    } else if (sscanf(line, "zone %19s sigils %d%79[^\n]", a, &v, flags) >= 2) {
+      for (i = 0; i < g->w.nzone; i++)
+        if (!strcmp(g->w.zone[i], a)) {
+          g->sigils[i] = (uint8_t)(v < 0 ? 0 : v > 9 ? 9 : v);
+          g->chart[i] = flag(flags, "chart");
+        }
     }
   }
   if (!placed) { // the screen they slept on is gone: wake at the start, keeping what they hold

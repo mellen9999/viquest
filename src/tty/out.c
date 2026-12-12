@@ -37,7 +37,7 @@ static void glyph(int ch) {
   if (ch < 0x80) {
     g[0] = (char)(ch >= 32 && ch < 127 ? ch : '?');
   } else if (ascii) {
-    g[0] = ch == G_H ? '-' : ch == G_V ? '|' : ch == G_HEART ? '*' : ch == G_DOT ? '.' : '+';
+    g[0] = ch == G_H ? '-' : ch == G_V ? '|' : ch == G_HEART ? '*' : ch == G_DOT ? '.' : ch == G_ROOM ? '#' : '+';
   } else if (ch < 0x800) {
     g[0] = (char)(0xc0 | ch >> 6);
     g[1] = (char)(0x80 | (ch & 0x3f));

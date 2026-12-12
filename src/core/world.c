@@ -18,6 +18,7 @@ int tag_kind(char t) {
   case 'T': case 't': return KD_SPIT;
   case 'G': case 'g': return KD_GROW;
   case 'L': return KD_LOCK;
+  case 'K': return KD_PICK;
   }
   return t >= '1' && t <= '0' + MAX_DOOR ? KD_DOOR : KD_NONE;
 }
@@ -39,6 +40,12 @@ int keys_next(const char **s) {
 int world_find(const World *w, const char *name) {
   for (int i = 0; i < w->n; i++)
     if (!strcmp(w->scr[i].name, name)) return i;
+  return -1;
+}
+
+int world_at(const World *w, int zid, int gx, int gy) {
+  for (int i = 0; i < w->n; i++)
+    if (w->scr[i].placed && w->scr[i].zid == zid && w->scr[i].gx == gx && w->scr[i].gy == gy) return i;
   return -1;
 }
 
@@ -71,12 +78,24 @@ static bool fail(World *w, const ScrDef *d, const char *why) {
 static bool finish(World *w, ScrDef *d, int tag_rows) {
   if (d->rows == 0) return fail(w, d, "no map");
   if (tag_rows > d->rows) return fail(w, d, "tag layer has more rows than the map");
+  d->arena = d->placed && !d->ragged;
   for (int r = 0; r < d->rows; r++) {
     int ml = (int)strlen(d->map[r]), tl = (int)strlen(d->tag[r]);
     if (ml > d->cols) d->cols = ml;
     if (tl > d->cols) d->cols = tl;
   }
-  int posts = 0;
+  if (d->arena) { // the one room size: short rows are filled out with ground
+    if (d->rows != ROOM_H || d->cols > ROOM_W) return fail(w, d, "an arena is 58 by 7");
+    d->cols = ROOM_W;
+  }
+  d->zid = -1;
+  for (int i = 0; i < w->nzone; i++)
+    if (!strcmp(w->zone[i], d->zone)) d->zid = i;
+  if (d->zid < 0) {
+    if (w->nzone >= MAX_ZONE || !d->zone[0]) return fail(w, d, "no zone, or too many zones");
+    strcpy(w->zone[d->zid = w->nzone++], d->zone);
+  }
+  int posts = 0, picks = 0;
   for (int r = 0; r < d->rows; r++) {
     int ml = (int)strlen(d->map[r]);
     int tl = (int)strlen(d->tag[r]); // a ragged row ends where its map ends, or where its tags do: _ tags lay bare ground
@@ -85,11 +104,48 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
     d->map[r][d->cols] = d->tag[r][d->cols] = 0;
     for (int c = 0; c < d->cols && d->map[r][c]; c++) {
       if ((unsigned char)d->map[r][c] < 32 || (unsigned char)d->map[r][c] > 126) return fail(w, d, "map is not plain ascii");
-      if (tag_kind(d->tag[r][c]) == KD_DOOR && !d->door[d->tag[r][c] - '0'].used) return fail(w, d, "a door in the tag layer has no door line");
-      posts += tag_kind(d->tag[r][c]) == KD_LOCK;
+      int kind = tag_kind(d->tag[r][c]);
+      if (kind == KD_DOOR) {
+        int k = d->tag[r][c] - '0';
+        if (d->placed && k <= DR_W) d->door[k].used = true; // a wall door needs no line: the grid says where it leads
+        if (!d->door[k].used) return fail(w, d, "a door in the tag layer has no door line");
+      }
+      posts += kind == KD_LOCK;
+      picks += kind == KD_PICK;
+      d->has_heart |= kind == KD_HEART;
     }
   }
   if (posts != 2 * d->nlock) return fail(w, d, "every lock line needs two L posts in the tag layer");
+  if ((picks > 0) != (d->pick != PK_NONE)) return fail(w, d, "a pick line and K tags go together");
+  return true;
+}
+
+// wall doors lead to the room next door, which must have the door that answers
+static bool link_grid(World *w) {
+  static const int dx[] = {0, 0, 1, 0, -1}, dy[] = {0, -1, 0, 1, 0}, back[] = {0, DR_S, DR_W, DR_N, DR_E};
+  bool named[MAX_SCR][DR_W + 1]; // wall doors whose line says where they lead: those are not the grid's
+  for (int i = 0; i < w->n; i++)
+    for (int k = DR_N; k <= DR_W; k++) named[i][k] = w->scr[i].door[k].to_name[0] != 0;
+  for (int i = 0; i < w->n; i++) {
+    ScrDef *d = &w->scr[i];
+    for (int j = 0; j < i; j++)
+      if (d->placed && w->scr[j].placed && w->scr[j].zid == d->zid && w->scr[j].gx == d->gx && w->scr[j].gy == d->gy)
+        return fail(w, d, "two screens in one place");
+    for (int k = DR_N; k <= DR_W && d->placed; k++) {
+      DoorDef *o = &d->door[k];
+      if (!o->used || named[i][k]) continue;
+      int to = world_at(w, d->zid, d->gx + dx[k], d->gy + dy[k]);
+      if (to < 0 || !w->scr[to].door[back[k]].used || named[to][back[k]]) return fail(w, d, "a wall door has no room behind it");
+      memcpy(o->to_name, w->scr[to].name, sizeof o->to_name);
+      o->to_door = back[k];
+    }
+  }
+  for (int i = 0; i < w->n; i++) // a sigil door is sealed from both sides
+    for (int k = DR_N; k <= DR_W; k++) {
+      DoorDef *o = &w->scr[i].door[k];
+      int to = o->used ? world_find(w, o->to_name) : -1;
+      if (to >= 0 && o->sigil && w->scr[i].placed) w->scr[to].door[o->to_door].sigil = true;
+    }
   return true;
 }
 
@@ -143,6 +199,15 @@ bool world_parse(World *w, const char *src) {
     else if (!strcmp(key, "end")) d->end = true;
     else if (!strcmp(key, "ragged")) d->ragged = true;
     else if (!strcmp(key, "regrow")) d->regrow = number(&s);
+    else if (!strcmp(key, "at")) {
+      d->placed = true;
+      d->gx = number(&s);
+      d->gy = number(&s);
+    } else if (!strcmp(key, "pick")) {
+      word(s, arg, sizeof arg);
+      d->pick = !strcmp(arg, "sigil") ? PK_SIGIL : !strcmp(arg, "chart") ? PK_CHART : PK_NONE;
+      if (!d->pick) return fail(w, d, "pick wants sigil or chart");
+    }
     else if (!strcmp(key, "dark")) d->dark = number(&s);
     else if (!strcmp(key, "lock")) { // lock TEXT: what the next lock must read. " / " stands for a row end
       if (d->nlock >= MAX_LOCK || strlen(s) >= WANT_MAX) return fail(w, d, "too many locks, or one wants too much");
@@ -177,19 +242,23 @@ bool world_parse(World *w, const char *src) {
       if (id < 1 || id > MAX_DOOR) return fail(w, d, "door number out of range");
       DoorDef *o = &d->door[id];
       o->used = true;
-      s = word(s, o->to_name, sizeof o->to_name);
-      o->to_door = number(&s);
+      bool named = false; // door N [SCREEN M] [flags]: a wall door of a placed room may leave the target to the grid
       while (*s) {
         s = word(s, arg, sizeof arg);
         if (!strcmp(arg, "slay")) o->slay = true;
         else if (!strcmp(arg, "hook")) o->hook = true;
         else if (!strcmp(arg, "out")) o->out = true;
-        else return fail(w, d, "unknown word after a door");
+        else if (!strcmp(arg, "sigil")) o->sigil = true;
+        else if (!named) {
+          named = true;
+          snprintf(o->to_name, sizeof o->to_name, "%s", arg);
+          o->to_door = number(&s);
+        } else return fail(w, d, "unknown word after a door");
       }
     } else if (!strcmp(key, "proof")) {
       d->enter = number(&s);
       d->leave = number(&s);
-      d->par = number(&s);
+      d->nkeys = number(&s);
       word(s, d->solve, sizeof d->solve);
     } else {
       return fail(w, d, "unknown line");
@@ -197,6 +266,7 @@ bool world_parse(World *w, const char *src) {
   }
   if (!d) return fail(w, NULL, "no screens");
   if (!finish(w, d, tag_rows)) return false;
+  if (!link_grid(w)) return false;
 
   for (int i = 0; i < w->n; i++)
     for (int k = 1; k <= MAX_DOOR; k++) {

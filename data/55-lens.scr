@@ -27,7 +27,7 @@ door 1 colophon 2
 door 2 glass2 1 slay
 chest lens
 lock my open gate
-proof 1 2 12 w<CR>4jciwopen<Esc>G
+proof 1 2 13 w<CR>4jciwopen<Esc>G
 
 screen glass2
 title the far sight

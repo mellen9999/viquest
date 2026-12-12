@@ -37,7 +37,7 @@ tag
 door 1 ring1 2
 door 2 ring3 1 hook
 chest hook
-proof 1 2 3 w<CR>f>
+proof 1 2 4 w<CR>f>
 
 screen ring3
 title the lamp walk
@@ -127,4 +127,4 @@ tag
 |
 door 1 ring6 2
 door 2 fork 2 out
-proof 1 2 2 w<CR>w
+proof 1 2 3 w<CR>w

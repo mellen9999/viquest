@@ -28,14 +28,21 @@ has "enter" "title at 60x20"
 enter
 has "the hut" "first room at 60x20"
 has "┌" "box glyphs when the locale is utf-8"
-keys "jjllllll"
+keys "kklll"
+has "you found the boots" "the hut's chest"
+enter
+keys "w"
+keys ":map"
+enter
+has "the map: surface" ":map shows the place"
+enter
+keys "ww"
 has "the rat field" "walked through the hut door"
-has "gold" "the hut par medal"
 keys ":q"
 enter
 has "EXITED 0" ":q quits cleanly"
 n=$((n + 1))
-grep -q '^room hut gold 8' "$STATE/viquest/save" || fail "the save file records the hut's medal"
+grep -q '^room hut .*chest' "$STATE/viquest/save" || fail "the save file records the hut's chest"
 
 start 60 20 $UTF
 has "go on" "a saved game offers to go on"
@@ -114,7 +121,9 @@ rm -rf "$STATE/viquest"
 start 80 24 $UTF HOME=/nonexistent XDG_STATE_HOME=/proc/nowhere
 enter
 has "no save this run" "a save that cannot be written is a notice, not a crash"
-keys "jjllllll"
+keys "kklll"
+enter
+keys "www"
 has "the rat field" "and the game goes on"
 $S kill-server 2>/dev/null || true
 rm -rf "$STATE/viquest"

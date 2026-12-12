@@ -3,7 +3,13 @@
 #pragma once
 #include <stdbool.h>
 
-enum { RM_ROWS = 12, RM_COLS = 56, MAX_SCR = 96, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64 };
+enum { RM_ROWS = 12, RM_COLS = 58, MAX_SCR = 96, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64, MAX_ZONE = 16 };
+
+// an arena is a room of the one size, with its doors in the middle of its walls. doors 1-4 face
+// north, east, south, west and lead to the room next door on the zone's grid. 5 and 6 are stairs
+enum { ROOM_W = 58, ROOM_H = 7, DOOR_ROW = ROOM_H / 2, DOOR_COL = ROOM_W / 2 - 1 };
+enum { DR_N = 1, DR_E, DR_S, DR_W };
+enum { PK_NONE, PK_SIGIL, PK_CHART }; // what lies on the ground here: a sigil opens one sigil door, a chart shows the whole place
 
 // what a cell is. the tag layer letter is in the comment. a run of one letter is one thing;
 // the small letter is the same kind, for when two things touch
@@ -21,7 +27,8 @@ enum {
   KD_FRIEND, // P p  not a monster. cutting it costs a heart
   KD_SPIT,   // T t  a monster that spits down its row at a hero who lingers there
   KD_GROW,   // G g  a monster that grows a letter back every tick
-  KD_LOCK    // L    a lock's post. posts pair up in reading order, and the text between two must read as the lock wants
+  KD_LOCK,   // L    a lock's post. posts pair up in reading order, and the text between two must read as the lock wants
+  KD_PICK    // K    a thing to pick up: the screen's `pick`
 };
 
 typedef struct {
@@ -31,10 +38,17 @@ typedef struct {
   bool slay; // sealed until every monster here is dead and every lamp is lit
   bool hook; // hangs over the void: holds only a hero who came by f t ; ,
   bool out;  // one way: the far door does not lead back here
+  bool sigil; // sealed until a sigil is spent on it. it stays open after
 } DoorDef;
 
 typedef struct {
   char name[16], title[30], zone[16], say[TEXT_MAX], hint[TEXT_MAX];
+  int zid;                    // which zone, as an index into World.zone
+  bool placed;                // it has a place on its zone's grid (an `at` line)
+  int gx, gy;                 // x grows east, y grows south
+  bool arena;                 // placed, not ragged: the one room size, doors mid-wall
+  int pick;                   // PK_* lying here
+  bool has_heart;
   int rows, cols;
   char map[RM_ROWS][RM_COLS + 1], tag[RM_ROWS][RM_COLS + 1];
   DoorDef door[MAX_DOOR + 1]; // indexed by the digit in the tag layer
@@ -48,14 +62,16 @@ typedef struct {
   char want[MAX_LOCK][WANT_MAX]; // what each lock must read, in the order the locks come. \n between rows
   int nlock;
   unsigned kit;               // items the hero is sure to hold here, beyond hands and knife. proofs may use only these
-  // proof: come in by door `enter` (0 = the @), type `solve`, leave by door `leave` in `par` keys
-  int enter, leave, par;
+  // proof: come in by door `enter` (0 = the @), type the `nkeys` keys of `solve`, be through door `leave`
+  int enter, leave, nkeys;
   char solve[96];
 } ScrDef;
 
 typedef struct {
   ScrDef scr[MAX_SCR];
   int n;
+  char zone[MAX_ZONE][16];
+  int nzone;
   char replay[2400]; // one key log that plays the whole game as far as it is written
   char err[100];    // why parsing failed, empty when fine
 } World;
@@ -63,5 +79,6 @@ typedef struct {
 extern const char world_src[];
 bool world_parse(World *w, const char *src);
 int world_find(const World *w, const char *name);
+int world_at(const World *w, int zid, int gx, int gy); // the screen at that place on a zone's grid, -1 none
 int tag_kind(char t);                       // tag letter -> KD_*
 int keys_next(const char **s);              // read one key from "jj3w<CR><Esc>", 0 at the end

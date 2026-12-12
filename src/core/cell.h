@@ -13,7 +13,7 @@ typedef struct { Px px[SCR_H][SCR_W]; } Screen;
 // every glyph past ascii is in cp437, so the linux console font has it
 enum {
   G_H = 0x2500, G_V = 0x2502, G_TL = 0x250c, G_TR = 0x2510, G_BL = 0x2514, G_BR = 0x2518,
-  G_LT = 0x251c, G_RT = 0x2524, G_HEART = 0x2665, G_DOT = 0x00b7
+  G_LT = 0x251c, G_RT = 0x2524, G_TT = 0x252c, G_BT = 0x2534, G_HEART = 0x2665, G_DOT = 0x00b7, G_ROOM = 0x25a0
 };
 
 // keys a frontend sends in. printable ascii is itself
