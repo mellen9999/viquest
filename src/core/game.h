@@ -61,6 +61,7 @@ typedef struct {
   int entry_door;
   int resp_scr, resp_door;  // where death, or the next start, puts them
   int steps;                // keys spent on this visit
+  int wave;                 // waves that have risen on this visit
   long seq;                 // keys pressed in all, for telling new messages from old
   bool cmd;                 // typing a : line
   bool rewound;             // this key was a u or a ^R that put rows back
@@ -72,7 +73,7 @@ typedef struct {
   Msg msg[MSG_N];           // the log, newest last. wrapped when drawn
   bool opened[MAX_SCR], chest_taken[MAX_SCR], heart_taken[MAX_SCR];
   bool picked[MAX_SCR], seen[MAX_SCR]; // the pick here was taken; the hero has been here
-  uint8_t unlocked[MAX_SCR];           // bit per door a sigil has opened
+  uint8_t unlocked[MAX_SCR];           // bit per door a sigil has opened, or a blade has cut out of a cracked wall
   uint8_t sigils[MAX_ZONE];            // sigils in hand, per zone: one opens one door there
   bool chart[MAX_ZONE];                // the chart of that zone is held
   bool ended;               // the last heart there is has been taken

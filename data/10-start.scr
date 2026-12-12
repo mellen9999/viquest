@@ -9,11 +9,13 @@
 #                          a placed screen that is not ragged is an arena: 58 by 7, short rows filled out,
 #                          doors 1 north, 2 east, 3 south, 4 west in the middle of their walls. a wall door
 #                          leads to the room next door and needs no door line unless it has a word to add
-# door N [SCREEN M] [slay] [hook] [sigil] [out]
+# door N [SCREEN M] [slay] [hook] [sigil] [crack] [out]
 #     door N leads to door M of SCREEN. 5 and 6 are stairs: they always name where they lead.
 #     slay: sealed until all monsters are dead, all lamps lit, all locks true.
 #     hook: hangs over the void, holds only a hero who came by f t ; ,
 #     sigil: sealed until a sigil is spent on it, from either side. out: one way
+#     crack: a weak place in an arena's wall, drawn : and shut until a blade cuts that cell out
+#     (D reaches the east wall, d0 the west, dgg the north, dG the south). open for good after
 # pick sigil | chart       what the K cells are
 # far N | far heart | far pick   that door / the heart / the pick must NOT be reachable from the way in with
 #                          what every hero holds: h j k l, and in an arena the boots' w b e. the tests check it
@@ -21,6 +23,10 @@
 # ragged                   rows keep their own lengths; an empty row is really empty
 #                          a tag row may run past its map row: _ there lays bare ground to walk on
 # regrow N   dark N        a boss regrows every N ticks / a lit lamp goes out after N ticks
+# then TEXT                an arena's next wave: the map and tag that follow are laid over the room, and TEXT
+#                          said, once nothing is left there to kill or to take. foes, friends, scenery, void.
+#                          a slay door stays sealed until the last wave is beaten. that is a boss in parts,
+#                          or a trap that springs when the chest or the pick is taken
 # proof ENTER LEAVE N KEYS   come in by door ENTER (0 = the @), type the N keys, be through door LEAVE
 #                            (0 = holding the heart) unhurt, with the chest and the pick taken. the tests
 #                            check it, and that no proof holds one key down four times running

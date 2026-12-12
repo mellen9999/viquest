@@ -57,7 +57,7 @@ tag
 |                                            SSSS
 |        HHHHH               3
 door 2 hedge 1
-door 3 briar1 1 slay
+door 3 briar1 3 slay
 far 2
 far 3
 far heart

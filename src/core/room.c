@@ -57,8 +57,13 @@ int room_locks(const Game *g, bool done) {
   return n;
 }
 
-// nothing left to kill, nothing left to light, nothing left to set right
-bool room_clear(const Game *g) { return room_foes(g) == 0 && room_lamps(g, false) == 0 && room_locks(g, false) == 0; }
+// waves still under the floor. a room once opened has none: what comes back there is only what stood at first
+static int waves_left(const Game *g) { return g->opened[g->scr] ? 0 : g->w.scr[g->scr].nwave - g->wave; }
+
+// nothing left to kill, nothing left to light, nothing left to set right, nothing left to rise
+bool room_clear(const Game *g) {
+  return room_foes(g) == 0 && room_lamps(g, false) == 0 && room_locks(g, false) == 0 && waves_left(g) == 0;
+}
 
 // a lock's two posts, in reading order. false: one of them has been cut away
 static bool posts(const Game *g, int id, Pos *a, Pos *z) {
@@ -106,10 +111,51 @@ static bool reads_true(const Game *g, int id) {
   return !strcmp(got, room_want(g, id));
 }
 
+// a sigil door before its sigil, a cracked wall before the blade
+static bool barred(const Game *g, int door) {
+  const DoorDef *o = &g->w.scr[g->scr].door[door];
+  return (o->sigil || o->crack) && !(g->unlocked[g->scr] >> door & 1);
+}
+
+// open for good, and from both sides
+static void unbar(Game *g, int door) {
+  const DoorDef *o = &g->w.scr[g->scr].door[door];
+  g->unlocked[g->scr] |= (uint8_t)(1u << door);
+  g->unlocked[o->to_scr] |= (uint8_t)(1u << o->to_door);
+}
+
+static const Pos wall_at[DR_W + 1] = {{0, 0}, {0, DOOR_COL}, {DOOR_ROW, ROOM_W - 1}, {ROOM_H - 1, DOOR_COL}, {DOOR_ROW, 0}};
+static bool wall_door(const Cell *x) { return x && x->kind == KD_DOOR && x->id >= DR_N && x->id <= DR_W; }
+// how a wall door reads: the way it leads, or a crack that has not been cut out yet
+static char door_face(const Game *g, int door) { return g->w.scr[g->scr].door[door].crack && barred(g, door) ? ':' : " ^>v<"[door]; }
+
 bool room_sealed(const Game *g, int door) {
   const DoorDef *o = &g->w.scr[g->scr].door[door];
-  if (o->sigil && !(g->unlocked[g->scr] >> door & 1)) return true;
+  if (barred(g, door)) return true;
   return o->slay && !g->opened[g->scr] && !room_clear(g);
+}
+
+// one more letter of a thing. it joins the thing being built, or begins the next.
+// out of slots: plain text, never a crash
+static void add_letter(Game *g, Cell *x, bool joins, int *run) {
+  if (!joins) *run = g->nth + 1 < MAX_THING ? ++g->nth : 0;
+  if (!*run) {
+    x->kind = KD_NONE;
+    return;
+  }
+  Thing *th = &g->th[*run];
+  th->kind = x->kind;
+  if (th->hp0 < sizeof th->name - 1) th->name[th->hp0] = x->ch;
+  if (th->hp0 < 250) th->hp0++, th->hp++;
+  x->id = (uint8_t)*run;
+}
+
+// a thing of one letter is called by what it is
+static void name_things(Game *g, int from) {
+  static const char *const alias[][2] = {{"r", "rat"}, {"s", "spitter"}, {"o", "lamp"}};
+  for (int i = from; i <= g->nth; i++)
+    for (unsigned k = 0; k < sizeof alias / sizeof *alias; k++)
+      if (!strcmp(g->th[i].name, alias[k][0])) strcpy(g->th[i].name, alias[k][1]);
 }
 
 void room_enter(Game *g, int scr, int door) {
@@ -123,6 +169,7 @@ void room_enter(Game *g, int scr, int door) {
   g->seen[scr] = true;
   g->entry_door = door;
   g->steps = 0;
+  g->wave = 0;
   g->nth = 0;
   g->cmd = false;
   g->warned = false;
@@ -143,6 +190,7 @@ void room_enter(Game *g, int scr, int door) {
       if ((x.kind == KD_CHEST && g->chest_taken[scr]) || (x.kind == KD_HEART && g->heart_taken[scr]) || (x.kind == KD_PICK && g->picked[scr]))
         x = (Cell){' ', KD_NONE, 0};
       if (x.kind == KD_DOOR) x.id = (uint8_t)(t - '0');
+      if (d->arena && wall_door(&x)) x.ch = door_face(g, x.id);
       if (x.kind == KD_LOCK) { // posts pair up in reading order: open, close, open, close
         if (!open_lock && g->nth + 1 < MAX_THING && locks < d->nlock) {
           open_lock = -(++g->nth);
@@ -156,16 +204,7 @@ void room_enter(Game *g, int scr, int door) {
           open_lock = open_lock < 0 ? -open_lock : 0;
         }
       } else if (is_thing(x.kind)) {
-        bool joins = x.kind != KD_RING && c > 0 && d->tag[r][c - 1] == t && run;
-        if (!joins) run = g->nth + 1 < MAX_THING ? ++g->nth : 0; // out of slots: plain text, never a crash
-        if (!run) x.kind = KD_NONE;
-        if (x.kind != KD_NONE) {
-          Thing *th = &g->th[run];
-          th->kind = x.kind;
-          if (th->hp0 < sizeof th->name - 1) th->name[th->hp0] = x.ch;
-          if (th->hp0 < 250) th->hp0++, th->hp++;
-          x.id = (uint8_t)run;
-        }
+        add_letter(g, &x, x.kind != KD_RING && c > 0 && d->tag[r][c - 1] == t && run, &run);
       }
       bool here = door ? (x.kind == KD_DOOR && x.id == door) : t == '@';
       if (here && !found) {
@@ -174,11 +213,7 @@ void room_enter(Game *g, int scr, int door) {
       }
       buf_push(&g->vi.buf, r, x);
     }
-  static const char *const alias[][2] = {{"r", "rat"}, {"s", "spitter"}, {"o", "lamp"}};
-  for (int i = 1; i <= g->nth; i++)
-    for (unsigned k = 0; k < sizeof alias / sizeof *alias; k++)
-      if (!strcmp(g->th[i].name, alias[k][0])) strcpy(g->th[i].name, alias[k][1]);
-
+  name_things(g, 1);
   for (int i = 1; i <= g->nth; i++)
     if (g->th[i].kind == KD_LOCK) g->th[i].wound = reads_true(g, i);
   g->vi.cur = g->entry = start;
@@ -218,19 +253,22 @@ static void killed(Game *g, Thing *t) {
     if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0) hurt(g, "the %s lashes back. cut them all in one stroke.", g->th[i].name);
 }
 
-static const Pos wall_at[DR_W + 1] = {{0, 0}, {0, DOOR_COL}, {DOOR_ROW, ROOM_W - 1}, {ROOM_H - 1, DOOR_COL}, {DOOR_ROW, 0}};
-static bool wall_door(const Cell *x) { return x && x->kind == KD_DOOR && x->id >= DR_N && x->id <= DR_W; }
-
-// put an arena back in shape: 7 rows of 58, its wall doors lifted out and set back where the walls are
+// put an arena back in shape: 7 rows of 58, its wall doors lifted out and set back where the walls are.
+// a cracked wall whose door the hero has just cut away is a wall no longer, if what cut it was a blade
 static void reshape(Game *g) {
   const ScrDef *d = &g->w.scr[g->scr];
   static const int order[] = {DR_W, DR_N, DR_S, DR_E}; // west before east: both sit in one row
-  static const char face[] = " ^>v<";
   Buf *b = &g->vi.buf;
   Pos *cur = &g->vi.cur;
+  bool stands[DR_W + 1] = {false};
   for (int r = 0; r < b->n; r++)
     for (int c = b->row[r].len - 1; c >= 0; c--)
-      if (wall_door(&b->row[r].c[c])) buf_del(b, r, c, 1);
+      if (wall_door(&b->row[r].c[c])) stands[b->row[r].c[c].id] = true, buf_del(b, r, c, 1);
+  for (int k = DR_N; k <= DR_W; k++) {
+    if (!d->door[k].crack || !barred(g, k) || stands[k] || !g->wrote || g->rewound) continue;
+    if (g->items >> IT_BLADE & 1) unbar(g, k), game_say(g, "the cracked wall comes down. there is a way through.");
+    else game_say(g, "the knife only scratches the crack. it wants a blade.");
+  }
   if (b->n > ROOM_H) buf_del_rows(b, ROOM_H, b->n - ROOM_H);
   buf_ins_rows(b, b->n, ROOM_H - b->n);
   b->bare = false;
@@ -243,7 +281,7 @@ static void reshape(Game *g) {
   }
   for (int i = 0; i < 4; i++) {
     int k = order[i];
-    if (d->door[k].used) buf_ins(b, wall_at[k].r, wall_at[k].c, (Cell){face[k], KD_DOOR, (uint8_t)k});
+    if (d->door[k].used) buf_ins(b, wall_at[k].r, wall_at[k].c, (Cell){door_face(g, k), KD_DOOR, (uint8_t)k});
   }
   // the cursor stays inside too. writing may rest past the end of a row, but never past a door
   if (cur->r >= ROOM_H) cur->r = ROOM_H - 1;
@@ -291,6 +329,7 @@ static void census(Game *g) {
         *x = (Cell){' ', KD_NONE, 0};
       if (is_thing(x->kind) && (x->id == 0 || x->id > g->nth)) *x = (Cell){x->ch, KD_NONE, 0}; // no such thing here
       if (x->kind == KD_RING) x->ch = g->th[x->id].wound ? '*' : 'o';
+      if (d->arena && wall_door(x)) x->ch = door_face(g, x->id); // u may put an old row back. the wall is as it is now
       if (is_thing(x->kind)) cnt[x->id]++;
       if (x->kind == KD_DOOR && x->id <= MAX_DOOR) door[x->id] = true;
     }
@@ -431,14 +470,18 @@ static bool land(Game *g) {
         game_say(g, "sealed. this door wants a sigil. one lies somewhere in this place.");
         return false;
       }
-      g->sigils[d->zid]--; // spent for good: the door stays open, from both sides
-      g->unlocked[g->scr] |= (uint8_t)(1u << x->id);
-      g->unlocked[d->door[x->id].to_scr] |= (uint8_t)(1u << d->door[x->id].to_door);
+      g->sigils[d->zid]--; // spent for good
+      unbar(g, x->id);
       game_say(g, "the sigil fits. this door stays open now.");
+    }
+    if (barred(g, x->id)) {
+      game_say(g, "the wall is cracked here. a blade that cuts this far would bring it down.");
+      return false;
     }
     if (room_sealed(g, x->id)) {
       game_say(g, room_foes(g) ? "sealed. something here still lives."
-                  : room_lamps(g, false) ? "sealed. a lamp here is still dark." : "sealed. a lock here still reads wrong. K on it.");
+                  : room_lamps(g, false) ? "sealed. a lamp here is still dark."
+                  : room_locks(g, false) ? "sealed. a lock here still reads wrong. K on it." : "sealed. this room is not done with you.");
       return false;
     }
     leave_by(g, x->id);
@@ -597,6 +640,30 @@ static void gutter(Game *g) {
     }
 }
 
+// an emptied room that has more to give: the next wave rises out of the floor. a trap waits for the hand
+// that takes what lies there. what was cut before stays cut: there is no undoing back across a wave
+static void rise(Game *g) {
+  const ScrDef *d = &g->w.scr[g->scr];
+  if (!waves_left(g) || room_foes(g) || g->vi.mode != MODE_NORMAL || !vi_idle(&g->vi)) return; // not into a half-made stroke
+  if ((d->chest >= 0 && !g->chest_taken[g->scr]) || (d->pick && !g->picked[g->scr])) return;
+  const Wave *v = &g->w.wave[d->wave + g->wave++];
+  Buf *b = &g->vi.buf;
+  int run = 0, first = g->nth + 1;
+  for (int r = 0; r < ROOM_H && r < b->n; r++)
+    for (int c = 0; c < ROOM_W && c < b->row[r].len; c++) {
+      char t = v->tag[r][c];
+      Cell *at = &b->row[r].c[c], x = {v->map[r][c], (uint8_t)tag_kind(t), 0};
+      if (t == ' ' || wall_door(at)) continue;
+      if (x.kind == KD_VOID && same((Pos){r, c}, g->vi.cur)) continue; // never the floor from under the hero's feet
+      if (is_thing(x.kind)) add_letter(g, &x, c > 0 && v->tag[r][c - 1] == t && run, &run);
+      *at = x;
+    }
+  name_things(g, first);
+  vi_fresh(&g->vi);
+  g->shade.over = true;
+  game_say(g, "%s", v->say);
+}
+
 static bool dies(Game *g) {
   if (g->hearts > 0) return false;
   g->deaths++;
@@ -624,6 +691,7 @@ void room_tick(Game *g) {
   foes_act(g);
   regrow(g);
   gutter(g);
+  rise(g);
   if (!g->opened[g->scr] && room_clear(g))
     for (int k = 1; k <= MAX_DOOR; k++)
       if (d->door[k].used && d->door[k].slay) {

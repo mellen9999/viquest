@@ -172,6 +172,11 @@ static void test_world(void) {
     CHECK(lines_needed(d->hint, log_w) <= log_h, "%s: hint does not fit the log", d->name);
     CHECK(strlen(d->title) <= 22, "%s: title is too long for the top bar", d->name);
     CHECK(d->rows <= RM_ROWS && d->cols <= RM_COLS, "%s: %dx%d does not fit the map pane", d->name, d->cols, d->rows);
+    if (d->nwave) { // only a sealed room remembers that it was beaten
+      bool seals = false;
+      for (int k = 1; k <= MAX_DOOR; k++) seals |= d->door[k].used && d->door[k].slay;
+      CHECK(seals, "%s: waves, and no door that seals until they are beaten", d->name);
+    }
     CHECK(longest_run(d->solve) < 4, "%s: its proof holds one key down %d times. no room may ask for that", d->name, longest_run(d->solve));
     if (d->arena) { // doors sit in the middle of their walls, and nowhere else
       static const int at_r[] = {0, 0, DOOR_ROW, ROOM_H - 1, DOOR_ROW}, at_c[] = {0, DOOR_COL, ROOM_W - 1, DOOR_COL, 0};
@@ -183,7 +188,7 @@ static void test_world(void) {
       for (int k = DR_N; k <= DR_W; k++)
         if (d->door[k].used) CHECK(d->tag[at_r[k]][at_c[k]] == '0' + k, "%s: door %d has a line but no cell in its wall", d->name, k);
       for (int k = DR_N; k <= DR_W; k++) // the glyph the wall puts back when a row is mended
-        if (d->door[k].used) CHECK(d->map[at_r[k]][at_c[k]] == " ^>v<"[k], "%s: door %d is not drawn as %c", d->name, k, " ^>v<"[k]);
+        if (d->door[k].used) CHECK(d->map[at_r[k]][at_c[k]] == (d->door[k].crack ? ':' : " ^>v<"[k]), "%s: door %d is not drawn as its wall draws it", d->name, k);
     }
     for (int r = 0; r < d->rows; r++)
       for (int c = 0; c < d->cols && d->map[r][c]; c++)
@@ -225,6 +230,7 @@ static void test_proofs(void) {
     g.items = kit_of(d);
     g.state = ST_PLAY;
     for (int z = 0; z < MAX_ZONE; z++) g.sigils[z] = 1; // a proof may walk through a sigil door
+    g.unlocked[i] = (uint8_t)(1u << d->enter);          // and the way it came in was open, or it would not be here
     room_enter(&g, i, d->enter);
     int typed = 0;
     const char *s = d->solve;
@@ -432,6 +438,61 @@ static bool whole_arena(void) {
 }
 
 // the grid's promises: walls that hold, doors that stay, sigils that open one door for good
+// cracked walls and what rises out of an emptied floor
+static void test_waves(void) {
+  in_room("briar3", "");
+  int hedge = g.scr, bed = world_find(&g.w, "briar8");
+  const Cell *wall = &g.vi.buf.row[DOOR_ROW].c[ROOM_W - 1];
+  g.items &= ~(1u << IT_BLADE);
+  feed("$");
+  CHECK(g.scr == hedge && wall->ch == ':' && game_said(&g, "cracked"), "crack: a cracked wall let a hero through");
+  feed("x");
+  CHECK(wall->kind == KD_DOOR && wall->ch == ':' && !g.unlocked[hedge] && game_said(&g, "wants a blade"), "crack: a knife cut through a wall");
+  g.items |= 1u << IT_BLADE;
+  g.vi.keys = item_keys(g.items);
+  feed("8BD");
+  CHECK(whole_arena() && wall->ch == '>' && (g.unlocked[hedge] >> DR_E & 1) && (g.unlocked[bed] >> DR_W & 1) && room_foes(&g) == 0,
+        "crack: D did not take the hedge and the wall it grew into");
+  feed("u");
+  CHECK(wall->ch == '>' && room_foes(&g) == 8, "crack: u put the wall back up (%d foes)", room_foes(&g));
+  feed("$");
+  CHECK(g.scr == bed, "crack: the way through a fallen wall is shut");
+  CHECK(g.vi.buf.row[DOOR_ROW].c[0].ch == '<', "crack: the far side of a fallen wall still reads as a crack");
+
+  // a trap waits for the hand that takes, and holds the door until it is beaten
+  feed("lh");
+  CHECK(g.scr == bed && room_foes(&g) == 0 && game_said(&g, "not done with you"), "wave: a trap let its hero walk back out");
+  feed("w");
+  CHECK(g.picked[bed] && room_foes(&g) == 4 && g.wave == 1, "wave: taking the sigil did not wake the bed (%d foes)", room_foes(&g));
+  feed("kkxjxjbxwx");
+  CHECK(room_foes(&g) == 0 && g.opened[bed] && g.hearts == START_HEARTS, "wave: the bed was not beaten clean");
+  feed("0");
+  CHECK(g.scr == hedge, "wave: a beaten trap still holds its door");
+  feed("h$");
+  CHECK(g.scr == bed && g.wave == 0, "wave: back in the bed");
+  feed("lll");
+  CHECK(room_foes(&g) == 0, "wave: a beaten trap sprang again");
+
+  // a beast in three parts: each comes when the one before is cut, and there is no undoing back across one
+  in_room("briar6", "2kd2k");
+  int root = g.scr;
+  CHECK(g.wave == 1 && room_foes(&g) == 3 && whole_arena(), "wave: the root did not come back (%d foes)", room_foes(&g));
+  feed("u");
+  CHECK(g.wave == 1 && room_foes(&g) == 3 && cells_of(KD_BOSS) == 13, "wave: u reached back across a wave");
+  feed("wx");
+  CHECK(g.hearts == START_HEARTS && room_foes(&g) == 3, "wave: one letter of a boss did more than be cut");
+  feed("D");
+  CHECK(g.wave == 2 && room_foes(&g) == 2 && cells_of(KD_VOID) == 3 * ROOM_W - 1, "wave: the floor did not go, or went from under the hero (%d void)", cells_of(KD_VOID));
+  feed("3kf^");
+  CHECK(g.scr == root && game_said(&g, "something here still lives"), "wave: the door opened before the last of it");
+  feed("jdG");
+  CHECK(room_foes(&g) == 0 && g.opened[root] && cells_of(KD_VOID) == 0 && whole_arena(), "wave: dG did not end it");
+  in_room("briar6", "");
+  g.opened[g.scr] = true;
+  feed("2kd2k");
+  CHECK(g.wave == 0 && room_foes(&g) == 0, "wave: a root once beaten came back in parts again");
+}
+
 static void test_grid(void) {
   static Buf first;
   static Screen s;
@@ -637,6 +698,7 @@ static int play(int argc, char **argv) {
   if (i < 0) return puts("no such screen"), 2;
   g.items = all ? ~0u : kit_of(&g.w.scr[i]);
   g.state = ST_PLAY;
+  g.unlocked[i] = (uint8_t)(1u << (g.w.scr[i].solve[0] ? g.w.scr[i].enter : 1));
   room_enter(&g, i, g.w.scr[i].solve[0] ? g.w.scr[i].enter : 1);
   show();
   for (const char *s = argv[3]; *s;) {
@@ -728,6 +790,7 @@ static int solve(int argc, char **argv) {
   g.items = kit_of(d);
   g.state = ST_PLAY;
   for (int z = 0; z < MAX_ZONE; z++) g.sigils[z] = 1;
+  g.unlocked[scr] = (uint8_t)(1u << enter);
   room_enter(&g, scr, enter);
   static Game base, parent;
   base = g;
@@ -828,6 +891,7 @@ static int beam(int argc, char **argv) {
   g.items = kit_of(d);
   g.state = ST_PLAY;
   for (int z = 0; z < MAX_ZONE; z++) g.sigils[z] = 1;
+  g.unlocked[scr] = (uint8_t)(1u << enter);
   room_enter(&g, scr, enter);
   static Game base, parent;
   base = g;
@@ -1039,6 +1103,7 @@ int main(int argc, char **argv) {
     test_rules();
     test_shade();
     test_grid();
+    test_waves();
     test_replay();
     test_save();
     test_save_old();

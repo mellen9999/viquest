@@ -63,12 +63,14 @@ static void walls(const Game *g, Screen *s, Lay l) {
     put(s, LAST, MINI_C, G_BT, C_WHITE, 0);
   }
   if (!d->arena) return;
+  bool gap[DR_W + 1]; // a cracked wall is whole until it is cut out
+  for (int k = DR_N; k <= DR_W; k++) gap[k] = d->door[k].used && !(d->door[k].crack && !(g->unlocked[g->scr] >> k & 1));
   for (int c = -1; c <= 1; c++) {
-    if (d->door[DR_N].used) put(s, 2, MAP_C + DOOR_COL + c, ' ', C_WHITE, 0);
-    if (d->door[DR_S].used) put(s, l.rule_lo, MAP_C + DOOR_COL + c, ' ', C_WHITE, 0);
+    if (gap[DR_N]) put(s, 2, MAP_C + DOOR_COL + c, ' ', C_WHITE, 0);
+    if (gap[DR_S]) put(s, l.rule_lo, MAP_C + DOOR_COL + c, ' ', C_WHITE, 0);
   }
-  if (d->door[DR_W].used) put(s, MAP_R + DOOR_ROW, 0, ' ', C_WHITE, 0);
-  if (d->door[DR_E].used) put(s, MAP_R + DOOR_ROW, SCR_W - 1, ' ', C_WHITE, 0);
+  if (gap[DR_W]) put(s, MAP_R + DOOR_ROW, 0, ' ', C_WHITE, 0);
+  if (gap[DR_E]) put(s, MAP_R + DOOR_ROW, SCR_W - 1, ' ', C_WHITE, 0);
 }
 
 // one cell of the room: the glyph is always the text itself, only blank ground is drawn as a dot.
@@ -152,6 +154,7 @@ static void minimap(const Game *g, Screen *s, int top, int left, int h, int w) {
       const DoorDef *o = &d->door[k];
       if (!o->used || !g->w.scr[o->to_scr].placed || g->w.scr[o->to_scr].zid != z) continue;
       bool shut = o->sigil && !(g->unlocked[i] >> k & 1);
+      if (o->crack && !(g->unlocked[i] >> k & 1)) continue; // no one has drawn a way through a wall
       MPUT(r + dr[k], c + dc[k], dr[k] ? G_V : G_H, shut ? C_YELLOW : C_WHITE, 0);
     }
   }

@@ -44,6 +44,8 @@ from a phone: ssh to the machine, then `viquest`.
 - each dungeon holds one item, and an item is a set of vi keys. gaps you cannot cross yet open up when you come back with it
 - rooms sit on a grid: a door in the east wall leads to the room to the east. the corner of the screen maps the rooms you have seen, and `:map` shows it whole. a chart, once found, draws in the rest: every room, and the chest and the heart still waiting
 - a yellow door wants a sigil. one lies somewhere in the same dungeon. it opens one door, and that door stays open
+- a yellow `:` in a wall is a crack. the blade brings it down: cut that cell out, or cut all the way to it. `D` reaches the east wall
+- a room is not always done when it looks done. a beast can come back in another shape, and a floor can wake when you take what lies on it. the doors stay sealed until the last of it, and `u` does not reach back past a change of shape
 - a room's walls hold: cut or write what you like, it stays 58 by 7 and its doors stay in its walls
 - the shade speaks in cyan when a walk or a kill cost you two keys more than it had to, and names the shorter keys. it only names what you hold, and only what it has tried. play well and it says nothing
 - die and you wake at the door of the place with three hearts. what you carry stays

@@ -3,7 +3,7 @@
 #pragma once
 #include <stdbool.h>
 
-enum { RM_ROWS = 12, RM_COLS = 58, MAX_SCR = 96, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64, MAX_ZONE = 16 };
+enum { RM_ROWS = 12, RM_COLS = 58, MAX_SCR = 96, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64, MAX_ZONE = 16, MAX_WAVE = 24 };
 
 // an arena is a room of the one size, with its doors in the middle of its walls. doors 1-4 face
 // north, east, south, west and lead to the room next door on the zone's grid. 5 and 6 are stairs
@@ -39,7 +39,14 @@ typedef struct {
   bool hook; // hangs over the void: holds only a hero who came by f t ; ,
   bool out;  // one way: the far door does not lead back here
   bool sigil; // sealed until a sigil is spent on it. it stays open after
+  bool crack; // a weak place in an arena's wall: shut until a blade cuts it out. it stays open after
 } DoorDef;
+
+// what rises out of an arena's floor once it has been emptied: its tagged cells are laid over the room
+typedef struct {
+  char say[TEXT_MAX];
+  char map[ROOM_H][ROOM_W + 1], tag[ROOM_H][ROOM_W + 1];
+} Wave;
 
 typedef struct {
   char name[16], title[30], zone[16], say[TEXT_MAX], hint[TEXT_MAX];
@@ -59,6 +66,7 @@ typedef struct {
   bool ragged;                // rows keep their own lengths (an empty row is a real empty row)
   int regrow;                 // a boss here grows a letter back every this many ticks
   int dark;                   // a lit lamp here goes out after this many ticks, 0 never
+  int wave, nwave;            // its waves, in order, in World.wave: a `then` line each
   char want[MAX_LOCK][WANT_MAX]; // what each lock must read, in the order the locks come. \n between rows
   int nlock;
   unsigned kit;               // items the hero is sure to hold here, beyond hands and knife. proofs may use only these
@@ -72,6 +80,8 @@ typedef struct {
   int n;
   char zone[MAX_ZONE][16];
   int nzone;
+  Wave wave[MAX_WAVE];
+  int nwaves;
   char replay[2400]; // one key log that plays the whole game as far as it is written
   char err[100];    // why parsing failed, empty when fine
 } World;

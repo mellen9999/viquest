@@ -115,6 +115,24 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
       d->has_heart |= kind == KD_HEART;
     }
   }
+  for (int k = 1; k <= MAX_DOOR; k++)
+    if (d->door[k].crack && !(d->arena && k <= DR_W)) return fail(w, d, "only an arena's wall can crack");
+  if (d->nwave && !d->arena) return fail(w, d, "only an arena has waves");
+  for (int i = 0; i < d->nwave; i++) { // a wave lays down foes, friends, scenery and void, and only where it tags
+    Wave *v = &w->wave[d->wave + i];
+    for (int r = 0; r < ROOM_H; r++) {
+      for (int c = (int)strlen(v->map[r]); c < ROOM_W; c++) v->map[r][c] = ' ';
+      for (int c = (int)strlen(v->tag[r]); c < ROOM_W; c++) v->tag[r][c] = ' ';
+      v->map[r][ROOM_W] = v->tag[r][ROOM_W] = 0;
+      for (int c = 0; c < ROOM_W; c++) {
+        int kind = tag_kind(v->tag[r][c]);
+        bool lays = kind == KD_VOID || kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS || kind == KD_SPIT || kind == KD_GROW ||
+                    kind == KD_FRIEND || kind == KD_SCENE;
+        if ((unsigned char)v->map[r][c] < 32 || (unsigned char)v->map[r][c] > 126) return fail(w, d, "a wave is not plain ascii");
+        if (v->tag[r][c] == ' ' ? v->map[r][c] != ' ' : !lays || v->map[r][c] == ' ') return fail(w, d, "a wave lays only what it tags: void, foes, friends, scenery");
+      }
+    }
+  }
   if (posts != 2 * d->nlock) return fail(w, d, "every lock line needs two L posts in the tag layer");
   if ((picks > 0) != (d->pick != PK_NONE)) return fail(w, d, "a pick line and K tags go together");
   return true;
@@ -145,6 +163,7 @@ static bool link_grid(World *w) {
       DoorDef *o = &w->scr[i].door[k];
       int to = o->used ? world_find(w, o->to_name) : -1;
       if (to >= 0 && o->sigil && w->scr[i].placed) w->scr[to].door[o->to_door].sigil = true;
+      if (to >= 0 && o->crack) w->scr[to].door[o->to_door].crack = true; // and a crack runs through the whole wall
     }
   return true;
 }
@@ -152,7 +171,9 @@ static bool link_grid(World *w) {
 bool world_parse(World *w, const char *src) {
   memset(w, 0, sizeof *w);
   ScrDef *d = NULL;
-  int block = 0, tag_rows = 0; // block: 1 map, 2 tag
+  int block = 0, tag_rows = 0; // block: 1 map, 2 tag, 3 and 4 the same of a wave
+  Wave *wv = NULL;             // the wave being read: map and tag lines after a `then` are its own
+  int wrows[2] = {0, 0};
   unsigned kit = 0;            // carries on from screen to screen until a kit line changes it
   char line[240], key[16], arg[16];
 
@@ -167,6 +188,11 @@ bool world_parse(World *w, const char *src) {
     if (line[0] == '|') {
       if (!d || !block) return fail(w, d, "a | line outside map or tag");
       if (m - 1 > RM_COLS) return fail(w, d, "a row is wider than the screen");
+      if (block >= 3) {
+        if (wrows[block - 3] >= ROOM_H) return fail(w, d, "a wave has too many rows");
+        strcpy((block == 3 ? wv->map : wv->tag)[wrows[block - 3]++], line + 1);
+        continue;
+      }
       int *rows = block == 1 ? &d->rows : &tag_rows;
       if (*rows >= RM_ROWS) return fail(w, d, "too many rows");
       strcpy((block == 1 ? d->map : d->tag)[(*rows)++], line + 1);
@@ -181,6 +207,7 @@ bool world_parse(World *w, const char *src) {
       if (d && !finish(w, d, tag_rows)) return false;
       if (w->n >= MAX_SCR) return fail(w, NULL, "too many screens");
       d = &w->scr[w->n++];
+      wv = NULL;
       tag_rows = 0;
       d->chest = -1;
       d->regrow = 3;
@@ -194,8 +221,15 @@ bool world_parse(World *w, const char *src) {
     else if (!strcmp(key, "zone")) word(s, d->zone, sizeof d->zone);
     else if (!strcmp(key, "say")) snprintf(d->say, sizeof d->say, "%s", s);
     else if (!strcmp(key, "hint")) snprintf(d->hint, sizeof d->hint, "%s", s);
-    else if (!strcmp(key, "map")) block = 1;
-    else if (!strcmp(key, "tag")) block = 2;
+    else if (!strcmp(key, "map")) block = wv ? 3 : 1;
+    else if (!strcmp(key, "tag")) block = wv ? 4 : 2;
+    else if (!strcmp(key, "then")) { // then TEXT: the next wave, and what the room says when it rises
+      if (w->nwaves >= MAX_WAVE) return fail(w, d, "too many waves");
+      if (!d->nwave++) d->wave = w->nwaves;
+      wv = &w->wave[w->nwaves++];
+      wrows[0] = wrows[1] = 0;
+      snprintf(wv->say, sizeof wv->say, "%s", s);
+    }
     else if (!strcmp(key, "end")) d->end = true;
     else if (!strcmp(key, "ragged")) d->ragged = true;
     else if (!strcmp(key, "regrow")) d->regrow = number(&s);
@@ -250,6 +284,7 @@ bool world_parse(World *w, const char *src) {
         else if (!strcmp(arg, "hook")) o->hook = true;
         else if (!strcmp(arg, "out")) o->out = true;
         else if (!strcmp(arg, "sigil")) o->sigil = true;
+        else if (!strcmp(arg, "crack")) o->crack = true;
         else if (!named) {
           named = true;
           snprintf(o->to_name, sizeof o->to_name, "%s", arg);

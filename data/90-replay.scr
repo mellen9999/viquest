@@ -40,14 +40,26 @@ replay w<CR>w
 replay 3jf>
 replay w<CR>G
 replay 4GxG<CR>G
-# the briar
-replay wxGxkf>
-replay w<CR>wdw
-replay wDk$
-replay j3dd
-replay wdtawdt>
-replay 2j3ddj
-replay w<CR>w
+# the briar: west for the blade, north through the snare to the husks and their chart
+replay 3k0
+replay b<CR>bdwgg
+replay 3k0wdtawDgg
+replay 3kBdWdWbG
+replay 3j$
+# the thicket: the cracked wall and the bower behind it, then the thorns, then back down
+replay D$
+replay w<CR>0
+replay kd2kG
+# east: the long hedge, the wall it grew into, the seed bed and its sigil
+replay 3j$
+replay wD$
+replay wkkxjxjbxwx0
+replay 0
+# the way north at last, the sigil door, the root, the clearing
+replay 2kdjgg
+replay 6k
+replay 2kd2kwD2kd4jk
+replay 3k<CR>w
 # the shelves again, then east through the hedge
 replay 3k$
 replay 2j5ddj
