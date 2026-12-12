@@ -487,7 +487,20 @@ static uint64_t state_hash(void) {
     MIX(g.th[i].hp * 2 + g.th[i].wound);
     MIX(g.th[i].charge);
     if (g.th[i].kind == KD_RING && g.th[i].wound && g.w.scr[g.scr].dark) MIX(g.tick - g.th[i].t0);
+    MIX(g.th[i].slain);
   }
+  // what the hero carries in their head: the mode, the bottles, the last change, how far back u can go
+  const Vi *v = &g.vi;
+  MIX(v->mode); MIX(v->reg + 9); MIX(v->reg_up); MIX(v->reg_last + 9); MIX(v->ins_cmd); MIX(v->ins_n); MIX(v->rec.n);
+  for (int i = 0; i < REG_N; i++)
+    if (v->regs[i].rows) {
+      MIX(i * 2 + v->regs[i].line);
+      for (int k = 0; k < v->regs[i].len; k++) MIX(v->rpool[v->regs[i].off + k]);
+    }
+  MIX(v->dot.n); MIX(v->dot.count); MIX(v->dot.reg + 9);
+  for (int k = 0; k < v->dot.n; k++) MIX(v->dot.key[k]);
+  MIX(v->un_at); MIX(v->un_n);
+  for (int k = 0; k < v->uused; k++) MIX(v->upool[k]);
 #undef MIX
   return h ? h : 1;
 }

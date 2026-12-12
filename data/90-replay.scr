@@ -55,19 +55,19 @@ replay G<CR>$
 # the lens
 replay w<CR>4jciwopen<Esc>G
 replay 2jci"come<Space>in<Esc>ci(once<Esc>G
-replay 2jdawfbdawG
-replay 5jdapG
+replay 2jdaw2wdwG
+replay j}d}G
 replay 2jci{shut<Esc>G
 replay G<CR>$
 # the cellar
 replay w<CR>2j$yiwGp$
 replay 2jfexp4jddpG
-replay 3jyy2pG
+replay 3jYppG
 replay 2j$yiwGf]di["0P$
 replay 2j3ddjp3jxG
 replay G<CR>$
 # the hollow
 replay w<CR>2jci[open<Esc>j.j.G
-replay 2jfbdaw;.;.G
-replay 2j5ddu2j$
+replay 2jfbdw;.;.G
+replay 2jdGu3$
 replay G<CR>

@@ -36,7 +36,7 @@ title the stutter
 zone hollow
 ragged
 say briar, three times in one line. ; finds the next of what f found. the dot does again what you did.
-hint 2j, then fb and daw. now ; and a dot. and again: ; and a dot.
+hint 2j, then fb and dw. now ; and a dot. and again: ; and a dot.
 map
 |  <
 |
@@ -52,14 +52,14 @@ tag
 door 1 hollow1 2
 door 2 hollow3 1 slay
 lock the gate is open
-proof 1 2 12 2jfbdaw;.;.G
+proof 1 2 11 2jfbdw;.;.G
 
 screen hollow3
 title the coil
 zone hollow
 ragged
 say five coils, one beast, and it holds the door in its middle. a stroke that kills it all takes the door too.
-hint 2j, then 5dd. the beast dies, the door opens, and the door is gone. u takes the stroke back. an opened door stays open: 2j and $.
+hint 2j, then dG: all of it dies, the door opens, and the door is gone. u takes the stroke back. an opened door stays open: 3$ is the end of the row two below.
 map
 |  <
 |
@@ -79,7 +79,7 @@ tag
 door 1 hollow2 2
 door 2 hollow4 1 slay
 regrow 1
-proof 1 2 9 2j5ddu2j$
+proof 1 2 7 2jdGu3$
 
 screen hollow4
 title the still place

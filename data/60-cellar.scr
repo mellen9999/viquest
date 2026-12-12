@@ -63,8 +63,8 @@ screen jar3
 title the knocking door
 zone cellar
 ragged
-say this door wants three knocks, and there is one. yy bottles the whole row. a number before p pours that many.
-hint 3j, then yy and 2p. G for the door.
+say this door wants three knocks, and there is one. yy bottles the whole row, and so does Y. p pours it below you.
+hint 3j, then Y. p, and p again. G for the door.
 map
 |  <
 |
@@ -82,7 +82,7 @@ tag
 door 1 jar2 2
 door 2 jar4 1 slay
 lock knock / knock / knock
-proof 1 2 7 3jyy2pG
+proof 1 2 6 3jYppG
 
 screen jar4
 title the dusty lock

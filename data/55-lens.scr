@@ -57,15 +57,15 @@ title the overgrown line
 zone lens
 ragged
 say thorns have grown into the lock. a thorn cut in part grows back. aw is a word and the gap beside it.
-hint 2j drops you into the first thorn: daw. then fb, and daw again.
+hint 2j drops you into the middle of a thorn: daw takes all of it, from anywhere in it. 2w puts you at the start of the next, where dw will do.
 map
-|       <
+|         <
 |
 |  [the thorn gate is briar open]
 |
 |  >
 tag
-|       1
+|         1
 |
 |  L    GGGGG         GGGGG     L
 |
@@ -73,14 +73,14 @@ tag
 door 1 glass2 2
 door 2 glass4 1 slay
 lock the gate is open
-proof 1 2 11 2jdawfbdawG
+proof 1 2 10 2jdaw2wdwG
 
 screen glass4
 title the crowded page
 zone lens
 ragged
 say a page lock, with rows that do not belong. ip is a block of rows. ap takes the empty row after it too.
-hint 5j stands in the block that is wrong. dap: the block and one empty row go. dip would leave two.
+hint 5j stands in the block that is wrong. dap: the block and one empty row go. dip would leave two. (} and d} can do it too.)
 map
 |  <
 |
@@ -108,7 +108,7 @@ tag
 door 1 glass3 2
 door 2 glass5 1 slay
 lock the gate is open /  / now go
-proof 1 2 6 5jdapG
+proof 1 2 5 j}d}G
 
 screen glass5
 title the eye
