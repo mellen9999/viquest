@@ -7,7 +7,7 @@ title the briar
 zone briar
 at 1 3
 say two rows of briar on one root, across the way north. no knife cuts that. the doors east and west stand open.
-hint k, then 3k puts you level with the doors: 0 is west, $ is east. come back with something that cuts a whole row.
+hint 3k puts you level with the doors: 0 is west, $ is east. the briar wants a blade: stand in its top row, and dj cuts that row and the one below.
 map
 |                            ^
 |                        briar

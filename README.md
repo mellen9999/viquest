@@ -42,7 +42,7 @@ from a phone: ssh to the machine, then `viquest`.
 - `u` takes back your last change and what it brings back lives again, but a door that has opened stays open, and a kill made twice gives no flow
 - writing is not walking: nothing you pass in insert mode is landed on, and the world still moves once per key. what you write is plain text. it stops a spitter's sight like any other
 - each dungeon holds one item, and an item is a set of vi keys. gaps you cannot cross yet open up when you come back with it
-- rooms sit on a grid: a door in the east wall leads to the room to the east. the corner of the screen maps the rooms you have seen, and `:map` shows it whole. a chart, once found, draws in the rest: every room, and the chest and the heart still waiting
+- rooms sit on a grid: a door in the east wall leads to the room to the east. the corner of the screen maps the rooms you have seen, and `:map` shows it whole. a chart, once found, draws in the rest: every room, and the chest and the heart still waiting. `>` is a room with a way out: a stair, or a door into another place
 - a yellow door wants a sigil. one lies somewhere in the same dungeon. it opens one door, and that door stays open
 - a yellow `:` in a wall is a crack. the blade brings it down: cut that cell out, or cut all the way to it. `D` reaches the east wall
 - a room is not always done when it looks done. a beast can come back in another shape, and a floor can wake when you take what lies on it. the doors stay sealed until the last of it, and `u` does not reach back past a change of shape

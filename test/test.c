@@ -453,6 +453,7 @@ static void test_waves(void) {
   feed("8BD");
   CHECK(whole_arena() && wall->ch == '>' && (g.unlocked[hedge] >> DR_E & 1) && (g.unlocked[bed] >> DR_W & 1) && room_foes(&g) == 0,
         "crack: D did not take the hedge and the wall it grew into");
+  CHECK(game_said(&g, "8 fall to one stroke") && !game_said(&g, "the thorn dies"), "a stroke that felled eight did not say so in one line");
   feed("u");
   CHECK(wall->ch == '>' && room_foes(&g) == 8, "crack: u put the wall back up (%d foes)", room_foes(&g));
   feed("$");
@@ -487,6 +488,20 @@ static void test_waves(void) {
   CHECK(g.scr == root && game_said(&g, "something here still lives"), "wave: the door opened before the last of it");
   feed("jdG");
   CHECK(room_foes(&g) == 0 && g.opened[root] && cells_of(KD_VOID) == 0 && whole_arena(), "wave: dG did not end it");
+  // the top bar when it is full: past eight hearts they are counted, and nothing runs into anything
+  in_room("briar6", "2kd2k");
+  static Screen top;
+  char bar[SCR_W + 1];
+  g.hearts = 14, g.max_hearts = 15, g.flow = 27;
+  game_draw(&g, &top);
+  for (int c = 0; c < SCR_W; c++) bar[c] = top.px[0][c].ch < 127 ? (char)top.px[0][c].ch : '#';
+  bar[SCR_W] = 0;
+  CHECK(strstr(bar, " the root ") && strstr(bar, " root +2  13/13 ") && strstr(bar, " #14/15 flow x27 "), "hud: a full top bar ran its parts together: %s", bar);
+  g.flow = 2, g.max_hearts = 8, g.hearts = 8;
+  game_draw(&g, &top);
+  for (int c = 0; c < SCR_W; c++) bar[c] = top.px[0][c].ch < 127 ? (char)top.px[0][c].ch : '#';
+  CHECK(strstr(bar, " root +2  13/13 ") && strstr(bar, " ######## flow x2 "), "hud: eight hearts and a flow did not fit: %s", bar);
+
   in_room("briar6", "");
   g.opened[g.scr] = true;
   feed("2kd2k");

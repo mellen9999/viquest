@@ -225,29 +225,44 @@ static void hud(const Game *g, Screen *s) {
       hp0 += g->th[i].hp0;
       heads++;
     }
-  int lit = room_lamps(g, true), dark = room_lamps(g, false);
+  int lit = room_lamps(g, true), dark = room_lamps(g, false), fg = C_WHITE, at = 0;
+  buf[0] = 0;
   if (boss) {
     if (heads > 1) snprintf(buf, sizeof buf, " %s +%d  %d/%d ", boss, heads - 1, hp, hp0);
     else snprintf(buf, sizeof buf, " %s  %d/%d ", boss, hp, hp0);
-    text(s, 0, c + 1, buf, C_MAGENTA, A_BOLD);
+    fg = C_MAGENTA, at = A_BOLD;
   } else if (lit + dark) {
     snprintf(buf, sizeof buf, " lamps %d/%d ", lit, lit + dark);
-    text(s, 0, c + 1, buf, C_YELLOW, dark ? 0 : A_BOLD);
+    fg = C_YELLOW, at = dark ? 0 : A_BOLD;
   } else if (room_locks(g, true) + room_locks(g, false)) {
     int ok = room_locks(g, true), wrong = room_locks(g, false);
     snprintf(buf, sizeof buf, " locks %d/%d ", ok, ok + wrong);
-    text(s, 0, c + 1, buf, wrong ? C_YELLOW : C_GREEN, wrong ? 0 : A_BOLD);
+    fg = wrong ? C_YELLOW : C_GREEN, at = wrong ? 0 : A_BOLD;
   }
 
-  int flow_w = g->flow > 1 ? snprintf(buf, sizeof buf, " flow x%d", g->flow) : 0;
-  c = SCR_W - 2 - g->max_hearts - flow_w - 1;
+  // the right end: hearts, then the flow. past eight hearts they are counted, not drawn. when the bar is
+  // full the flow makes way first, then what the room counts. the hearts always show
+  char flow[16], count[16];
+  int flow_w = g->flow > 1 ? snprintf(flow, sizeof flow, " flow x%d", g->flow) : 0;
+  bool counted = g->max_hearts > 8;
+  int hearts_w = counted ? 1 + snprintf(count, sizeof count, "%d/%d", g->hearts, g->max_hearts) : g->max_hearts;
+  int need = c + 1 + (int)strlen(buf), right = SCR_W - 2 - hearts_w - 1;
+  if (right - flow_w < need) flow_w = 0;
+  right -= flow_w;
+  if (buf[0] && need <= right) text(s, 0, c + 1, buf, fg, at);
+  c = right;
   put(s, 0, c++, ' ', C_WHITE, 0);
-  for (int i = 0; i < g->max_hearts; i++) {
-    bool lost_now = i == g->hearts && g->last_hurt == g->tick; // the heart just lost blinks until the next key
+  bool hurt_now = g->last_hurt == g->tick; // the heart just lost blinks until the next key
+  if (counted) {
+    put(s, 0, c++, G_HEART, C_RED, A_BOLD);
+    c = text(s, 0, c, count, C_RED, hurt_now ? A_BOLD | A_BLINK : A_BOLD);
+  }
+  for (int i = 0; !counted && i < g->max_hearts; i++) {
+    bool lost_now = i == g->hearts && hurt_now;
     put(s, 0, c++, i < g->hearts ? G_HEART : lost_now ? 'x' : G_DOT, i < g->hearts || lost_now ? C_RED : C_WHITE,
         i < g->hearts ? A_BOLD : lost_now ? A_BOLD | A_BLINK : 0);
   }
-  if (flow_w) c = text(s, 0, c, buf, C_YELLOW, A_BOLD);
+  if (flow_w) c = text(s, 0, c, flow, C_YELLOW, A_BOLD);
   put(s, 0, c, ' ', C_WHITE, 0);
 
   int room = SCR_W - 4;
