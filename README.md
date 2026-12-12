@@ -2,7 +2,7 @@
 
 a dungeon made of text. you are the cursor, and you walk and fight with real vi keys. every key you press, the world moves once, so `3w` beats `www`.
 
-working title. written so far: the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens, the cellar and the hollow, where you write, take things whole, carry text, and take back what you did. the start and the first dungeon are laid out on a grid, room beside room, with a map. the rest still stand in a line and follow.
+working title. written so far: the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens, the cellar and the hollow, where you write, take things whole, carry text, and take back what you did. every place is laid out on a grid, room beside room, with a map: the surface and all seven dungeons, each with side rooms, a sigil to find and a door it opens.
 
 | item | keys |
 |---|---|
