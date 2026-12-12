@@ -202,6 +202,23 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   return m;
 }
 
+bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
+  char tok[3] = {(char)cmd, cmd == 'g' ? 'g' : 0, 0};
+  int sk = key_skill(tok);
+  if (sk < 0 || !(v->keys & (1u << sk)) || (counted && !(v->keys & (1u << SK_COUNT)))) return false;
+  int find = v->find, find_ch = v->find_ch;
+  if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
+  Mo m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
+  v->find = find;
+  v->find_ch = find_ch;
+  if (m.res != MO_OK) return false;
+  int last = row_len(v, m.to.r) - 1;
+  if (m.to.c > last) m.to.c = last;
+  if (m.to.c < 0) m.to.c = 0;
+  *to = m.to;
+  return to->r != v->cur.r || to->c != v->cur.c;
+}
+
 static int go(Vi *v, int cmd, Mo m) {
   Pos from = v->cur;
   v->cur = m.to; // a move that fails partway (4b near the top) still leaves the cursor where it got to

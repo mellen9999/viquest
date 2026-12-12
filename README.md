@@ -45,6 +45,7 @@ from a phone: ssh to the machine, then `viquest`.
 - rooms sit on a grid: a door in the east wall leads to the room to the east. the corner of the screen maps the rooms you have seen, and `:map` shows it whole. a chart, once found, draws in the rest: every room, and the chest and the heart still waiting
 - a yellow door wants a sigil. one lies somewhere in the same dungeon. it opens one door, and that door stays open
 - a room's walls hold: cut or write what you like, it stays 58 by 7 and its doors stay in its walls
+- the shade speaks in cyan when a walk or a kill cost you two keys more than it had to, and names the shorter keys. it only names what you hold, and only what it has tried. play well and it says nothing
 - die and you wake at the door of the place with three hearts. what you carry stays
 - `K` what you stand on, or a hint · `:h` the hint · `:keys` every key you hold · `:e!` wind the room back · `:q` quit
 - it saves itself as you go, to `~/.local/state/viquest/save` (or `$XDG_STATE_HOME/viquest/save`)
@@ -54,7 +55,7 @@ the keys do exactly what they do in vim. the engine is checked against real vim'
 ## dev
 
 ```sh
-make test      # engine vs vim's answers, room proofs, gate, grid and rule checks, full replay, saves, fuzz
+make test      # engine vs vim's answers, room proofs, gate, grid and rule checks, full replay, saves, fuzz (every hint the shade gives is replayed)
 make smoke     # drives the real binary in tmux: sizes, terminals, the save file, the whole game typed in
 make lint      # core stays pure, ansi 0-7 only, data is ascii
 make golden    # re-ask vim (nvim here, or on $VIQUEST_ORACLE over ssh; default titan)

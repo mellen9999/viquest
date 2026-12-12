@@ -72,6 +72,9 @@ void vi_reset(Vi *v);        // drop anything half typed
 bool vi_idle(const Vi *v);   // nothing half typed
 int vi_key(Vi *v, int key);  // returns EV_* bits
 bool vi_hooked(const Vi *v); // the last command was a find (f t F T ; ,) that moved the cursor
+// where one move would take the cursor from where it stands, without making it. cmd g: gg. ch: the letter
+// for f t F T. false: the hero does not hold the key, or the move fails, or it goes nowhere
+bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to);
 
 // motions (motion.c). each moves *p and says whether vim would call it a success
 bool mot_left(const Buf *b, Pos *p, int n);

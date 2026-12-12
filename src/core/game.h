@@ -26,6 +26,26 @@ typedef struct {
   uint8_t kind; // MSG_*
 } Msg;
 
+// the shade's memory of one stretch: from the last stop to the next
+enum { TIP_NONE, TIP_WALK, TIP_CUT, TIP_KILL, SHADE_TIP = 24 };
+typedef struct {
+  Buf buf;       // the text when the stretch began
+  Pos at;        // where the hero stood then
+  int want;      // and the column j and k aimed for
+  uint32_t held; // and the keys they held
+  int keys;      // keys typed since
+  Pos rest;      // where the hero last stood between commands, the text still untouched
+  int rest_keys; // and the keys that took
+  bool cut;      // the hero has changed the text in this stretch
+  bool cut_now;  // for the first time, on this key
+  bool live;     // something here moved, spat or grew by itself when it began: only a single key is sure
+  bool over;     // the stretch ended on this key. the next begins when the key is done
+  // the last thing said, for the tests: which kind, the keys named, where or whom they were for
+  int told, tip_kind, tip_id;
+  Pos tip_at;
+  char tip[SHADE_TIP];
+} Shade;
+
 typedef struct {
   World w;
   int state, card, card_arg;
@@ -57,6 +77,7 @@ typedef struct {
   bool chart[MAX_ZONE];                // the chart of that zone is held
   bool ended;               // the last heart there is has been taken
   int deaths;
+  Shade shade;
 } Game;
 
 bool game_init(Game *g);                  // false: the world data is broken, see g->w.err
@@ -82,3 +103,10 @@ const char *room_want(const Game *g, int id);    // what that lock must read
 void room_tell(Game *g, int id);                 // say it
 bool room_clear(const Game *g);
 bool room_sealed(const Game *g, int door);
+
+// shade.c: was there a shorter way
+void shade_begin(Game *g);             // a stretch begins here
+void shade_typed(Game *g, int ev);     // vi took a key. before the world moves
+void shade_settle(Game *g);            // after it has
+void shade_landed(Game *g, bool hook); // the hero has come to rest on a thing. hook: one that only a find reaches
+void shade_killed(Game *g, int id);    // that foe died

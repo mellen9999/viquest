@@ -496,10 +496,72 @@ static void check_screen(const Screen *s) {
 }
 
 // random keys, forever-ish. the sanitizers catch memory errors, the checks catch broken promises
+static void show(void);
+
+// the shade never lies: the keys it just named, typed from where the stretch began, do what the hero did
+static bool tip_true(const Game *begun) {
+  static Game t;
+  t = *begun;
+  if (t.state == ST_CARD) game_key(&t, K_ENTER);
+  for (const char *k = g.shade.tip; *k; k++) game_key(&t, (unsigned char)*k);
+  const Cell *a = buf_at(&t.vi.buf, t.vi.cur), *b = buf_at(&g.vi.buf, g.vi.cur);
+  bool ok = false;
+  switch (g.shade.tip_kind) {
+  case TIP_WALK: { // the same landing: the same door gone through, the same thing taken, the same thing underfoot.
+    int at = begun->scr; // hearts are not compared: a longer walk and a shorter one meet different bites
+    bool took = g.chest_taken[at] != begun->chest_taken[at] || g.heart_taken[at] != begun->heart_taken[at] || g.picked[at] != begun->picked[at];
+    ok = t.scr == g.scr && t.chest_taken[at] == g.chest_taken[at] && t.heart_taken[at] == g.heart_taken[at] && t.picked[at] == g.picked[at] &&
+         (took || same_pos(t.vi.cur, g.vi.cur) || (a && b && a->kind != KD_NONE && a->kind == b->kind && a->id == b->id));
+    break;
+  }
+  case TIP_CUT:
+    ok = t.scr == begun->scr && same_pos(t.vi.cur, g.shade.tip_at);
+    break;
+  case TIP_KILL:
+    ok = t.scr == begun->scr && t.th[g.shade.tip_id].hp == 0;
+    break;
+  }
+  CHECK(ok, "shade: in %s it said %s (kind %d), and those keys do not do it: from %d,%d for %d,%d it comes to %d,%d", g.w.scr[begun->scr].name,
+        g.shade.tip, g.shade.tip_kind, begun->vi.cur.r, begun->vi.cur.c, g.shade.tip_at.r, g.shade.tip_at.c, t.vi.cur.r, t.vi.cur.c);
+  if (!ok) {
+    printf("begun: state %d card %d cmd %d mode %d count %d op %d wait %d reg %d keys %x now keys %x items %x/%x shade keys %d\n", begun->state, begun->card, begun->cmd,
+           begun->vi.mode, begun->vi.count, begun->vi.op, begun->vi.wait, begun->vi.reg, begun->vi.keys, g.vi.keys, begun->items, g.items, begun->shade.keys);
+    Game now = g;
+    g = *begun;
+    show();
+    g = t;
+    show();
+    g = now;
+  }
+  return ok;
+}
+
+// what it says, and when it holds its tongue
+static void test_shade(void) {
+  in_room("stairhead", "llllllllllll");
+  CHECK(game_said(&g, "shade: w walks that in 1 key, not 12."), "shade: twelve steps to the stair went unremarked");
+  in_room("stairhead", "w");
+  CHECK(g.shade.told == 0, "shade: it spoke of a walk that could not be shorter");
+  in_room("stairhead", "lw");
+  CHECK(g.shade.told == 0, "shade: it spoke up over a single key");
+  in_room("hut", "w");
+  feed("xlhxx");
+  CHECK(game_said(&g, "shade: 3x kills that in 2 keys, not 5."), "shade: a kill made the long way went unremarked");
+  in_room("hut", "w3x");
+  CHECK(g.shade.told == 0 && room_foes(&g) == 0, "shade: it spoke of a kill that could not be shorter");
+  in_room("stair7", "hhhhhhhhhhhhhhhhhhhhhhhhhhh"); // any letter of the heart is the heart
+  CHECK(game_said(&g, "shade: b walks that in 1 key, not 27."), "shade: the walk to the heart went unremarked");
+  game_init(&g); // with hands and a knife alone there is no shorter way than walking
+  feed("<CR>kklll<CR>jjlllllllll");
+  CHECK(g.shade.told == 0, "shade: it named keys the hero does not hold (%s)", g.shade.tip);
+}
+
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b";
   static Screen s;
+  static Game begun;
+  int tips = 0;
   game_init(&g);
   for (int i = 0; i < rounds; i++) {
     if (g.state == ST_QUIT || rng() % 5000 == 0) {
@@ -509,7 +571,13 @@ static void test_fuzz(int rounds) {
     int k = rng() % 40 == 0 ? (int)(rng() % 300) : keys[rng() % (sizeof keys - 1)];
     if (g.state != ST_PLAY && rng() % 2) k = K_ENTER;
     if (g.state == ST_PLAY && rng() % 3000 == 0) room_enter(&g, (int)(rng() % (uint32_t)g.w.n), (int)(rng() % 3));
+    if (g.scr >= 0 && g.shade.keys == 0) begun = g; // a stretch begins here
+    int told = g.shade.told;
     game_key(&g, k);
+    if (g.shade.told != told) {
+      tips++;
+      if (!tip_true(&begun)) return;
+    }
     if (g.state == ST_PLAY) {
       const Buf *b = &g.vi.buf;
       Pos p = g.vi.cur;
@@ -530,7 +598,7 @@ static void test_fuzz(int rounds) {
       check_screen(&s);
     }
   }
-  printf("fuzz: %d keys\n", rounds);
+  printf("fuzz: %d keys, the shade spoke %d times\n", rounds, tips);
 }
 
 static void show(void) {
@@ -966,6 +1034,7 @@ int main(int argc, char **argv) {
     test_proofs();
     test_gates();
     test_rules();
+    test_shade();
     test_grid();
     test_replay();
     test_save();

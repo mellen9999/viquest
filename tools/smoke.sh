@@ -31,7 +31,8 @@ has "┌" "box glyphs when the locale is utf-8"
 keys "kklll"
 has "you found the boots" "the hut's chest"
 enter
-keys "w"
+keys "jjllllllllll"
+has "shade: w walks that in 1 key, not 12." "the shade names a shorter walk"
 keys ":map"
 enter
 has "the map: surface" ":map shows the place"

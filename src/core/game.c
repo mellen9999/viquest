@@ -114,7 +114,9 @@ static void play_key(Game *g, int k) {
   } else if (ev & EV_NOKEY) {
     if (k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
   } else {
+    shade_typed(g, ev);
     room_tick(g); // every key that vi took is one tick of the world
+    shade_settle(g);
   }
 }
 

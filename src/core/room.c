@@ -186,6 +186,7 @@ void room_enter(Game *g, int scr, int door) {
   g->vi.keys = item_keys(g->items);
   vi_reset(&g->vi);
   game_say(g, "%s", d->say);
+  shade_begin(g);
 }
 
 static void hurt(Game *g, const char *why, const char *who) {
@@ -314,7 +315,7 @@ static void census(Game *g) {
     if (t->hp >= was[i]) continue;
     if (t->kind == KD_FRIEND) hurt(g, "you cut the %s. it was no foe of yours.", t->name);
     else if (!is_foe(t->kind)) continue;
-    else if (t->hp == 0) killed(g, t);
+    else if (t->hp == 0) killed(g, t), shade_killed(g, i);
     else game_say(g, "the %s is cut. %d left.", t->name, t->hp);
   }
   if (back > 1) game_say(g, "the %s is back, and %d more with it.", first->name, back - 1);
@@ -388,6 +389,7 @@ static void climb_out(Game *g) {
 static void fall(Game *g, const char *why) {
   hurt(g, why, "");
   climb_out(g);
+  g->shade.over = true;
 }
 
 // the hero stands on something new, by moving or because the row slid under them.
@@ -397,6 +399,10 @@ static bool land(Game *g) {
   Cell *x = (Cell *)buf_at(&g->vi.buf, g->vi.cur);
   if (!x) return false;
   bool hooked = vi_hooked(&g->vi);
+  bool hook = x->kind == KD_RING || (x->kind == KD_DOOR && d->door[x->id].hook);
+  bool ground = x->kind == KD_NONE || x->kind == KD_SCENE || x->kind == KD_LOCK || x->kind == KD_VOID;
+  bool onto = x->kind != g->ground.kind || x->id != g->ground.id; // not one more letter of the same thing
+  if (!ground && onto && (!hook || hooked)) shade_landed(g, hook);
   switch (x->kind) {
   case KD_VOID:
     fall(g, "you fall into the void.%s");
