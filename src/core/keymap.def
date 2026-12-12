@@ -16,13 +16,14 @@ ITEM(QUILL,  "quill",  "you can write")
 ITEM(LENS,   "lens",   "you can take a thing whole")
 ITEM(BOTTLE, "bottle", "you can carry text with you")
 ITEM(ECHO,   "echo",   "you can take back and redo")
+ITEM(STONE,  "lodestone", "you can fly to a name")
 
 // KEY(id, item that grants it, keys on the card, keys on the bar, commands it unlocks, one-line help)
-// commands: the exact keys, split by spaces. # stands for a count
+// commands: the exact keys, split by spaces. a count is no command: the engine asks for SK_COUNT itself
 KEY(MOVE,   HANDS,  "h j k l",  "hjkl", "h j k l",     "step left, down, up, right")
 KEY(STRIKE, KNIFE,  "x X",      "x",    "x X",         "cut the letter under you, or the one behind")
 KEY(WORD,   BOOTS,  "w b e",    "wbe",  "w b e W B E", "dash: next thing, the one before, its end")
-KEY(COUNT,  TALLY,  "3w 5j 7x", "3w",   "#",           "a number first: that many in one stroke")
+KEY(COUNT,  TALLY,  "3w 5j 7x", "3w",   "",            "a number first: that many in one stroke")
 KEY(ENDS,   RAIL,   "0 ^ $",    "0^$",  "0 ^ $",       "the row's first cell, first thing, last cell")
 KEY(FIND,   HOOK,   "f t ; ,",  "ft;,", "f t F T ; ,", "f and a letter: zip onto it, in this row")
 KEY(TILL,   HOOK,   "t F T",    "",     "",            "t: one short. F T: behind. ; again , back")
@@ -40,3 +41,5 @@ KEY(YANK,   BOTTLE, "y p P",    "ypP",  "y Y p P",     "y + move: copy. p: pour 
 KEY(REG,    BOTTLE, "\"a",      "\"",   "\"",          "\"a first: fill or pour the bottle named a")
 KEY(UNDO,   ECHO,   "u ^R",     "u",    "u ^R",        "u: take back a change. ^R: do it again")
 KEY(DOT,    ECHO,   ".",        ".",    ".",           "do the last change again, here")
+KEY(SEARCH, STONE,  "/ ? n N",  "/?nN", "/ ? n N",     "/name enter: fly to it. ?: back. n N: more")
+KEY(STAR,   STONE,  "* #",      "*#",   "* #",         "fly to the next word like this one. #: back")

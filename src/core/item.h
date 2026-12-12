@@ -26,4 +26,4 @@ extern const uint8_t key_item[SK_N];
 
 uint32_t item_keys(uint32_t items); // set of items -> set of keys
 int item_find(const char *name);    // -1 when unknown
-int key_skill(const char *cmd);     // the SK_* that unlocks a command ("w", "gg", "#"), -1 when none does
+int key_skill(const char *cmd);     // the SK_* that unlocks a command ("w", "gg"), -1 when none does

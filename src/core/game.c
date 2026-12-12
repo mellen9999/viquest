@@ -106,9 +106,16 @@ static void play_key(Game *g, int k) {
   }
   int ev = vi_key(&g->vi, k);
   if (g->vi.full) game_say(g, "the page is full. nothing more fits here.");
+  switch (g->vi.miss) {
+  case MISS_PAT: game_say(g, "nothing here is named %s.", g->vi.pat); break;
+  case MISS_OLD: game_say(g, "no name to look for yet. type / and a name, then enter."); break;
+  case MISS_WORD: game_say(g, "no word under you to look for."); break;
+  case MISS_ODD: game_say(g, "the lodestone does not read that sign."); break;
+  }
   g->rewound = g->vi.rewound;
   g->wrote = (ev & EV_CHANGED) != 0;
   g->vi.full = g->vi.wart = g->vi.rewound = false;
+  g->vi.miss = 0;
   if (ev & EV_LOCKED) {
     game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);
   } else if (ev & EV_NOKEY) {

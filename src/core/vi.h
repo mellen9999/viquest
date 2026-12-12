@@ -1,7 +1,8 @@
 // the vi engine. pure: feed it one key at a time, read back the buffer and cursor.
 // behaviour follows vim defaults and is checked against real vim's answers (test/golden.txt).
 // known gaps, on purpose: % does not pair /* */ or #if #else #endif, { } know nothing of nroff macros,
-// and . after a change whose command now fails types nothing (vim would run the typed text as commands).
+// . after a change whose command now fails types nothing (vim would run the typed text as commands),
+// and a search pattern is read for the common part of vim's regex and refused for the rest (search.c).
 #pragma once
 #include "buf.h"
 
@@ -16,7 +17,11 @@ enum {
 };
 
 enum { WANT_END = 1 << 20 }; // the aimed column after $: the end of whatever row comes next
-enum { MODE_NORMAL, MODE_INSERT };
+enum { MODE_NORMAL, MODE_INSERT, MODE_SEARCH }; // search: the line after / or ? is being typed
+enum { PAT_MAX = 48 };                           // the longest pattern, in characters
+// why a search failed: nothing matches, there is no pattern yet, no word is under the cursor,
+// or the pattern asks for something this engine does not read (see search.c)
+enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD };
 
 // registers: 0 holds the last yank, 1-9 the last big cuts, then the small cut ("-), then a-z
 enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3 }; // quote: "" typed out
@@ -36,6 +41,11 @@ typedef struct {
   int op;              // an operator waiting for its move (d c y), 0 none
   int wait;            // a key waiting for one more key (f t F T g r " and i a after an operator), 0 none
   int find, find_ch;   // the last f t F T and its letter, for ; and ,
+  char line[PAT_MAX + 1]; // the search line as typed so far, and the key that opened it (/ or ?)
+  int line_dir;
+  char pat[PAT_MAX + 1];  // the last pattern looked for, and which way (/ or ?), for n and N. it outlives the room
+  int pat_dir;
+  int miss;            // why a search just failed, MISS_*. whoever reads it clears it
   int via;             // the move that carried the cursor in the last command, 0 if it was not a plain move
   uint32_t keys;       // bit per SK_* the hero owns
   int locked;          // SK_* the last key needed and did not have
@@ -96,6 +106,12 @@ bool mot_pair(const Buf *b, Pos *p, int init, int find, bool back, bool smart, b
 // text objects (textobj.c): iw a( i" ap and the rest. which: i or a. false: there is none here,
 // and *z is where the failed search leaves the cursor
 bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl, bool *line);
+
+// search (search.c). the pattern is the one last set
+bool find_set(Vi *v, int dir, const char *typed);        // the line typed after / or ? becomes the pattern. false: nothing to look for
+bool find_star(Vi *v, int cmd);                           // * and #: the word under or after the cursor becomes the pattern. false: no word
+bool find_ident(const Buf *b, Pos p, int *at, int *n);    // that word: its first column and its length
+bool find_go(const Vi *v, Pos *p, int n, bool rev);       // the nth match from p. rev: against the pattern's own way. false: none, p stays
 
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
 typedef struct { Pos a, z; bool incl, line, one; } Range; // one: a move whose cut always goes to register 1

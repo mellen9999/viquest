@@ -781,6 +781,1880 @@ ab\n\nc dc	0,0	x u <C-r> <C-r>
    a\n  b\n c\n    d	2,1	3dd u <C-r> u <C-r>
    a\n  b\n c\n    d	3,4	3dd u <C-r> u <C-r>
    a\n  b\n c\n    d	0,3	3dd u <C-r> u <C-r>
+# search: / ? n N * # and how a pattern reads
+one two one\ntwo three\none (two) one.two	0,0	/two<CR>
+one two one\ntwo three\none (two) one.two	1,2	/two<CR>
+one two one\ntwo three\none (two) one.two	2,10	/two<CR>
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> n
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> n
+one two one\ntwo three\none (two) one.two	2,10	/two<CR> n
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> n n n n
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> n n n n
+one two one\ntwo three\none (two) one.two	2,10	/two<CR> n n n n
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> N
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> N
+one two one\ntwo three\none (two) one.two	2,10	/two<CR> N
+one two one\ntwo three\none (two) one.two	0,0	?two<CR>
+one two one\ntwo three\none (two) one.two	1,2	?two<CR>
+one two one\ntwo three\none (two) one.two	2,10	?two<CR>
+one two one\ntwo three\none (two) one.two	0,0	?two<CR> n
+one two one\ntwo three\none (two) one.two	1,2	?two<CR> n
+one two one\ntwo three\none (two) one.two	2,10	?two<CR> n
+one two one\ntwo three\none (two) one.two	0,0	?two<CR> N
+one two one\ntwo three\none (two) one.two	1,2	?two<CR> N
+one two one\ntwo three\none (two) one.two	2,10	?two<CR> N
+one two one\ntwo three\none (two) one.two	0,0	3/two<CR>
+one two one\ntwo three\none (two) one.two	1,2	3/two<CR>
+one two one\ntwo three\none (two) one.two	2,10	3/two<CR>
+one two one\ntwo three\none (two) one.two	0,0	2?one<CR>
+one two one\ntwo three\none (two) one.two	1,2	2?one<CR>
+one two one\ntwo three\none (two) one.two	2,10	2?one<CR>
+one two one\ntwo three\none (two) one.two	0,0	/zzz<CR>
+one two one\ntwo three\none (two) one.two	1,2	/zzz<CR>
+one two one\ntwo three\none (two) one.two	2,10	/zzz<CR>
+one two one\ntwo three\none (two) one.two	0,0	/zzz<CR> n
+one two one\ntwo three\none (two) one.two	1,2	/zzz<CR> n
+one two one\ntwo three\none (two) one.two	2,10	/zzz<CR> n
+one two one\ntwo three\none (two) one.two	0,0	n
+one two one\ntwo three\none (two) one.two	1,2	n
+one two one\ntwo three\none (two) one.two	2,10	n
+one two one\ntwo three\none (two) one.two	0,0	N
+one two one\ntwo three\none (two) one.two	1,2	N
+one two one\ntwo three\none (two) one.two	2,10	N
+one two one\ntwo three\none (two) one.two	0,0	/<CR>
+one two one\ntwo three\none (two) one.two	1,2	/<CR>
+one two one\ntwo three\none (two) one.two	2,10	/<CR>
+one two one\ntwo three\none (two) one.two	0,0	?<CR>
+one two one\ntwo three\none (two) one.two	1,2	?<CR>
+one two one\ntwo three\none (two) one.two	2,10	?<CR>
+one two one\ntwo three\none (two) one.two	0,0	/one<CR> /<CR>
+one two one\ntwo three\none (two) one.two	1,2	/one<CR> /<CR>
+one two one\ntwo three\none (two) one.two	2,10	/one<CR> /<CR>
+one two one\ntwo three\none (two) one.two	0,0	/one<CR> ?<CR>
+one two one\ntwo three\none (two) one.two	1,2	/one<CR> ?<CR>
+one two one\ntwo three\none (two) one.two	2,10	/one<CR> ?<CR>
+one two one\ntwo three\none (two) one.two	0,0	/one<CR> ?<CR> n
+one two one\ntwo three\none (two) one.two	1,2	/one<CR> ?<CR> n
+one two one\ntwo three\none (two) one.two	2,10	/one<CR> ?<CR> n
+one two one\ntwo three\none (two) one.two	0,0	/one<CR> ?<CR> N
+one two one\ntwo three\none (two) one.two	1,2	/one<CR> ?<CR> N
+one two one\ntwo three\none (two) one.two	2,10	/one<CR> ?<CR> N
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> 2n
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> 2n
+one two one\ntwo three\none (two) one.two	2,10	/two<CR> 2n
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> 3N
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> 3N
+one two one\ntwo three\none (two) one.two	2,10	/two<CR> 3N
+one two one\ntwo three\none (two) one.two	0,0	/one<CR> /two<CR> n
+one two one\ntwo three\none (two) one.two	1,2	/one<CR> /two<CR> n
+one two one\ntwo three\none (two) one.two	2,10	/one<CR> /two<CR> n
+one two one\ntwo three\none (two) one.two	0,0	/two/<CR>
+one two one\ntwo three\none (two) one.two	1,2	/two/<CR>
+one two one\ntwo three\none (two) one.two	2,10	/two/<CR>
+one two one\ntwo three\none (two) one.two	0,0	?two?<CR>
+one two one\ntwo three\none (two) one.two	1,2	?two?<CR>
+one two one\ntwo three\none (two) one.two	2,10	?two?<CR>
+one two one\ntwo three\none (two) one.two	0,0	/one<CR> //<CR>
+one two one\ntwo three\none (two) one.two	1,2	/one<CR> //<CR>
+one two one\ntwo three\none (two) one.two	2,10	/one<CR> //<CR>
+one two one\ntwo three\none (two) one.two	0,0	/tw<BS>wo<CR>
+one two one\ntwo three\none (two) one.two	1,2	/tw<BS>wo<CR>
+one two one\ntwo three\none (two) one.two	2,10	/tw<BS>wo<CR>
+one two one\ntwo three\none (two) one.two	0,0	/two<C-c> l
+one two one\ntwo three\none (two) one.two	1,2	/two<C-c> l
+one two one\ntwo three\none (two) one.two	2,10	/two<C-c> l
+one two one\ntwo three\none (two) one.two	0,0	/<BS> l
+one two one\ntwo three\none (two) one.two	1,2	/<BS> l
+one two one\ntwo three\none (two) one.two	2,10	/<BS> l
+one two one\ntwo three\none (two) one.two	0,0	/tw<BS><BS><BS> l
+one two one\ntwo three\none (two) one.two	1,2	/tw<BS><BS><BS> l
+one two one\ntwo three\none (two) one.two	2,10	/tw<BS><BS><BS> l
+one two one\ntwo three\none (two) one.two	0,0	d/two<C-c> x
+one two one\ntwo three\none (two) one.two	1,2	d/two<C-c> x
+one two one\ntwo three\none (two) one.two	2,10	d/two<C-c> x
+one two one\ntwo three\none (two) one.two	0,0	/one<CR> j
+one two one\ntwo three\none (two) one.two	1,2	/one<CR> j
+one two one\ntwo three\none (two) one.two	2,10	/one<CR> j
+one two one\ntwo three\none (two) one.two	0,0	/thr<CR> k
+one two one\ntwo three\none (two) one.two	1,2	/thr<CR> k
+one two one\ntwo three\none (two) one.two	2,10	/thr<CR> k
+one two one\ntwo three\none (two) one.two	0,0	/e<CR>
+one two one\ntwo three\none (two) one.two	1,2	/e<CR>
+one two one\ntwo three\none (two) one.two	2,10	/e<CR>
+one two one\ntwo three\none (two) one.two	0,0	/e<CR> n n n
+one two one\ntwo three\none (two) one.two	1,2	/e<CR> n n n
+one two one\ntwo three\none (two) one.two	2,10	/e<CR> n n n
+one two one\ntwo three\none (two) one.two	0,0	?e<CR> n n
+one two one\ntwo three\none (two) one.two	1,2	?e<CR> n n
+one two one\ntwo three\none (two) one.two	2,10	?e<CR> n n
+one two one\ntwo three\none (two) one.two	0,0	/o<CR> 5n
+one two one\ntwo three\none (two) one.two	1,2	/o<CR> 5n
+one two one\ntwo three\none (two) one.two	2,10	/o<CR> 5n
+one two one\ntwo three\none (two) one.two	0,0	/o<CR> 5N
+one two one\ntwo three\none (two) one.two	1,2	/o<CR> 5N
+one two one\ntwo three\none (two) one.two	2,10	/o<CR> 5N
+one two one\ntwo three\none (two) one.two	0,0	d/two<CR>
+one two one\ntwo three\none (two) one.two	0,5	d/two<CR>
+one two one\ntwo three\none (two) one.two	1,2	d/two<CR>
+one two one\ntwo three\none (two) one.two	2,6	d/two<CR>
+one two one\ntwo three\none (two) one.two	0,0	d?one<CR>
+one two one\ntwo three\none (two) one.two	0,5	d?one<CR>
+one two one\ntwo three\none (two) one.two	1,2	d?one<CR>
+one two one\ntwo three\none (two) one.two	2,6	d?one<CR>
+one two one\ntwo three\none (two) one.two	0,0	d/one<CR>
+one two one\ntwo three\none (two) one.two	0,5	d/one<CR>
+one two one\ntwo three\none (two) one.two	1,2	d/one<CR>
+one two one\ntwo three\none (two) one.two	2,6	d/one<CR>
+one two one\ntwo three\none (two) one.two	0,0	d/three<CR>
+one two one\ntwo three\none (two) one.two	0,5	d/three<CR>
+one two one\ntwo three\none (two) one.two	1,2	d/three<CR>
+one two one\ntwo three\none (two) one.two	2,6	d/three<CR>
+one two one\ntwo three\none (two) one.two	0,0	d/(<CR>
+one two one\ntwo three\none (two) one.two	0,5	d/(<CR>
+one two one\ntwo three\none (two) one.two	1,2	d/(<CR>
+one two one\ntwo three\none (two) one.two	2,6	d/(<CR>
+one two one\ntwo three\none (two) one.two	0,0	c/two<CR><F5>X<Esc>
+one two one\ntwo three\none (two) one.two	0,5	c/two<CR><F5>X<Esc>
+one two one\ntwo three\none (two) one.two	1,2	c/two<CR><F5>X<Esc>
+one two one\ntwo three\none (two) one.two	2,6	c/two<CR><F5>X<Esc>
+one two one\ntwo three\none (two) one.two	0,0	c?two<CR><F5>X<Esc>
+one two one\ntwo three\none (two) one.two	0,5	c?two<CR><F5>X<Esc>
+one two one\ntwo three\none (two) one.two	1,2	c?two<CR><F5>X<Esc>
+one two one\ntwo three\none (two) one.two	2,6	c?two<CR><F5>X<Esc>
+one two one\ntwo three\none (two) one.two	0,0	y/two<CR> P
+one two one\ntwo three\none (two) one.two	0,5	y/two<CR> P
+one two one\ntwo three\none (two) one.two	1,2	y/two<CR> P
+one two one\ntwo three\none (two) one.two	2,6	y/two<CR> P
+one two one\ntwo three\none (two) one.two	0,0	y?one<CR> p
+one two one\ntwo three\none (two) one.two	0,5	y?one<CR> p
+one two one\ntwo three\none (two) one.two	1,2	y?one<CR> p
+one two one\ntwo three\none (two) one.two	2,6	y?one<CR> p
+one two one\ntwo three\none (two) one.two	0,0	d/two<CR> .
+one two one\ntwo three\none (two) one.two	0,5	d/two<CR> .
+one two one\ntwo three\none (two) one.two	1,2	d/two<CR> .
+one two one\ntwo three\none (two) one.two	2,6	d/two<CR> .
+one two one\ntwo three\none (two) one.two	0,0	d/two<CR> n .
+one two one\ntwo three\none (two) one.two	0,5	d/two<CR> n .
+one two one\ntwo three\none (two) one.two	1,2	d/two<CR> n .
+one two one\ntwo three\none (two) one.two	2,6	d/two<CR> n .
+one two one\ntwo three\none (two) one.two	0,0	d/two<CR> u
+one two one\ntwo three\none (two) one.two	0,5	d/two<CR> u
+one two one\ntwo three\none (two) one.two	1,2	d/two<CR> u
+one two one\ntwo three\none (two) one.two	2,6	d/two<CR> u
+one two one\ntwo three\none (two) one.two	0,0	d/two<CR> "1p
+one two one\ntwo three\none (two) one.two	0,5	d/two<CR> "1p
+one two one\ntwo three\none (two) one.two	1,2	d/two<CR> "1p
+one two one\ntwo three\none (two) one.two	2,6	d/two<CR> "1p
+one two one\ntwo three\none (two) one.two	0,0	d/two<CR> "-p
+one two one\ntwo three\none (two) one.two	0,5	d/two<CR> "-p
+one two one\ntwo three\none (two) one.two	1,2	d/two<CR> "-p
+one two one\ntwo three\none (two) one.two	2,6	d/two<CR> "-p
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> dn
+one two one\ntwo three\none (two) one.two	0,5	/two<CR> dn
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> dn
+one two one\ntwo three\none (two) one.two	2,6	/two<CR> dn
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> dN
+one two one\ntwo three\none (two) one.two	0,5	/two<CR> dN
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> dN
+one two one\ntwo three\none (two) one.two	2,6	/two<CR> dN
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> dn .
+one two one\ntwo three\none (two) one.two	0,5	/two<CR> dn .
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> dn .
+one two one\ntwo three\none (two) one.two	2,6	/two<CR> dn .
+one two one\ntwo three\none (two) one.two	0,0	/one<CR> cn<F5>Y<Esc> .
+one two one\ntwo three\none (two) one.two	0,5	/one<CR> cn<F5>Y<Esc> .
+one two one\ntwo three\none (two) one.two	1,2	/one<CR> cn<F5>Y<Esc> .
+one two one\ntwo three\none (two) one.two	2,6	/one<CR> cn<F5>Y<Esc> .
+one two one\ntwo three\none (two) one.two	0,0	d2/one<CR>
+one two one\ntwo three\none (two) one.two	0,5	d2/one<CR>
+one two one\ntwo three\none (two) one.two	1,2	d2/one<CR>
+one two one\ntwo three\none (two) one.two	2,6	d2/one<CR>
+one two one\ntwo three\none (two) one.two	0,0	2d/one<CR>
+one two one\ntwo three\none (two) one.two	0,5	2d/one<CR>
+one two one\ntwo three\none (two) one.two	1,2	2d/one<CR>
+one two one\ntwo three\none (two) one.two	2,6	2d/one<CR>
+one two one\ntwo three\none (two) one.two	0,0	d/zzz<CR>
+one two one\ntwo three\none (two) one.two	0,5	d/zzz<CR>
+one two one\ntwo three\none (two) one.two	1,2	d/zzz<CR>
+one two one\ntwo three\none (two) one.two	2,6	d/zzz<CR>
+one two one\ntwo three\none (two) one.two	0,0	d/zzz<CR> x
+one two one\ntwo three\none (two) one.two	0,5	d/zzz<CR> x
+one two one\ntwo three\none (two) one.two	1,2	d/zzz<CR> x
+one two one\ntwo three\none (two) one.two	2,6	d/zzz<CR> x
+one two one\ntwo three\none (two) one.two	0,0	dn
+one two one\ntwo three\none (two) one.two	0,5	dn
+one two one\ntwo three\none (two) one.two	1,2	dn
+one two one\ntwo three\none (two) one.two	2,6	dn
+one two one\ntwo three\none (two) one.two	0,0	/two<CR> yn P
+one two one\ntwo three\none (two) one.two	0,5	/two<CR> yn P
+one two one\ntwo three\none (two) one.two	1,2	/two<CR> yn P
+one two one\ntwo three\none (two) one.two	2,6	/two<CR> yn P
+one two one\ntwo three\none (two) one.two	0,0	c/one<CR><F5>ab<Esc> n .
+one two one\ntwo three\none (two) one.two	0,5	c/one<CR><F5>ab<Esc> n .
+one two one\ntwo three\none (two) one.two	1,2	c/one<CR><F5>ab<Esc> n .
+one two one\ntwo three\none (two) one.two	2,6	c/one<CR><F5>ab<Esc> n .
+one two one\ntwo three\none (two) one.two	0,0	d/two<CR> /one<CR> .
+one two one\ntwo three\none (two) one.two	0,5	d/two<CR> /one<CR> .
+one two one\ntwo three\none (two) one.two	1,2	d/two<CR> /one<CR> .
+one two one\ntwo three\none (two) one.two	2,6	d/two<CR> /one<CR> .
+one two one\ntwo three\none (two) one.two	0,0	d/two<CR> /one<CR> . n
+one two one\ntwo three\none (two) one.two	0,5	d/two<CR> /one<CR> . n
+one two one\ntwo three\none (two) one.two	1,2	d/two<CR> /one<CR> . n
+one two one\ntwo three\none (two) one.two	2,6	d/two<CR> /one<CR> . n
+one two one\ntwo three\none (two) one.two	0,0	d*
+one two one\ntwo three\none (two) one.two	0,5	d*
+one two one\ntwo three\none (two) one.two	1,2	d*
+one two one\ntwo three\none (two) one.two	2,6	d*
+one two one\ntwo three\none (two) one.two	0,0	d#
+one two one\ntwo three\none (two) one.two	0,5	d#
+one two one\ntwo three\none (two) one.two	1,2	d#
+one two one\ntwo three\none (two) one.two	2,6	d#
+one two one\ntwo three\none (two) one.two	0,0	c*<F5>Z<Esc>
+one two one\ntwo three\none (two) one.two	0,5	c*<F5>Z<Esc>
+one two one\ntwo three\none (two) one.two	1,2	c*<F5>Z<Esc>
+one two one\ntwo three\none (two) one.two	2,6	c*<F5>Z<Esc>
+one two one\ntwo three\none (two) one.two	0,0	y* P
+one two one\ntwo three\none (two) one.two	0,5	y* P
+one two one\ntwo three\none (two) one.two	1,2	y* P
+one two one\ntwo three\none (two) one.two	2,6	y* P
+one two one\ntwo three\none (two) one.two	0,0	d* .
+one two one\ntwo three\none (two) one.two	0,5	d* .
+one two one\ntwo three\none (two) one.two	1,2	d* .
+one two one\ntwo three\none (two) one.two	2,6	d* .
+one two one\ntwo three\none (two) one.two	0,0	"ad/two<CR> "ap
+one two one\ntwo three\none (two) one.two	0,5	"ad/two<CR> "ap
+one two one\ntwo three\none (two) one.two	1,2	"ad/two<CR> "ap
+one two one\ntwo three\none (two) one.two	2,6	"ad/two<CR> "ap
+one two one\ntwo three\none (two) one.two	0,0	d/t<CR> d/<CR>
+one two one\ntwo three\none (two) one.two	0,5	d/t<CR> d/<CR>
+one two one\ntwo three\none (two) one.two	1,2	d/t<CR> d/<CR>
+one two one\ntwo three\none (two) one.two	2,6	d/t<CR> d/<CR>
+one two one\ntwo three\none (two) one.two	0,0	d/t<CR> d?<CR>
+one two one\ntwo three\none (two) one.two	0,5	d/t<CR> d?<CR>
+one two one\ntwo three\none (two) one.two	1,2	d/t<CR> d?<CR>
+one two one\ntwo three\none (two) one.two	2,6	d/t<CR> d?<CR>
+  ab\ncd\nab	0,0	d/cd<CR>
+  ab\ncd\nab	0,0	d/^<CR>
+  ab\ncd\nab	0,0	d/^$<CR>
+  ab\ncd\nab	0,0	d/$<CR>
+  ab\ncd\nab	0,0	c/cd<CR><F5>Q<Esc>
+  ab\ncd\nab	0,0	y/cd<CR> P
+  ab\ncd\nab	0,0	d/ab<CR>
+  ab\ncd\nab	0,0	d/b<CR>
+  ab\ncd\nab	0,2	d/cd<CR>
+  ab\ncd\nab	0,2	d/^<CR>
+  ab\ncd\nab	0,2	d/^$<CR>
+  ab\ncd\nab	0,2	d/$<CR>
+  ab\ncd\nab	0,2	c/cd<CR><F5>Q<Esc>
+  ab\ncd\nab	0,2	y/cd<CR> P
+  ab\ncd\nab	0,2	d/ab<CR>
+  ab\ncd\nab	0,2	d/b<CR>
+  ab\ncd\nab	0,3	d/cd<CR>
+  ab\ncd\nab	0,3	d/^<CR>
+  ab\ncd\nab	0,3	d/^$<CR>
+  ab\ncd\nab	0,3	d/$<CR>
+  ab\ncd\nab	0,3	c/cd<CR><F5>Q<Esc>
+  ab\ncd\nab	0,3	y/cd<CR> P
+  ab\ncd\nab	0,3	d/ab<CR>
+  ab\ncd\nab	0,3	d/b<CR>
+x ab\ncd\nab	0,1	d/cd<CR>
+x ab\ncd\nab	0,1	d/^<CR>
+x ab\ncd\nab	0,1	d/^$<CR>
+x ab\ncd\nab	0,1	d/$<CR>
+x ab\ncd\nab	0,1	c/cd<CR><F5>Q<Esc>
+x ab\ncd\nab	0,1	y/cd<CR> P
+x ab\ncd\nab	0,1	d/ab<CR>
+x ab\ncd\nab	0,1	d/b<CR>
+ab\n\ncd	0,0	d/cd<CR>
+ab\n\ncd	0,0	d/^<CR>
+ab\n\ncd	0,0	d/^$<CR>
+ab\n\ncd	0,0	d/$<CR>
+ab\n\ncd	0,0	c/cd<CR><F5>Q<Esc>
+ab\n\ncd	0,0	y/cd<CR> P
+ab\n\ncd	0,0	d/ab<CR>
+ab\n\ncd	0,0	d/b<CR>
+ab\n\ncd	0,1	d/cd<CR>
+ab\n\ncd	0,1	d/^<CR>
+ab\n\ncd	0,1	d/^$<CR>
+ab\n\ncd	0,1	d/$<CR>
+ab\n\ncd	0,1	c/cd<CR><F5>Q<Esc>
+ab\n\ncd	0,1	y/cd<CR> P
+ab\n\ncd	0,1	d/ab<CR>
+ab\n\ncd	0,1	d/b<CR>
+abc\nde\n\nf	0,0	/$<CR>
+abc\nde\n\nf	0,0	/$<CR> n
+abc\nde\n\nf	0,0	/$<CR> n n n
+abc\nde\n\nf	0,0	/$<CR> N
+abc\nde\n\nf	0,0	?$<CR>
+abc\nde\n\nf	0,0	?$<CR> n n
+abc\nde\n\nf	0,0	/^<CR>
+abc\nde\n\nf	0,0	/^<CR> n n
+abc\nde\n\nf	0,0	?^<CR>
+abc\nde\n\nf	0,0	/^$<CR>
+abc\nde\n\nf	0,0	/^$<CR> n
+abc\nde\n\nf	0,0	?^$<CR>
+abc\nde\n\nf	0,0	d/$<CR>
+abc\nde\n\nf	0,0	d?^<CR>
+abc\nde\n\nf	0,0	d/^$<CR>
+abc\nde\n\nf	0,0	/c*<CR>
+abc\nde\n\nf	0,0	/c*<CR> n n n
+abc\nde\n\nf	0,0	/x*<CR> n
+abc\nde\n\nf	0,0	?x*<CR> n
+abc\nde\n\nf	0,0	/.<CR> 4n
+abc\nde\n\nf	0,0	?.<CR> 4n
+abc\nde\n\nf	0,0	/\><CR> n
+abc\nde\n\nf	0,0	?\<lt><CR> n
+abc\nde\n\nf	0,0	/c$<CR>
+abc\nde\n\nf	0,0	/c\=$<CR> n
+abc\nde\n\nf	0,0	d/c*$<CR>
+abc\nde\n\nf	0,2	/$<CR>
+abc\nde\n\nf	0,2	/$<CR> n
+abc\nde\n\nf	0,2	/$<CR> n n n
+abc\nde\n\nf	0,2	/$<CR> N
+abc\nde\n\nf	0,2	?$<CR>
+abc\nde\n\nf	0,2	?$<CR> n n
+abc\nde\n\nf	0,2	/^<CR>
+abc\nde\n\nf	0,2	/^<CR> n n
+abc\nde\n\nf	0,2	?^<CR>
+abc\nde\n\nf	0,2	/^$<CR>
+abc\nde\n\nf	0,2	/^$<CR> n
+abc\nde\n\nf	0,2	?^$<CR>
+abc\nde\n\nf	0,2	d/$<CR>
+abc\nde\n\nf	0,2	d?^<CR>
+abc\nde\n\nf	0,2	d/^$<CR>
+abc\nde\n\nf	0,2	/c*<CR>
+abc\nde\n\nf	0,2	/c*<CR> n n n
+abc\nde\n\nf	0,2	/x*<CR> n
+abc\nde\n\nf	0,2	?x*<CR> n
+abc\nde\n\nf	0,2	/.<CR> 4n
+abc\nde\n\nf	0,2	?.<CR> 4n
+abc\nde\n\nf	0,2	/\><CR> n
+abc\nde\n\nf	0,2	?\<lt><CR> n
+abc\nde\n\nf	0,2	/c$<CR>
+abc\nde\n\nf	0,2	/c\=$<CR> n
+abc\nde\n\nf	0,2	d/c*$<CR>
+abc\nde\n\nf	1,1	/$<CR>
+abc\nde\n\nf	1,1	/$<CR> n
+abc\nde\n\nf	1,1	/$<CR> n n n
+abc\nde\n\nf	1,1	/$<CR> N
+abc\nde\n\nf	1,1	?$<CR>
+abc\nde\n\nf	1,1	?$<CR> n n
+abc\nde\n\nf	1,1	/^<CR>
+abc\nde\n\nf	1,1	/^<CR> n n
+abc\nde\n\nf	1,1	?^<CR>
+abc\nde\n\nf	1,1	/^$<CR>
+abc\nde\n\nf	1,1	/^$<CR> n
+abc\nde\n\nf	1,1	?^$<CR>
+abc\nde\n\nf	1,1	d/$<CR>
+abc\nde\n\nf	1,1	d?^<CR>
+abc\nde\n\nf	1,1	d/^$<CR>
+abc\nde\n\nf	1,1	/c*<CR>
+abc\nde\n\nf	1,1	/c*<CR> n n n
+abc\nde\n\nf	1,1	/x*<CR> n
+abc\nde\n\nf	1,1	?x*<CR> n
+abc\nde\n\nf	1,1	/.<CR> 4n
+abc\nde\n\nf	1,1	?.<CR> 4n
+abc\nde\n\nf	1,1	/\><CR> n
+abc\nde\n\nf	1,1	?\<lt><CR> n
+abc\nde\n\nf	1,1	/c$<CR>
+abc\nde\n\nf	1,1	/c\=$<CR> n
+abc\nde\n\nf	1,1	d/c*$<CR>
+abc\nde\n\nf	2,0	/$<CR>
+abc\nde\n\nf	2,0	/$<CR> n
+abc\nde\n\nf	2,0	/$<CR> n n n
+abc\nde\n\nf	2,0	/$<CR> N
+abc\nde\n\nf	2,0	?$<CR>
+abc\nde\n\nf	2,0	?$<CR> n n
+abc\nde\n\nf	2,0	/^<CR>
+abc\nde\n\nf	2,0	/^<CR> n n
+abc\nde\n\nf	2,0	?^<CR>
+abc\nde\n\nf	2,0	/^$<CR>
+abc\nde\n\nf	2,0	/^$<CR> n
+abc\nde\n\nf	2,0	?^$<CR>
+abc\nde\n\nf	2,0	d/$<CR>
+abc\nde\n\nf	2,0	d?^<CR>
+abc\nde\n\nf	2,0	d/^$<CR>
+abc\nde\n\nf	2,0	/c*<CR>
+abc\nde\n\nf	2,0	/c*<CR> n n n
+abc\nde\n\nf	2,0	/x*<CR> n
+abc\nde\n\nf	2,0	?x*<CR> n
+abc\nde\n\nf	2,0	/.<CR> 4n
+abc\nde\n\nf	2,0	?.<CR> 4n
+abc\nde\n\nf	2,0	/\><CR> n
+abc\nde\n\nf	2,0	?\<lt><CR> n
+abc\nde\n\nf	2,0	/c$<CR>
+abc\nde\n\nf	2,0	/c\=$<CR> n
+abc\nde\n\nf	2,0	d/c*$<CR>
+abc\nde\n\nf	3,0	/$<CR>
+abc\nde\n\nf	3,0	/$<CR> n
+abc\nde\n\nf	3,0	/$<CR> n n n
+abc\nde\n\nf	3,0	/$<CR> N
+abc\nde\n\nf	3,0	?$<CR>
+abc\nde\n\nf	3,0	?$<CR> n n
+abc\nde\n\nf	3,0	/^<CR>
+abc\nde\n\nf	3,0	/^<CR> n n
+abc\nde\n\nf	3,0	?^<CR>
+abc\nde\n\nf	3,0	/^$<CR>
+abc\nde\n\nf	3,0	/^$<CR> n
+abc\nde\n\nf	3,0	?^$<CR>
+abc\nde\n\nf	3,0	d/$<CR>
+abc\nde\n\nf	3,0	d?^<CR>
+abc\nde\n\nf	3,0	d/^$<CR>
+abc\nde\n\nf	3,0	/c*<CR>
+abc\nde\n\nf	3,0	/c*<CR> n n n
+abc\nde\n\nf	3,0	/x*<CR> n
+abc\nde\n\nf	3,0	?x*<CR> n
+abc\nde\n\nf	3,0	/.<CR> 4n
+abc\nde\n\nf	3,0	?.<CR> 4n
+abc\nde\n\nf	3,0	/\><CR> n
+abc\nde\n\nf	3,0	?\<lt><CR> n
+abc\nde\n\nf	3,0	/c$<CR>
+abc\nde\n\nf	3,0	/c\=$<CR> n
+abc\nde\n\nf	3,0	d/c*$<CR>
+abc	0,0	/$<CR>
+abc	0,0	/$<CR> n
+abc	0,0	/$<CR> n n n
+abc	0,0	/$<CR> N
+abc	0,0	?$<CR>
+abc	0,0	?$<CR> n n
+abc	0,0	/^<CR>
+abc	0,0	/^<CR> n n
+abc	0,0	?^<CR>
+abc	0,0	/^$<CR>
+abc	0,0	/^$<CR> n
+abc	0,0	?^$<CR>
+abc	0,0	d/$<CR>
+abc	0,0	d?^<CR>
+abc	0,0	d/^$<CR>
+abc	0,0	/c*<CR>
+abc	0,0	/c*<CR> n n n
+abc	0,0	/x*<CR> n
+abc	0,0	?x*<CR> n
+abc	0,0	/.<CR> 4n
+abc	0,0	?.<CR> 4n
+abc	0,0	/\><CR> n
+abc	0,0	?\<lt><CR> n
+abc	0,0	/c$<CR>
+abc	0,0	/c\=$<CR> n
+abc	0,0	d/c*$<CR>
+abc	0,2	/$<CR>
+abc	0,2	/$<CR> n
+abc	0,2	/$<CR> n n n
+abc	0,2	/$<CR> N
+abc	0,2	?$<CR>
+abc	0,2	?$<CR> n n
+abc	0,2	/^<CR>
+abc	0,2	/^<CR> n n
+abc	0,2	?^<CR>
+abc	0,2	/^$<CR>
+abc	0,2	/^$<CR> n
+abc	0,2	?^$<CR>
+abc	0,2	d/$<CR>
+abc	0,2	d?^<CR>
+abc	0,2	d/^$<CR>
+abc	0,2	/c*<CR>
+abc	0,2	/c*<CR> n n n
+abc	0,2	/x*<CR> n
+abc	0,2	?x*<CR> n
+abc	0,2	/.<CR> 4n
+abc	0,2	?.<CR> 4n
+abc	0,2	/\><CR> n
+abc	0,2	?\<lt><CR> n
+abc	0,2	/c$<CR>
+abc	0,2	/c\=$<CR> n
+abc	0,2	d/c*$<CR>
+\n\n	0,0	/$<CR>
+\n\n	0,0	/$<CR> n
+\n\n	0,0	/$<CR> n n n
+\n\n	0,0	/$<CR> N
+\n\n	0,0	?$<CR>
+\n\n	0,0	?$<CR> n n
+\n\n	0,0	/^<CR>
+\n\n	0,0	/^<CR> n n
+\n\n	0,0	?^<CR>
+\n\n	0,0	/^$<CR>
+\n\n	0,0	/^$<CR> n
+\n\n	0,0	?^$<CR>
+\n\n	0,0	d/$<CR>
+\n\n	0,0	d?^<CR>
+\n\n	0,0	d/^$<CR>
+\n\n	0,0	/c*<CR>
+\n\n	0,0	/c*<CR> n n n
+\n\n	0,0	/x*<CR> n
+\n\n	0,0	?x*<CR> n
+\n\n	0,0	/.<CR> 4n
+\n\n	0,0	?.<CR> 4n
+\n\n	0,0	/\><CR> n
+\n\n	0,0	?\<lt><CR> n
+\n\n	0,0	/c$<CR>
+\n\n	0,0	/c\=$<CR> n
+\n\n	0,0	d/c*$<CR>
+\n\n	1,0	/$<CR>
+\n\n	1,0	/$<CR> n
+\n\n	1,0	/$<CR> n n n
+\n\n	1,0	/$<CR> N
+\n\n	1,0	?$<CR>
+\n\n	1,0	?$<CR> n n
+\n\n	1,0	/^<CR>
+\n\n	1,0	/^<CR> n n
+\n\n	1,0	?^<CR>
+\n\n	1,0	/^$<CR>
+\n\n	1,0	/^$<CR> n
+\n\n	1,0	?^$<CR>
+\n\n	1,0	d/$<CR>
+\n\n	1,0	d?^<CR>
+\n\n	1,0	d/^$<CR>
+\n\n	1,0	/c*<CR>
+\n\n	1,0	/c*<CR> n n n
+\n\n	1,0	/x*<CR> n
+\n\n	1,0	?x*<CR> n
+\n\n	1,0	/.<CR> 4n
+\n\n	1,0	?.<CR> 4n
+\n\n	1,0	/\><CR> n
+\n\n	1,0	?\<lt><CR> n
+\n\n	1,0	/c$<CR>
+\n\n	1,0	/c\=$<CR> n
+\n\n	1,0	d/c*$<CR>
+\n\n	2,0	/$<CR>
+\n\n	2,0	/$<CR> n
+\n\n	2,0	/$<CR> n n n
+\n\n	2,0	/$<CR> N
+\n\n	2,0	?$<CR>
+\n\n	2,0	?$<CR> n n
+\n\n	2,0	/^<CR>
+\n\n	2,0	/^<CR> n n
+\n\n	2,0	?^<CR>
+\n\n	2,0	/^$<CR>
+\n\n	2,0	/^$<CR> n
+\n\n	2,0	?^$<CR>
+\n\n	2,0	d/$<CR>
+\n\n	2,0	d?^<CR>
+\n\n	2,0	d/^$<CR>
+\n\n	2,0	/c*<CR>
+\n\n	2,0	/c*<CR> n n n
+\n\n	2,0	/x*<CR> n
+\n\n	2,0	?x*<CR> n
+\n\n	2,0	/.<CR> 4n
+\n\n	2,0	?.<CR> 4n
+\n\n	2,0	/\><CR> n
+\n\n	2,0	?\<lt><CR> n
+\n\n	2,0	/c$<CR>
+\n\n	2,0	/c\=$<CR> n
+\n\n	2,0	d/c*$<CR>
+a\n\nb\n	0,0	/$<CR>
+a\n\nb\n	0,0	/$<CR> n
+a\n\nb\n	0,0	/$<CR> n n n
+a\n\nb\n	0,0	/$<CR> N
+a\n\nb\n	0,0	?$<CR>
+a\n\nb\n	0,0	?$<CR> n n
+a\n\nb\n	0,0	/^<CR>
+a\n\nb\n	0,0	/^<CR> n n
+a\n\nb\n	0,0	?^<CR>
+a\n\nb\n	0,0	/^$<CR>
+a\n\nb\n	0,0	/^$<CR> n
+a\n\nb\n	0,0	?^$<CR>
+a\n\nb\n	0,0	d/$<CR>
+a\n\nb\n	0,0	d?^<CR>
+a\n\nb\n	0,0	d/^$<CR>
+a\n\nb\n	0,0	/c*<CR>
+a\n\nb\n	0,0	/c*<CR> n n n
+a\n\nb\n	0,0	/x*<CR> n
+a\n\nb\n	0,0	?x*<CR> n
+a\n\nb\n	0,0	/.<CR> 4n
+a\n\nb\n	0,0	?.<CR> 4n
+a\n\nb\n	0,0	/\><CR> n
+a\n\nb\n	0,0	?\<lt><CR> n
+a\n\nb\n	0,0	/c$<CR>
+a\n\nb\n	0,0	/c\=$<CR> n
+a\n\nb\n	0,0	d/c*$<CR>
+a\n\nb\n	1,0	/$<CR>
+a\n\nb\n	1,0	/$<CR> n
+a\n\nb\n	1,0	/$<CR> n n n
+a\n\nb\n	1,0	/$<CR> N
+a\n\nb\n	1,0	?$<CR>
+a\n\nb\n	1,0	?$<CR> n n
+a\n\nb\n	1,0	/^<CR>
+a\n\nb\n	1,0	/^<CR> n n
+a\n\nb\n	1,0	?^<CR>
+a\n\nb\n	1,0	/^$<CR>
+a\n\nb\n	1,0	/^$<CR> n
+a\n\nb\n	1,0	?^$<CR>
+a\n\nb\n	1,0	d/$<CR>
+a\n\nb\n	1,0	d?^<CR>
+a\n\nb\n	1,0	d/^$<CR>
+a\n\nb\n	1,0	/c*<CR>
+a\n\nb\n	1,0	/c*<CR> n n n
+a\n\nb\n	1,0	/x*<CR> n
+a\n\nb\n	1,0	?x*<CR> n
+a\n\nb\n	1,0	/.<CR> 4n
+a\n\nb\n	1,0	?.<CR> 4n
+a\n\nb\n	1,0	/\><CR> n
+a\n\nb\n	1,0	?\<lt><CR> n
+a\n\nb\n	1,0	/c$<CR>
+a\n\nb\n	1,0	/c\=$<CR> n
+a\n\nb\n	1,0	d/c*$<CR>
+a\n\nb\n	2,0	/$<CR>
+a\n\nb\n	2,0	/$<CR> n
+a\n\nb\n	2,0	/$<CR> n n n
+a\n\nb\n	2,0	/$<CR> N
+a\n\nb\n	2,0	?$<CR>
+a\n\nb\n	2,0	?$<CR> n n
+a\n\nb\n	2,0	/^<CR>
+a\n\nb\n	2,0	/^<CR> n n
+a\n\nb\n	2,0	?^<CR>
+a\n\nb\n	2,0	/^$<CR>
+a\n\nb\n	2,0	/^$<CR> n
+a\n\nb\n	2,0	?^$<CR>
+a\n\nb\n	2,0	d/$<CR>
+a\n\nb\n	2,0	d?^<CR>
+a\n\nb\n	2,0	d/^$<CR>
+a\n\nb\n	2,0	/c*<CR>
+a\n\nb\n	2,0	/c*<CR> n n n
+a\n\nb\n	2,0	/x*<CR> n
+a\n\nb\n	2,0	?x*<CR> n
+a\n\nb\n	2,0	/.<CR> 4n
+a\n\nb\n	2,0	?.<CR> 4n
+a\n\nb\n	2,0	/\><CR> n
+a\n\nb\n	2,0	?\<lt><CR> n
+a\n\nb\n	2,0	/c$<CR>
+a\n\nb\n	2,0	/c\=$<CR> n
+a\n\nb\n	2,0	d/c*$<CR>
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,0	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,1	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,3	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,5	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,11	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	0,12	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,0	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,3	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,10	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,13	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,14	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	1,17	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,0	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,2	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,3	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	2,7	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,0	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,6	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	3,8	y* P
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	* n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	* N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	# n
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	# N
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	2*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	3#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	* *
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	# #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	* #
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	d*
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	d#
+foo bar foo.bar\n  foo_bar foo (bar)\n.. ,, ..\nfoobar foo\n	4,0	y* P
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,1	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,1	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,1	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,1	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,9	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,9	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,9	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,9	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,13	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,13	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,13	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,13	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,21	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,21	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,21	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,21	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,29	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,29	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,29	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,29	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,34	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,34	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,34	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,34	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,40	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,40	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,40	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,40	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,47	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,47	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,47	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,47	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,56	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,56	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,56	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,56	# n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,60	*
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,60	#
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,60	* n
+a/b a/b a.b a*b a*b [x] [x] x~ x~ $y $y ^z ^z a\\b a\\b ?q ?q	0,60	# n
+a.b axb a.b	0,1	*
+a.b axb a.b	0,1	#
+ab ab	0,0	* n n
+ab	0,0	*
+ab	0,1	#
+a b a	0,0	*
+a b a	0,4	*
+a b a	0,4	#
+a b a	0,0	#
+x  	0,1	*
+x  	0,2	#
+x ..	0,1	*
+x .. ..	0,1	* n
+.. x ..	0,0	*
+.. x ..	0,5	*
+.. x ..	0,6	#
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a.b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a.b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a.b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a.b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\.b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\.b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\.b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\.b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\.b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/^*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/^*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?^*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?^*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/^*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/^*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?^*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?^*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/^*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/^ab<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?^ab<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/^ab<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?^ab<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/^a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/^a<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?^a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?^a<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/^a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/^a<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?^a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?^a<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/^a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a^b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a^b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a^b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a^b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a^b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a^b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a^b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a^b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a^b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\^ab<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\^ab<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\^ab<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\^ab<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\^ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/ab$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/ab$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?ab$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?ab$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/ab$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/ab$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?ab$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?ab$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/ab$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/b$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?b$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/b$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?b$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a$b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a$b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a$b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a$b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/$b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?$b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/$b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?$b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/$b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[ab]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[ab]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[ab]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[ab]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\[ab]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\[ab]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\[ab]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\[ab]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\[ab]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[ab<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[ab<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[ab<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[ab<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[ab<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[ab]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[ab]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[ab]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[ab]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[ab]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[ab]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[ab]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[ab]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[ab]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[^ab<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[^ab<Space>]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[^ab<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[^ab<Space>]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[^ab<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[^ab<Space>]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[^ab<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[^ab<Space>]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[^ab<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a-b]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a-b]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a-b]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a-b]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a-b]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a-b]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a-b]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a-b]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[a-b]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[]a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[]a]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[]a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[]a]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[]a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[]a]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[]a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[]a]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[]a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[^]a<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[^]a<Space>]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[^]a<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[^]a<Space>]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[^]a<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[^]a<Space>]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[^]a<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[^]a<Space>]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[^]a<Space>]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a\]]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a\]]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a\]]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a\]]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a\]]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a\]]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a\]]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a\]]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[a\]]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[\\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[\\]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[\\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[\\]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[\\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[\\]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[\\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[\\]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[\\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a^]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a^]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a^]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a^]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[a^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[^^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[^^]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[^^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[^^]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[^^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[^^]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[^^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[^^]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[^^]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[-a]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[-a]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[-a]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[-a]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[-a]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[-a]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[-a]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[-a]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[-a]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a-]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a-]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a-]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a-]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a-]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a-]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a-]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a-]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[a-]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[b-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[b-a]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[b-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[b-a]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[b-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[b-a]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[b-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[b-a]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[b-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a-a]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a-a]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a-a]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a-a]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[a-a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[<Space>-/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[<Space>-/]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[<Space>-/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[<Space>-/]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[<Space>-/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[<Space>-/]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[<Space>-/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[<Space>-/]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[<Space>-/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[/]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[/]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[/]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[/]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[/]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[/]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[/]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[/]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[/]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[a/]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[a/]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[a/]b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[a/]b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[a/]b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[?]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/[?]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[?]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?[?]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[?]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/[?]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[?]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?[?]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/[?]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\/<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\/<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\/<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\/<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\/<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\/<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\/<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\/<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\/<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a/b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a/b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a/b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a/b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\/b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\/b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\/b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\/b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\/b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a?b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a?b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a?b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a?b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\?b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\?b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\?b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\?b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\?b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\\<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\\<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\\<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\\<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\\b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\\b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\\b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\\b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\\b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\\b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\\b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\\b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\\b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\~<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\~<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\~<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\~<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\~<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\~<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\~<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\~<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\~<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt>a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt>a<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt>a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt>a<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt>a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt>a<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt>a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt>a<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\<lt>a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/b\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/b\><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?b\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?b\><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/b\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/b\><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?b\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?b\><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/b\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt>ab\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt>ab\><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt>ab\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt>ab\><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt>ab\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt>ab\><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt>ab\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt>ab\><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\<lt>ab\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt>b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt>b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt>b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt>b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt>b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt>b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt>b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt>b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\<lt>b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\+b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\+b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\+b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\+b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\+b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\+b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\+b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\+b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\+b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\=b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\=b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\=b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\=b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\=b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\=b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\=b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\=b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\=b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/aa*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/aa*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?aa*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?aa*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/aa*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/aa*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?aa*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?aa*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/aa*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/ab\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/ab\+<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?ab\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?ab\+<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/ab\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/ab\+<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?ab\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?ab\+<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/ab\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/ab*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/ab*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?ab*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?ab*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/ab*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/ab*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?ab*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?ab*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/ab*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/b\=1<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/b\=1<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?b\=1<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?b\=1<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/b\=1<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/b\=1<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?b\=1<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?b\=1<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/b\=1<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\d<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\d<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\d<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\d<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\D<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\D<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\D<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\D<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\D<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\D<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\D<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\D<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\D<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\s<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\s<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\s<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\s<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\s<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\s<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\s<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\s<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\s<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\S<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\S<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\S<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\S<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\S<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\S<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\S<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\S<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\S<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\w<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\w<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\w<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\w<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\w<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\w<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\w<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\w<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\w<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\W<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\W<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\W<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\W<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\a<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\a<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\a<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\a<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\a<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\A<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\A<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\A<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\A<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\A<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\A<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\A<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\A<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\A<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\l<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\l<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\l<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\l<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\l<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\l<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\l<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\l<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\l<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\L<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\L<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\L<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\L<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\L<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\L<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\L<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\L<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\L<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\u<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\u<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\u<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\u<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\u<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\u<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\u<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\u<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\u<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\U<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\U<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\U<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\U<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\U<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\U<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\U<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\U<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\U<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\d\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\d\+<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\d\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\d\+<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\d\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\d\+<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\d\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\d\+<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\d\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\s\s*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\s\s*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\s\s*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\s\s*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\s\s*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\s\s*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\s\s*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\s\s*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\s\s*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\u\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\u\d<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\u\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\u\d<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\u\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\u\d<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\u\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\u\d<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\u\d<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\l\+$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\l\+$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\l\+$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\l\+$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\l\+$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\l\+$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\l\+$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\l\+$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\l\+$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/^\w\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/^\w\+<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?^\w\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?^\w\+<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/^\w\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/^\w\+<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?^\w\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?^\w\+<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/^\w\+<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\w\+<Space>\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\w\+<Space>\W<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\w\+<Space>\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\w\+<Space>\W<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\w\+<Space>\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\w\+<Space>\W<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\w\+<Space>\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\w\+<Space>\W<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\w\+<Space>\W<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/.<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/.<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?.<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?.<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/.<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/.<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?.<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?.<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/.<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/.*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/.*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?.*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?.*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/.*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/.*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?.*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?.*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/.*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/..*b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/..*b$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?..*b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?..*b$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/..*b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/..*b$<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?..*b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?..*b$<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/..*b$<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a.*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a.*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a.*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a.*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a.*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a.*b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a.*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a.*b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a.*b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/.\+_<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/.\+_<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?.\+_<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?.\+_<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/.\+_<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/.\+_<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?.\+_<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?.\+_<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/.\+_<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/<Space><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/<Space><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?<Space><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?<Space><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/<Space><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/<Space><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?<Space><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?<Space><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/<Space><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/<Space><Space>*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/<Space><Space>*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?<Space><Space>*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?<Space><Space>*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/<Space><Space>*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/<Space><Space>*<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?<Space><Space>*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?<Space><Space>*<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/<Space><Space>*<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/<lt>a><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?<lt>a><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/<lt>a><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?<lt>a><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/<lt><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?<lt><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/<lt><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?<lt><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/<lt><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<lt>a><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<lt>a><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<lt>a><CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<lt>a><CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\<lt>a><CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a-b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a-b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a-b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a-b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a-b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a-b<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a-b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a-b<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a-b<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/-<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?-<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/-<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?-<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\-<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\-<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\-<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\-<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\-<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\,<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\,<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\,<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\,<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\,<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\,<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\,<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\,<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\,<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\q<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\q<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\q<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\q<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\q<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\q<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\q<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\q<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\q<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\j<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\j<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\j<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\j<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\j<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\j<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\j<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\j<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\j<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\y<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\y<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\y<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\y<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\y<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\y<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\y<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\y<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\y<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\g<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\g<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\g<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\g<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\g<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\g<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\g<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\g<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\g<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/a\<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?a\<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/a\<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?a\<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/a\<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\]<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\]<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\]<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\}<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\}<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\}<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\}<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\}<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\}<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\}<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\}<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\}<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/{<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/{<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?{<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?{<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/{<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/{<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?{<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?{<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/{<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\"<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	/\"<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\"<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,0	?\"<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\"<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	/\"<CR> n n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\"<CR>
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,30	?\"<CR> n
+ab a.b a*b [ab] a^b a$b ab$ ^ab a/b a?b a\\b ~a aab abb b1_ B2 <a> a] a-b	0,12	d/\"<CR>
 # a counted dot whose command fails leaves the count as it was
   [ (1b{\nb}	1,1	1daw 2. . 1d{
 x\nb}	1,1	daw 2. .

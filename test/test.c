@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 static int fails, checks;
 static bool same_pos(Pos a, Pos b) { return a.r == b.r && a.c == b.c; }
@@ -89,6 +90,7 @@ static void test_golden(const char *path) {
     if (k != 4) continue;
     int r, c, er, ec;
     if (sscanf(fld[1], "%d,%d", &r, &c) != 2 || sscanf(fld[4], "%d,%d", &er, &ec) != 2) continue;
+    bool odd = false;
     load_text(&v, fld[0]);
     v.cur = (Pos){r, c};
     v.want = c;
@@ -100,9 +102,10 @@ static void test_golden(const char *path) {
         if (v.mode != MODE_INSERT) s += strcspn(s, " ");
       } else {
         vi_key(&v, keys_next(&s));
+        if (v.miss == MISS_ODD) odd = true;
       }
     }
-    if (v.full || v.wart) { // outgrew the engine's buffer, or met the one vim habit left out on purpose: proves nothing
+    if (v.full || v.wart || odd) { // outgrew the engine's buffer, or met a vim habit or a pattern left out on purpose: proves nothing
       full++;
       continue;
     }
@@ -636,9 +639,72 @@ static void test_shade(void) {
   CHECK(g.shade.told == 0, "shade: it named keys the hero does not hold (%s)", g.shade.tip);
 }
 
+// search where vim's answers do not reach: why a search fails, the cap on the line, the worst pattern
+// on the fullest page, and what the game shows and says
+static void test_search(void) {
+  static Vi v;
+  static Screen scr;
+  load_text(&v, "one two\\n\\nthree two");
+#define TYPE(keys) for (const char *s_ = keys; *s_;) vi_key(&v, keys_next(&s_))
+  TYPE("n");
+  CHECK(v.miss == MISS_OLD && v.cur.r == 0 && v.cur.c == 0, "search: n with no pattern yet (miss %d)", v.miss);
+  v.miss = 0;
+  TYPE("d/zz<CR>");
+  CHECK(v.miss == MISS_PAT && vi_idle(&v) && v.buf.row[0].len == 7, "search: a pattern that is nowhere (miss %d)", v.miss);
+  TYPE("/t\\(wo<CR>");
+  CHECK(v.miss == MISS_ODD && v.cur.c == 0, "search: a group was not refused (miss %d)", v.miss);
+  TYPE("/two/e<CR>");
+  CHECK(v.miss == MISS_ODD && v.cur.c == 0, "search: an offset was not refused (miss %d)", v.miss);
+  TYPE("j*");
+  CHECK(v.miss == MISS_WORD && v.cur.r == 1, "search: * on an empty row (miss %d)", v.miss);
+  v.miss = 0;
+  TYPE("/");
+  for (int i = 0; i < 3 * PAT_MAX; i++) vi_key(&v, 'o');
+  CHECK(v.mode == MODE_SEARCH && strlen(v.line) == PAT_MAX, "search: the line grew past its cap (%zu)", strlen(v.line));
+  TYPE("<Esc>");
+  CHECK(v.mode == MODE_NORMAL && vi_idle(&v) && !v.miss, "search: esc did not drop the line");
+  TYPE("/two<CR>dn");
+  CHECK(v.cur.r == 0 && v.cur.c == 4 && v.buf.n == 1 && v.buf.row[0].len == 7, "search: dn did not cut to the next match (%d rows)", v.buf.n);
+
+  vi_init(&v);
+  v.keys = ~0u;
+  v.buf.n = BUF_ROWS;
+  for (int r = 0; r < BUF_ROWS; r++)
+    for (int c = 0; c < BUF_COLS; c++) buf_push(&v.buf, r, (Cell){r == BUF_ROWS - 1 && c == BUF_COLS - 1 ? 'x' : 'a', 0, 0});
+  clock_t t0 = clock();
+  TYPE("/.*a*.*a*.*a*.*a*.*a*.*a*.*a*.*a*.*a*.*a*.*a*x$<CR>9999n9999N");
+  CHECK(v.cur.r == BUF_ROWS - 1 && v.cur.c == 0 && !v.miss, "search: the worst pattern landed at %d,%d", v.cur.r, v.cur.c);
+  CHECK((clock() - t0) / CLOCKS_PER_SEC < 5, "search: the worst pattern on a full page took too long");
+#undef TYPE
+
+  in_room("page4", "d2/th");
+  char bar[SCR_W + 1];
+  game_draw(&g, &scr);
+  for (int c = 0; c < SCR_W; c++) bar[c] = scr.px[SCR_H - 1][c].ch < 127 ? (char)scr.px[SCR_H - 1][c].ch : '#';
+  bar[SCR_W] = 0;
+  CHECK(strstr(bar, " d2/th_ ") && strstr(bar, " enter: go  esc: drop "), "search: the bottom bar while typing: %s", bar);
+  CHECK(g.steps == 5, "search: five keys of a search line were %d ticks", g.steps);
+  feed("<Esc>/zzz<CR>");
+  CHECK(game_said(&g, "nothing here is named zzz"), "search: a miss was not said");
+  feed("/the<CR>");
+  Pos at = g.vi.cur;
+  room_enter(&g, world_find(&g.w, "hut"), 0);
+  feed("n");
+  CHECK(!game_said(&g, "no name"), "search: the pattern did not come along to the next place");
+  in_room("page4", "n");
+  CHECK(game_said(&g, "no name to look for yet"), "search: a new game kept the old pattern");
+  g.vi.keys &= ~(1u << SK_SEARCH);
+  feed("/");
+  CHECK(game_said(&g, "you need the lodestone") && g.vi.mode == MODE_NORMAL, "search: / worked without the lodestone");
+  g.vi.keys = ~0u;
+  feed("/the<CR>");
+  CHECK(g.vi.cur.r == at.r && g.vi.cur.c == at.c && buf_ch(&g.vi.buf, at) == 't', "search: /the did not land on the");
+}
+
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
-                             "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b";
+                             "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
+                             "//??nnNN**##\\+=\r\r";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -997,7 +1063,7 @@ static void gen_object(void) {
 // typed text, closed by <Esc>. <F5> before it: the answer key and the test both drop the text
 // when the command before it failed to start insert mode, rather than run it as commands
 static void gen_text(void) {
-  static const char typed[] = "abxy_ ( ).\"";
+  static const char typed[] = "abxy_ ( ),\""; // no dot: when the command fails on a repeat, vim runs the text as commands, and a dot there repeats itself for ever
   printf("<F5>");
   for (int n = (int)(rng() % 5); n > 0; n--) {
     uint32_t pick = rng() % 14;
@@ -1013,9 +1079,43 @@ static void gen_reg(void) {
   if (rng() % 5 == 0) fputs(regs[rng() % (sizeof regs / sizeof *regs)], stdout);
 }
 
-static void gen_cmd(bool old) {
-  uint32_t kind = rng() % (old ? 20 : 64);
-  if (kind < 9) {
+// a pattern: one or two pieces, out of the signs the rows are made of and the forms the engine reads.
+// two pieces now and then make one vim refuses (a** and the like): those cases are set aside by the test
+static void gen_pat(void) {
+  static const char *const piece[] = {
+    "a", "b", "ab", "x", "c1", "_", "1", "a", "b", "ab", ",", "(", ")", "]", "{", "}", "-", "<Space>", "<Space><Space>", "\"", "'", "<lt>a>",
+    "\\.", ".", "a*", "b\\+", "x\\=", "_\\?", "*", "^", "$", "^a", "b$", "^<Space>*", "\\<lt>", "\\>", "\\<lt>a", "b\\>",
+    "[ab]", "[^ab<Space>]", "[a-c]", "[]x]", "[x", "[_-]", "\\[", "\\s", "\\S", "\\w", "\\W", "\\d", "\\a", "\\l", "\\U", "\\s\\+", "\\w*", "\\/", "\\\\"};
+  for (int n = 1 + (int)(rng() % 3 == 0); n > 0; n--) fputs(piece[rng() % (sizeof piece / sizeof *piece)], stdout);
+}
+
+static void gen_search(void) {
+  uint32_t pick = rng() % 10;
+  gen_count(3);
+  if (pick < 4) {
+    int dir = "/?"[rng() % 2];
+    putchar(dir);
+    if (rng() % 8) gen_pat(); // an empty line: the last pattern again
+    if (rng() % 10 == 0) putchar(dir);
+    printf("<CR>");
+  } else {
+    putchar((pick < 7 ? "nN" : "*#")[rng() % 2]);
+  }
+}
+
+// level 0: the surface keys (moves and cuts). 1: the whole grammar. 2: and search
+static void gen_cmd(int level) {
+  uint32_t kind = rng() % (level == 0 ? 20 : level == 1 ? 64 : 88);
+  if (kind >= 64) {
+    int op = kind < 76 ? 0 : "dcy"[rng() % 3];
+    if (op) {
+      gen_reg();
+      gen_count(3);
+      putchar(op);
+    }
+    gen_search();
+    if (op == 'c') gen_text();
+  } else if (kind < 9) {
     gen_move();
   } else if (kind < 16) {
     gen_count(3);
@@ -1071,9 +1171,10 @@ static void gen_cmd(bool old) {
   }
 }
 
-// the first `old` cases use only the surface keys (moves and cuts), the rest the whole grammar
+// the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, the rest search too.
+// a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1092,7 +1193,7 @@ static int cases(int n) {
     int r = (int)(rng() % (uint32_t)rows), c = len[r] ? (int)(rng() % (uint32_t)len[r]) : 0;
     printf("%s\t%d,%d\t", text, r, c);
     for (int k = 1 + (int)(rng() % 4); k > 0; k--) {
-      gen_cmd(i < old);
+      gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       if (k > 1) putchar(' ');
     }
     putchar('\n');
@@ -1120,6 +1221,7 @@ int main(int argc, char **argv) {
     test_shade();
     test_grid();
     test_waves();
+    test_search();
     test_replay();
     test_save();
     test_save_old();

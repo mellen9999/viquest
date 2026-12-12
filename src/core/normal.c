@@ -38,6 +38,7 @@ void vi_reset(Vi *v) {
   v->rec.n = v->rec.ins = 0;
   v->rec.ok = true;
   v->show[0] = 0;
+  if (v->mode == MODE_SEARCH) v->mode = MODE_NORMAL;
 }
 
 bool vi_idle(const Vi *v) { return !v->count && !v->op && !v->wait && v->reg == REG_NONE && v->mode == MODE_NORMAL; }
@@ -193,6 +194,15 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
       if (!mot_match(b, p)) m.res = MO_FAIL;
     }
     break;
+  case '/': case '?': case 'n': case 'N': case '*': case '#': { // * and # look from where their word begins
+    int len;
+    m.one = true;
+    if ((in("*#", cmd) && !find_ident(b, *p, &p->c, &len)) || !find_go(v, p, n, cmd == 'N')) {
+      m.res = MO_FAIL;
+      *p = v->cur;
+    }
+    break;
+  }
   }
   // w and e may stop past the end of a row. vim pulls the cursor back and takes that last character
   if (in("wWeE", cmd) && before(v->cur, *p) && p->c > 0 && p->c >= row_len(v, p->r)) {
@@ -267,6 +277,60 @@ static int again(Vi *v, int n, bool counted) {
   return ev & (EV_MOVED | EV_CHANGED | EV_BELL);
 }
 
+// a whole command has been read: k is its last key, cmd what it asks for
+static int run(Vi *v, int k, int cmd) {
+  int lock;
+  int n = (v->opcount ? v->opcount : 1) * (v->count ? v->count : 1);
+  if (n > 9999) n = 9999;
+  bool counted = v->opcount || v->count;
+  v->rec.count = counted ? n : 0;
+  v->rec.reg = v->reg;
+  v->rec.up = v->reg_up;
+
+  // the short forms: x X D C s are dl dh d$ c$ cl, S and Y are cc and yy
+  int op = v->op;
+  bool rows = op && k == op && cmd == k;
+  if (!op && in("xXDCsSY", cmd)) {
+    if ((lock = gate(v, cmd)) > 0) return lock;
+    op = in("xXD", cmd) ? 'd' : cmd == 'Y' ? 'y' : 'c';
+    rows = cmd == 'S' || cmd == 'Y';
+    cmd = cmd == 'x' || cmd == 's' ? 'l' : cmd == 'X' ? 'h' : '$';
+  }
+  if (rows) { // dd cc yy: whole rows
+    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false};
+    if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
+    if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
+    return operate(v, op, m);
+  }
+
+  if (!op && (in("iaIAoOpPu.J~", cmd) || cmd == K_CTRL_R)) {
+    if ((lock = gate(v, cmd)) > 0) return lock;
+    if (cmd == '.') return again(v, n, counted);
+    if (cmd == 'u' || cmd == K_CTRL_R) {
+      bool any = false;
+      while (n-- > 0 && undo_step(v, cmd != 'u')) any = true;
+      return vi_finish(v, any ? EV_CHANGED | EV_MOVED : EV_BELL);
+    }
+    undo_open(v);
+    if (in("iaIAoO", cmd)) return ins_begin(v, cmd, n);
+    int ev = cmd == 'J' ? op_join(v, counted ? n : 2) : cmd == '~' ? op_tilde(v, n) : op_put(v, cmd == 'P', n);
+    if (!(ev & EV_BELL) || in("pP", cmd)) vi_commit(v);
+    return vi_finish(v, ev);
+  }
+
+  lock = gate(v, cmd);
+  // a count or an operator followed by something that is not a move is thrown away, like vim
+  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~r\"", cmd) || cmd == K_CTRL_R) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
+  if (lock > 0) return lock;
+
+  if (in("*#", cmd) && !find_star(v, cmd)) return vi_finish(v, EV_BELL);
+  Mo m = motion(v, cmd, n, counted, op);
+  if (m.res == MO_FAIL && in("/?nN*#", cmd)) v->miss = v->pat[0] ? MISS_PAT : MISS_OLD;
+  if (!op || m.res == MO_FAIL) return go(v, cmd, m); // an operator whose move fails is dropped: only the move's own effect stays
+  return operate(v, op, m);
+}
+
+
 static int normal(Vi *v, int k) {
   int lock, cmd = k;
 
@@ -334,60 +398,43 @@ static int normal(Vi *v, int k) {
       vi_rec(v, k);
       return pending(v, k);
     }
+    if (k == '/' || k == '?') { // the rest of the command is a line of text
+      if ((lock = gate(v, k)) > 0) return lock;
+      vi_rec(v, k);
+      v->mode = MODE_SEARCH;
+      v->line_dir = k;
+      v->line[0] = 0;
+      return EV_PENDING;
+    }
     vi_rec(v, k);
   }
+  return run(v, k, cmd);
+}
 
-  int n = (v->opcount ? v->opcount : 1) * (v->count ? v->count : 1);
-  if (n > 9999) n = 9999;
-  bool counted = v->opcount || v->count;
-  v->rec.count = counted ? n : 0;
-  v->rec.reg = v->reg;
-  v->rec.up = v->reg_up;
-
-  // the short forms: x X D C s are dl dh d$ c$ cl, S and Y are cc and yy
-  int op = v->op;
-  bool rows = op && k == op && cmd == k;
-  if (!op && in("xXDCsSY", cmd)) {
-    if ((lock = gate(v, cmd)) > 0) return lock;
-    op = in("xXD", cmd) ? 'd' : cmd == 'Y' ? 'y' : 'c';
-    rows = cmd == 'S' || cmd == 'Y';
-    cmd = cmd == 'x' || cmd == 's' ? 'l' : cmd == 'X' ? 'h' : '$';
+// the line after / or ?. enter runs it as a move, so d/word and 3/word work like any other
+static int line_key(Vi *v, int k) {
+  size_t n = strlen(v->line);
+  if (k == K_ESC || k == K_CTRL_C || (k == K_BS && !n)) return vi_finish(v, 0);
+  if (k == K_BS) {
+    v->line[n - 1] = 0;
+  } else if (k != K_ENTER) {
+    if (k < 32 || k > 126) return EV_NOKEY;
+    if (n + 1 >= sizeof v->line) return EV_BELL;
+    v->line[n] = (char)k;
+    v->line[n + 1] = 0;
+  } else {
+    v->mode = MODE_NORMAL;
+    for (const char *s = v->line; *s; s++) vi_rec(v, *s); // . types the line as it stood, not the slips on the way
+    vi_rec(v, k);
+    if (!find_set(v, v->line_dir, v->line)) return vi_finish(v, EV_BELL);
+    return run(v, k, v->line_dir);
   }
-  if (rows) { // dd cc yy: whole rows
-    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false};
-    if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
-    if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
-    return operate(v, op, m);
-  }
-
-  if (!op && (in("iaIAoOpPu.J~", cmd) || cmd == K_CTRL_R)) {
-    if ((lock = gate(v, cmd)) > 0) return lock;
-    if (cmd == '.') return again(v, n, counted);
-    if (cmd == 'u' || cmd == K_CTRL_R) {
-      bool any = false;
-      while (n-- > 0 && undo_step(v, cmd != 'u')) any = true;
-      return vi_finish(v, any ? EV_CHANGED | EV_MOVED : EV_BELL);
-    }
-    undo_open(v);
-    if (in("iaIAoO", cmd)) return ins_begin(v, cmd, n);
-    int ev = cmd == 'J' ? op_join(v, counted ? n : 2) : cmd == '~' ? op_tilde(v, n) : op_put(v, cmd == 'P', n);
-    if (!(ev & EV_BELL) || in("pP", cmd)) vi_commit(v);
-    return vi_finish(v, ev);
-  }
-
-  lock = gate(v, cmd);
-  // a count or an operator followed by something that is not a move is thrown away, like vim
-  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~r\"", cmd) || cmd == K_CTRL_R) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
-  if (lock > 0) return lock;
-
-  Mo m = motion(v, cmd, n, counted, op);
-  if (!op || m.res == MO_FAIL) return go(v, cmd, m); // an operator whose move fails is dropped: only the move's own effect stays
-  return operate(v, op, m);
+  return EV_PENDING;
 }
 
 int vi_key(Vi *v, int k) {
   v->ufresh = false;
   v->locked = -1;
   v->via = 0;
-  return v->mode == MODE_INSERT ? ins_key(v, k) : normal(v, k);
+  return v->mode == MODE_INSERT ? ins_key(v, k) : v->mode == MODE_SEARCH ? line_key(v, k) : normal(v, k);
 }

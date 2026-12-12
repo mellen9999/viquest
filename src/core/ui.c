@@ -285,6 +285,12 @@ static void hud(const Game *g, Screen *s) {
   if (g->cmd) {
     snprintf(buf, sizeof buf, " :%s_ ", g->cmdline);
     text(s, LAST, 1, buf, C_WHITE, A_BOLD);
+  } else if (g->vi.mode == MODE_SEARCH) { // the stroke so far and the line being typed. a long line shows its end
+    char typed[sizeof g->vi.show + PAT_MAX + 8];
+    int n = snprintf(typed, sizeof typed, " %s%c%s_ ", g->vi.show, g->vi.line_dir, g->vi.line), fit = SCR_W - 2 - 23;
+    text(s, LAST, 1, n > fit ? typed + n - fit : typed, C_WHITE, A_BOLD);
+    text(s, LAST, SCR_W - 2 - 22, " enter: go  esc: drop ", C_WHITE, 0);
+    return;
   } else {
     bool writing = g->vi.mode == MODE_INSERT;
     c = text(s, LAST, 1, writing ? " INSERT " : " NORMAL ", writing ? C_GREEN : C_WHITE, A_BOLD);
