@@ -1,0 +1,20 @@
+// the picture the core hands to a frontend: a fixed grid of coloured glyphs.
+#pragma once
+#include <stdbool.h>
+#include <stdint.h>
+
+enum { C_BLACK, C_RED, C_GREEN, C_YELLOW, C_BLUE, C_MAGENTA, C_CYAN, C_WHITE };
+enum { A_BOLD = 1, A_UNDER = 2, A_REV = 4, A_BLINK = 8 };
+enum { SCR_W = 60, SCR_H = 20 };
+
+typedef struct { uint16_t ch; uint8_t fg, bg, attr; } Px;
+typedef struct { Px px[SCR_H][SCR_W]; } Screen;
+
+// every glyph past ascii is in cp437, so the linux console font has it
+enum {
+  G_H = 0x2500, G_V = 0x2502, G_TL = 0x250c, G_TR = 0x2510, G_BL = 0x2514, G_BR = 0x2518,
+  G_LT = 0x251c, G_RT = 0x2524, G_HEART = 0x2665, G_DOT = 0x00b7
+};
+
+// keys a frontend sends in. printable ascii is itself
+enum { K_CTRL_C = 3, K_ENTER = 13, K_ESC = 27, K_BS = 127, K_OTHER = 256 };

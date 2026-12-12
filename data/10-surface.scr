@@ -1,0 +1,60 @@
+# the surface: where it starts. hands and a knife, nothing else.
+#
+# every screen: a map, and under it a tag layer of the same shape saying what each cell is.
+#   @ start   1-6 door   V void   W walker   F foe that stays   B boss   C chest   H heart   S scenery
+# door N SCREEN M [slay]   door N leads to door M of SCREEN. slay: sealed until all monsters are dead
+# far N | far heart        that door / the heart must NOT be walkable from door 1. the tests check it
+# proof ENTER LEAVE PAR KEYS   come in by door ENTER (0 = the @), type KEYS, be through door LEAVE
+#                              (0 = holding the heart) in exactly PAR keys, unhurt. the tests check it
+
+screen hut
+title the hut
+zone surface
+say h j k l walk. x cuts the letter under you. > is a door.
+hint j j, then l until you stand on the >. try x on the straw first.
+map
+|
+|      straw
+|
+|        >
+tag
+|
+|  @   FFFFF
+|
+|        1
+door 1 field 1
+proof 0 1 8 jjllllll
+
+screen field
+title the rat field
+zone surface
+say red things bite. one next to you rears, then bites. stand on it and x.
+hint a rat that blinks is about to bite. step onto it, then x. or just keep walking: they only bite if you stand still.
+map
+|
+|  <       r        r  >
+|
+tag
+|
+|  1       W        W  2
+|
+door 1 hut 1
+door 2 stairhead 1
+
+screen stairhead
+title the stair head
+zone surface
+say ~ is the void. land on it and you fall back to the door. v leads down.
+hint the heart is past the void. nothing you hold can cross it yet. go down the v.
+map
+|                  ~~~~~~
+|  <      v        ~~~~~~      heart
+|                  ~~~~~~
+tag
+|                  VVVVVV
+|  1      2        VVVVVV      HHHHH
+|                  VVVVVV
+door 1 field 2
+door 2 stair1 1
+far heart
+proof 1 2 7 lllllll

@@ -1,0 +1,962 @@
+# hand-written cases: text <TAB> row,col <TAB> keys. \n splits rows. tools/golden.sh asks vim for the answers.
+abcdef\na\nabcdef	0,4	jXj
+abcdef\na\nabcdef	0,4	jxj
+abcdef\na\nabcdef	0,4	jlj
+abcdef\na\nabcdef	0,4	jhj
+abcdef\na\nabcdef	0,4	jwk
+abcdef\n\nabcdef	0,4	jXj
+abcdef\n\nabcdef	0,4	jej
+abcdef\n\nabcdef	2,4	kbj
+ab\nabcdef	1,5	k3xj
+ab\nabcdef	1,5	k3Xj
+hello world	0,0	w
+hello world	0,0	e
+hello world	0,6	b
+hello world	0,10	w
+hello world	0,10	e
+a.b c	0,0	w
+a.b c	0,0	W
+a.b c	0,4	b
+a.b c	0,4	B
+a.b c	0,0	e
+a.b c	0,0	E
+one\ntwo	0,0	w
+one\ntwo	0,2	w
+one\n\ntwo	0,0	w
+one\n\ntwo	0,0	ww
+one\n\ntwo	2,0	b
+one\n\ntwo	2,0	bb
+one\n\ntwo	0,0	e
+one\n\ntwo	2,2	e
+ab  	0,0	w
+ab  	0,0	e
+  ab	0,0	w
+  ab	0,3	b
+  o   ~~~~   r   >	0,2	2w
+  o   ~~~~   r   >	0,2	3w
+  o   ~~~~   r   >	0,2	9w
+  o   ~~~~   r   >	0,17	3b
+abcdef	0,2	x
+abcdef	0,2	3x
+abcdef	0,2	9x
+abcdef	0,5	x
+abcdef	0,2	X
+abcdef	0,2	5X
+abcdef	0,0	X
+a\n\nb	1,0	x
+a\n\nb	1,0	X
+abc	0,0	5l
+abc	0,2	l
+abc	0,2	5h
+abc	0,0	h
+abcdef\nab\nabcdef	0,4	jj
+abcdef\nab\nabcdef	0,4	jlj
+abcdef\nab\nabcdef	0,4	jhj
+abcdef\nab\nabcdef	0,4	9j
+abcdef\nab\nabcdef	2,4	9k
+abcdef\nab\nabcdef	2,5	kxj
+abcdef\n\nabcdef	0,4	jj
+abcdef\n\nabcdef	0,4	jxj
+ab cd ef	0,0	2w
+ab cd ef	0,0	2e
+ab cd ef	0,7	2b
+x  .\n (	0,2	wW
+-   \n_ (x\nb1 x	0,1	3e4Ebx
+ \n1 -	1,1	l
+,1, ac _ a \n- ..a.  b 	1,9	wB
+b( (\n,  \n-xb-_- \n (	1,2	W9WWkw
+b-b ,(,_  - -\nba,-11(\n1. b  \n  xa _(1c	1,4	hX11x2lj
+- xc  (   (	0,4	10l3hx
+-, xxxx	0,6	j
+\nx,cc	0,0	hx4x
+ _, 	0,0	9bxxE3x
+c  a.,_a-.( 	0,10	10w
+cca,  	0,3	3k
+  ,1.  _b c ,	0,1	4whw
+a b(-.a\n,c ca b1.c.\n(__ -\n  b1   ,-	3,1	j
+       1\nbb,  b (.a\n  .  _.  1 (	0,4	3klx
+x  b(  1\n. (, ...\n a-((,( (-( b\n	3,0	E2h9hj
+_( .( (	0,2	12khB11xk
+    c a (b,  	0,8	kBw
+1,1.c, _    \n  x  	0,1	x3w5h
+.1 - x _  -\n xx- _,\n . , -    	1,4	B
+.(_  \n  cx c.(_  b\n(cx\nb      a b 	0,1	x10hk2k2b
+c- __x1(c\n11 \n (\n x-  ,(	1,2	Wh3BE
+c  c x.\n1   	1,2	12jE
+aba(  a _1	0,2	B
+1,   x, 	0,0	12e
+x.c	0,1	EW
+.c   (( 1.x 1\nb	0,2	Xhe9W
+,( 	0,1	wkWWB
+,x   a _ \n \n\n x ,1_ 	1,0	10x9x
+ ,, ,,a \n   b(  1cb 	1,7	6Xejk
+ __     . (.\n , b1 b (	1,2	hjxW6b
+(    ,1\n. x  x\n.\na1x_1.	1,0	5j12j8EE2k
+a (a\n 1b  (,._c, 	0,0	W7xWB
+ _c bxa b,.\n_(   . \n\n	2,0	6h
+-x._-(	0,5	w
+cab c, \na b\n(\n  b .1	2,0	6X12w11kB
+1c-\n 1  _,    _\n. - b cbb\n(ab      (	0,2	9W12h
+	0,0	h
+\n bc _1  1x\n,  -1 	2,0	5kh
+1,,  1-_ \n ( x_	0,5	ew4Xhk
+    \n,.1a((( .   _	1,3	we8w
+ ,- \n,c  a1  x_cb	1,10	7w3kx2W
+ . -_,  ..\n(  -\na. b ,	1,2	W4k9E
+-baxb1  1\n x (  ( 	1,1	7B9eEx
+\n _  \n ._ (b.   	0,0	we
+- 1 _( 	0,4	lBXe
+   \n . _c_(caa_x 	0,2	jkk
+x 	0,0	1e12l8Bk
+xa(\n ca(1 b,,b  	0,2	E
+    	0,1	l
+1 1,(,-	0,3	h
+_ca _ -1\n(,b.(a_ x  	1,9	9x
+ a b 1 cc  	0,9	weh
+_  c( bx- \n,,a  xcx,.-\nb    (x b,	1,9	6Bxl12h
+a	0,0	e
+ x a-\naxcb  	0,4	5h6k4XE
+1\n  _c(_(a-a.	0,0	B
+xc	0,1	hx6lE
+a ,\n -  . _	0,2	BXh4hW
+  1\n .( .b- .\nx11  bx\n  a	2,0	11ek11bX
+a_   1 	0,1	lXk1k
+b  1-  \n    1( c    \n,xc b\n 1a       	2,3	9k
+b x a    	0,2	Ej5el3B
+b 1\nb1      a\na , -(,cx\n(	1,8	8w11l8B5wb
+_ (,aa,  x (1	0,0	5X
+ b , - a1 \n-11b\n 	0,8	e
+.\n-   ,-x(1(\nx(((--..,.	1,4	5hx
+b  x _bbx1\nx  a a  \n.- (1_1  \n	1,4	1xW6bb
+x a ba    	0,1	XXkel
+-  x \nc, 	1,2	j2Xb3w8w
+  ba1b x.b  a\n_-   (1b(.1 1	1,12	7h2hB
+  .x(b-a.11(\n. b(,., .\n.x( 	1,4	10x
+c1-a \n.a\nb1 _(,\n 1, (  	0,4	2jj
+1   11  b	0,4	Wjew
+ - ,,1 .,\nxca c  	1,1	w
+1,..- ._.x,(\nx( 1x1 (,\n__ ---1-a 1,1\na__ b__ ,	0,2	bWxjx
+1-c ,\n( ( c- _1\n1_ (xabc_ -\n __,-	3,2	e6lE
+c,1bac,x (1  \n1,.-_(  -b(  \n  .a   x  - \na ,	3,2	X10Wewk
+b(\n x( (b \n c . \n-_ab, 	1,4	eEhE
+-\n 	1,0	6hb11XXl
+,-_x    -,\n . 1  c    \nx  ab11  ,x	2,10	leXxx
+c- x.. ,	0,6	XBWX7h
+ _1_1 x_ ,  \n a-\nb	1,2	kbkE
+  a\n.,x a\nxb 	0,1	j3kl
+-\n\nc, _ _ - c _ \nb  	2,8	W5j
+1_ _ (b	0,5	x2kBxb
+(.a\n xc\nx11xx, (,	1,0	Bjhw
+\na_\n-1a  \nc.  (1c	3,6	xx5X8k
+(\n(a ax	1,4	9x
+c\n    x bc xb a\nc( ca_ \n,	1,7	w5jk
+x(.,( 	0,2	6jj2j
+1  \n \nba- 	2,1	3wWh
+bx,1 (x - b  \n x b( ba ab\n\n-1	2,0	Bw
+    ca (  a_1\n1c -(\n 1b1  _\n(	2,5	8k5l5hj
+\na,-bccx-  .	0,0	E
+ ,b	0,2	B
+a \nc -. a _-(-_,\n1( (,a((( _ 	1,11	6kE8kj11x
+x\n\n  . ( \nc-    _-    	2,3	wbkex
+.  1  (c_ \nx. xx_-b_ \n  b( .x	2,4	x
+ , c 	0,4	8k9l
+.\n c ,\n\n	1,1	heX12E6x
+ b _-  \n-  x ,x -  (\nc      -	0,1	12W3x4x12k
+c1.a\n\n ,, -1  .	0,0	xE2hh
+c \n.a,b b _ ( 	1,5	hW6w7B
+_a 1( _b_b\nb  ac  a	1,5	E4xb
+ c. 1	0,4	jBBe
+ c-_c	0,2	W
+( c( ba c\nx \n1 1bx.-.,x. \n_ _  _(     	3,2	b
+.x x\n_-ab _ xx\nc  cx  c 1 c\ncc ( b(	0,3	w3w10x7B
+ bb_xbb( b\n\n\nb-	1,0	wkhx
+  xaxa_b,bx _	0,9	4Be7j4lk
+- a-, a 	0,3	5jklj
+	0,0	B
+\n -_.   ,c,	1,9	h12b
+,c,  _(, .-c\n-1. x 1x   \nx\n.( a 	1,3	Eb5h
+	0,0	Wh1XXj
+  . - ,  \n(b .(a 	1,5	w
+  ,ba ,.x(1.\nb    c.,_\n-( c .  ab b \n caa	0,8	7BEew4B
+b-bb ---ax  	0,7	3llhj
+c(x_\nc(..ac (b 11\n 1	2,0	bb
+b   - 1_-(\n  a\n   ,   	2,1	2h
+( 	0,1	x
+. ( ,.  _a, 	0,3	4xXl3W
+, a	0,2	Xwjh
+a a ,  _a\nc1   	1,0	EX6jX
+1_  _1 _\n_ .ab1  	0,0	Bj11E11j
+x  (xa_c    \n ,1  . 1_ ab\n1-\n  1 x, a	3,6	11b
+-_ 1-_1\n- 	1,1	10x7X6w8B
+ab(1\nxx ca  _b \n,ab1 1	1,8	xlxj
+(      (_a_ \n -c, 1-(__a_(\n c_a,1 (	1,6	hj
+x, xx.\nx 1 -.a(_\nx -1 xa  	1,2	W6BBb
+b xxcc. a (	0,5	Ehx
+b.bbb .- \na, -. - \n, \na-,  b	3,3	6wkh6j6l
+1x,,(_\n(,  \nc	0,5	1h
+x-_b_ 	0,1	3j9B
+( 1_   b.xx	0,2	b
+  b_  ,a\naab( ,   \n_ab c (1 \n-a, ,-- c_	2,4	1WW
+,  c( c 1 -\n.a  \n -	1,3	3E
+\n-_x _1    ( \n	2,0	b7EBw12x
+.\n \n1-   cc . ._	1,0	lW10b
+,1x (a -acb	0,4	xjwhl
+x a b\n (   (,_ 	0,1	4x
+ (	0,0	hxw
+- x-  \n abcb( 1, -1	1,11	h11hX8k
+ _ c,-1-bx  \nbc1\n 	1,1	Xew
+(- a  \n .  c \nc x (1(- ,	1,0	Bw11B10x10j
+.x, \n  a__(-ac 1\n ,,ax_, _ ,1\n- . - b x  	0,2	e
+b x  (a ( ,\n. ,x -c1  (_c\na.(  -	1,7	w4ej
+ -  -cac  _	0,0	hX4h6l
+\n _	0,0	11bbE
+-1    \n ,x-  -.a 1-	1,7	5bbXhj
+- _c  -	0,5	Ew
+,xa    -   \n (( \n _	1,3	jeh
+-\n. ,(   	0,0	Wxx
+ -c (1cb\n 	1,0	b
+\nbcc	1,1	Xkj
+- - 1 .-(\n. (,c,\na_ c(  ,   \n   (b a,--	0,0	xBkh
+ .-  1 ,1	0,5	W
+1 b-x  c\n_ - 1 c  -a,	1,10	j7hBh5B
+  (b .\n-a b -- 1-b-\n	2,0	EXj
+,  _ 1\n,b  , a - x-\n \n(c  .	1,11	xehb
+-,   -b1.a1	0,5	3k
+x(,_ ( . _ ( \n,_   .cx   	0,1	w4j9kEj
+cx a 	0,3	jE
+  \nca(x,a..	1,7	B5h
+(a1x_1  \n 1-1x1_ _\n ,x (cc_  \nc 	0,7	w
+x - \n ( _ ., _ a-x	0,0	l6WB
+  .c  cx-\na1 - c 	0,7	lW
+ (,  ,c  ab  	0,10	hk
+ , x  b _b_\n 	0,3	k8l4bw
+,,a1.\n .( _ _	1,2	x
+_.,-,,- _ \n ,, \n  - -  1x,-	0,5	3eEB
+, b ,\n  .  	1,0	k
+\n,b 1 c  (_bb\nb,b x _baa_1 \nc  x_1.xc 	2,11	e3je1X4B
+-c-  ( x_c	0,5	bbWhb
+cb\n.- ( (- \n. . - (   	2,3	k6E11Bj
+\n(_  (,b1(b 1\n.  b (-  _ ( 	1,0	BEx
+	0,0	wE11klj
+.  1 11-1\nx bx(.a1	1,4	X11X2WB
+, ((-1\n(1-_1 a,\n(-  ,	0,3	6bkbh
+\n ( .\n.x a\nx  x	0,0	XXekW
+   1 x_a,\nx_-bc- \n, xc-(b__-	0,0	El
+, \nc ac\n 1c , -	2,3	hxh5e
+\nc  bb 	1,2	6h
+1x,a  (cab , \n (b x 	1,3	1h
+	0,0	5lj
+c .a ca.,1 (_	0,1	j1xx
+( ,x  c- ,1  \n  _,\n  1. c 	1,0	wj10e
+c,  a  -	0,4	bWW
+  a_xa-	0,6	e3B
+\n\n(b,.a_  \n,,x1.  	0,0	10W11X9BW
+ (x    a x1 -\n.,  \nx1  b( . 	2,5	7kW
+a.1 ca-ax \n-a(\n\n c cx a	1,0	3EEe
+,\n1xaa,--b .	0,0	exEW5w
+x_b( 1   \n _ \n (a\nx -	3,2	7kx
+(-,. _ , b\n  x 	1,2	wW
+  . .c\n\n1,.ax. a 1	2,5	hW1l6W
+1_cx,   ,	0,3	6W4j
+     .\n  x\n (- - _b,,\n ,-1-a (cx	3,6	Eljw
+(b  x(  . \n_a ,,1,x(( -\n\n  -.a_b,a	2,0	h
+-  1(,\n cx\n ,  _,(\n b x 1	1,1	xBbj
+x - \naa- b a  1-x\n  ,1	1,0	Bj
+-_ c.-b c\n1_\n.\n1c-(	2,0	XX
+ b\n.c \n ac .1 a	1,2	l11xE
+.xx_bx  -a\n__ 1a\na  \n-,_1b,.,. _ 	2,1	e12eB5wh
+ax  ,cbcx. 	0,0	1X3hbw
+  .\n  b1 x_a  x	1,5	wE1k
+ b b 1\nx., ax c(c x\n\nb1  - a  (	2,0	Wk5j5wh
+a.-  1   \nxxb- x	0,6	12b8l
+ a -  -1 -	0,1	1e
+ 1(b\n1(c_ ( -,	0,0	X
+b \n.-a   ,a	1,5	h
+ _      _, a\n\n 	2,0	Wx11w6e
+  c1	0,3	b
+ ,c_ . \n   1\nx( c 1a  cc_	2,0	w
+_ , b 1 1c _-\n-, -	0,0	12BEB
+a _cc x   	0,5	X10El
+- \nc bbx(c\nc.    c 	0,0	EXk5bl
+a(c x\n c c-1xc\nca \n xax.1	0,2	3X3B
+b  1 \n, _xx c 1x( \n_b 	1,1	h5X
+ 	0,0	BB8k6k3w
+c,_,  _c   ,b\nb-11-,\n(  \n 	3,0	1xXW
+( (_  x_ \n .\n_ ,bb	2,0	ekh
+ .   \n( .(   _ _cc\nb .1 _ \n1a  x ,ba.- x	3,11	11k
+  a. _ cxc\n. ,,xb\n-b c1.\n.-x	0,6	w
+   _1 ._  	0,5	XjWX
+ x   ,a\n  b -  1c c \n . 11x	2,5	4bkx
+	0,0	Bk
+-._ ab __ ac 	0,11	B
+.	0,0	11wjW
+a._-,\nc\n(a (-x 1.-\n-1 x1 	1,0	hE4jX
+b,x  -bc   	0,2	11wb1Ekh
+bc_ c -ax_c	0,2	2ew1W
+(, x-(\n..c __xxc c	0,2	XWw5e
+c,b    1_\n-c(. a_ cb	1,3	h12jlle
+ba.. bxx  _1\n \nc  b\n xa-..c	1,0	k
+(c - ( \nab  1 a, ,a\na  	0,3	10w1lE12X
+ a \n1b\n \n(_,-c  (b	3,4	h1b
+ .-c1( \n1 c  - b_\n acb(.x  \n (_c_  bx   	1,3	Xjl9k
+__ ab._a-\na-. \nax\n.,a ,	0,5	8kj
+(1\n-(b,x. (_ - -	0,1	Bkh1hl
+ _ \nx\n aa   . _x	1,0	B7xw
+ax(bb1 _1,.\n	1,0	E8Xeew
+ab 	0,0	6b
+-x  b_.x1  b	0,6	9l9w
+,  x 1cc .c 	0,1	kBjlw
+ _--x,-c . \nx - x,x	1,6	l
+ \n-(.b \nx,   ,,\n,,_ - a_   (-	0,0	10hEewe
+,(-, .(  1  a\n b1 1\n_a1 1 _	0,8	BjW
+\n\n\n	2,0	B
+1b \n(1\nc ,_1(ba.(_ \n-_c  	1,1	E
+ . ccb    x	0,3	E3B
+ c    .	0,2	B1wB
+(   x\ncx__-,\n..	2,1	we11whl
+x \n\n..bx _  b b x	1,0	1BjhE
+.\n (  -b	1,3	B
+ _\n(\n  -(  ( 1\n	3,0	XWE
+(x1aa_  bab\n,	1,0	12jB
+x  a      \n   x \n_,c_, 1	0,0	E8l6k2wk
+c-1 b ( ( \na x__ a.aa\n cbx	1,5	6exw
+    \nca\n 1 c  acbc 	0,0	2eXW11Eb
+,,((c\n 1  (b 1( \n - - _,(xxac\n    b.1 _c 	0,0	wwW
+ a.(a   c c(\na  1  11 ,a,\na  a__1ab\n_	3,0	Eww6h5b
+_a.a_ c-bba  \n  c 11._  	1,7	X11b8Xle
+ b c..( , 	0,7	x1h
+  c a   \nx_  \nx1, a( x c .a	2,12	11x2b
+_-\nc1     x ca \n-- b-1,\n_x( x    , cc	2,1	10xx
+ ___xcx\nc_ \n  x\n 1,   b_.	0,3	2j
+ _x(  xb_\n ax-\n	0,5	bXj
+   \n  c_ ac ,x( _	0,0	wkEB
+aa 1,.,( 	0,8	b5e1l9E
+c (1\n (1xbx .,\n	1,1	6elE
+- 1  (-- x , \nb  ac\n\n1(	1,1	8e12W4xx
+a   -\n \nx, \nc 	1,0	xe
+(  a  axbb \n(a c	1,1	1x
+a.a  1\n   .x  c(\nb- .1cx b c	1,7	x5w
+   .-.,\n.(_  .b-x(  \n--( _ _ax  1	1,8	X
+x c a-xx  .\n.b    a	1,0	l8l
+11 _	0,0	6kEx
+1-   \n.\n1.	2,0	Ejx2l10X
+   \n x 	0,0	wxk11ew
+a.  \nbax_.x.._( .1\nb .  x. _	1,10	hXwh
+ (. - \nb - x 1 -  \n1,a1(-	2,1	WE11w
+  c-- 1\nc .x-\n	1,3	eX11B
+   axaxac	0,6	5b3b9ewj
+,  (_, - , \n-ac.a. -1(((\n _  .c ,1a	2,3	11xeh2W
+ x   c c.c\nx\n,(,1bax\n	2,0	bw
+ \n	1,0	kh5Bw
+ _ ,.     b \nx (a ( 1x  \n-b.b aa  ,   \n .,  axc ac	1,8	b2h6E8w
+  (  - x - (a\n  \n _  .- _   ,x	1,1	8ljbkb
+\n   -1 ( 	0,0	b4w
+,,b_b    __\n -	1,1	9x
+   ,_1__a  \n.\n-__ \n   ,,	1,0	X
+11 c c	0,0	BbE
+  _ ,b -c   \nc c	0,3	8h11x10j
+ c \n _ -,- . ,cc\nc 	1,10	x
+1,1, -\n_a\n   x-b b a  \n_b  a 	3,5	wwx
+\n\na	0,0	8jh5E7W1k
+(x-.b 	0,4	jh
+a_	0,1	9X
+(bx1ca	0,4	j
+  \n _	0,0	10b
+   1a_ \n.bca 	0,6	EWk6bk
+_-\n11b 1c,_x  c \n  . .\n.,._c._	0,1	EX
+ x-,1a_ ,\n. x -.(-\n\n x -a a ,bx  	2,0	X8b
+b,1 a, \n1b, _\nb ( .b  , (\n_ ,.ac	2,1	8X8w7X
+ ac  \na .\n  (1 bca  x.1\n       1b, ab	3,10	11e1j5We
+( x _  _ (1\n  (x ( x bx\n.b(-xb-,	2,5	9Ww
+- _,	0,3	W9B2b
+_1   .,,(\nxb  \n-  ,,\n  _  .,.x   	0,8	x10eh
+.1 . a(b( xc	0,10	11l
+acb	0,0	X9b
+-b(_ c,a, c_,	0,7	EX
+ ..x ,\n 1c \n,( a-b1\n	0,5	eeB
+ .(c(x  \n_1 b ,1 \n.  -x .	1,3	B10B6eb
+1   a c	0,0	9Xb
+_   _( ..x1-\na	1,0	bew
+,a c_a(.a	0,7	xh
+_\nb  b. b- 	1,5	8W
+c\n . 1 ,    	0,0	e4B
+(1 \n cc x  ,,a	0,1	BEbwj
+1a	0,1	b10Ek
+, c.  \n  \n-_ ab  (	2,7	8Ww11x
+c_  x. (\n ccca(,1b 1 \n(_,-\n.1(xa ab 	1,5	bxej1l
+1 _ 1\n  .-. abx-(1\nc-	2,1	Bkh
+11.   .bx \n - b1 _--\n \n( 	0,8	jjE
+c  , x   c\nx.b(xb   1-\n..x_	2,1	h3W1b
+b,-x\n,a 1xx.1ca\n ..b1-     _(\n_x 	2,7	Bk
+ _x. 1c(_, .1\n cxcc_\n - (  .cx 	0,6	lE
+1.x\n _a(-.( c-x x	0,2	EX
+  -x  -_x 	0,2	j5W5l
+  _ c(\nb  -- .-  c.\n ( ax1  1 \na a_ab c ,   	3,4	j
+_ 1  1,( 	0,1	EhheW
+-.__- \n - a	1,2	Wb
+-_1 x _(1_  	0,0	7X10EhX1j
+ 1( \n-   baax  \nc1\n -1.a.x. - 1 	2,0	bk
+xc\nc ba	1,2	Bhw
+--  _   \n-c_1  \n    (,x- a_	1,0	2bb
+-x 	0,2	8xw
+\nc ._1x   xc \na	1,2	eWXw
+xc_b  , \n   . \n (x.	1,0	EEE
+cbb_a b   \n_  _  --(\nx,\n (c	3,2	Ek10j
+  ..x1 	0,3	Xe
+_c_,, 	0,0	12B1E
+  \n a-(1 \n ,1.x	2,0	eh
+x \n\nab .c,a_ ( a 	0,1	B
+\n(_  a1,b	1,4	Wj1Xk
+  __c	0,4	lh
+(cx,(  (( \n a1a . (a_\n1a(b11b.1___ \nc1  1_ba( x 	1,4	x
+a(ac_b-  x,\n..\nb	0,3	hwe4E
+  b  . \n 1.-xb  \n1b a ,a a,( ,	1,6	jj
+b(\ncb\n   	2,2	W
+ (  (	0,1	j8Xw2el
+  - 	0,2	4xj8kW
+.b\na  .(x (\n 1xb.c  1 \nc( 1. (	3,1	Bl11k4eE
+c,   a -x\n.( \n ._. a.\nc-a  	2,1	e9lbB
+   -b	0,0	6wWE7w
+b   x c_c\n bxx ,a a\n\n 1b	2,0	bbbw
+_  -1cx _	0,7	E
+,_  -     \nxccb. , - cx	0,2	12w
+. b1 	0,0	Xlew
+c\nb xb.  a-  x,	0,0	E
+1, 11b a1c\nb .\n(b c-. a_b.	2,8	BXlWk
+b a,   x- 	0,8	2XXl
+c_ b.(-  ,xa\n(xb .(  \n,_x-a	2,3	WWeb
+	0,0	4h
+,  _--b \n (_ -  ,	0,2	WW5wE
+ca	0,0	6x8k4b
+ -(    1 _\nc _x _1 b	0,3	b
+  ,-(c  \na	1,0	w
+c- 1 b   x\n(c,    x\n1. _(. x,\n	2,8	3e3l
+( cc1-b.  \n-  1 ,, ,aa\n 1	1,2	12b7wh
+ 	0,0	kh
+a x,1 \n .cxx1,, c-\n(ab -- 1_	1,8	11lx5Xl
+c .   x _ (.a\n a c 1x  cc \n   1  1 1c_  	2,8	EBE
+ c    \nc \n  _.\n   (	1,1	eBWBE
+  _x x \n( c  a_.x  , \n1_ a( c._\n  .	2,8	l
+ x .1 . 	0,7	4k
+-_ xbc(_.1x1\n  x a   x 1	0,7	9XE3j8l1w
+\n-c  ca   a x\n ( _\n  	3,0	BbE
+,-((\n x a\n    , x .a -1	1,3	l
+ 1ac  a_ 1 c\n  xx\nbc 	1,3	E6h7Wh
+a cc  \n . ,	1,0	j
+ . .\n-c -\n(1c .cxc\n-	1,2	e7B9W7W
+x\ncb   x 	0,0	ej
+-\nc \nc a\n _	2,2	whk
+.c	0,1	hk
+_ .  _ a a(x(\n   a  a c x\n-a	0,0	h
+ a_ ,1a_(a\n_ x  \n\n-1,_  xa.x_	0,1	e
+ab(-  .(	0,7	b12k
+ x1  ( (1 	0,9	jX12hbW
+,,,   1  ca1x\n_  a-  - , -b	1,5	b3kje9W
+.x(_   ,, .x\n1 (. \nac__x -- , (\n	2,2	10WW
+ 1c_  c , \n-	0,9	E6b6kl8w
+  (  b 	0,2	Ehhk
+x b .c _x-,\n \n\n b_(bcc 	0,4	7BwB
+1 \n  (x1\n \n( a b.1 . ab	3,3	Wbee
+ _a..1b  _ xb\n.a-cx	0,0	xB10X4xj
+.      cc b\nb	1,0	hek
+x1.       xc.\n_-,1 b	0,3	jej
+.x\n -x \n ca-_	2,3	7ljb
+1 ,.( \nx- a b.\n_.,  	2,1	1kkElh
+xx 1  c \n1   	0,2	h
+,x . ,cbc_\nb \n b ( b _(-1	0,7	6w
+ xc\n. \n_b\n.c a(a.	2,1	b
+1 1 	0,3	11lb
+ .  cx-. --\n\n(,.x ..acx	0,4	6k
+1b(a ,a	0,5	5Wh
+\n \na b  1b -	0,0	h9l
+.  xb (x.x_ a\n -aa   a _1 	1,5	k12w10xxj
+ \ncx - ( _ .   \n (  ,,  _1\n	1,7	8lxXxh
+   xa cb  \nx ..1    b1a	1,7	8Wx5wh
+ . .c-a_\n,   (_-.\n  , 1  _   .1\n_ a(xc _-x	1,5	jwWw
+c_  _\n c .,a- -1	0,1	w
+1 -  \n  1bb- .(_\n  x_b  a  .	0,1	5w1khX
+  -a  ,1  1 \n x,x (cx_ (.\n   (__ 1	2,6	5h
+c_1c(\n1(_ _ca    \n1\n1 	1,4	Wk
+a,,,x,._ \naacbc  \n_(a,    x(-\ncb-. (	2,5	Bl9w3he
+    x((1  _\n, _c-1 _ -b\n  b axaab(.  \n. _aca1. 	2,8	Bejl
+, 1 -\n.x1. cbaba	1,9	exElh
+ bc( xa_\n-b-b\nx ,  ,	2,4	wW3l
+1 (  1\n  _\n( - x\n-a	2,3	12E
+ __ a , \n,_, _,\nb b- \n   -,( x 1 1 	1,2	8l12h4jW11h
+-_,  1_\n(  \n1_x  -_.  . a	2,9	B5X2h
+.  -1 cb a 	0,5	j9h4B
+c  b  ,-\nx  ,b1\n      \n( x 	2,3	Bj8ejj
+ 1.c(( \n .  a..,x\n	0,0	4bXl
+ ,(,1	0,0	9e7Xw3k9x
+  -\n.  aa c,\n 1 b c(_- 	2,6	xlkh
+	0,0	k11Ee
+x  c   ,-   -\n    c\n x( a _   	2,8	3WBhj
+   \n(x(,\n  	2,1	E3x
+,(x, ,	0,0	ehB
+\n.b__   bc b-c\n_-_ (. 1bx\n x1	2,0	10e7jh6xk
+\n -,-1ax    	1,6	b
+. \n	1,0	E10XkB
+ ,1-a-  x- 	0,6	B8E
+  x(.   	0,5	heB
+ x   xb \n   c   .x x  \n   c1 cbcc 	0,0	XwBwk
+__,(x1b \n   \n\n a .    	0,3	j3EX12w
+b _.  	0,2	4hE
+b   -ca, \nc,( \nb	2,0	12b6W
+ \n .aa_\n    (   1b \n- 1b ,   - 	0,0	lwl
+ (1  ,(, -.-\n\n( _xbc-bcc-\nx .  a_ b 	0,3	Xj
+a_a( ( .( x_c\n_b .c  ,(.1 \na1xcx-( 	1,11	kjwbh
+ b. x-a\n _x -x_	1,3	xh9X
+,c\n  .\n .-.bc1b1\n1-_.. 1 , 	1,1	2BW
+_  (,  . _\ncc(    11.. \na	1,1	llw
+(,c  1. \nb,  ._\nc  ,\nb(cb-(  ,- (a	2,3	h
+, (b  .(.	0,8	4ljBhX
+-a _ x(  - ( 	0,8	x2bjX
+   \n.b -xa\n , , 1(_1	1,5	w
+a	0,0	7X1Ejl
+ .\nxx- _\n11.--,	0,1	e
+1-x- ,-  \nb\n	0,3	3h
+(c c. _b(c  -\na  ,a \nb     _,.,_ \n ax1b  1  	0,8	wX4W
+. .\n c  x(,(	1,1	Ee
+-_,- 	0,0	hw5BW
+x   -  	0,3	8wE
+ _	0,0	l2x12eBB
+ c1a (x\n _ ,  .,_  _	0,6	6l9wk5xw
+ x1  1  acbx\n   (  	0,11	B
+. x._b- x.  \n,-a -x(c\n_ .-1  	1,4	ee
+ .x( \n -cc(_ (\n.  x -(\n  	0,1	Xhxl
+x  bc(  \n- x1bx,_,  1	1,4	BeW
+	0,0	jj
+,\nax \n -	2,0	8el10j
+a x   	0,1	9jjj3w
+   a, .1 b\n_ 	0,6	k7X
+11 ... ,    1\naxx ,x(11  (	0,11	eW
+(cx .   \n, -a -    ,  \n,c   b\n_ -,c 	3,0	j
+x c_  xbx aa\nx __ 	0,2	kX
+  	0,1	l
+   a \nabb(_ . ..xbx\ncc, bax\n  	2,4	12WW
+ (     .	0,2	hxx
+1  _ 	0,3	hWWj
+b b, \n1.  (-c a .a\n , (_,cc_x-\na-  -_cx1,	2,5	W
+c1a- - .\n axxc b	0,2	l7bh4h
+_.ca_\nx  .b , -,1a	1,7	4j8eBl
+_       11( \nc1-1 b\n1-  .	1,2	h
+ acb   . ba \nc_  ac	0,0	xl
+c-bx,  cb1 .	0,0	Bb8e
+,a-b(a , x \n(c_bb 	1,1	2lXk
+  -x  ( _abb(\n \nc_-,  \n . .  b.	3,4	kwE
+ c ,x,-,1   \n_ b .	1,3	kke
+ (\n	1,0	Ejj
+1x a1 -_\n\n c,  1x(.\n x-  	3,0	E
+c ,a1cb. b ,,	0,7	EhxX
+ (a., ,a,-\n b-x1b\n,(   ,-b    \n(	0,0	ww12wlj
+(  \nb_c. c a \n,..a   \nb	2,1	xx6x
+ab- (_ c-c \n1-,x.  1 b(1-\n_ 1b - c1 b \n  . 1- - 	3,1	9E1e
+ x _.._    1	0,4	j
+ x c, cx\n a  .,xa	1,4	exkb
+,b-xa b.- (  \n._ 1,- , ,\nbbx	2,2	Ee
+ c( .1.\na(,,	1,2	W
+	0,0	5ewbl
+x ,	0,1	hEBe
+\n11ac\n	1,2	B
+x1 , -\n (  \n . b1,a , , \n _-ca- a	3,7	bj4Wk
+\n1b 1 - a  \n\nx(1	1,5	k
+a \n.,a,_a  .x\n(1	2,1	h5E
+\n__  .- -  x_	1,6	Xhh
+a _ b ((\n  \n.x	1,0	Ek
+ \n  x. a,b ,\n.1x	2,2	4Wh1E6W
+ x c_ax ba-\n(b 1_   -	1,7	wWWjl
+.   . a \n1(  .a, \n\n_ a-  b 	2,0	ejBE
+b  \n,a x,--. b .a\nx  x -bc	0,2	E
+  a	0,1	xlk4X
+b_.   c1 c- b\n baa1- \na  \n ,(  	1,3	E5EjE6l
+b-b -x _b   \nb	0,4	4w
+-_\n1-  b 	1,5	ek
+\n._(1,c ,- 1,\nb_(cbbb (_a,_	0,0	E
+_xb_ c   c__\n1c(  - ( 1-\nc   a (,  \n ---c	1,4	4blwWj
+-c,b1\n   \n\n ,-c	0,3	B8Bjj8x
+ ,1b. 	0,2	1xE8w
+\n\n1ab,-x. 1	0,0	5b
+ a .\n-(_\nab  11	2,0	6kEW
+  . _-b	0,4	w3xx
+a ._._b b a-\n1(c1x(\nb _ 1\n .x(  (___b c	0,7	6we
+ 11 1cc,  	0,8	bb
+.bb x (  	0,0	6b
+1_ a b(( 	0,1	2eeB6k7x
+b.c  \n  c., _-\n-  . (,b b	0,0	k10Wl3x
+,a_b  xbb\n( x  _-(-\n.(1_-_\n 	1,7	k11be4lx
+a  xax  b\nc( , -ax 1 b 	1,2	6Xhe1l
+-_.xc-,b,\nc1.1_\n(\n b_x	1,4	5Bjl6w
+ 1 __\n  1x(   _c\n,x( \n  , --	0,3	b3w
+ , \n(((  1-,\nx \n1((1( 	0,0	XxW10k11b
+-   .1( \na-(_b, x-  .x	0,5	BBw2eB
+_b.  \ncc__a 	0,0	j6xhj
+.(( c_1   \n. a1_  \na  _x1 abb	2,9	hk
+,.b. (\na\n\nb ,	3,0	3w7l
+c \n_.. , a . 	0,0	kxE
+x1-. b 1  . _\n(1 xa\n  . 1  (\n,1	0,6	kxlW1X
+ a (\n (ax   a-b11\n x_ -x _x,	0,3	Bk4k9w
+\nx1a-b__  c1( \n ,1x\na (_-	1,2	1j
+cb,.x_, -_	0,1	10x4xB11lX
+b_a1  a x\n .-b-, b-1 (_\n1 11x_(c b	1,11	BW9EbW
+ .  ,	0,2	bwk10b
+- \nb_\n (  - b\n .1 _,  	3,4	10EXkeb
+b ,. \nb-(,_1,	0,2	j10xk
+	0,0	9bew6jj
+1c  c  \n ax  ,,-\na  x c_  -,,\n  ,_,  	1,0	12kehW
+ -b    x -b 	0,3	ke5B
+\n\n -  ,   ,	0,0	7Exhk
+ _,, \n--(_\n ax.	2,3	6kkw
+cb\n   c a-, 	1,3	k7kx
+ b  b c  \n b\nxc	2,1	2b
+ -bbcc xc1,\na,_\n_-  b\n  _(,,  ,	1,1	4Xk
+,.a  c \n -  (c\n-_xb. 	2,1	Bw11W4we
+-,\n-1\n,.-_ x,a1x_  	2,9	wEX
+(ab_-_(\nc ((-(  1_ .c\nbx_  c\n  _- x ,a .	0,2	2W1jE
+ \n ,  \n (.- - - \nb1 a.  	3,4	b4Wh
+1,_  a_-,  1 	0,1	xw1X6kB
+  a1b  - ,( \n  1\na_a.-     b,	2,0	11kkw8E12x
+\n  acb.   	1,4	7e7h1x11k
+ _ 1ba x- .((	0,6	w
+  -\n  \nac_a_cx a,a1 \n a     b	3,0	ble
+c,b - 	0,1	4w10WjB11x
+ b  ._x xb 1	0,6	6Xjhl
+,  ,. 1( (  \n  b, (  	0,3	9eb
+ -. (c.a-- \n.\n_b 1,a_ a\n (1x  	3,2	j
+  (	0,1	ekX
+ .\n     x\n_ 1	2,2	bkbX
+., \n bc b .	1,0	4j
+   _.  _(\n\n-  (\nacx(x 	3,2	11hkw
+cx,  	0,1	wB
+_  _  b\n .(ac (ccx _\nx -x ba 1	0,1	11ee
+bc(.__1. \n__(  .    (,_\nax ._x ,(	0,2	11BB
+-  -\na 1c\n (  x \nx  b	1,1	3eEB5k
+xc,    _\n a,	1,0	ek
+-   11b(c \n,c( x. ,.x	0,0	7b
+  _ x _ -	0,2	9Bj
+   b  \n.1 (c( 1c	0,2	b6k7lB
+ , 	0,2	9wkj1h
+-c  1. ..\n. ca1	1,2	9kE11E7B
+_\n , __ (b \n	0,0	1k12X2hw11h
+\n,.11,. _\n(	2,0	11h12X
+  b- (1,\nax,.cb	1,4	Xkke
+cbbc c1  a	0,6	W
+ ,(\n a(  1.,.. _ \n x,--1a\nx	0,2	12j4k
+_,1c_ \na b a _bc _\na1b .(_	0,0	b
+  \n	0,0	XB6b
+,   ,x 	0,3	ej12w
+ x- ax. 1-\n-1 .(a x.(,\n, 1 ,b(a,,a \nb  x,  bb---	1,5	l1xkh
+c. c (1b_\n x	1,1	3b
+\n \n.	0,0	b5e12j
+  - . b(b  	0,2	6x
+ --\n. acx a_c \n_((x_x.a( \n c b (_acx	3,5	3XX2k4xW
+(11-aa( , \na\n ,.1 a1  , ,(	0,3	x
+( bc a  	0,1	b11x3e
+( xx(c \n  c 1,ba	1,0	E3jX8xl
+c c(\nab ,\nx(c x( b \n_1 b.	3,3	XlBWX
+_1\n-a x\n  cc_., -.1-_\nb  ( c    	3,7	1e
+ 1  ,_x a\n \n x(b 	1,0	B8keee
+1  b.,.ba-c ,	0,4	3lkW11j
+1_ _ ,,-\n_.\n ,  c_\nbb,-_     1	3,7	l10Xbh11l
+ a  \n,a(	0,1	6XWE
+	0,0	2XeE8j
+b,.bc\nc_1x .1 _\nx(\n ccbca(1 1 	2,1	Xle2jj
+x      1a\n .c	0,7	E1bW8w
+-_\n	1,0	3bx
+    \n a__ 	1,3	h
+- (\n( ( \n1b -, (, 1_(	2,11	X12wj
+ x(, (\n.\n1-\n	1,0	h
+ -x , x (1\n  x_,.\nxb x_ 	2,2	6eX4k11X
+x   (- (b \n-c\n  c x( -1a b(\n	0,7	lwww8W
+ xxax_1acbb\n cx(b-b\n   ,x	0,3	5BWXj
+  babbb	0,5	E
+  _c1  \n1cb,(-(_c  ( \n ( x-_   ,  \n   a- a	2,7	Bb6hb
+1b 1x, x1x,(\n __ 1 bc  . \n ..c\n --  ,x	0,9	bl
+ 	0,0	jxw12k
+   _ (	0,0	e
+  , \n.-, a-\nac  a ba-\n.	1,3	hw7E5W1l
+,--b c.  ,\n\nb 1( _,ba _	1,0	hX
+x1 cx1      .\n _ -., 1. 	0,8	l8wl
+c 1a ,  (,(\n \n  __ _b-.a \n_	0,1	ebj
+   ,(b-x c\n- _1 (	1,1	4wE
+    	0,1	h11Ww
+,a ,b1-ca-(-b\n	0,5	11Ewx11Wb
+   b	0,3	wjXx
+a,1 b1, 	0,2	kx
+a_\n x _bb	0,1	xhj11E9h
+1 c_c-(  \n \n-,..-(c  c-, 	1,0	1Blb6xj
+ _	0,0	12x1BBj
+ c- ( \n,  ba1c_b \nba\nb abb	0,4	8lj3eW
+axbabx,( \n( -.,c   - a-	1,8	e3E3bX
+ c-	0,0	xW9XW
+  , cc, ..	0,1	9h
+ ,\n._b(-- \nb 	0,0	7E1jlk
+  xcx	0,2	klX9j3w
+  c \n b1b	0,3	lh
+-a 1x	0,2	wb
+x  (._1. _\na	1,0	B1bX
+x  . a -(\nc.b - a	1,6	hE
+ ( \nx\nacx	2,0	Bk8X
+( a(   1\n ._   -,c	0,1	2Xj5WB
+(. 1_  ,c(.\na     a_ 	0,3	W10E9XB
+.(( \na-1	1,1	hXw
+ , 1  \nb_\n a .x  	0,5	9kh
+x a -,x(	0,4	wE
+.  .1a,\n .,. \n\n	1,3	4l
+x1 cb .b\naac  xb	1,4	e10h
+a.\n    ,_..b1	1,5	e12beeB
+_  c  ,\nbb  - \nc  ,  .a	2,6	w10wkE5j
+x1, b \n c ,-1-- b, c\n \n c(.x	3,2	kl11B
+  _,    ,\ncx(( -x \n(( b (1 _,.x	1,4	X
+a_\n  _  (1  x .-	0,0	E9wB
+x( b_- 	0,1	Bll
+c ,a,a1\n _a  \nc 	0,6	B
+  b 	0,1	E2XBw6W
+a   xx1a(\n   c\nc_   x 	2,2	E
+.b.\n _-\n._(  -\n1a 	2,0	3EXl
+bx	0,1	8eE
+\na  .c	0,0	j2BE
+x\nc_   \n\n	2,0	B
+_\n    x\na ab x_b 1b\n cc c-( ca  .	0,0	2eWW
+xcb (c\n .1 xccx 1  \n.1.x,-xx  ,\n-. (	2,7	xW
+ 	0,0	9k7hBX11x
+c   , (( 	0,8	8lEWX
+ ,b  ca(-(\nc a_  _\n	1,6	W10E
+x  (1cx.\n 1 ac \nx,\nb . a_- 	2,0	1jh5j
+  \nc,xc axc(\n._c(11\n  -	0,0	9h
+x (._ x .(\ncc _ \nbc	1,2	EBl
+_ a  -.bx	0,8	9wee3BW
+  x_x b_x  	0,5	B
+,.ab. \n \n1x(  . ,1aa  	2,9	Bl
+.x\n (,c(.a\n1,  b ( \n_   b	0,0	Wx12k
+-_\na1\n-.   1 x -,\nx.c. (1	2,9	bW8lb12w
+	0,0	EbW6Wb
+ a(x-  \n, a 1_1 b,\nc  b 1\nb x bxa_a x .	0,0	j11Xxx
+\n-11 ..  c(-\n 1 c-a ba(- \n.a 	1,3	e
+	0,0	Xhj
+c a	0,1	hBjb
+ b( -b,\n  \n(c(c  ,xx_	1,0	wX1X1b
+a b1  c(b(\n\n\n,_ .  b  a1b_	3,2	5jjhXx
+ac-xa,\n\n      	1,0	j5j9bB
+( c . 	0,3	xhB
+ x  (\n \n\nc cxx a  (,,	2,0	h8j8bXX
+ _x1(  (1 -\n,_ (\n_- a_-c  aa\nb.	0,0	xjjw
+b(1(cx \n .	0,5	kh3X
+ ,  11_1(a \n-x.  (   x	1,8	w1klBW
+\n\n  (  axx .b\nx __x	2,5	1lWW11E12l
+c a_ \nx . ,_ , ._-\n x__(\nx bb_a  	2,2	W10x
+\n 1 - -  \n-bcx\n,	0,0	bEwBh
+ x_ x_ -b\nc( cb 	1,1	hB11w
+ 	0,0	b
+bc_xa-xb   	0,5	x7Bj
+ \n.	1,0	ehw1X
+ _.  _  -1\n	0,0	E
+bx_,      ,\n \na a_c-.- 1\n1_ a(_  c bx	2,4	kxk1x2E
+,.\n,   \n  (  c	1,0	Wx8X10j
+1    x   _ \n  -.,bb- ,- 	0,8	5Xh
+ x-  ac\nb (c1_ xb a \n a1 -\n(( a1_-a	0,1	X
+  1  ((, 	0,7	w
+a _,-\nxaa   	1,4	10E6Bw
+ ( \n1  _b  \n_	1,1	We1B
+-_x xb 	0,6	8b
+ ab ., 	0,3	xBXl
+_  c-\n  ,\nb ,-   -  \n_ c1,    	3,3	7X5jwk
+   xcac(c\nab1c 1.-b\nc 1  	1,0	wWxb12X
+a-1 _ .(_\nb \n, b 	0,2	BE
+   (b_, \na  _	0,2	12je4E
+b-bc a(\n1        1\n x.a   b	1,3	x5b
+c ,   bx   \n, b.c,(_ ca _\n_..  (  _ x\n 	0,4	W
+.,   a a.c(b\n.    .\n   a 	0,3	h
+(	0,0	xb
+- xbb, ..\n- _bb\n( 1 ,	0,3	l9blW
+ 	0,0	3XkE
+a\n	1,0	8hEWe
+c\n.. cba-_ \n   _ ,c1 ,	2,0	X
+x1. ax_c cxbb\ncx(.x \n .1   _b	0,4	9Xeww
+\na .b __  b \ncc\nx  .	3,3	X4bb8hb
+( x_c b b\n.ax, ,	1,5	wkkw
+ ,. a  1_ \n_. (a\n1_,cx xxcc \nb	0,9	8X4wj9jx
+1  ax_\n  ( b_ c-\n( - c  \nb 	1,2	Xb
+cxb_1\n11. 1x  c-a\n-xc b  	1,10	kbEEw
+ 	0,0	W4w
+ b_.ba(    \nc      x(c1\n.a \nb a (cxc (  ,	3,6	BWlhx
+ c.__-  a 	0,9	X
+\n1(x(a   b \n	1,3	jBeB
+ x , ..1 _\n x1 ,ba  x x \n	0,0	eBj
+a cc a-\n.	1,0	hB9h
+-,bca a  c-	0,5	WB5W
+c - _  a1-\n ac(-_1a\n,.  , ,	1,1	5el
+( bc 1a\n_  ..x\n(   .c   ,\n- a x-,x	3,6	2B7jw9j
+\n .c ,-\n    a _-x,1	0,0	l6kh
+-.1 \n a    ,c(a  1\n.bx.,c1b a\nb-_c	2,6	w6hh9Eh
+(.	0,0	W8j
+\n 1bb_	1,1	2x10eEww
+-1 ,x_  -x1_c	0,0	jb12j
+1  (c_(\n_-\nc  ._.  	2,3	12W11l11keh
+c c.-,a11  x \n  b1.1 b\n(a-,,.	0,11	w
+ -a\n, 	0,1	wk6x
+ac   . (\n   -1. a _c-\n_   b ( (	2,0	l11lEe
+- \n   \nx-- (  ,_ c b	0,0	WXl6j
+- b 1(\ncxc(1 (xx,b,\n 1\n   x.,  	1,11	Ww6l6l
+ \n\n. 1. ( 1b1 a\n	0,0	5E7kE
+,xc  x. 1 ,c\n ,b-  .\n,	1,1	WxB10k
+a\n1 a-_  1  \n.c-	2,0	7X
+1\n   (-(\n,-	1,0	wB
+(a (x\n.bc ,-  ._\nb     .c\n	3,0	X8B
+a(,,.	0,3	12h3jwX
+ \naa1 , b .1	0,0	2B
+._, \n (,_ b    c\n . ,	0,2	le
+_ a b -\nb  	1,0	j
+ , c(xb 	0,3	W5Eb10XX
+ax    ..c  a_\n      .xbb1	1,1	4X
+c	0,0	6kElh3W
+ xa c, \n c a(c (\nx ..(  _(   	2,5	b11l
+_  .  1(1x_ \n-  -   \n (  .b(-_ c(,\n- ,   bc	0,3	hXBB
+_\n , b \nc      c_,1\n , .c_ ,a1, c	1,0	lj11x
+, x , , _  . \n\na1x .1   .aa	1,0	WBe
+ (  (  \n  (	1,1	w
+,x  _\n1 \n bcc.  b(_.x\n -1,    -x	2,5	E2Ejxx
+c1c_x\n \na \n_,x(,,    b,x	0,3	xbw11E10B
+b	0,0	Exx
+ 1 1(x._ ,\na1_a x\nx,  -._\n.xbc,c1( 	2,2	5w3leWj
+        1.\n -b 1a_ 1_1,a\na1  x 	2,4	b11h
+   -  _  _\n. \n\n	1,0	e5h4lkB
+a\nb\n  b., 	0,0	lWw
+ 1 _  b_1,. .\n a1(( ,	1,6	w
+    ._.c-b_\n    a c((a	0,8	w
+__,_. 	0,5	wX3j7kx
+, b( 11	0,2	2j
+ 1b cba \n	0,2	BlXe
+ba - ,b 	0,2	k4xw
+ac-- \nc,, 	1,3	xhbh
+(b    - 	0,7	11lE
+\n(   x   	0,0	WXwWE
+ _    _\n\n	2,0	10Bb1w
+c___-c\n x	0,4	7X
+c xb (\n   b    c	1,8	2jhjE
+(b\n,b  x\n   x\nab 	3,2	X8wex
+ 	0,0	2XhX
+ b  \na_ \n b1\n  ,.cx-1	3,1	8j
+,b\n_b1,c-,b,x	1,6	XW11k
+- \n  \n  c \n- a_b,1 ( _(	2,3	6Bl10l
+x _- \nb\n((1	0,0	11E4BB
+cxbbxb_c  \nxx\nb(.\nc_cxb 	2,2	8W1bh
+a1(	0,1	W4k7e4X
+ _\ncx,b1\nb-  a1.x  _\n 1(  x,c(1   	2,7	10B12lx4WW
+a 	0,0	E
+b-bca \nc    _ b\n\n-1x_ a 	0,3	BbE
+a . ., _\nba   cc   \n (c ,	1,8	6ewjh7B
+-   x (xa(.\n-_ax  1  1,\nc,   a  c	2,2	12e
+ \n(   \n (((x(\n b 	1,2	e9l7BB4X
+\nbb\n( (  a(x  \n a-,, _-,	3,4	h3EB
+.a c (1 \n  (_ 	0,2	4e
+\n . b,  \n-( c ,abb-	0,0	jbX1X
+    _   	0,1	2h12w10x
+ ,      .b\n,-bba.-,(_ 	1,3	e
+a c,.b b-bc(\n a-c( 1.\nb b _,	0,5	E
+ x(  _.x.\n -,1x -  	1,5	x
+11\nx   -x.b _   \nx1 1c, a(  	1,12	5WBj9E
+.-	0,1	5X5eW5E
+,   b(\n  ,, xca x	1,7	l4WEk8b
+ (\n\n b   .xa(	0,1	8B
+a  (.cb(1-_c_	0,3	w
+,. b \n - - ,b.b\n,_ ( (	0,0	E5E
+.  \n1 11x c\n   a -bbx\nac-..1	1,2	x11e6e
+ _ aa( \n,\n_.-  b	1,0	bh10k6b9B
+ 1	0,0	helE
+_( abb_c	0,3	Bx9l
+\na bxb,\nac__a _	0,0	lllbb
+( c. 1 -_\n,x.b( \na c ab.. \n 1c _-b( c(c 	3,7	eweh
+  b\n(,x cxa 1\nb-cc	1,5	Bk
+c-,\n_cx-a   - c,\n-11x_  c- (\n c-, xx a	2,2	4EXE3E
+bx. .x  c  1\n  \n((  (c1-.(	1,0	h4kW
+,a (a-    \n   b,\n  b   . c _\nxc -a,(  1c 	2,5	X
+__-_.  _ .\n,\n       1..b  \n(,	0,6	E12bWb
+\n  \nb1. c  ,	0,0	XkwW
+__ ( 1 ( a.\n-. a    ((  	1,10	7B6lbX
+  .___, b( c \nb\n 	2,0	X7j
+(1.xcbx-1-\n\nx c  -_   \n, (x.,  bc	0,6	EBk2k12k
+  ( \n.x_   \n  \n.(.c ,(axc	3,0	j
+	0,0	4h
+1 ,,c.bbx  \n\n.\n	3,0	k
+cc_ x.1xb1 ca\na\nc  	0,0	12x
+1x(\na  - (  b\nb	2,0	7W11B8E6B
+,_c\n(  ,,  b	0,2	X9h
+  _(\n--- \n, x	0,2	7ww3w7e
+_\n _ a(bb . \n  \naxc	0,0	w3b
+b ..xb -((\n_x, 1 .\nx _  .	2,2	e
+ b \n\n 	1,0	9j8b
+\n  c  .x\n b c,a(.	0,0	j
+1-ax   \nc\n  (_ 1 1- _\n_c_ x c  	2,8	12h11EWhX
+.cc \n  \n\n   _(	1,0	exl6W
+a(  bb-   a\n1 _-a\nb \n   xc , a-1 	3,3	wb
+b   	0,1	x1hX8h
+xx  \n_   a\n.c1 _	2,3	6E5X6jl
+1\nbca,  a( .	1,4	h
+a\n ,a  _x1\nx_(\n,(	2,1	1xX
+ \nx  a 1 	1,2	xlB3l
+x _.cbx\n-   1, ,( 1 	1,8	b
+1 ca (1x1 c x\n.,_\n-	2,0	ww
+ x.  -(1x\n,   _a  	0,4	7hEWxW
+ c x (.\n--,a-ccc  	0,2	j
+ baa-\n. .. ,\n   x\n  (bxbb	1,2	w7j1E
+_c,- -abac_\n_\n(,b, .	1,0	jEhb
+-ba1	0,1	hl12l5W
+b _c	0,0	x
+ 11 (x.-   b \n-,x_1   , 	0,10	xx3XW
+b1 	0,2	5B5Bl
+\nxxa,x   ,a	0,0	Wxk11e3x
+ _  11\n- -(c\n . _x,(11 c	0,4	e5Ek
+ c- ,- \nc cb(a ._\n.(-  ,-	2,5	l
+1x  , \n caxbc \n	1,6	xk
+(  \n \na   x\n   c       	3,2	12W8bhE
+ __	0,0	e10b5kEh
+.x,a( 1  \nxb-,_\n    1 \n	2,1	Eh
+   aaa,,	0,1	wl
+1 x-\ncc.c	0,2	1j11WXbl
+(    1xbcb c	0,3	4wXE1hB
+x x . c\nxc c -	0,4	Wek
+.\n.a b ,- \n  ( ax 1  _x.	2,3	kE11xx
+aaa- a\n1axb  ,1  xb\n a	0,3	X7x10W
+,((- ,\nx .a 1-.  -\n- ,a .	1,4	wBkE3b
+b\n,c    ,1 _  b\n   x1x	1,5	lB
+c  .  ,b,\n_   _  _\n_ \na  ( _(.a b	3,0	hjb5hw
+  1c a\na,1  c.-a1 \n1 b...b  c\nx(   c,bc _	3,8	lh3h1hl
+ (. b  _(a\nb1 (b 1 c b( \n,. x (x-  .\n.. 	3,0	ek
+x	0,0	k
+ cbx --b\n    c_  -\n. -( ( . ,,	2,4	b
+ x .	0,0	8jk
+ - \nc,	0,2	l4Eh
+.(x .-ab aaa\n	1,0	llWe
+c\n.   bb  -	1,1	X
+a  \n,xx,  x \nb_ c,\n, 1axb-	2,4	E
+,cbx,, \n.  _	1,2	kh
+ ,c   .b1( -c\nc1cb	1,1	Wx
+b 1_	0,3	11X
+,.1\n1 .1_ 1c 	0,1	4l
+acc a.   c	0,0	wl
+bx_ b( b1\n  a\n-  c  .	1,0	X10hkjE
+-1_   ,  (ca\n-b ,_ b\n  c1c1x  c  \nc b	1,3	11lb9w
+111 .. (\n ((bx_\n __  a	2,2	BWj
+\n ,1	0,0	w
+      ,c1, \n  1a c1(a\nb.1x x( (  aa\na._ _ c	3,4	Bk
+ 1  _ ,b a. \n_x    .... 	0,1	10E3h
+__x 1x , \n- b..-11 \n,(a\n_,    c	1,2	E6Xw
+ c-x__b(x _x\n  b,x.aa1 	0,6	l
+1 \n c\n  xx x, cc\nc1c	1,1	Bhl3WE
+a b a\n 11,___ x1 1\n \nx	0,3	5Ebx12X
+.   .\n     _ .c	0,1	hWb
+-   (\n_ \nx_.\n __c    1ca	0,4	Xl
+ x    a -111 \n( (a(,x 	1,6	e8w
+-.b.	0,2	B10xl4jl
+ 1-  ab .,\nx1	1,0	X4X6h12kl
+1  c-	0,1	10E
+  ,,x b \nx \nbb  a c _ca_	2,7	3W
+ _--b--, a a-\n   ,  -\nc1,\n1  _  -_	1,0	5wB
+b .,-1\n 	1,0	Xh
+(1 x\n x.-- (.ab	1,0	2kE
+ ac x\n \n _ _c\n _(-_  cc c	1,0	3B
+ .  _,_b x   \nb. , ccxb\n,(a 1,	2,2	lx
+  .aa  \n  c  , _a	1,2	Xl
+1_ ( 1(\nc1 .  _.a_.x(	1,1	8XkjX
+b (  b1   \n	1,0	Bwx1Wb
+1c\n ca x (b. cac	0,0	b

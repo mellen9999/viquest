@@ -1,0 +1,11 @@
+# one key log that plays the whole slice, start to last heart. `viquest --selfcheck` runs it.
+# title, hut, rat field, stair head, then the six rooms of the sunken stair.
+replay <CR>jjllllll
+replay llllllllllllllllllll
+replay lllllll
+replay lllxlllxllllllll
+replay jjllllllllllllllj
+replay lllll<CR>2w
+replay 4wx2w
+replay 2wxw7xx2w
+replay w<CR>

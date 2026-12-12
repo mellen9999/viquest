@@ -1,0 +1,13 @@
+// the one table of what the hero can hold and which vi keys each thing gives.
+// it drives key gating, the item bar, the cards, and the test grammar.
+
+// ITEM(id, name, what the card says)
+ITEM(HANDS, "hands", "you can walk")
+ITEM(KNIFE, "knife", "you can cut")
+ITEM(BOOTS, "boots", "you can dash and leap")
+
+// KEY(id, item that grants it, keys as shown, one-line help)
+KEY(MOVE,   HANDS, "h j k l", "step left, down, up, right")
+KEY(STRIKE, KNIFE, "x X",     "cut the letter under you, or the one behind you")
+KEY(WORD,   BOOTS, "w b e",   "dash to the next thing, the one before, or its end")
+KEY(COUNT,  BOOTS, "3w 5l",   "a number first: do it that many times in one leap")
