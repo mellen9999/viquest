@@ -424,7 +424,8 @@ static void test_save_old(void) {
   CHECK((h.items >> IT_BOOTS & 1) && (h.items >> IT_TALLY & 1), "save: old boots did not bring the tally");
   CHECK(h.max_hearts == 4 && h.deaths == 2, "save: an old save lost its hearts or deaths");
   CHECK(h.seen[world_find(&h.w, "hut")] && h.chest_taken[world_find(&h.w, "stair4")], "save: an old save lost its rooms");
-  CHECK(h.resp_scr == 0 && h.resp_door == 0, "save: an old save woke at a door that is gone");
+  CHECK(h.resp_scr == world_find(&h.w, "field") && h.resp_door > 0 && h.w.scr[h.resp_scr].door[h.resp_door].used,
+        "save: a save from before its room was rebuilt did not wake at a door that room has now (door %d)", h.resp_door);
 }
 
 static void check_screen(const Screen *s);

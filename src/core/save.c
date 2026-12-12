@@ -69,10 +69,14 @@ static bool apply(Game *g, const char *text) {
       if ((i = item_find(a)) >= 0) g->items |= 1u << i;
       if (old && i == IT_BOOTS) g->items |= 1u << IT_TALLY;
     } else if (sscanf(line, "at %19s %d", a, &v) == 2) {
-      if ((i = world_find(&g->w, a)) >= 0 && v >= 0 && v <= MAX_DOOR && (v == 0 || g->w.scr[i].door[v].used)) {
-        g->resp_scr = i;
-        g->resp_door = v;
-        placed = true;
+      if ((i = world_find(&g->w, a)) >= 0 && v >= 0 && v <= MAX_DOOR) {
+        if (v && !g->w.scr[i].door[v].used) // the room was rebuilt since, and its doors renumbered: any way in will do
+          for (v = 1; v <= MAX_DOOR && !g->w.scr[i].door[v].used; v++) {}
+        if (v <= MAX_DOOR) {
+          g->resp_scr = i;
+          g->resp_door = v;
+          placed = true;
+        }
       }
     } else if (!strcmp(line, "ended")) {
       g->ended = true;
