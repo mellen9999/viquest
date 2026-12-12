@@ -4,35 +4,37 @@
 screen jar1
 title the first bottle
 zone cellar
+at 0 0
 ragged
 say a chest. a rune no hand would want to write out. and an empty lock that wants it.
 hint take the chest. 2j and $ reach the rune: yiw fills your bottle. G, then p pours it after the post.
 map
-|  <    [bottle]
+|  #    [bottle]
 |
 |  the cellar rune is  zq7Xk2vW9
 |
 |  []                            >
 tag
-|  1    CCCCCCCC
+|  5    CCCCCCCC
 |
 |
 |
 |  LL                            2
-door 1 glass6 5
-door 2 jar2 1 slay
+door 5 glass6 5
+door 2 slay
 chest bottle
 lock zq7Xk2vW9
-proof 1 2 11 w<CR>2j$yiwGp$
+proof 5 2 11 w<CR>2j$yiwGp$
 
 screen jar2
 title the shaken shelf
 zone cellar
+at 1 0
 ragged
 say things out of order. what you cut goes into your bottle too: so x then p swaps two letters, and dd then p two rows.
 hint 2j, fe, then xp. 4j, then ddp. G for the door.
 map
-|  <
+|  <                             >
 |
 |  [oepn]
 |
@@ -41,9 +43,9 @@ map
 |  open
 |  is
 |}
-|  >
+|  v
 tag
-|  1
+|  4                             2
 |
 |  L    L
 |
@@ -52,41 +54,41 @@ tag
 |
 |
 |L
-|  2
-door 1 jar1 2
-door 2 jar3 1 slay
+|  3
+door 3 slay
 lock open
 lock the gate / is / open
-proof 1 2 12 2jfexp4jddpG
+proof 4 3 12 2jfexp4jddpG
 
 screen jar3
 title the knocking door
 zone cellar
+at 1 1
 ragged
 say this door wants three knocks, and there is one. yy bottles the whole row, and so does Y. p pours it below you.
 hint 3j, then Y. p, and p again. G for the door.
 map
-|  <
+|< ^
 |
 |{
 |  knock
 |}
 |  >
 tag
-|  1
+|4 1
 |
 |L
 |
 |L
 |  2
-door 1 jar2 2
-door 2 jar4 1 slay
+door 2 slay
 lock knock / knock / knock
 proof 1 2 6 3jYppG
 
 screen jar4
 title the dusty lock
 zone cellar
+at 2 1
 ragged
 say the lock is full of dust. cut the dust and your bottle holds dust. what you last copied waits in bottle 0.
 hint 2j and $, then yiw. G, then f] and di[ empties the lock. "0P pours bottle 0 before the post.
@@ -95,26 +97,26 @@ map
 |
 |  the rune is  Kq2zzV7mWx9bT4
 |
-|  [dust]                        >
+|  [dust]                        v
 tag
-|  1
+|  4
 |
 |
 |
-|  L    L                        2
-door 1 jar3 2
-door 2 jar5 1 slay
+|  L    L                        3
+door 3 sigil slay
 lock Kq2zzV7mWx9bT4
-proof 1 2 16 2j$yiwGf]di["0P$
+proof 4 3 16 2j$yiwGf]di["0P$
 
 screen jar5
 title the beast in the jar
 zone cellar
+at 2 2
 ragged
 say graumok, three rows of it, one beast. the jar wants its name. what you cut is not gone: it is in your bottle.
 hint 2j, then 3dd: the beast dies in one stroke, into your bottle. j onto the jar, then p. if you cut a rat first: "1p.
 map
-|  <
+|  ^
 |
 |  graumok
 |  graumok
@@ -123,7 +125,7 @@ map
 |{
 |}
 |
-|  r                             >
+|  r                             <
 tag
 |  1
 |____________________________________
@@ -134,33 +136,97 @@ tag
 |L
 |L___________________________________
 |____________________________________
-|  W                             2
-door 1 jar4 2
-door 2 jar6 1 slay
+|  W                             4
+door 4 slay
 lock graumok / graumok / graumok
 regrow 1
-proof 1 2 11 2j3ddjp3jxG
+proof 1 4 11 2j3ddjp3jxG
 
 screen jar6
 title the cellar floor
 zone cellar
+at 1 2
 ragged
 say the last jar is empty, and it is yours. a heart. below, something answers every step.
-hint G, or walk. then $ for the >.
+hint G, or walk. then $ for the #.
 map
-|  <
+|  >
 |
 |  nothing you cut is lost.
 |  it waits in a bottle.
 |
-|  heart                         >
+|  heart                         #
 tag
-|  1
+|  2
 |
 |
 |
 |
-|  HHHHH                         2
-door 1 jar5 2
-door 2 hollow1 1
-proof 1 0 1 G
+|  HHHHH                         5
+door 5 hollow1 1
+proof 2 0 1 G
+
+screen jar7
+title the labelled shelf
+zone cellar
+at 2 0
+ragged
+say the door shuts behind you. two words to carry, and one hand. a bottle can have a name: "a before y fills bottle a, "a before p pours it.
+hint 2j, $: "ayiw. j, $: "byiw. 2j, then "aP pours a before the post. j, then "bP. G is the sigil. gg is the door.
+map
+|<
+|
+|  the first word is  amber
+|  the second word is  birch
+|
+|  []
+|  []
+|
+|  sigil
+tag
+|4
+|
+|
+|
+|
+|  LL
+|  LL
+|
+|  KKKKK
+door 4 slay
+pick sigil
+lock amber
+lock birch
+proof 4 4 27 2j$"ayiwj$"byiw2j"aPj"bPGgg
+
+screen jar8
+title the copyist
+zone cellar
+at 0 1
+ragged
+say the door shuts behind you. a row is missing from the top of the list, and there it lies below. yy copies the row you stand on. P pours above you.
+hint 6j, then yy. 4k to the first row in the lock: P. G is the chart. gg is the door.
+map
+|                                >
+|  {
+|    set
+|    go
+|  }
+|
+|  ready
+|
+|  chart
+tag
+|                                2
+|  L
+|
+|
+|  L
+|
+|
+|
+|  KKKKK
+door 2 slay
+pick chart
+lock ready / set / go
+proof 2 2 10 6jyy4kPGgg

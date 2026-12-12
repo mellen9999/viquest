@@ -95,7 +95,12 @@ replay 2jci{shut<Esc>G
 replay G<CR>$
 # the cellar
 replay w<CR>2j$yiwGp$
-replay 2jfexp4jddpG
+# east of the shaken shelf for the sigil, west of the knocking door for the chart
+replay $
+replay 2j$"ayiwj$"byiw2j"aPj"bPGgg
+replay 2j0fexp4jddpG
+replay 0
+replay 6jyy4kPGgg
 replay 3jYppG
 replay 2j$yiwGf]di["0P$
 replay 2j3ddjp3jxG
