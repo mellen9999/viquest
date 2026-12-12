@@ -51,6 +51,15 @@ static void frame(Screen *s) {
   rule(s, LAST, G_BL, G_BR);
 }
 
+// a room with a way to somewhere the map does not show: a stair, or a door into another place
+static bool leads_out(const World *w, const ScrDef *d) {
+  for (int k = 1; k <= MAX_DOOR; k++) {
+    const ScrDef *to = &w->scr[d->door[k].to_scr];
+    if (d->door[k].used && (!to->placed || to->zid != d->zid)) return true;
+  }
+  return false;
+}
+
 // the rules above and below the room are its walls, and so is the frame left and right of it.
 // where an arena has a door, the wall has a gap
 static void walls(const Game *g, Screen *s, Lay l) {
@@ -165,7 +174,7 @@ static void minimap(const Game *g, Screen *s, int top, int left, int h, int w) {
     if (i == g->scr) MPUT(r, c, '@', C_WHITE, A_REV | A_BOLD);
     else if (d->chest >= 0 && !g->chest_taken[i]) MPUT(r, c, 'c', C_YELLOW, A_BOLD);
     else if (d->has_heart && !g->heart_taken[i]) MPUT(r, c, G_HEART, C_RED, A_BOLD);
-    else MPUT(r, c, G_ROOM, g->seen[i] ? C_WHITE : C_BLUE, 0);
+    else MPUT(r, c, leads_out(&g->w, d) ? '>' : G_ROOM, g->seen[i] ? C_WHITE : C_BLUE, 0);
   }
 #undef MPUT
 }
@@ -334,7 +343,7 @@ static void mapcard(const Game *g, Screen *s) {
     minimap(g, s, 4, 2, LAST - 7, SCR_W - 4);
     int c = text(s, LAST - 1, 2, "@ you   c chest   ", C_WHITE, 0);
     put(s, LAST - 1, c, G_HEART, C_RED, A_BOLD);
-    text(s, LAST - 1, c + 1, " heart", C_WHITE, 0);
+    text(s, LAST - 1, c + 1, " heart   > way out", C_WHITE, 0);
   } else {
     text(s, 4, 2, "no one has drawn this place yet.", C_WHITE, 0);
   }

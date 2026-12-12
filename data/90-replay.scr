@@ -62,7 +62,7 @@ replay 2kd2kwD2kd4jk
 replay 3k<CR>w
 # the shelves again, then east through the hedge
 replay 3k$
-replay 2j5ddj
+replay 2k5dd2j$
 replay w<CR>5}
 replay w<CR>%l%l%l
 replay }}j5dd}
