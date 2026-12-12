@@ -253,7 +253,7 @@ static void killed(Game *g, Thing *t, bool quiet) {
   }
   if (t->kind != KD_BOSS) return;
   for (int i = 1; i <= g->nth; i++) // linked: the ones still standing strike back
-    if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0) hurt(g, "the %s lashes back. cut them all in one stroke.", g->th[i].name);
+    if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0 && g->hearts > 0) hurt(g, "the %s lashes back. cut them all in one stroke.", g->th[i].name);
 }
 
 // put an arena back in shape: 7 rows of 58, its wall doors lifted out and set back where the walls are.
