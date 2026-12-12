@@ -2,12 +2,14 @@
 # remake test/golden.txt: real vim's answers to every case in test/golden_hand.txt plus a few thousand
 # random ones from the test binary (same seed every time, so the same cases).
 # <F5> in a case stands before typed text, see tools/golden.lua.
-# uses nvim here if there is one, else on the machine named by VIQUEST_ORACLE (default: titan) over ssh.
+# uses the command in VIQUEST_NVIM if set (an nvim in a container, say), else nvim here if there is one,
+# else on the machine named by VIQUEST_ORACLE (default: titan) over ssh.
 # nothing is written on that machine: the script goes in on stdin, the answers come back on stdout.
 set -eu
 cd "$(dirname "$0")/.."
 oracle() {
-  if command -v nvim >/dev/null 2>&1; then timeout 300 nvim --clean --headless -l -
+  if [ -n "${VIQUEST_NVIM:-}" ]; then timeout 300 $VIQUEST_NVIM --clean --headless -l -
+  elif command -v nvim >/dev/null 2>&1; then timeout 300 nvim --clean --headless -l -
   else timeout 300 ssh -o BatchMode=yes -o ConnectTimeout=10 "${VIQUEST_ORACLE:-titan}" 'nvim --clean --headless -l -'
   fi
 }
