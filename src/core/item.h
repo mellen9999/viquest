@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 #define ITEM(id, name, blurb) IT_##id,
-#define KEY(id, item, keys, help)
+#define KEY(id, item, keys, bar, cmds, help)
 enum {
 #include "keymap.def"
   IT_N
@@ -12,7 +12,7 @@ enum {
 #undef KEY
 
 #define ITEM(id, name, blurb)
-#define KEY(id, item, keys, help) SK_##id,
+#define KEY(id, item, keys, bar, cmds, help) SK_##id,
 enum {
 #include "keymap.def"
   SK_N
@@ -21,8 +21,9 @@ enum {
 #undef KEY
 
 extern const char *const item_name[IT_N], *const item_blurb[IT_N];
-extern const char *const key_keys[SK_N], *const key_help[SK_N];
+extern const char *const key_keys[SK_N], *const key_bar[SK_N], *const key_cmds[SK_N], *const key_help[SK_N];
 extern const uint8_t key_item[SK_N];
 
 uint32_t item_keys(uint32_t items); // set of items -> set of keys
 int item_find(const char *name);    // -1 when unknown
+int key_skill(const char *cmd);     // the SK_* that unlocks a command ("w", "gg", "#"), -1 when none does

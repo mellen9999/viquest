@@ -37,35 +37,44 @@ static void frame(Screen *s, bool panes) {
   }
 }
 
-static bool sealed(const Game *g, int door) {
-  return g->w.scr[g->scr].door[door].slay && !g->opened[g->scr] && room_foes(g) > 0;
+// one cell of the room: the glyph is always the text itself, only blank ground is drawn as a dot
+static void cell(const Game *g, Screen *s, int r, int c, const Cell *x) {
+  int ch = x->ch, fg = C_WHITE, attr = 0;
+  const Thing *t = &g->th[x->id < MAX_THING ? x->id : 0];
+  switch (x->kind) {
+  case KD_NONE:
+    if (ch == ' ') ch = G_DOT, fg = C_BLUE;
+    break;
+  case KD_VOID: fg = C_BLUE; attr = A_REV; break;
+  case KD_FOE: fg = C_RED; attr = A_BOLD; break;
+  case KD_WALKER: fg = C_RED; attr = A_BOLD | (t->wound ? A_BLINK : 0); break;
+  case KD_SPIT: fg = C_RED; attr = A_BOLD | A_UNDER | (t->wound ? A_BLINK : 0); break;
+  case KD_GROW: fg = C_MAGENTA; break;
+  case KD_BOSS: fg = C_MAGENTA; attr = A_BOLD; break;
+  case KD_CHEST: fg = C_YELLOW; attr = A_BOLD; break;
+  case KD_HEART: fg = C_RED; attr = A_BOLD; break;
+  case KD_DOOR: fg = room_sealed(g, x->id) ? C_YELLOW : C_GREEN; attr = A_BOLD; break;
+  case KD_SCENE: fg = C_CYAN; break;
+  case KD_FRIEND: fg = C_CYAN; attr = A_BOLD; break;
+  case KD_RING: fg = C_YELLOW; attr = t->wound ? A_BOLD : 0; break;
+  }
+  put(s, r, c, ch, fg, attr);
 }
 
 static void map(const Game *g, Screen *s) {
   const Buf *b = &g->vi.buf;
   const ScrDef *d = &g->w.scr[g->scr];
-  // the room sits in the middle of the pane, by its authored size so it does not drift as rows are cut
-  int oy = MAP_R + (MAP_H - d->rows) / 2, ox = MAP_C + (MAP_W - d->cols) / 2;
-  for (int r = 0; r < b->n && r < MAP_H; r++)
-    for (int c = 0; c < b->row[r].len && c < MAP_W; c++) {
-      const Cell *x = &b->row[r].c[c];
-      int fg = C_WHITE, attr = 0;
-      switch (x->kind) {
-      case KD_VOID: fg = C_BLUE; break;
-      case KD_FOE: fg = C_RED; attr = A_BOLD; break;
-      case KD_WALKER: fg = C_RED; attr = A_BOLD | (g->th[x->id].wound ? A_BLINK : 0); break;
-      case KD_BOSS: fg = C_MAGENTA; attr = A_BOLD; break;
-      case KD_CHEST: fg = C_YELLOW; attr = A_BOLD; break;
-      case KD_HEART: fg = C_RED; attr = A_BOLD; break;
-      case KD_DOOR: fg = sealed(g, x->id) ? C_YELLOW : C_GREEN; attr = A_BOLD; break;
-      case KD_SCENE: fg = C_CYAN; break;
-      }
-      put(s, oy + r, ox + c, x->ch, fg, attr);
-    }
   Pos p = g->vi.cur;
-  if (p.r < MAP_H && p.c < MAP_W) {
+  // the room sits in the middle of the pane, by its authored size so it does not drift as rows are cut.
+  // a row joined longer than the pane scrolls sideways to keep the hero in view
+  int oy = MAP_R + (MAP_H - d->rows) / 2, ox = MAP_C + (MAP_W - d->cols) / 2;
+  int left = p.c >= MAP_W ? p.c - MAP_W + 1 : 0;
+  if (left) ox = MAP_C;
+  for (int r = 0; r < b->n && r < MAP_H; r++)
+    for (int c = left; c < b->row[r].len && c - left < MAP_W; c++) cell(g, s, oy + r, ox + c - left, &b->row[r].c[c]);
+  if (p.r < MAP_H) {
     int ch = buf_ch(b, p);
-    put(s, oy + p.r, ox + p.c, ch && ch != ' ' ? ch : '@', C_WHITE, A_REV | A_BOLD);
+    put(s, oy + p.r, ox + p.c - left, ch && ch != ' ' ? ch : '@', C_WHITE, A_REV | A_BOLD);
   }
 }
 
@@ -73,19 +82,38 @@ static void hud(const Game *g, Screen *s) {
   const ScrDef *d = &g->w.scr[g->scr];
   char buf[SCR_W];
   snprintf(buf, sizeof buf, " %s ", d->title);
-  text(s, 0, 1, buf, C_WHITE, A_BOLD);
+  int c = text(s, 0, 1, buf, C_WHITE, A_BOLD);
+
+  int hp = 0, hp0 = 0, heads = 0; // a boss shows how many letters it has left
+  const char *boss = NULL;
+  for (int i = 1; i <= g->nth; i++)
+    if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0) {
+      if (!boss) boss = g->th[i].name;
+      hp += g->th[i].hp;
+      hp0 += g->th[i].hp0;
+      heads++;
+    }
+  int lit = room_lamps(g, true), dark = room_lamps(g, false);
+  if (boss) {
+    if (heads > 1) snprintf(buf, sizeof buf, " %s +%d  %d/%d ", boss, heads - 1, hp, hp0);
+    else snprintf(buf, sizeof buf, " %s  %d/%d ", boss, hp, hp0);
+    text(s, 0, c + 1, buf, C_MAGENTA, A_BOLD);
+  } else if (lit + dark) {
+    snprintf(buf, sizeof buf, " lamps %d/%d ", lit, lit + dark);
+    text(s, 0, c + 1, buf, C_YELLOW, dark ? 0 : A_BOLD);
+  }
 
   int flow_w = g->flow > 1 ? snprintf(buf, sizeof buf, " flow x%d", g->flow) : 0;
-  int c = SCR_W - 2 - g->max_hearts - flow_w - 1;
+  c = SCR_W - 2 - g->max_hearts - flow_w - 1;
   put(s, 0, c++, ' ', C_WHITE, 0);
   for (int i = 0; i < g->max_hearts; i++)
     put(s, 0, c++, i < g->hearts ? G_HEART : G_DOT, i < g->hearts ? C_RED : C_WHITE, i < g->hearts ? A_BOLD : 0);
   if (flow_w) c = text(s, 0, c, buf, C_YELLOW, A_BOLD);
   put(s, 0, c, ' ', C_WHITE, 0);
 
-  c = text(s, 1, 2, "keys", C_WHITE, 0) + 2;
+  c = 2;
   for (int i = 0; i < SK_N; i++)
-    if (g->vi.keys & (1u << i)) c = text(s, 1, c, key_keys[i], C_WHITE, A_BOLD) + 3;
+    if ((g->vi.keys & (1u << i)) && key_bar[i][0]) c = text(s, 1, c, key_bar[i], C_WHITE, A_BOLD) + 1;
   if (d->par > 0) {
     static const char *const medal[] = {"", " bronze", " silver", " gold", " star"};
     snprintf(buf, sizeof buf, "par %d%s", d->par, medal[g->medal[g->scr]]);
@@ -104,10 +132,10 @@ static void hud(const Game *g, Screen *s) {
       put(s, LAST, c, ' ', C_WHITE, 0);
     }
   }
-  static const char *const legend[] = {"K hint", ":e! retry", ":q quit"};
-  c = SCR_W - 2 - 30;
+  static const char *const legend[] = {"K hint", ":keys", ":e! retry", ":q quit"};
+  c = SCR_W - 2 - 38;
   put(s, LAST, c++, ' ', C_WHITE, 0);
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < 4; i++) {
     if (i) {
       put(s, LAST, c++, ' ', C_WHITE, 0);
       put(s, LAST, c++, G_DOT, C_WHITE, 0);
@@ -119,7 +147,7 @@ static void hud(const Game *g, Screen *s) {
 }
 
 // a box over the map. the first line is the headline
-static void card(Screen *s, const char lines[][52], int n) {
+static void card(Screen *s, const char lines[][52], int n, const char *go) {
   int top = MAP_R + 1, h = n + 4, left = 3, right = SCR_W - 4;
   for (int r = top; r < top + h; r++)
     for (int c = left; c <= right; c++) {
@@ -128,12 +156,29 @@ static void card(Screen *s, const char lines[][52], int n) {
       put(s, r, c, ch, C_WHITE, 0);
     }
   for (int i = 0; i < n; i++) text(s, top + 1 + i, left + 2, lines[i], i ? C_WHITE : C_YELLOW, i ? 0 : A_BOLD);
-  text(s, top + h - 2, right - 6, "enter", C_GREEN, A_BOLD);
+  text(s, top + h - 2, right - 1 - (int)strlen(go), go, C_GREEN, A_BOLD);
+}
+
+// every key the hero holds, one line each
+static void codex(const Game *g, Screen *s) {
+  for (int r = 1; r < LAST; r++)
+    for (int c = 1; c < SCR_W - 1; c++) put(s, r, c, r == 2 ? G_H : ' ', C_WHITE, 0);
+  put(s, 2, 0, G_LT, C_WHITE, 0);
+  put(s, 2, SCR_W - 1, G_RT, C_WHITE, 0);
+  text(s, 1, 2, "the keys you hold", C_YELLOW, A_BOLD);
+  int r = 3;
+  for (int i = 0; i < SK_N && r < LAST - 1; i++) {
+    if (!(g->vi.keys & (1u << i))) continue;
+    text(s, r, 2, key_keys[i], C_WHITE, A_BOLD);
+    text(s, r++, 13, key_help[i], C_WHITE, 0);
+  }
+  text(s, LAST - 1, SCR_W - 8, "enter", C_GREEN, A_BOLD);
 }
 
 static void cards(const Game *g, Screen *s) {
   char l[6][52] = {{0}};
   int n = 0;
+  const char *go = "enter";
   switch (g->card) {
   case CARD_ITEM:
     snprintf(l[n++], 52, "you found the %s. %s.", item_name[g->card_arg], item_blurb[g->card_arg]);
@@ -152,23 +197,28 @@ static void cards(const Game *g, Screen *s) {
     snprintf(l[n++], 52, "you wake at the door of this place, three hearts.");
     snprintf(l[n++], 52, "what you carry and what you opened stays.");
     break;
+  case CARD_NEW:
+    snprintf(l[n++], 52, "start over?");
+    snprintf(l[n++], 52, "the hero you have now is thrown away for good.");
+    go = "y yes   enter no";
+    break;
   case CARD_END: {
     int gold = 0, rooms = 0;
     for (int i = 0; i < g->w.n; i++) {
       rooms += g->w.scr[i].par > 0;
       gold += g->medal[i] >= MEDAL_GOLD;
     }
-    snprintf(l[n++], 52, "the sunken stair is beaten.");
+    snprintf(l[n++], 52, "the land turns over. under it, there is text.");
     snprintf(l[n++], 52, "this is as far as the world is written, for now.");
-    snprintf(l[n++], 52, "deaths %d   gold %d of %d rooms", g->deaths, gold, rooms);
-    snprintf(l[n++], 52, "one more heart waits past the void outside.");
+    snprintf(l[n++], 52, "deaths %d   hearts %d   gold %d of %d rooms", g->deaths, g->max_hearts, gold, rooms);
+    snprintf(l[n++], 52, "every room keeps its par. go back and beat them.");
     break;
   }
   }
-  card(s, l, n);
+  card(s, l, n, go);
 }
 
-static void title(Screen *s) {
+static void title(const Game *g, Screen *s) {
   static const char *const logo[] = {
     "       _                       _   ",
     "__   _(_) __ _ _   _  ___  ___| |_ ",
@@ -179,19 +229,26 @@ static void title(Screen *s) {
   for (int i = 0; i < 6; i++) text(s, 4 + i, 12, logo[i], C_GREEN, A_BOLD);
   text(s, 12, 12, "a land made of text. you are the cursor.", C_WHITE, 0);
   text(s, 13, 12, "every key you press, the world moves once.", C_WHITE, 0);
-  text(s, 16, 12, "enter", C_GREEN, A_BOLD);
-  text(s, 16, 18, "start", C_WHITE, 0);
-  text(s, 16, 27, "q", C_GREEN, A_BOLD);
-  text(s, 16, 29, "quit", C_WHITE, 0);
+  int c = text(s, 16, 12, "enter", C_GREEN, A_BOLD);
+  c = text(s, 16, c + 1, g->resumed ? "go on" : "start", C_WHITE, 0) + 3;
+  if (g->resumed) {
+    c = text(s, 16, c, "n", C_GREEN, A_BOLD);
+    c = text(s, 16, c + 1, "new game", C_WHITE, 0) + 3;
+  }
+  c = text(s, 16, c, "q", C_GREEN, A_BOLD);
+  text(s, 16, c + 1, "quit", C_WHITE, 0);
 }
 
 void game_draw(const Game *g, Screen *s) {
-  frame(s, g->state != ST_TITLE);
-  if (g->state == ST_TITLE || g->scr < 0) {
-    title(s);
+  bool playing = g->scr >= 0 && g->state != ST_TITLE && !(g->state == ST_CARD && g->card == CARD_NEW);
+  frame(s, playing);
+  if (!playing) {
+    title(g, s);
+    if (g->state == ST_CARD) cards(g, s);
     return;
   }
   map(g, s);
   hud(g, s);
-  if (g->state == ST_CARD) cards(g, s);
+  if (g->state == ST_CARD && g->card == CARD_KEYS) codex(g, s);
+  else if (g->state == ST_CARD) cards(g, s);
 }

@@ -1,7 +1,7 @@
 #include "item.h"
 #include <string.h>
 
-#define KEY(id, item, keys, help)
+#define KEY(id, item, keys, bar, cmds, help)
 #define ITEM(id, name, blurb) name,
 const char *const item_name[IT_N] = {
 #include "keymap.def"
@@ -15,17 +15,27 @@ const char *const item_blurb[IT_N] = {
 #undef KEY
 
 #define ITEM(id, name, blurb)
-#define KEY(id, item, keys, help) keys,
+#define KEY(id, item, keys, bar, cmds, help) keys,
 const char *const key_keys[SK_N] = {
 #include "keymap.def"
 };
 #undef KEY
-#define KEY(id, item, keys, help) help,
+#define KEY(id, item, keys, bar, cmds, help) bar,
+const char *const key_bar[SK_N] = {
+#include "keymap.def"
+};
+#undef KEY
+#define KEY(id, item, keys, bar, cmds, help) cmds,
+const char *const key_cmds[SK_N] = {
+#include "keymap.def"
+};
+#undef KEY
+#define KEY(id, item, keys, bar, cmds, help) help,
 const char *const key_help[SK_N] = {
 #include "keymap.def"
 };
 #undef KEY
-#define KEY(id, item, keys, help) IT_##item,
+#define KEY(id, item, keys, bar, cmds, help) IT_##item,
 const uint8_t key_item[SK_N] = {
 #include "keymap.def"
 };
@@ -42,5 +52,17 @@ uint32_t item_keys(uint32_t items) {
 int item_find(const char *name) {
   for (int i = 0; i < IT_N; i++)
     if (!strcmp(name, item_name[i])) return i;
+  return -1;
+}
+
+int key_skill(const char *cmd) {
+  size_t n = strlen(cmd);
+  for (int i = 0; i < SK_N; i++)
+    for (const char *s = key_cmds[i]; *s;) {
+      size_t len = strcspn(s, " ");
+      if (len == n && !strncmp(s, cmd, n)) return i;
+      s += len;
+      while (*s == ' ') s++;
+    }
   return -1;
 }

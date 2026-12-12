@@ -1,8 +1,11 @@
 #include "game.h"
 #include "term.h"
+#include <errno.h>
+#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 #ifndef VIQUEST_VERSION
@@ -32,6 +35,86 @@ static bool want_ascii(void) {
   return true;
 }
 
+// ---- the save file: $XDG_STATE_HOME/viquest/save, else $HOME/.local/state/viquest/save.
+// a save that cannot be read or written is never an error: the game just runs without one.
+static char save_dir[400], save_file[420], save_tmp[420], saved[SAVE_MAX], fresh[SAVE_MAX];
+static size_t saved_len;
+static bool save_off; // nowhere to write, or a write failed: stop trying, say so once
+
+static void save_where(void) {
+  const char *x = getenv("XDG_STATE_HOME"), *h = getenv("HOME");
+  int n = -1;
+  if (x && x[0] == '/') n = snprintf(save_dir, sizeof save_dir, "%s/viquest", x);
+  else if (h && h[0] == '/') n = snprintf(save_dir, sizeof save_dir, "%s/.local/state/viquest", h);
+  if (n < 0 || (size_t)n >= sizeof save_dir) {
+    save_off = true;
+    return;
+  }
+  snprintf(save_file, sizeof save_file, "%s/save", save_dir);
+  snprintf(save_tmp, sizeof save_tmp, "%s/save.tmp", save_dir);
+}
+
+// read the save, if there is a good one. a damaged one is moved aside, never deleted
+static void save_read(void) {
+  if (save_off) return;
+  int fd = open(save_file, O_RDONLY | O_NOFOLLOW);
+  if (fd < 0) return;
+  ssize_t n = read(fd, saved, sizeof saved - 1);
+  close(fd);
+  if (n <= 0) return;
+  saved[n] = 0;
+  saved_len = (size_t)n;
+  if (game_load(&game, saved)) return;
+  char aside[440];
+  snprintf(aside, sizeof aside, "%s.bad", save_file);
+  rename(save_file, aside);
+  saved_len = 0;
+}
+
+static bool make_dirs(void) {
+  char path[sizeof save_dir];
+  snprintf(path, sizeof path, "%s", save_dir);
+  for (char *p = path + 1; *p; p++)
+    if (*p == '/') {
+      *p = 0;
+      if (mkdir(path, 0700) && errno != EEXIST) return false;
+      *p = '/';
+    }
+  return !mkdir(path, 0700) || errno == EEXIST;
+}
+
+// whole file or nothing: written beside the old one, flushed, then swapped in
+static bool save_put(const char *text, size_t n) {
+  if (!make_dirs()) return false;
+  int fd = open(save_tmp, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, 0600);
+  if (fd < 0) return false;
+  bool ok = true;
+  for (size_t off = 0; ok && off < n;) {
+    ssize_t w = write(fd, text + off, n - off);
+    if (w <= 0) ok = false;
+    else off += (size_t)w;
+  }
+  if (ok && fsync(fd)) ok = false;
+  if (close(fd)) ok = false;
+  if (ok && rename(save_tmp, save_file)) ok = false;
+  if (!ok) unlink(save_tmp);
+  return ok;
+}
+
+// after every key: if what would be saved has changed, save it
+static void save_sync(void) {
+  if (save_off) return;
+  size_t n = game_save(&game, fresh, sizeof fresh);
+  if (!n || (n == saved_len && !memcmp(fresh, saved, n))) return;
+  if (save_put(fresh, n)) {
+    memcpy(saved, fresh, n);
+    saved_len = n;
+  } else {
+    save_off = true;
+    game_say(&game, "no save this run: cannot write %.30s", save_dir[0] ? save_dir : "anywhere");
+  }
+}
+
 static int selfcheck(void) {
   bool ok = game_selfcheck(&game);
   if (game.w.err[0]) printf("viquest selfcheck: FAILED, world data: %s\n", game.w.err);
@@ -52,7 +135,8 @@ int main(int argc, char **argv) {
            "  viquest --ascii      draw with plain ascii (also: VIQUEST_ASCII=1)\n"
            "  viquest --selfcheck  prove this binary works, no terminal needed\n"
            "  viquest --version\n\n"
-           "NO_COLOR=1 turns colour off. needs a terminal of 60x20 or more.");
+           "NO_COLOR=1 turns colour off. needs a terminal of 60x20 or more.\n"
+           "the game saves itself to $XDG_STATE_HOME/viquest/save, or ~/.local/state/viquest/save.");
       return strcmp(argv[i], "--help") ? 2 : 0;
     }
   }
@@ -64,6 +148,8 @@ int main(int argc, char **argv) {
     fprintf(stderr, "viquest: world data is broken: %s\n", game.w.err);
     return 1;
   }
+  save_where();
+  save_read();
   const char *nc = getenv("NO_COLOR");
   out_setup(ascii, !(nc && *nc));
   if (!term_init()) {
@@ -80,7 +166,10 @@ int main(int argc, char **argv) {
     int k = term_key();
     if (k == T_EOF) break;
     if (k == T_RESIZE || k == T_REDRAW) full = true;
-    else game_key(&game, k);
+    else {
+      game_key(&game, k);
+      save_sync();
+    }
   }
   term_restore();
   return 0;

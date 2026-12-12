@@ -1,11 +1,44 @@
-# one key log that plays the whole slice, start to last heart. `viquest --selfcheck` runs it.
-# title, hut, rat field, stair head, then the six rooms of the sunken stair.
+# one key log that plays the whole game as far as it is written. `viquest --selfcheck` runs it.
+# title, hut, rat field, stair head
 replay <CR>jjllllll
 replay llllllllllllllllllll
 replay lllllll
+# the sunken stair
 replay lllxlllxllllllll
 replay jjllllllllllllllj
 replay lllll<CR>2w
 replay 4wx2w
 replay 2wxw7xx2w
-replay w<CR>
+replay w<CR>w
+# back at the stair head with the boots: the heart, then east
+replay 2w<CR>w
+# the long hall, the fork, the nook and back
+replay w<CR>$
+replay 03jwj2w<CR>0kll
+replay 03k^
+# the hanging halls
+replay 3j2w
+replay w<CR>f>
+replay fo;;;f>
+replay fo;,,F>
+replay fsx;xf>
+replay fo;;,,,t<3j
+replay w<CR>w
+# the fork again, the hanging door, the dry well, the shelves
+replay fv
+replay w<CR>G
+replay 3Gx5G
+# the briar
+replay 3Gx5Gxkf>
+replay w<CR>wdw
+replay wD2jw
+replay j3dd
+replay wdtawdt>
+replay 2j3ddj
+replay w<CR>w
+# the shelves again: the last row's heart, then east through the hedge
+replay G<CR>6kf>
+replay 2j5ddj
+replay w<CR>5}
+replay w<CR>w%l%l%w
+replay }}j5dd}<CR>

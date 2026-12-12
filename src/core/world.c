@@ -9,17 +9,21 @@ int tag_kind(char t) {
   case 'V': return KD_VOID;
   case 'F': case 'f': return KD_FOE;
   case 'W': case 'w': return KD_WALKER;
-  case 'B': return KD_BOSS;
+  case 'B': case 'b': return KD_BOSS;
   case 'C': return KD_CHEST;
   case 'H': return KD_HEART;
   case 'S': return KD_SCENE;
+  case 'O': return KD_RING;
+  case 'P': case 'p': return KD_FRIEND;
+  case 'T': case 't': return KD_SPIT;
+  case 'G': case 'g': return KD_GROW;
   }
   return t >= '1' && t <= '0' + MAX_DOOR ? KD_DOOR : KD_NONE;
 }
 
 int keys_next(const char **s) {
   static const struct { const char *name; int key; } named[] = {
-    {"<CR>", K_ENTER}, {"<Esc>", K_ESC}, {"<BS>", K_BS}};
+    {"<CR>", K_ENTER}, {"<Esc>", K_ESC}, {"<BS>", K_BS}, {"<Space>", ' '}, {"<lt>", '<'}};
   if (!**s) return 0;
   for (unsigned i = 0; i < sizeof named / sizeof *named; i++) {
     size_t n = strlen(named[i].name);
@@ -72,10 +76,12 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
     if (tl > d->cols) d->cols = tl;
   }
   for (int r = 0; r < d->rows; r++) {
-    for (int c = (int)strlen(d->map[r]); c < d->cols; c++) d->map[r][c] = ' ';
+    int ml = (int)strlen(d->map[r]);
+    if (d->ragged && (int)strlen(d->tag[r]) > ml) return fail(w, d, "a tag row is longer than its map row");
+    for (int c = ml; c < d->cols; c++) d->map[r][c] = d->ragged ? 0 : ' ';
     for (int c = (int)strlen(d->tag[r]); c < d->cols; c++) d->tag[r][c] = ' ';
     d->map[r][d->cols] = d->tag[r][d->cols] = 0;
-    for (int c = 0; c < d->cols; c++) {
+    for (int c = 0; c < d->cols && d->map[r][c]; c++) {
       if ((unsigned char)d->map[r][c] < 32 || (unsigned char)d->map[r][c] > 126) return fail(w, d, "map is not plain ascii");
       if (tag_kind(d->tag[r][c]) == KD_DOOR && !d->door[d->tag[r][c] - '0'].used) return fail(w, d, "a door in the tag layer has no door line");
     }
@@ -87,7 +93,8 @@ bool world_parse(World *w, const char *src) {
   memset(w, 0, sizeof *w);
   ScrDef *d = NULL;
   int block = 0, tag_rows = 0; // block: 1 map, 2 tag
-  char line[160], key[16], arg[16];
+  unsigned kit = 0;            // carries on from screen to screen until a kit line changes it
+  char line[240], key[16], arg[16];
 
   while (*src) {
     size_t n = strcspn(src, "\n");
@@ -108,6 +115,7 @@ bool world_parse(World *w, const char *src) {
     block = 0;
     const char *s = word(line, key, sizeof key);
     if (!key[0] || key[0] == '#') continue;
+    if (d && d->regrow < 1) d->regrow = 1;
 
     if (!strcmp(key, "screen")) {
       if (d && !finish(w, d, tag_rows)) return false;
@@ -115,6 +123,8 @@ bool world_parse(World *w, const char *src) {
       d = &w->scr[w->n++];
       tag_rows = 0;
       d->chest = -1;
+      d->regrow = 3;
+      d->kit = kit;
       word(s, d->name, sizeof d->name);
     } else if (!strcmp(key, "replay")) {
       snprintf(w->replay + strlen(w->replay), sizeof w->replay - strlen(w->replay), "%s", s);
@@ -127,14 +137,29 @@ bool world_parse(World *w, const char *src) {
     else if (!strcmp(key, "map")) block = 1;
     else if (!strcmp(key, "tag")) block = 2;
     else if (!strcmp(key, "end")) d->end = true;
+    else if (!strcmp(key, "ragged")) d->ragged = true;
+    else if (!strcmp(key, "regrow")) d->regrow = number(&s);
+    else if (!strcmp(key, "dark")) d->dark = number(&s);
+    else if (!strcmp(key, "kit")) {
+      kit = 0;
+      while (*s) {
+        s = word(s, arg, sizeof arg);
+        int it = item_find(arg);
+        if (it < 0) return fail(w, d, "kit names an unknown item");
+        kit |= 1u << it;
+      }
+      d->kit = kit;
+    }
     else if (!strcmp(key, "far")) {
       word(s, arg, sizeof arg);
       if (!strcmp(arg, "heart")) d->far_heart = true;
-      else d->far = arg[0] - '0';
+      else if (arg[0] >= '1' && arg[0] <= '0' + MAX_DOOR) d->far |= 1 << (arg[0] - '0');
+      else return fail(w, d, "far wants a door number or heart");
     }
     else if (!strcmp(key, "chest")) {
       word(s, arg, sizeof arg);
       if ((d->chest = item_find(arg)) < 0) return fail(w, d, "chest holds an unknown item");
+      kit |= 1u << d->chest; // whoever walks on from here holds it
     } else if (!strcmp(key, "door")) {
       int id = number(&s);
       if (id < 1 || id > MAX_DOOR) return fail(w, d, "door number out of range");
@@ -142,8 +167,13 @@ bool world_parse(World *w, const char *src) {
       o->used = true;
       s = word(s, o->to_name, sizeof o->to_name);
       o->to_door = number(&s);
-      word(s, arg, sizeof arg);
-      o->slay = !strcmp(arg, "slay");
+      while (*s) {
+        s = word(s, arg, sizeof arg);
+        if (!strcmp(arg, "slay")) o->slay = true;
+        else if (!strcmp(arg, "hook")) o->hook = true;
+        else if (!strcmp(arg, "out")) o->out = true;
+        else return fail(w, d, "unknown word after a door");
+      }
     } else if (!strcmp(key, "proof")) {
       d->enter = number(&s);
       d->leave = number(&s);

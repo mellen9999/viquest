@@ -1,9 +1,16 @@
 # the surface: where it starts. hands and a knife, nothing else.
 #
 # every screen: a map, and under it a tag layer of the same shape saying what each cell is.
-#   @ start   1-6 door   V void   W walker   F foe that stays   B boss   C chest   H heart   S scenery
-# door N SCREEN M [slay]   door N leads to door M of SCREEN. slay: sealed until all monsters are dead
+#   @ start   1-6 door   V void   C chest   H heart   S scenery   O lamp on a ring   P friend
+#   F foe that stays   W walker   T spitter   G thorn (regrows every tick)   B boss (regrows, linked)
+#   a run of one letter is one thing. the small letter is the same kind, for two things that touch.
+# door N SCREEN M [slay] [hook] [out]
+#     door N leads to door M of SCREEN. slay: sealed until all monsters are dead and all lamps lit.
+#     hook: hangs over the void, holds only a hero who came by f t ; ,   out: one way
 # far N | far heart        that door / the heart must NOT be walkable from door 1. the tests check it
+# kit ITEM...              what the hero is sure to hold from here on. a chest adds its item by itself
+# ragged                   rows keep their own lengths; an empty row is really empty
+# regrow N   dark N        a boss regrows every N ticks / a lit lamp goes out after N ticks
 # proof ENTER LEAVE PAR KEYS   come in by door ENTER (0 = the @), type KEYS, be through door LEAVE
 #                              (0 = holding the heart) in exactly PAR keys, unhurt. the tests check it
 
@@ -17,11 +24,13 @@ map
 |      straw
 |
 |        >
+|
 tag
 |
 |  @   FFFFF
 |
 |        1
+|
 door 1 field 1
 proof 0 1 8 jjllllll
 
@@ -45,16 +54,18 @@ screen stairhead
 title the stair head
 zone surface
 say ~ is the void. land on it and you fall back to the door. v leads down.
-hint the heart is past the void. nothing you hold can cross it yet. go down the v.
+hint the heart and the way east are past the void. nothing you hold can cross it yet. go down the v.
 map
 |                  ~~~~~~
-|  <      v        ~~~~~~      heart
+|  <      v        ~~~~~~      heart      >
 |                  ~~~~~~
 tag
 |                  VVVVVV
-|  1      2        VVVVVV      HHHHH
+|  1      2        VVVVVV      HHHHH      3
 |                  VVVVVV
 door 1 field 2
 door 2 stair1 1
+door 3 hall 1
 far heart
+far 3
 proof 1 2 7 lllllll

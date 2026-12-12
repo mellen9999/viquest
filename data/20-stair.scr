@@ -95,16 +95,16 @@ proof 1 2 9 2wxw7xx2w
 screen stair6
 title the king's hoard
 zone stair
-say it kept this.
-hint w.
+say it kept this. the stair behind it climbs back to the light.
+hint w, then w.
 map
 |
-|  <     heart
+|  <     heart     ^
 |
 tag
 |
-|  1     HHHHH
+|  1     HHHHH     2
 |
 door 1 stair5 2
-end
-proof 1 0 1 w
+door 2 stairhead 2 out
+proof 1 2 2 w<CR>w

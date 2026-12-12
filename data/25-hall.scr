@@ -1,0 +1,59 @@
+# east of the stair head, past the void. boots get you here.
+
+screen hall
+title the long hall
+zone surface
+say a long way to walk. the chest holds a quicker way.
+hint take the chest. then $ rides to the last cell of this row, and that is the door.
+map
+|
+|  <  [rail]   o   ~~~   oo  ~~  o   ~~~~  o  ~~   o   >
+|
+tag
+|
+|  1  CCCCCC   S   VVV   SS  VV  S   VVVV  S  VV   S   2
+|
+door 1 stairhead 3
+door 2 fork 1
+chest rail
+proof 1 2 2 w<CR>$
+
+screen fork
+title the fork
+zone surface
+say ^ is the first thing in the row. 0 is the first cell. they are not the same place.
+hint ^ lands on the door at the far end. 0 lands on bare ground at the edge, and from there a way leads down.
+map
+|  <      ~~~~v~~    r    ~~~~~~~~      r      ~~~~     >
+|  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|         v
+tag
+|  2      VVVV4VV    W    VVVVVVVV      W      VVVV     1
+|  VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|  VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|         3
+door 1 hall 2
+door 2 ring1 1
+door 3 nook 1
+door 4 well 1 hook
+far 2
+far 3
+proof 1 2 1 ^
+
+screen nook
+title the nook
+zone surface
+say someone hid this well.
+hint j, then 2w: the second thing along that row is the heart.
+map
+|  ^     ~~~~~~~~~~~~~~
+|        ~~~~heart~~~~~
+|        ~~~~~~~~~~~~~~
+tag
+|  1     VVVVVVVVVVVVVV
+|        VVVVHHHHHVVVVV
+|        VVVVVVVVVVVVVV
+door 1 fork 3
+far heart
+proof 1 0 3 j2w

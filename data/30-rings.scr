@@ -1,0 +1,130 @@
+# dungeon 2: the hanging halls. its item is the hook: f t F T ; ,
+# lamps hang on rings over the void. a ring holds only a hero who came by the hook.
+
+screen ring1
+title the hanging halls
+zone rings
+say the floor is gone below you. a number works with any move, not just w.
+hint 3j drops three rows in one go, over the void. then 2w to the door.
+map
+|  <
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|            r           >
+tag
+|  1
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|            W           2
+door 1 fork 2
+door 2 ring2 1
+far 2
+proof 1 2 4 3j2w
+
+screen ring2
+title the ring loft
+zone rings
+say a chest, and a door that hangs over nothing.
+hint take the chest. then f and > throws the hook: you land on the next > in this row.
+map
+|                      ~~~~~~~~~~~~
+|  <    [hook]         ~~~~~~~~~~~>
+|                      ~~~~~~~~~~~~
+tag
+|                      VVVVVVVVVVVV
+|  1    CCCCCC         VVVVVVVVVVV2
+|                      VVVVVVVVVVVV
+door 1 ring1 2
+door 2 ring3 1 hook
+chest hook
+proof 1 2 3 w<CR>f>
+
+screen ring3
+title the lamp walk
+zone rings
+say lamps. the door wants every one lit. ; throws the hook again at the same letter.
+hint fo lights the first lamp. ; goes on to the next o, three times. then f> for the door.
+map
+|     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|  <  ~~~o~~~~~o~~~~~o~~~~~o~~~~~~~~~>
+|     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+tag
+|     VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|  1  VVVOVVVVVOVVVVVOVVVVVOVVVVVVVVV2
+|     VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+door 1 ring2 2
+door 2 ring4 1 slay hook
+proof 1 2 7 fo;;;f>
+
+screen ring4
+title the back swing
+zone rings
+say , throws the hook the other way. F is f, looking behind you.
+hint fo and ; light the two on the right. then , and , come back for the two on the left. F> leaves.
+map
+|~~~~~~~~~~~~~~~~~~    ~~~~~~~~~~~~~~~
+|>~~~~~o~~~~~o~~~~~  < ~~~~o~~~~~o~~~~
+|~~~~~~~~~~~~~~~~~~    ~~~~~~~~~~~~~~~
+tag
+|VVVVVVVVVVVVVVVVVV    VVVVVVVVVVVVVVV
+|2VVVVVOVVVVVOVVVVV  1 VVVVOVVVVVOVVVV
+|VVVVVVVVVVVVVVVVVV    VVVVVVVVVVVVVVV
+door 1 ring3 2
+door 2 ring5 1 slay hook
+proof 1 2 7 fo;,,F>
+
+screen ring5
+title the watchers
+zone rings
+say underlined things watch their row. three ticks in sight and one spits. it cannot hit what stands on it, or see past another.
+hint fs puts you on the first before it spits. x. then ; lands on the next, and x. then f>.
+map
+|                 ~~~~~~~~~~~~~~~~~~~~~~~
+|  <              ~~~s ~~~~~~~~s ~~~~~~~>
+|                 ~~~~~~~~~~~~~~~~~~~~~~~
+tag
+|                 VVVVVVVVVVVVVVVVVVVVVVV
+|  1              VVVT VVVVVVVVT VVVVVVV2
+|                 VVVVVVVVVVVVVVVVVVVVVVV
+door 1 ring4 2
+door 2 ring6 1 slay hook
+proof 1 2 7 fsx;xf>
+
+screen ring6
+title the dark
+zone rings
+say the dark lives here. it puts lamps out. light all six before it can.
+hint fo ; ; then , , , lights all six with no key wasted. t< stops one short of the door you came by. then 3j.
+map
+|~~~~~~~~~~~~~~~~~~~~    ~~~~~~~~~~~~~~~~~~~~~
+|~~~o~~~~~o~~~~~o~~~~  < ~~~o~~~~~o~~~~~o~~~~~
+|~~~~~~~~~~~~~~~~~~~~    ~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~    ~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~ v  ~~~~~~~~~~~~~~~~~~~~~
+tag
+|VVVVVVVVVVVVVVVVVVVV    VVVVVVVVVVVVVVVVVVVVV
+|VVVOVVVVVOVVVVVOVVVV  1 VVVOVVVVVOVVVVVOVVVVV
+|VVVVVVVVVVVVVVVVVVVV    VVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVV    VVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVV 2  VVVVVVVVVVVVVVVVVVVVV
+door 1 ring5 2
+door 2 ring7 1 slay
+dark 7
+proof 1 2 11 fo;;,,,t<3j
+
+screen ring7
+title the lamp room
+zone rings
+say it is bright in here. a stair climbs back to the fork.
+hint w, then w.
+map
+|
+|  <     heart     ^
+|
+tag
+|
+|  1     HHHHH     2
+|
+door 1 ring6 2
+door 2 fork 2 out
+proof 1 2 2 w<CR>w

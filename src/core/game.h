@@ -4,16 +4,18 @@
 #include "cell.h"
 #include "vi.h"
 #include "world.h"
+#include <stddef.h>
 
-enum { MAX_THING = 48, START_HEARTS = 3, FLOW_GAP = 6, FLOW_HEAL = 3, BOSS_REGROW = 3 };
+enum { MAX_THING = 64, START_HEARTS = 3, FLOW_GAP = 6, FLOW_HEAL = 3, SPIT_AT = 3, SAVE_MAX = 8192 };
 enum { ST_TITLE, ST_PLAY, ST_CARD, ST_QUIT };
-enum { CARD_ITEM, CARD_HEART, CARD_DEAD, CARD_END };
+enum { CARD_ITEM, CARD_HEART, CARD_DEAD, CARD_END, CARD_KEYS, CARD_NEW };
 enum { MEDAL_NONE, MEDAL_BRONZE, MEDAL_SILVER, MEDAL_GOLD, MEDAL_STAR }; // star: fewer keys than par
 
 typedef struct {
-  uint8_t kind, hp0, hp;
-  bool wound; // a walker that is about to bite
-  char name[12];
+  uint8_t kind, hp0, hp, charge;
+  bool wound; // a walker about to bite, a spitter about to spit, a lamp that is lit
+  long t0;    // the tick a lamp was lit
+  char name[16];
 } Thing;
 
 typedef struct {
@@ -27,26 +29,35 @@ typedef struct {
   uint32_t items;
   Pos entry;                // where the hero came in. the void drops them back here
   int entry_door;
-  int resp_scr, resp_door;  // where death sends them
+  int resp_scr, resp_door;  // where death, or the next start, puts them
   int steps;                // keys spent on this visit
   bool cmd;                 // typing a : line
+  bool warned;              // told once that a door was cut away
+  bool resumed;             // this game came from a save
   char cmdline[20];
   char msg[3][SCR_W - 3];   // a three line log, newest last
   int msg_new;              // how many of those lines are the newest message
   bool opened[MAX_SCR], chest_taken[MAX_SCR], heart_taken[MAX_SCR];
   uint8_t medal[MAX_SCR];
   int best[MAX_SCR];
-  bool ended;               // the slice's last heart has been taken
+  bool ended;               // the last heart there is has been taken
   int deaths;
 } Game;
 
 bool game_init(Game *g);                  // false: the world data is broken, see g->w.err
 void game_key(Game *g, int key);
 void game_draw(const Game *g, Screen *s); // ui.c
-bool game_selfcheck(Game *g);             // play the embedded key log, true when it ends the slice
+bool game_selfcheck(Game *g);             // play the embedded key log, true when it reaches the end
+
+// save.c: the hero as text. no files here: a frontend decides where the text lives
+size_t game_save(const Game *g, char *out, size_t n); // 0: nothing worth saving yet, or it did not fit
+bool game_load(Game *g, const char *text);            // false: not a save this game can trust. g is left a fresh game
 
 // room.c: the rules of one screen
 void room_enter(Game *g, int scr, int door);
 void room_tick(Game *g, Pos before, Cell under); // where the hero stood, and on what, before the key
 void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 int room_foes(const Game *g);
+int room_lamps(const Game *g, bool lit);
+bool room_clear(const Game *g);
+bool room_sealed(const Game *g, int door);

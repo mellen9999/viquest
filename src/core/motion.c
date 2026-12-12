@@ -2,6 +2,7 @@
 // end_word), kept step for step so edge cases land where vim lands them.
 // a position may rest on the end of a row (col == len), vim's NUL; callers pull it back.
 #include "vi.h"
+#include <string.h>
 
 static int len_of(const Buf *b, int r) { return b->row[r].len; }
 
@@ -94,7 +95,7 @@ bool mot_word(const Buf *b, Pos *p, int n, bool big, bool eol) {
     while (cls(b, *p, big) == 0) {
       if (empty_row(b, *p)) break; // an empty row is a word
       i = inc(b, p);
-      if (i == -1 || (i >= 1 && last_row)) return true;
+      if (i == -1 || (i >= 1 && (last_row || (eol && n == 0)))) return true; // an operator's last word never leaves its row
     }
   }
   return true;
@@ -134,5 +135,80 @@ bool mot_end(const Buf *b, Pos *p, int n, bool big, bool stop) {
     dec(b, p); // overshot by one
     stop = false;
   }
+  return true;
+}
+
+static bool blank(int c) { return c == ' ' || c == '\t'; }
+
+// ^ and the column a row-wise jump lands on. a row of nothing but blanks gives its last cell
+int mot_first(const Buf *b, int r) {
+  const Line *l = &b->row[r];
+  int c = 0;
+  while (c < l->len - 1 && blank(l->c[c].ch)) c++;
+  return c;
+}
+
+// f t F T (vim searchc). again: a repeat by ; or , where a lone t first steps off a match it sits beside
+bool mot_find(const Buf *b, Pos *p, int n, int ch, bool fwd, bool till, bool again) {
+  const Line *l = &b->row[p->r];
+  int col = p->c, dir = fwd ? 1 : -1;
+  bool stop = !(again && till && n == 1);
+  while (n-- > 0)
+    for (;;) {
+      col += dir;
+      if (col < 0 || col >= l->len) return false;
+      if (l->c[col].ch == ch && stop) break;
+      stop = true;
+    }
+  p->c = till ? col - dir : col;
+  return true;
+}
+
+// { and } (vim findpar). a paragraph ends at an empty row. incl: the move takes the last character too
+bool mot_para(const Buf *b, Pos *p, int n, bool fwd, bool *incl) {
+  int cur = p->r, dir = fwd ? 1 : -1;
+  while (n-- > 0) {
+    bool text = false;
+    for (bool first = true;; first = false) {
+      if (len_of(b, cur) != 0) text = true;
+      if (!first && text && len_of(b, cur) == 0) break;
+      if (cur + dir < 0 || cur + dir >= b->n) {
+        if (n) return false;
+        break;
+      }
+      cur += dir;
+    }
+  }
+  p->r = cur;
+  p->c = 0;
+  if (cur == b->n - 1 && fwd && len_of(b, cur) != 0) { // the last row: go to its end
+    p->c = len_of(b, cur) - 1;
+    *incl = true;
+  }
+  return true;
+}
+
+// % with no count: from the first bracket at or after the cursor to its partner, minding nesting
+bool mot_match(const Buf *b, Pos *p) {
+  static const char pairs[] = "()[]{}";
+  Pos at = *p;
+  int open = 0, shut = 0, dir = 0;
+  for (; at.c < len_of(b, at.r); at.c++) {
+    const char *f = buf_ch(b, at) ? strchr(pairs, buf_ch(b, at)) : NULL;
+    if (!f) continue;
+    int i = (int)(f - pairs);
+    dir = i % 2 ? -1 : 1;
+    open = pairs[i];
+    shut = pairs[i + dir];
+    break;
+  }
+  if (!dir) return false;
+  for (int depth = 0;;) {
+    if ((dir > 0 ? inc(b, &at) : dec(b, &at)) == -1) return false;
+    int c = buf_ch(b, at);
+    if (c == open) depth++;
+    else if (c == shut && depth-- == 0) break;
+  }
+  *p = at;
   return true;
 }

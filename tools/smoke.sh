@@ -5,13 +5,15 @@ set -eu
 cd "$(dirname "$0")/.."
 BIN=${1:-build/debug/viquest}
 S="tmux -L vqsmoke-$$"
+STATE=$(mktemp -d)
+trap 'rm -rf "$STATE"' EXIT
 n=0
 fail() { echo "smoke FAIL: $1" >&2; $S capture-pane -p -t s 2>/dev/null >&2 || true; $S kill-server 2>/dev/null || true; exit 1; }
 start() { # cols rows [VAR=value...]
   cols=$1; rows=$2; shift 2
   $S kill-server 2>/dev/null || true
   sleep 0.3
-  $S new-session -d -x "$cols" -y "$rows" -s s "env $* $BIN; echo EXITED \$?; sleep 60"
+  $S new-session -d -x "$cols" -y "$rows" -s s "env XDG_STATE_HOME=$STATE $* $BIN; echo EXITED \$?; sleep 60"
   sleep 0.5
 }
 keys() { $S send-keys -t s -l "$1"; sleep 0.3; }
@@ -32,6 +34,22 @@ has "gold" "the hut par medal"
 keys ":q"
 enter
 has "EXITED 0" ":q quits cleanly"
+n=$((n + 1))
+grep -q '^room hut gold 8' "$STATE/viquest/save" || fail "the save file records the hut's medal"
+
+start 60 20 $UTF
+has "go on" "a saved game offers to go on"
+enter
+has "the rat field" "going on wakes at the last door used"
+keys ":q"
+enter
+printf 'junk\n' > "$STATE/viquest/save"
+start 60 20 $UTF
+has "start" "a damaged save starts fresh"
+n=$((n + 1))
+[ -f "$STATE/viquest/save.bad" ] || fail "a damaged save is set aside, not deleted"
+keys "q"
+rm -rf "$STATE/viquest"
 
 for size in "75 35" "80 24" "94 31"; do
   start $size $UTF
@@ -71,6 +89,14 @@ hasnt "the hut" "hangup leaves the alternate screen"
 $S kill-server 2>/dev/null || true
 
 n=$((n + 1))
+start 80 24 $UTF HOME=/nonexistent XDG_STATE_HOME=/proc/nowhere
+enter
+has "no save this run" "a save that cannot be written is a notice, not a crash"
+keys "jjllllll"
+has "the rat field" "and the game goes on"
+$S kill-server 2>/dev/null || true
+rm -rf "$STATE/viquest"
+
 rc=0
 "$BIN" </dev/null >/dev/null 2>&1 || rc=$?
 [ "$rc" = 2 ] || { echo "smoke FAIL: no terminal should exit 2, got $rc" >&2; exit 1; }

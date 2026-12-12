@@ -33,3 +33,14 @@ void buf_del(Buf *b, int r, int c, int n) {
   memmove(&l->c[c], &l->c[c + n], (size_t)(l->len - c - n) * sizeof(Cell));
   l->len -= n;
 }
+
+void buf_del_rows(Buf *b, int r, int n) {
+  if (r < 0 || r >= b->n || n <= 0) return;
+  if (n > b->n - r) n = b->n - r;
+  memmove(&b->row[r], &b->row[r + n], (size_t)(b->n - r - n) * sizeof(Line));
+  b->n -= n;
+  if (b->n == 0) {
+    b->n = 1;
+    b->row[0].len = 0;
+  }
+}

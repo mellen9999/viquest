@@ -11,33 +11,32 @@ static void copy(char *dst, size_t n, const char *src, size_t len) {
   dst[len] = 0;
 }
 
-static void push(Game *g, const char *line, size_t len) {
-  memmove(g->msg[0], g->msg[1], 2 * sizeof g->msg[0]);
-  copy(g->msg[2], sizeof g->msg[2], line, len);
-}
-
-// add a message to the log. a long one wraps onto a second line
+// add a message to the log. a long one wraps, by words, onto as many of the three lines as it needs
 void game_say(Game *g, const char *fmt, ...) {
-  char text[2 * sizeof g->msg[0]];
+  char text[3 * sizeof g->msg[0]];
   va_list ap;
   va_start(ap, fmt);
   vsnprintf(text, sizeof text, fmt, ap);
   va_end(ap);
-  size_t max = sizeof g->msg[0] - 1, len = strlen(text), cut = max;
-  g->msg_new = 1;
-  if (len <= max) {
-    push(g, text, len);
-    return;
+  const size_t max = sizeof g->msg[0] - 1;
+  g->msg_new = 0;
+  for (const char *s = text; *s && g->msg_new < 3;) {
+    size_t len = strlen(s), cut = len;
+    if (len > max) {
+      cut = max;
+      while (cut > 0 && s[cut] != ' ') cut--;
+      if (cut == 0) cut = max;
+    }
+    memmove(g->msg[0], g->msg[1], 2 * sizeof g->msg[0]);
+    copy(g->msg[2], sizeof g->msg[2], s, cut);
+    g->msg_new++;
+    s += cut;
+    while (*s == ' ') s++;
   }
-  while (cut > 0 && text[cut] != ' ') cut--;
-  if (cut == 0) cut = max;
-  const char *rest = text + cut + (text[cut] == ' ');
-  push(g, text, cut);
-  push(g, rest, strlen(rest));
-  g->msg_new = 2;
 }
 
-static bool is_foe(int kind) { return kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS; }
+static bool is_foe(int kind) { return kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS || kind == KD_SPIT || kind == KD_GROW; }
+static bool is_thing(int kind) { return is_foe(kind) || kind == KD_RING || kind == KD_FRIEND; }
 static bool same(Pos a, Pos b) { return a.r == b.r && a.c == b.c; }
 
 int room_foes(const Game *g) {
@@ -46,10 +45,24 @@ int room_foes(const Game *g) {
   return n;
 }
 
+int room_lamps(const Game *g, bool lit) {
+  int n = 0;
+  for (int i = 1; i <= g->nth; i++) n += g->th[i].kind == KD_RING && g->th[i].hp > 0 && g->th[i].wound == lit;
+  return n;
+}
+
+// nothing left to kill and nothing left to light
+bool room_clear(const Game *g) { return room_foes(g) == 0 && room_lamps(g, false) == 0; }
+
+bool room_sealed(const Game *g, int door) {
+  return g->w.scr[g->scr].door[door].slay && !g->opened[g->scr] && !room_clear(g);
+}
+
 void room_enter(Game *g, int scr, int door) {
   const ScrDef *d = &g->w.scr[scr];
-  if (g->scr < 0 || strcmp(g->w.scr[g->scr].zone, d->zone)) {
-    g->resp_scr = scr; // a new zone: death brings the hero back to this door
+  // death brings the hero back to the door of the place: the way into a dungeon, or the last door used outside
+  if (g->scr < 0 || strcmp(g->w.scr[g->scr].zone, d->zone) || !strcmp(d->zone, "surface")) {
+    g->resp_scr = scr;
     g->resp_door = door;
   }
   g->scr = scr;
@@ -57,6 +70,7 @@ void room_enter(Game *g, int scr, int door) {
   g->steps = 0;
   g->nth = 0;
   g->cmd = false;
+  g->warned = false;
   memset(g->th, 0, sizeof g->th);
   buf_clear(&g->vi.buf);
   g->vi.buf.n = d->rows;
@@ -64,22 +78,21 @@ void room_enter(Game *g, int scr, int door) {
   Pos start = {0, 0};
   bool found = false;
   for (int r = 0; r < d->rows; r++)
-    for (int c = 0; c < d->cols; c++) {
+    for (int c = 0; c < d->cols && d->map[r][c]; c++) {
       char t = d->tag[r][c];
       Cell x = {d->map[r][c], (uint8_t)tag_kind(t), 0};
       if ((x.kind == KD_CHEST && g->chest_taken[scr]) || (x.kind == KD_HEART && g->heart_taken[scr]))
         x = (Cell){' ', KD_NONE, 0};
       if (x.kind == KD_DOOR) x.id = (uint8_t)(t - '0');
-      if (is_foe(x.kind)) {
-        bool joins = c > 0 && d->tag[r][c - 1] == t;
+      if (is_thing(x.kind)) {
+        bool joins = x.kind != KD_RING && c > 0 && d->tag[r][c - 1] == t;
         if (!joins && g->nth + 1 < MAX_THING) g->nth++;
         if (!joins && g->th[g->nth].kind) x.kind = KD_NONE; // out of slots: plain text, never a crash
         if (x.kind != KD_NONE) {
           Thing *th = &g->th[g->nth];
           th->kind = x.kind;
           if (th->hp0 < sizeof th->name - 1) th->name[th->hp0] = x.ch;
-          th->hp0++;
-          th->hp++;
+          if (th->hp0 < 250) th->hp0++, th->hp++;
           x.id = (uint8_t)g->nth;
         }
       }
@@ -90,8 +103,10 @@ void room_enter(Game *g, int scr, int door) {
       }
       buf_push(&g->vi.buf, r, x);
     }
+  static const char *const alias[][2] = {{"r", "rat"}, {"s", "spitter"}, {"o", "lamp"}};
   for (int i = 1; i <= g->nth; i++)
-    if (!strcmp(g->th[i].name, "r")) strcpy(g->th[i].name, "rat");
+    for (unsigned k = 0; k < sizeof alias / sizeof *alias; k++)
+      if (!strcmp(g->th[i].name, alias[k][0])) strcpy(g->th[i].name, alias[k][1]);
 
   g->vi.cur = g->entry = start;
   g->vi.want = start.c;
@@ -117,25 +132,40 @@ static void killed(Game *g, const Thing *t) {
   } else {
     game_say(g, "the %s dies.", t->name);
   }
+  if (t->kind != KD_BOSS) return;
+  for (int i = 1; i <= g->nth; i++) // linked: the ones still standing strike back
+    if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0) hurt(g, "the %s lashes back. cut them all in one stroke.", g->th[i].name);
 }
 
-// recount every monster's letters. letters are hit points
+// recount every thing's letters. letters are hit points. also notice a door cut out of the world
 static void census(Game *g) {
-  int cnt[MAX_THING] = {0};
+  int cnt[MAX_THING] = {0}, was[MAX_THING];
+  bool door[MAX_DOOR + 1] = {false};
   const Buf *b = &g->vi.buf;
+  const ScrDef *d = &g->w.scr[g->scr];
   for (int r = 0; r < b->n; r++)
     for (int c = 0; c < b->row[r].len; c++) {
       const Cell *x = &b->row[r].c[c];
-      if (is_foe(x->kind) && x->id < MAX_THING) cnt[x->id]++;
+      if (is_thing(x->kind) && x->id < MAX_THING) cnt[x->id]++;
+      if (x->kind == KD_DOOR && x->id <= MAX_DOOR) door[x->id] = true;
     }
   for (int i = 1; i <= g->nth; i++) {
-    Thing *t = &g->th[i];
-    if (!is_foe(t->kind) || t->hp == 0) continue;
-    int was = t->hp;
-    t->hp = (uint8_t)cnt[i];
-    if (t->hp == 0) killed(g, t);
-    else if (t->hp < was) game_say(g, "the %s is cut. %d left.", t->name, t->hp);
+    was[i] = g->th[i].hp;
+    if (was[i]) g->th[i].hp = (uint8_t)(cnt[i] > 250 ? 250 : cnt[i]);
   }
+  for (int i = 1; i <= g->nth; i++) {
+    Thing *t = &g->th[i];
+    if (t->hp >= was[i]) continue;
+    if (t->kind == KD_FRIEND) hurt(g, "you cut the %s. it was no foe of yours.", t->name);
+    else if (!is_foe(t->kind)) continue;
+    else if (t->hp == 0) killed(g, t);
+    else game_say(g, "the %s is cut. %d left.", t->name, t->hp);
+  }
+  for (int k = 1; k <= MAX_DOOR && !g->warned; k++)
+    if (d->door[k].used && !door[k]) {
+      g->warned = true;
+      game_say(g, "you cut a door out of the world. :e! winds the room back.");
+    }
 }
 
 static void blank_kind(Game *g, int kind) {
@@ -163,11 +193,11 @@ static void climb_out(Game *g) {
   const Buf *b = &g->vi.buf;
   Pos p = g->entry;
   const Cell *x = buf_at(b, p);
-  if (!x || x->kind == KD_VOID) {
+  if (!x || x->kind == KD_VOID || x->kind == KD_RING) {
     p = (Pos){0, 0};
     for (int r = 0; r < b->n; r++)
       for (int c = 0; c < b->row[r].len; c++)
-        if (b->row[r].c[c].kind != KD_VOID) {
+        if (b->row[r].c[c].kind != KD_VOID && b->row[r].c[c].kind != KD_RING) {
           p = (Pos){r, c};
           r = b->n;
           break;
@@ -177,20 +207,43 @@ static void climb_out(Game *g) {
   g->vi.want = p.c;
 }
 
+static void fall(Game *g, const char *why) {
+  hurt(g, why, "");
+  climb_out(g);
+}
+
 // the hero stands on something new, by moving or because the row slid under them.
 // true when that ended this screen's turn
 static bool land(Game *g) {
   const ScrDef *d = &g->w.scr[g->scr];
-  const Cell *x = buf_at(&g->vi.buf, g->vi.cur);
+  Cell *x = (Cell *)buf_at(&g->vi.buf, g->vi.cur);
   if (!x) return false;
+  bool hooked = vi_hooked(&g->vi);
   switch (x->kind) {
   case KD_VOID:
-    hurt(g, "you fall into the void.%s", "");
-    climb_out(g);
+    fall(g, "you fall into the void.%s");
     return false;
+  case KD_RING: {
+    Thing *t = &g->th[x->id];
+    if (!hooked) {
+      fall(g, "the ring slips from your hand. only f and its letter can hold one.%s");
+    } else if (!t->wound) {
+      t->wound = true;
+      t->t0 = g->tick;
+      x->ch = '*';
+      int dark = room_lamps(g, false);
+      if (dark) game_say(g, "the lamp catches. %d still dark.", dark);
+      else game_say(g, "the lamp catches. every lamp burns.");
+    }
+    return false;
+  }
   case KD_DOOR:
-    if (d->door[x->id].slay && !g->opened[g->scr] && room_foes(g) > 0) {
-      game_say(g, "sealed. something here still lives.");
+    if (d->door[x->id].hook && !hooked) {
+      fall(g, "this door hangs over the void. only f and its letter can reach it.%s");
+      return false;
+    }
+    if (room_sealed(g, x->id)) {
+      game_say(g, room_foes(g) ? "sealed. something here still lives." : "sealed. a lamp here is still dark.");
       return false;
     }
     leave_by(g, x->id);
@@ -218,63 +271,123 @@ static bool land(Game *g) {
 
 static int sign(int v) { return (v > 0) - (v < 0); }
 
-// every walker takes one step toward the hero. one standing next to you rears first, then bites
-static void walkers(Game *g) {
+// a walker takes one step toward the hero. one standing next to you rears first, then bites
+static void walk(Game *g, Pos at, Cell *me, Thing *t) {
+  Buf *b = &g->vi.buf;
+  Pos hero = g->vi.cur;
+  int dr = sign(hero.r - at.r), dc = sign(hero.c - at.c);
+  bool rear = false;
+  if (dr || dc) { // standing on it pins it
+    int far_c = hero.c > at.c ? hero.c - at.c : at.c - hero.c;
+    int far_r = hero.r > at.r ? hero.r - at.r : at.r - hero.r;
+    Pos try[2] = {{at.r, at.c + dc}, {at.r + dr, at.c}};
+    if (!dc || (dr && far_r > far_c)) {
+      Pos swap = try[0];
+      try[0] = try[1];
+      try[1] = swap;
+    }
+    for (int k = 0; k < 2; k++) {
+      if (same(try[k], at)) continue;
+      if (same(try[k], hero)) {
+        if (t->wound) hurt(g, "the %s bites.", t->name);
+        else rear = true;
+        break;
+      }
+      Cell *to = (Cell *)buf_at(b, try[k]);
+      if (to && to->kind == KD_NONE && to->ch == ' ') {
+        Cell tmp = *to;
+        *to = *me;
+        *me = tmp;
+        break;
+      }
+    }
+  }
+  t->wound = rear;
+}
+
+// a spitter watches along its row, as far as the first thing in the way: only bare ground and the
+// void can be seen across. a hero still in sight on the third tick is hit, unless they stand on it
+static void spit(Game *g, Pos at, Thing *t, bool first) {
+  if (!first) return; // one count per spitter per tick, however many letters it has
+  const Line *l = &g->vi.buf.row[at.r];
+  Pos hero = g->vi.cur;
+  bool sees = hero.r == at.r && hero.c != at.c && hero.c < l->len;
+  for (int c = (hero.c < at.c ? hero.c : at.c) + 1; sees && c < (hero.c < at.c ? at.c : hero.c); c++) {
+    const Cell *x = &l->c[c];
+    bool mine = x->kind == KD_SPIT && &g->th[x->id] == t;
+    bool clear = x->kind == KD_VOID || (x->kind == KD_NONE && x->ch == ' ');
+    if (!mine && !clear) sees = false;
+  }
+  if (sees && l->c[hero.c].kind == KD_SPIT && &g->th[l->c[hero.c].id] == t) sees = false; // standing on it
+  if (!sees) {
+    t->charge = 0;
+  } else if (++t->charge >= SPIT_AT) {
+    hurt(g, "the %s spits. get out of its sight, or land on it.", t->name);
+    t->charge = 1;
+  }
+  t->wound = t->charge == SPIT_AT - 1;
+}
+
+static void foes_act(Game *g) {
   Buf *b = &g->vi.buf;
   Pos at[MAX_THING];
+  bool done[MAX_THING] = {false};
   int n = 0;
   for (int r = 0; r < b->n; r++)
-    for (int c = 0; c < b->row[r].len; c++)
-      if (b->row[r].c[c].kind == KD_WALKER && n < MAX_THING) at[n++] = (Pos){r, c};
-
+    for (int c = 0; c < b->row[r].len; c++) {
+      int kind = b->row[r].c[c].kind;
+      if ((kind == KD_WALKER || kind == KD_SPIT) && n < MAX_THING) at[n++] = (Pos){r, c};
+    }
   for (int i = 0; i < n; i++) {
     Cell *me = &b->row[at[i].r].c[at[i].c];
     Thing *t = &g->th[me->id];
-    Pos hero = g->vi.cur;
-    int dr = sign(hero.r - at[i].r), dc = sign(hero.c - at[i].c);
-    bool rear = false;
-    if (dr || dc) { // standing on it pins it
-      int far_c = hero.c > at[i].c ? hero.c - at[i].c : at[i].c - hero.c;
-      int far_r = hero.r > at[i].r ? hero.r - at[i].r : at[i].r - hero.r;
-      Pos try[2] = {{at[i].r, at[i].c + dc}, {at[i].r + dr, at[i].c}};
-      if (!dc || (dr && far_r > far_c)) {
-        Pos swap = try[0];
-        try[0] = try[1];
-        try[1] = swap;
-      }
-      for (int k = 0; k < 2; k++) {
-        if (same(try[k], at[i])) continue;
-        if (same(try[k], hero)) {
-          if (t->wound) hurt(g, "the %s bites.", t->name);
-          else rear = true;
-          break;
-        }
-        Cell *to = (Cell *)buf_at(b, try[k]);
-        if (to && to->kind == KD_NONE && to->ch == ' ') {
-          Cell tmp = *to;
-          *to = *me;
-          *me = tmp;
-          break;
-        }
-      }
-    }
-    t->wound = rear;
+    if (me->kind == KD_WALKER) walk(g, at[i], me, t);
+    else spit(g, at[i], t, !done[me->id]);
+    done[me->id] = true;
   }
 }
 
-// a boss puts a letter back on its tail every few ticks
+// growers put a letter back on their tail: thorns every tick, a boss every few
 static void regrow(Game *g) {
-  if (g->tick % BOSS_REGROW) return;
+  Buf *b = &g->vi.buf;
+  int every = g->w.scr[g->scr].regrow;
+  bool grew[MAX_THING] = {false};
+  for (int r = 0; r < b->n; r++) {
+    Line *l = &b->row[r];
+    for (int c = l->len - 1; c >= 0; c--) {
+      Cell *x = &l->c[c];
+      if (x->kind != KD_BOSS && x->kind != KD_GROW) continue;
+      Thing *t = &g->th[x->id];
+      if (grew[x->id] || t->hp == 0 || t->hp >= t->hp0) continue;
+      grew[x->id] = true; // this is its tail, whatever happens next
+      if (x->kind == KD_BOSS && g->tick % every) continue;
+      bool room = c + 1 < l->len ? (l->c[c + 1].kind == KD_NONE && l->c[c + 1].ch == ' ') : l->len < BUF_COLS;
+      if (!room) continue;
+      if (c + 1 == l->len) l->len++;
+      l->c[c + 1] = (Cell){' ', x->kind, x->id};
+      t->hp++;
+      // spell its name again from the first letter, so it reads as the same word growing back
+      int first = c + 2 - t->hp, len = (int)strlen(t->name);
+      for (int k = 0; k < t->hp && first >= 0; k++)
+        if (l->c[first + k].id == x->id && l->c[first + k].kind == x->kind) l->c[first + k].ch = t->name[len ? k % len : 0];
+      if (first < 0) l->c[c + 1].ch = t->name[0];
+    }
+  }
+}
+
+// in a dark room a lit lamp only burns so long, until every lamp burns at once
+static void gutter(Game *g) {
+  int dark = g->w.scr[g->scr].dark;
+  if (!dark || room_lamps(g, false) == 0) return;
   Buf *b = &g->vi.buf;
   for (int r = 0; r < b->n; r++)
-    for (int c = b->row[r].len - 2; c >= 0; c--) {
-      Cell *x = &b->row[r].c[c], *next = x + 1;
-      if (x->kind != KD_BOSS || next->kind != KD_NONE || next->ch != ' ') continue;
+    for (int c = 0; c < b->row[r].len; c++) {
+      Cell *x = &b->row[r].c[c];
       Thing *t = &g->th[x->id];
-      if (t->hp == 0 || t->hp >= t->hp0) continue;
-      *next = (Cell){t->name[t->hp % strlen(t->name)], KD_BOSS, x->id};
-      t->hp++;
-      return;
+      if (x->kind != KD_RING || !t->wound || g->tick - t->t0 < dark) continue;
+      t->wound = false;
+      x->ch = 'o';
+      game_say(g, "the dark puts a lamp out. light them all before it can.");
     }
 }
 
@@ -286,9 +399,10 @@ void room_tick(Game *g, Pos before, Cell under) {
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur);
   bool fresh = !same(before, g->vi.cur) || (now && (now->kind != under.kind || now->id != under.id));
   if (fresh && land(g)) return;
-  walkers(g);
+  foes_act(g);
   regrow(g);
-  if (!g->opened[g->scr] && room_foes(g) == 0)
+  gutter(g);
+  if (!g->opened[g->scr] && room_clear(g))
     for (int k = 1; k <= MAX_DOOR; k++)
       if (d->door[k].used && d->door[k].slay) {
         g->opened[g->scr] = true;

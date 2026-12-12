@@ -32,6 +32,11 @@ static void run_cmd(Game *g) {
     game_say(g, "the room winds back to how you found it.");
   } else if (!strcmp(c, "h") || !strcmp(c, "help")) {
     hint(g);
+  } else if (!strcmp(c, "keys")) {
+    g->state = ST_CARD;
+    g->card = CARD_KEYS;
+  } else if (!strcmp(c, "w")) {
+    game_say(g, "the game saves itself as you go.");
   } else if (*c) {
     game_say(g, "E492: not an editor command: %s", c);
   }
@@ -83,18 +88,36 @@ static void play_key(Game *g, int k) {
   }
 }
 
+// wake where the save says, or in the hut
+static void start(Game *g) {
+  g->state = ST_PLAY;
+  if (g->resumed) room_enter(g, g->resp_scr, g->resp_door);
+  else room_enter(g, 0, 0);
+}
+
 void game_key(Game *g, int k) {
   switch (g->state) {
   case ST_TITLE:
     if (k == K_ENTER) {
-      g->state = ST_PLAY;
-      room_enter(g, 0, 0);
+      start(g);
+    } else if (k == 'n' && g->resumed) { // a new game throws the old hero away: ask first
+      g->state = ST_CARD;
+      g->card = CARD_NEW;
     } else if (k == 'q') {
       g->state = ST_QUIT;
     }
     break;
   case ST_CARD:
-    if (k != K_ENTER) break;
+    if (g->card == CARD_NEW) {
+      if (k == 'y') {
+        game_init(g);
+        start(g);
+      } else if (k == K_ENTER || k == K_ESC || k == 'n') {
+        g->state = ST_TITLE;
+      }
+      break;
+    }
+    if (k != K_ENTER && !(g->card == CARD_KEYS && k == K_ESC)) break;
     g->state = ST_PLAY;
     if (g->card == CARD_DEAD) { // back to the door of this place, three hearts
       g->hearts = START_HEARTS;

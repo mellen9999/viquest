@@ -1,0 +1,130 @@
+# east of the shelves. the blade gets you through the hedge.
+
+screen hedge
+title the old hedge
+zone surface
+say five trunks on one root. it has stood here longer than the road.
+hint this wants the blade. 2j, then 5dd takes all five rows in one stroke. then j.
+map
+|  <
+|
+|        trunk
+|        trunk
+|        trunk
+|        trunk
+|        trunk
+|
+|                  >
+tag
+|  1
+|
+|        BBBBB
+|        BBBBB
+|        BBBBB
+|        BBBBB
+|        BBBBB
+|
+|                  2
+door 1 shelves 3
+door 2 cairns 1 slay
+regrow 1
+proof 1 2 6 2j5ddj
+
+screen cairns
+title the cairns
+zone surface
+ragged
+say heaps of nothing, bare rows between them. the chest holds a longer stride.
+hint take the chest. } leaps to the next bare row. 5} goes all the way to the door.
+map
+|  <   [stride]
+|
+|~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~
+|
+|~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~
+|
+|~~~~~~~~~~~~~~~~~~~
+|
+|>
+tag
+|  1   CCCCCCCC
+|
+|VVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVV
+|
+|VVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVV
+|
+|VVVVVVVVVVVVVVVVVVV
+|
+|2
+door 1 hedge 2
+door 2 stones 1
+chest stride
+far 2
+proof 1 2 3 w<CR>5}
+
+screen stones
+title the twin stones
+zone surface
+say stones that come in pairs, and a chest that knows the way from one to its twin.
+hint take the chest. w to the ( and press %. step onto the [ beside it, % again. and again from the {.
+map
+|  <   [twin]   (~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~)[~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~]{~~~~~~~~~~~~~~~~~~~} >~~~~~~~~~~~~
+tag
+|  1   CCCCCC   SVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVSSVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVSSVVVVVVVVVVVVVVVVVVVS 2VVVVVVVVVVVV
+door 1 cairns 2
+door 2 seam 1
+chest twin
+far 2
+proof 1 2 8 w<CR>w%l%l%w
+
+screen seam
+title the seam
+zone surface
+ragged
+say the land ends at a seam, five stitches deep. something is written under it.
+hint } and } reach the bare row above the seam. j, then 5dd cuts every stitch in one stroke. } again.
+map
+|  <
+|
+|~~~~~~~~~~~~~~~~~~~~~~~~
+|~~~~~~~~~~~~~~~~~~~~~~~~
+|
+|      seam
+|      seam
+|      seam
+|      seam
+|      seam
+|
+|      heart
+tag
+|  1
+|
+|VVVVVVVVVVVVVVVVVVVVVVVV
+|VVVVVVVVVVVVVVVVVVVVVVVV
+|
+|      BBBB
+|      BBBB
+|      BBBB
+|      BBBB
+|      BBBB
+|
+|      HHHHH
+door 1 stones 2
+regrow 1
+end
+far heart
+proof 1 0 7 }}j5dd}

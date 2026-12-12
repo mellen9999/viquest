@@ -1,13 +1,28 @@
 // the one table of what the hero can hold and which vi keys each thing gives.
-// it drives key gating, the item bar, the cards, and the test grammar.
+// it drives key gating, the key bar, the cards, and the codex.
 
 // ITEM(id, name, what the card says)
-ITEM(HANDS, "hands", "you can walk")
-ITEM(KNIFE, "knife", "you can cut")
-ITEM(BOOTS, "boots", "you can dash and leap")
+ITEM(HANDS,  "hands",  "you can walk")
+ITEM(KNIFE,  "knife",  "you can cut")
+ITEM(BOOTS,  "boots",  "you can dash and leap")
+ITEM(RAIL,   "rail",   "you can ride a row to its ends")
+ITEM(HOOK,   "hook",   "you can zip to a letter")
+ITEM(LADDER, "ladder", "you can reach top and bottom")
+ITEM(BLADE,  "blade",  "every move you own now cuts")
+ITEM(STRIDE, "stride", "you can leap from gap to gap")
+ITEM(TWIN,   "twin",   "you can leap between brackets")
 
-// KEY(id, item that grants it, keys as shown, one-line help)
-KEY(MOVE,   HANDS, "h j k l", "step left, down, up, right")
-KEY(STRIKE, KNIFE, "x X",     "cut the letter under you, or the one behind you")
-KEY(WORD,   BOOTS, "w b e",   "dash to the next thing, the one before, or its end")
-KEY(COUNT,  BOOTS, "3w 5l",   "a number first: do it that many times in one leap")
+// KEY(id, item that grants it, keys on the card, keys on the bar, commands it unlocks, one-line help)
+// commands: the exact keys, split by spaces. # stands for a count
+KEY(MOVE,   HANDS,  "h j k l",  "hjkl", "h j k l",     "step left, down, up, right")
+KEY(STRIKE, KNIFE,  "x X",      "x",    "x X",         "cut the letter under you, or the one behind")
+KEY(WORD,   BOOTS,  "w b e",    "wbe",  "w b e W B E", "dash: next thing, the one before, its end")
+KEY(COUNT,  BOOTS,  "3w 5l",    "3w",   "#",           "a number first: that many in one leap")
+KEY(ENDS,   RAIL,   "0 ^ $",    "0^$",  "0 ^ $",       "the row's first cell, first thing, last cell")
+KEY(FIND,   HOOK,   "f t ; ,",  "ft;,", "f t F T ; ,", "f and a letter: zip onto it, in this row")
+KEY(TILL,   HOOK,   "t F T",    "",     "",            "t: one short. F T: behind. ; again , back")
+KEY(TOP,    LADDER, "gg G",     "ggG",  "gg G",        "the first row, the last row. 3G is row three")
+KEY(CUT,    BLADE,  "d + move", "d",    "d D",         "cut all that the move passes over")
+KEY(ROWS,   BLADE,  "dd D",     "",     "",            "dd cuts the whole row. D cuts to its end")
+KEY(PARA,   STRIDE, "{ }",      "{}",   "{ }",         "leap to the empty row above, or below")
+KEY(MATCH,  TWIN,   "%",        "%",    "%",           "on a bracket: leap to the one that closes it")

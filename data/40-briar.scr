@@ -1,0 +1,141 @@
+# dungeon 3: the briar. its item is the blade: d and any move, dd, D.
+# thorns grow a cut letter back every tick, so they must be cut whole.
+
+screen briar1
+title the briar
+zone briar
+say two watchers, two rows. G puts you on a row's first thing. be sure that is where you want to be.
+hint 3G lands on the first watcher: x. 5G lands on the second: x. then k, and f> for the door.
+map
+|  <
+|
+|        s           ~~~~~~
+|                    ~~~~~>
+|        s           ~~~~~~
+tag
+|  1
+|
+|        T           VVVVVV
+|                    VVVVV2
+|        t           VVVVVV
+door 1 shelves 2
+door 2 briar2 1 slay hook
+proof 1 2 9 3Gx5Gxkf>
+
+screen briar2
+title the cutting room
+zone briar
+say briar. cut one letter and it grows right back. the chest holds what cuts it whole.
+hint take the chest. stand on the briar's first letter: dw cuts the whole word in one stroke.
+map
+|
+|  <   [blade]     briar     >
+|
+tag
+|
+|  1   CCCCCCC     GGGGG     2
+|
+door 1 briar1 2
+door 2 briar3 1 slay
+chest blade
+proof 1 2 4 w<CR>wdw
+
+screen briar3
+title the long hedge
+zone briar
+say a whole hedge of it. D cuts from where you stand to the end of the row.
+hint w to its first letter, then D. every thorn at once: watch the flow.
+map
+|
+|  <   thorn thorn thorn thorn thorn
+|
+|                 >
+tag
+|
+|  1   GGGGG ggggg GGGGG ggggg GGGGG
+|
+|                 2
+door 1 briar2 2
+door 2 briar4 1 slay
+proof 1 2 5 wD2jw
+
+screen briar4
+title the thicket
+zone briar
+say dd cuts the whole row you stand on. 3dd cuts three rows. what is below slides up.
+hint j onto the first row of thorns. 3dd. the door's row slides up under you.
+map
+|  <
+|  thorn  thorn  thorn  thorn
+|  thorn  thorn  thorn  thorn
+|  thorn  thorn  thorn  thorn
+|                            >
+tag
+|  1
+|  GGGGG  ggggg  GGGGG  ggggg
+|  GGGGG  ggggg  GGGGG  ggggg
+|  GGGGG  ggggg  GGGGG  ggggg
+|                            2
+door 1 briar3 2
+door 2 briar5 1 slay
+proof 1 2 4 j3dd
+
+screen briar5
+title the snare
+zone briar
+say anna is caught in it. she is no thorn. t and a letter stops one short of it.
+hint on the first thorn, dta cuts up to anna and not anna. w to the next thorn. dt> cuts up to the door.
+map
+|
+|  <   thorn thorn anna thorn thorn   >
+|
+tag
+|
+|  1   GGGGG ggggg PPPP GGGGG ggggg   2
+|
+door 1 briar4 2
+door 2 briar6 1 slay
+proof 1 2 8 wdtawdt>
+
+screen briar6
+title the root
+zone briar
+say root, stem and bloom are one thing. cut one and the others strike. one stroke must take all three.
+hint 2j stands you beside its first row. 3dd, or d2j, cuts all three rows at once. then j.
+map
+|  <
+|
+|      root
+|      stem
+|      bloom
+|
+|                 v
+tag
+|  1
+|
+|      BBBB
+|      BBBB
+|      BBBBB
+|
+|                 2
+door 1 briar5 2
+door 2 briar7 1 slay
+regrow 1
+proof 1 2 6 2j3ddj
+
+screen briar7
+title the clearing
+zone briar
+say light gets in here. a path leads back out to the shelves.
+hint w, then w.
+map
+|
+|  <     heart     ^
+|
+tag
+|
+|  1     HHHHH     2
+|
+door 1 briar6 2
+door 2 shelves 2 out
+proof 1 2 2 w<CR>w

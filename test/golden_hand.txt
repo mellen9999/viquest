@@ -1,0 +1,296 @@
+# hand-written cases: text <TAB> row,col <TAB> keys. \n splits rows. tools/golden.sh asks vim for the answers.
+abcdef\na\nabcdef	0,4	j X j
+abcdef\na\nabcdef	0,4	j x j
+abcdef\na\nabcdef	0,4	j l j
+abcdef\na\nabcdef	0,4	j h j
+abcdef\na\nabcdef	0,4	j w k
+abcdef\n\nabcdef	0,4	j X j
+abcdef\n\nabcdef	0,4	j e j
+abcdef\n\nabcdef	2,4	k b j
+ab\nabcdef	1,5	k 3x j
+ab\nabcdef	1,5	k 3X j
+hello world	0,0	w
+hello world	0,0	e
+hello world	0,6	b
+hello world	0,10	w
+hello world	0,10	e
+a.b c	0,0	w
+a.b c	0,0	W
+a.b c	0,4	b
+a.b c	0,4	B
+a.b c	0,0	e
+a.b c	0,0	E
+one\ntwo	0,0	w
+one\ntwo	0,2	w
+one\n\ntwo	0,0	w
+one\n\ntwo	0,0	w w
+one\n\ntwo	2,0	b
+one\n\ntwo	2,0	b b
+one\n\ntwo	0,0	e
+one\n\ntwo	2,2	e
+ab  	0,0	w
+ab  	0,0	e
+  ab	0,0	w
+  ab	0,3	b
+  o   ~~~~   r   >	0,2	2w
+  o   ~~~~   r   >	0,2	3w
+  o   ~~~~   r   >	0,2	9w
+  o   ~~~~   r   >	0,17	3b
+abcdef	0,2	x
+abcdef	0,2	3x
+abcdef	0,2	9x
+abcdef	0,5	x
+abcdef	0,2	X
+abcdef	0,2	5X
+abcdef	0,0	X
+a\n\nb	1,0	x
+a\n\nb	1,0	X
+abc	0,0	5l
+abc	0,2	l
+abc	0,2	5h
+abc	0,0	h
+abcdef\nab\nabcdef	0,4	j j
+abcdef\nab\nabcdef	0,4	j l j
+abcdef\nab\nabcdef	0,4	j h j
+abcdef\nab\nabcdef	0,4	9j
+abcdef\nab\nabcdef	2,4	9k
+abcdef\nab\nabcdef	2,5	k x j
+abcdef\n\nabcdef	0,4	j j
+abcdef\n\nabcdef	0,4	j x j
+ab cd ef	0,0	2w
+ab cd ef	0,0	2e
+ab cd ef	0,7	2b
+# line ends
+  ab cd  	0,4	0
+  ab cd  	0,4	^
+  ab cd  	0,4	$
+  ab cd  	0,0	^
+    	0,1	^
+    	0,3	0 ^
+	0,0	$
+	0,0	^
+ab cd\nefgh ij\nk	0,1	2$
+ab cd\nefgh ij\nk	0,1	9$
+ab cd\nefgh ij\nk	2,0	2$ k
+ab cd\nefgh ij\nk	1,3	$ k
+ab cd\nefgh ij\nk	1,3	$ j
+ab cd\nefgh ij\nk	0,1	$ j j k
+ab cd\nefgh ij\nk	1,6	0 k
+ab cd\n  efgh ij\nk	0,4	j ^ k
+# finds
+a.b.c.d	0,0	f.
+a.b.c.d	0,0	2f.
+a.b.c.d	0,0	4f.
+a.b.c.d	0,0	t.
+a.b.c.d	0,0	t. t.
+a.b.c.d	0,0	t. ;
+a.b.c.d	0,0	t. 2;
+a.b.c.d	0,0	t. ; ;
+a.b.c.d	0,0	f. ; ;
+a.b.c.d	0,0	f. ; ; ; ;
+a.b.c.d	0,6	F.
+a.b.c.d	0,6	T.
+a.b.c.d	0,6	T. ;
+a.b.c.d	0,6	T. ; ;
+a.b.c.d	0,6	F. ; ,
+a.b.c.d	0,6	T. ,
+a.b.c.d	0,0	f. , ,
+a.b.c.d	0,3	fz ;
+a.b.c.d	0,3	;
+a.b.c.d	0,3	,
+a b c d	0,0	f<Space>
+a b c d	0,0	2t<Space> ;
+a.b.c.d\nx.y	0,6	f. j
+a.b.c.d\nx.y	0,1	fd j k
+abcabc	0,0	fc ; ; ,
+abcabc	0,0	fa
+abcabc	0,3	fa
+abcabc	0,3	Fa
+abcabc	0,0	Fa
+# top and bottom
+ab\n  cd\nef\n   \ngh	2,1	gg
+ab\n  cd\nef\n   \ngh	2,1	G
+ab\n  cd\nef\n   \ngh	0,1	2G
+ab\n  cd\nef\n   \ngh	0,1	4G
+ab\n  cd\nef\n   \ngh	0,1	9G
+ab\n  cd\nef\n   \ngh	4,1	2gg
+ab\n  cd\nef\n   \ngh	4,1	9gg
+ab\n  cd\nef\n   \ngh	4,1	gg j
+ab\n  cd\nef\n   \ngh	0,1	G k
+ab\n  cd\nef\n   \ngh	0,1	50%
+ab\n  cd\nef\n   \ngh	0,1	100%
+ab\n  cd\nef\n   \ngh	0,1	101%
+ab\n  cd\nef\n   \ngh	4,1	1%
+ab\n  cd\nef\n   \ngh	4,1	21%
+# paragraphs
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	} }
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	} } }
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	3}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	4}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	9}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	7,1	{
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	7,1	{ {
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	7,1	3{
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	7,1	9{
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	} j
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	4,1	{ k
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	2,0	}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	5,0	}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	5,0	{
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	7,0	}
+ab cd\nef	0,0	}
+ab cd\nef	1,1	{
+ab cd\nef\n	0,0	}
+   \nab\n   \ncd	1,0	}
+# brackets
+a(b[c]d)e	0,0	%
+a(b[c]d)e	0,1	%
+a(b[c]d)e	0,2	%
+a(b[c]d)e	0,5	%
+a(b[c]d)e	0,7	%
+a(b[c]d)e	0,8	%
+a(b[c]d)e	0,1	% %
+a(b\n c{d\n }e)f	0,1	%
+a(b\n c{d\n }e)f	1,2	%
+a(b\n c{d\n }e)f	2,3	%
+a(b\n c{d\n }e)f	2,1	%
+a((b)	0,1	%
+a((b)	0,2	%
+a(b))	0,4	%
+a(b))	0,3	%
+a(b)c	0,1	% j
+ab(cd)\nefghijkl	0,0	% j
+# cuts
+ab cd ef	0,0	dw
+ab cd ef	0,1	dw
+ab cd ef	0,2	dw
+ab cd ef	0,6	dw
+ab cd ef	0,7	dw
+ab cd ef	0,0	d2w
+ab cd ef	0,0	2dw
+ab cd ef	0,0	2d2w
+ab cd ef	0,0	d3w
+ab cd ef	0,0	d9w
+ab cd\nef gh	0,3	dw
+ab cd\nef gh	0,3	d2w
+ab cd\nef gh	0,0	d3w
+ab cd\n  ef gh	0,3	d2w
+ab cd  \nef gh	0,3	dw
+ab cd\n\nef	0,3	d2w
+ab cd\n\nef	0,3	d3w
+ab cd\n\nef	0,0	d3w
+ab cd\n\nef	1,0	dw
+  ab\ncd	0,0	dw
+  ab\ncd	0,1	d2w
+ab cd ef	0,3	de
+ab cd ef	0,4	de
+ab cd ef	0,7	de
+ab cd ef	0,6	d2e
+ab cd ef	0,0	d9e
+ab cd  	0,3	de
+ab cd  	0,4	de
+ab cd ef	0,7	db
+ab cd ef	0,6	db
+ab cd ef	0,0	db
+ab cd ef	0,5	d2b
+ab cd\nef	1,0	db
+ab cd\nef	1,1	d2b
+ab cd\nef	1,1	d9b
+ab.cd ef	0,0	dW
+ab.cd ef	0,7	dB
+ab.cd ef	0,0	dE
+abcdef	0,2	dl
+abcdef	0,5	dl
+abcdef	0,2	d9l
+abcdef	0,2	dh
+abcdef	0,0	dh
+abcdef	0,2	d9h
+abcdef	0,2	d$
+abcdef	0,2	D
+abcdef	0,0	D
+abcdef	0,2	d0
+abcdef	0,0	d0
+  abcd	0,4	d^
+  abcd	0,0	d^
+  abcd	0,2	d^
+ab\ncd\nef	0,1	D j
+ab\ncd\nef	0,0	2D
+ab\ncd\nef	0,1	2D
+ab\ncd\nef	0,1	3D
+ab\ncd\nef	0,1	9D
+ab\ncd\nef	2,1	2D
+  ab\ncd  \nef	0,1	2D
+ab\n\nef	0,1	2D
+ab\ncd\nef\ngh	1,1	dd
+ab\ncd\nef\ngh	1,1	2dd
+ab\ncd\nef\ngh	1,1	d2d
+ab\ncd\nef\ngh	1,1	3dd
+ab\ncd\nef\ngh	1,1	9dd
+ab\ncd\nef\ngh	3,1	dd
+ab\ncd\nef\ngh	3,1	2dd
+ab\ncd\nef\ngh	0,1	4dd
+ab\ncd\nef\ngh	0,1	5dd
+ab	0,1	dd
+ab\n  cd\nef	0,1	dd
+ab\n  cd\nef	2,1	dd
+ab\n   \nef	0,1	dd
+ab\ncd\nef\ngh	1,1	dj
+ab\ncd\nef\ngh	1,1	d2j
+ab\ncd\nef\ngh	1,1	d9j
+ab\ncd\nef\ngh	3,1	dj
+ab\ncd\nef\ngh	1,1	dk
+ab\ncd\nef\ngh	0,1	dk
+ab\ncd\nef\ngh	2,1	d9k
+ab\ncd\nef\ngh	1,1	dG
+ab\ncd\nef\ngh	1,1	dgg
+ab\ncd\nef\ngh	1,1	d3G
+ab\ncd\nef\ngh	2,1	d2gg
+ab\ncd\nef\ngh	0,0	dG
+a.b.c.d	0,0	df.
+a.b.c.d	0,0	dt.
+a.b.c.d	0,0	d2f.
+a.b.c.d	0,0	d3t.
+a.b.c.d	0,6	dF.
+a.b.c.d	0,6	dT.
+a.b.c.d	0,6	d2F.
+a.b.c.d	0,0	dfz
+a.b.c.d	0,0	dt. d;
+a.b.c.d	0,0	df. d;
+a.b.c.d	0,6	dT. d,
+a.b.c.d	0,2	df. d,
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	d}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,0	d}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	1,1	d}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	2,0	d}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	7,1	d{
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	4,1	d{
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	4,0	d{
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	3,0	d}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	3,2	d2}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	6,0	d}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	7,0	d}
+ab cd\nef\n\ngh ij\nkl\n\n\nmn	0,3	d{
+a(b[c]d)e	0,1	d%
+a(b[c]d)e	0,7	d%
+a(b[c]d)e	0,0	d%
+a(b[c]d)e	0,8	d%
+a(b\n c{d\n }e)f	0,1	d%
+a(b\n c{d\n }e)f	1,2	d%
+(b\n c{d\n }e)	0,0	d%
+  (b\n c{d\n }e)  	0,2	d%
+ab\ncd\nef\ngh	0,0	d50%
+ab cd\nef	0,1	dw j
+ab cd\nefgh	0,4	x j
+ab cd\nefgh	1,3	dd j
+ab\ncdef\ngh	1,3	dd j
+ab cd ef\nabcdefgh	0,6	db j
+ab cd ef\nabcdefgh	0,3	D j
+ab cd ef\nabcdefgh	0,6	d0 j
+ab cd ef\nabcdefgh	0,7	dl j
+ab cd ef\nabcdefgh	0,3	dfz j
+ab cd ef\nabcdefgh	0,6	dfz j
+ab cd ef\nabcdefgh	1,6	k dfz j
+ab cd ef\nabcdefgh	1,6	k dk j
+ab cd ef\nabcdefgh	1,7	k d2$ j
+ab cd ef\nabcdefgh\nij	2,1	k k 2$ j
