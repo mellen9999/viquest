@@ -328,6 +328,65 @@ static void test_rules(void) {
   CHECK(cells_of(KD_WALKER) == now && room_foes(&g) <= rats, "rules: u left a walker in two places (%d cells, %d alive)", cells_of(KD_WALKER), now);
 }
 
+// true when the text is on the screen as drawn, within one row
+static bool drawn(const char *t) {
+  static Screen s;
+  game_draw(&g, &s);
+  for (int r = 0; r < SCR_H; r++) {
+    char row[SCR_W + 1] = {0};
+    for (int c = 0; c < SCR_W; c++) row[c] = s.px[r][c].ch >= 32 && s.px[r][c].ch < 127 ? (char)s.px[r][c].ch : '?';
+    if (strstr(row, t)) return true;
+  }
+  return false;
+}
+
+// page through the codex with these keys held: each key is shown once, its plain way on the same page
+static void codex_walk(uint32_t keys) {
+  in_room("hut", "");
+  g.vi.keys = keys;
+  feed(":keys<CR>");
+  int held = 0, seen = 0, pages = 0;
+  for (int i = 0; i < SK_N; i++) held += keys >> i & 1;
+  for (; g.state == ST_CARD && pages < SK_N; pages++) {
+    for (int i = 0; i < SK_N; i++) {
+      if (!(keys >> i & 1) || !drawn(key_help[i])) continue;
+      seen++;
+      CHECK(!key_plain[i][0] || drawn(key_plain[i]), "plain: the codex cut %s off from its plain way", key_keys[i]);
+    }
+    static Screen s;
+    game_draw(&g, &s);
+    bool spill = false; // the row between the list and the enter line stays empty
+    for (int c = 1; c < SCR_W - 1; c++) spill |= s.px[3 + CODEX_ROWS][c].ch != ' ';
+    CHECK(!spill, "plain: page %d of the codex ran past its foot", pages + 1);
+    feed("<CR>");
+  }
+  CHECK(seen == held && g.state == ST_PLAY, "plain: the codex showed %d of %d keys in %d pages", seen, held, pages);
+}
+
+// keys a small vi lacks carry a plain way. it has to fit, be shown, and work in the rooms that teach the key
+static void test_plain(void) {
+  for (int i = 0; i < SK_N; i++) CHECK(strlen(key_plain[i]) <= 44, "plain way too long for the codex: %s", key_plain[i]);
+  for (int it = 0; it < IT_N; it++) {
+    int lines = 1;
+    for (int i = 0; i < SK_N; i++)
+      if (key_item[i] == it) lines += 2 + (key_plain[i][0] != 0);
+    CHECK(lines <= RM_ROWS - 3, "the %s card needs %d lines, the pane holds %d", item_name[it], lines, RM_ROWS - 3);
+  }
+  in_room("glass1", "w");
+  CHECK(g.state == ST_CARD && drawn(key_plain[SK_OBJECT]), "plain: the lens card does not name the plain way");
+  codex_walk(~0u >> (32 - SK_N));
+  uint32_t drop = 0; // leave thirteen one-row keys ahead of the lens, which needs two rows
+  for (int i = SK_OBJECT - 1, n = SK_OBJECT - (CODEX_ROWS - 1); n > 0; i--, n--) drop |= 1u << i;
+  codex_walk((~0u >> (32 - SK_N)) & ~drop);
+
+  in_room("glass1", "4j5lbcwopen<Esc>");
+  CHECK(room_clear(&g), "plain: bcw did not do the work of ciw");
+  in_room("glass4", "5j{d}");
+  CHECK(room_clear(&g), "plain: {d} did not do the work of dap");
+  in_room("jar4", "2j$b\"ayeGf[ldt]\"aP");
+  CHECK(room_clear(&g), "plain: a named bottle did not do the work of \"0");
+}
+
 static void test_replay(void) {
   CHECK(game_selfcheck(&g), "replay: stopped in %s, state %d", g.scr >= 0 ? g.w.scr[g.scr].name : "title", g.state);
   CHECK(g.deaths == 0, "replay: died %d times", g.deaths);
@@ -737,6 +796,7 @@ int main(int argc, char **argv) {
     test_proofs();
     test_gates();
     test_rules();
+    test_plain();
     test_replay();
     test_save();
     test_fuzz(400000);

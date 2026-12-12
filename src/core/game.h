@@ -9,7 +9,7 @@
 enum { MAX_THING = 64, START_HEARTS = 3, FLOW_GAP = 6, FLOW_HEAL = 3, SPIT_AT = 3, SAVE_MAX = 8192 };
 enum { ST_TITLE, ST_PLAY, ST_CARD, ST_QUIT };
 enum { CARD_ITEM, CARD_HEART, CARD_DEAD, CARD_END, CARD_KEYS, CARD_NEW };
-enum { CODEX_ROWS = SCR_H - 6 }; // keys on one page of the codex
+enum { CODEX_ROWS = SCR_H - 6 }; // rows on one page of the codex
 enum { MEDAL_NONE, MEDAL_BRONZE, MEDAL_SILVER, MEDAL_GOLD, MEDAL_STAR }; // star: fewer keys than par
 
 typedef struct {
@@ -52,6 +52,7 @@ typedef struct {
 
 bool game_init(Game *g);                  // false: the world data is broken, see g->w.err
 void game_key(Game *g, int key);
+int game_codex_page(const Game *g, int skip); // held keys that fit on the codex page after the first skip
 void game_draw(const Game *g, Screen *s); // ui.c
 bool game_selfcheck(Game *g);             // play the embedded key log, true when it reaches the end
 

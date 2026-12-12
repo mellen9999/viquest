@@ -48,6 +48,23 @@ from a phone: ssh to the machine, then `viquest`.
 
 the keys do exactly what they do in vim. the engine is checked against real vim's answers on every test run.
 
+## on a small vi
+
+the game answers as vim. a small vi, like the busybox one on a rescue disk, a router or in a container, leaves some of these keys out. the item cards and `:keys` say which, and this is the way round. each row was typed into busybox vi:
+
+| vim | small vi |
+|---|---|
+| `ciw` | `bcw` from inside the word, `cw` on its first letter |
+| `diw` `daw` | `bde` `bdw` |
+| `ci(` `di(` `da(` | `F(lct)` `F(ldt)` `F(d%` |
+| `ci"` | `F"lct"` |
+| `dap` | `{d}` |
+| `^R` | no redo. `.` does the last change again |
+| `"0p` | copy into a named bottle first: `"ayy`, later `"ap` |
+| `S` | `cc` |
+
+text objects, `^R` and `"0` are vim's own. `S` and `"1` to `"9` are old vi that busybox leaves out.
+
 ## dev
 
 ```sh
