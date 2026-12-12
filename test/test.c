@@ -35,9 +35,14 @@ static uint32_t rng(void) {
 
 // "ab c\nde" with a literal backslash-n between rows
 static void load_text(Vi *v, const char *t) {
-  memset(v, 0, sizeof *v);
-  buf_clear(&v->buf);
+  vi_init(v);
   v->keys = ~0u;
+  buf_push(&v->buf, 0, (Cell){'a', 0, 0}); // as the answer key does it: every case starts with x as the last change
+  vi_key(v, 'x');
+  vi_fresh(v);
+  v->reg_last = REG_NONE;
+  memset(v->regs, 0, sizeof v->regs);
+  v->rused = 0;
   int r = 0;
   for (; *t; t++) {
     if (t[0] == '\\' && t[1] == 'n') {
@@ -65,7 +70,7 @@ static void test_golden(const char *path) {
   CHECK(f != NULL, "cannot open %s (run: make golden)", path);
   if (!f) return;
   char line[4096], got[BUF_ROWS * (BUF_COLS + 2)];
-  int n = 0;
+  int n = 0, full = 0;
   static Vi v;
   while (fgets(line, sizeof line, f)) {
     line[strcspn(line, "\n")] = 0;
@@ -85,8 +90,18 @@ static void test_golden(const char *path) {
     v.cur = (Pos){r, c};
     v.want = c;
     for (const char *s = fld[2]; *s;) { // commands are split by spaces. a real space key is <Space>
-      if (*s == ' ') s++;
-      else vi_key(&v, keys_next(&s));
+      if (*s == ' ') {
+        s++;
+      } else if (!strncmp(s, "<F5>", 4)) { // typed text follows: skip it when the command did not start insert mode
+        s += 4;
+        if (v.mode != MODE_INSERT) s += strcspn(s, " ");
+      } else {
+        vi_key(&v, keys_next(&s));
+      }
+    }
+    if (v.full || v.wart) { // outgrew the engine's buffer, or met the one vim habit left out on purpose: proves nothing
+      full++;
+      continue;
     }
     dump_text(&v, got, sizeof got);
     CHECK(!strcmp(got, fld[3]) && v.cur.r == er && v.cur.c == ec,
@@ -95,7 +110,8 @@ static void test_golden(const char *path) {
   }
   fclose(f);
   CHECK(n >= 100, "golden: only %d cases in %s", n, path);
-  printf("golden: %d cases\n", n);
+  CHECK(full * 50 <= n, "golden: %d cases were set aside", full);
+  printf("golden: %d cases, %d more set aside\n", n, full);
 }
 
 static void feed(const char *keys) {
@@ -282,7 +298,8 @@ static void check_screen(const Screen *s) {
 
 // random keys, forever-ish. the sanitizers catch memory errors, the checks catch broken promises
 static void test_fuzz(int rounds) {
-  static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~";
+  static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
+                             "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b";
   static Screen s;
   game_init(&g);
   for (int i = 0; i < rounds; i++) {
@@ -460,9 +477,16 @@ static int solve(int argc, char **argv) {
 // random buffers and key sequences inside the grammar the engine claims to know.
 // commands are split by spaces, one command per token: vim drops what was typed ahead when a command fails
 static const char gen_alpha[] = "ab_c1  .,(x  -  )[]{}ab  ";
+static const char gen_quoted[] = "ab \"c\" 'x' <a> (b) \"  ' ";
 
 static void gen_count(int max) {
   if (rng() % 3 == 0) printf("%d", 1 + (int)(rng() % (uint32_t)max));
+}
+
+static void gen_char(int ch) {
+  if (ch == ' ') printf("<Space>");
+  else if (ch == '<') printf("<lt>");
+  else putchar(ch);
 }
 
 static void gen_move(void) {
@@ -473,8 +497,7 @@ static void gen_move(void) {
     gen_count(3);
     int ch = gen_alpha[rng() % (sizeof gen_alpha - 1)];
     putchar("ftFT"[rng() % 4]);
-    if (ch == ' ') printf("<Space>");
-    else putchar(ch);
+    gen_char(ch);
   } else if (pick == 8) {
     putchar('0');
   } else {
@@ -483,37 +506,112 @@ static void gen_move(void) {
   }
 }
 
+static void gen_object(void) {
+  static const char kinds[] = "wwwWW()b[]{}B<>\"\"''`pp";
+  gen_count(3);
+  putchar("ia"[rng() % 2]);
+  gen_char(kinds[rng() % (sizeof kinds - 1)]);
+}
+
+// typed text, closed by <Esc>. <F5> before it: the answer key and the test both drop the text
+// when the command before it failed to start insert mode, rather than run it as commands
+static void gen_text(void) {
+  static const char typed[] = "abxy_ ( ).\"";
+  printf("<F5>");
+  for (int n = (int)(rng() % 5); n > 0; n--) {
+    uint32_t pick = rng() % 14;
+    if (pick == 0) printf("<CR>");
+    else if (pick < 3) printf("<BS>");
+    else gen_char(typed[rng() % (sizeof typed - 1)]);
+  }
+  printf("<Esc>");
+}
+
+static void gen_reg(void) {
+  static const char *const regs[] = {"\"a", "\"a", "\"b", "\"A", "\"0", "\"1", "\"2", "\"-", "\"_", "\"\""};
+  if (rng() % 5 == 0) fputs(regs[rng() % (sizeof regs / sizeof *regs)], stdout);
+}
+
+static void gen_cmd(bool old) {
+  uint32_t kind = rng() % (old ? 20 : 64);
+  if (kind < 9) {
+    gen_move();
+  } else if (kind < 16) {
+    gen_count(3);
+    putchar('d');
+    gen_move();
+  } else if (kind < 18) {
+    gen_count(4);
+    fputs(kind == 16 ? "dd" : "D", stdout);
+  } else if (kind < 20) {
+    gen_count(6);
+    putchar(kind == 18 ? 'x' : 'X');
+  } else if (kind < 32) { // an operator with a move, an object, or itself
+    int op = "dcy"[rng() % 3];
+    uint32_t over = rng() % 8;
+    gen_reg();
+    gen_count(3);
+    putchar(op);
+    if (over < 3) gen_move();
+    else if (over < 7) gen_object();
+    else gen_count(3), putchar(op);
+    if (op == 'c') gen_text();
+  } else if (kind < 38) {
+    gen_reg();
+    gen_count(3);
+    int c = "CsSY"[rng() % 4];
+    putchar(c);
+    if (c != 'Y') gen_text();
+  } else if (kind < 46) {
+    gen_count(3);
+    putchar("iaIAoO"[rng() % 6]);
+    gen_text();
+  } else if (kind < 52) {
+    gen_reg();
+    gen_count(2);
+    putchar("pP"[rng() % 2]);
+  } else if (kind < 56) {
+    gen_count(2);
+    fputs(rng() % 3 ? "u" : "<C-r>", stdout);
+  } else if (kind < 59) {
+    gen_count(3);
+    putchar('.');
+  } else if (kind < 61) {
+    gen_count(4);
+    putchar('J');
+  } else if (kind < 63) {
+    gen_count(4);
+    putchar('~');
+  } else {
+    gen_count(3);
+    putchar('r');
+    if (rng() % 8 == 0) printf("<CR>");
+    else gen_char(gen_alpha[rng() % (sizeof gen_alpha - 1)]);
+  }
+}
+
+// the first `old` cases use only the surface keys (moves and cuts), the rest the whole grammar
 static int cases(int n) {
+  int old = n < 6000 ? n / 2 : 6000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
     size_t o = 0;
     int len[5];
+    const char *alpha = i >= old && rng() % 4 == 0 ? gen_quoted : gen_alpha;
+    size_t na = strlen(alpha);
     for (int r = 0; r < rows; r++) {
       if (r) text[o++] = '\\', text[o++] = 'n';
       uint32_t shape = rng() % 10;
       len[r] = shape == 0 ? 0 : (int)(rng() % 14);
       int indent = shape == 1 ? len[r] : shape < 4 ? (int)(rng() % 4) : 0; // empty rows, blank rows, indented rows
-      for (int c = 0; c < len[r]; c++) text[o++] = c < indent ? ' ' : gen_alpha[rng() % (sizeof gen_alpha - 1)];
+      for (int c = 0; c < len[r]; c++) text[o++] = c < indent ? ' ' : alpha[rng() % na];
     }
     text[o] = 0;
     int r = (int)(rng() % (uint32_t)rows), c = len[r] ? (int)(rng() % (uint32_t)len[r]) : 0;
     printf("%s\t%d,%d\t", text, r, c);
     for (int k = 1 + (int)(rng() % 4); k > 0; k--) {
-      uint32_t kind = rng() % 20;
-      if (kind < 9) {
-        gen_move();
-      } else if (kind < 16) {
-        gen_count(3);
-        putchar('d');
-        gen_move();
-      } else if (kind < 18) {
-        gen_count(4);
-        fputs(kind == 16 ? "dd" : "D", stdout);
-      } else {
-        gen_count(6);
-        putchar(kind == 18 ? 'x' : 'X');
-      }
+      gen_cmd(i < old);
       if (k > 1) putchar(' ');
     }
     putchar('\n');
@@ -526,6 +624,11 @@ int main(int argc, char **argv) {
   if (argc > 2 && !strcmp(argv[1], "cases")) return cases(atoi(argv[2]));
   if (argc > 1 && !strcmp(argv[1], "solve")) return solve(argc, argv);
   if (argc > 1 && !strcmp(argv[1], "run")) return run(argc, argv);
+  if (argc > 2 && !strcmp(argv[1], "fuzz")) { // a longer soak: fuzz KEYS [SEED]
+    if (argc > 3) rng_state = (uint32_t)strtoul(argv[3], NULL, 0) | 1;
+    test_fuzz(atoi(argv[2]));
+    return fails ? 1 : 0;
+  }
   test_world();
   if (!fails) {
     test_golden(argc > 1 ? argv[1] : "test/golden.txt");

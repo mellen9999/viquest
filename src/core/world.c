@@ -23,7 +23,7 @@ int tag_kind(char t) {
 
 int keys_next(const char **s) {
   static const struct { const char *name; int key; } named[] = {
-    {"<CR>", K_ENTER}, {"<Esc>", K_ESC}, {"<BS>", K_BS}, {"<Space>", ' '}, {"<lt>", '<'}};
+    {"<CR>", K_ENTER}, {"<Esc>", K_ESC}, {"<BS>", K_BS}, {"<Space>", ' '}, {"<lt>", '<'}, {"<C-r>", K_CTRL_R}};
   if (!**s) return 0;
   for (unsigned i = 0; i < sizeof named / sizeof *named; i++) {
     size_t n = strlen(named[i].name);

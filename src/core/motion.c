@@ -121,22 +121,32 @@ bool mot_back(const Buf *b, Pos *p, int n, bool big) {
 }
 
 // e and E. stop: stay put when already on the last character of a word (cw wants that)
-bool mot_end(const Buf *b, Pos *p, int n, bool big, bool stop) {
+// empty: an empty row counts as a word to stop on (text objects want that)
+bool mot_end(const Buf *b, Pos *p, int n, bool big, bool stop, bool empty) {
   while (--n >= 0) {
     int start = cls(b, *p, big);
+    bool landed = false;
     if (inc(b, p) == -1) return false;
     if (cls(b, *p, big) == start && start != 0) {
       if (skip(b, p, start, big, true)) return false;
     } else if (!stop || start == 0) {
-      while (cls(b, *p, big) == 0)
+      while (cls(b, *p, big) == 0) {
+        if (empty && empty_row(b, *p)) {
+          landed = true;
+          break;
+        }
         if (inc(b, p) == -1) return false;
-      if (skip(b, p, cls(b, *p, big), big, true)) return false;
+      }
+      if (!landed && skip(b, p, cls(b, *p, big), big, true)) return false;
     }
-    dec(b, p); // overshot by one
+    if (!landed) dec(b, p); // overshot by one
     stop = false;
   }
   return true;
 }
+
+int mot_inc(const Buf *b, Pos *p) { return inc(b, p); }
+int mot_dec(const Buf *b, Pos *p) { return dec(b, p); }
 
 static bool blank(int c) { return c == ' ' || c == '\t'; }
 
@@ -188,27 +198,125 @@ bool mot_para(const Buf *b, Pos *p, int n, bool fwd, bool *incl) {
   return true;
 }
 
-// % with no count: from the first bracket at or after the cursor to its partner, minding nesting
+static int ch_at(const Line *l, int c) { return c >= 0 && c < l->len ? l->c[c].ch : 0; }
+
+static int slashes_before(const Line *l, int c) {
+  int n = 0;
+  while (c - n > 0 && l->c[c - n - 1].ch == '\\') n++;
+  return n;
+}
+
+// vim findmatchlimit(), for brackets: walk from *p to the `find` that pairs up, counting `init` as one level deeper.
+// smart (what % does): brackets inside "..." are passed over on a row with an even number of quotes,
+// 'x' is skipped, and a bracket after an odd number of backslashes only pairs with one like it (esc).
+bool mot_pair(const Buf *b, Pos *p, int init, int find, bool back, bool smart, bool esc) {
+  Pos pos = *p;
+  int depth = 0, do_quotes = -1, in_start = -1, at_start = -1; // -1: not known yet
+  bool inquote = false;
+  for (;;) {
+    const Line *l = &b->row[pos.r];
+    if (back) {
+      if (pos.c == 0) {
+        if (pos.r == 0) return false;
+        l = &b->row[--pos.r];
+        pos.c = l->len;
+        do_quotes = -1;
+      } else {
+        pos.c--;
+      }
+    } else if (pos.c >= l->len) {
+      if (pos.r == b->n - 1) return false;
+      l = &b->row[++pos.r];
+      pos.c = 0;
+      do_quotes = -1;
+    } else {
+      pos.c++;
+    }
+    if (!smart) {
+      do_quotes = 0;
+    } else if (do_quotes == -1) { // a new row: count its quotes, passing over \" and '"'
+      at_start = do_quotes;
+      for (int c = 0; c < l->len; c++) {
+        if (c == pos.c + back) at_start = do_quotes & 1;
+        if (l->c[c].ch == '"' && (c == 0 || l->c[c - 1].ch != '\'' || ch_at(l, c + 1) != '\'')) do_quotes++;
+        if (l->c[c].ch == '\\' && c + 1 < l->len) c++;
+      }
+      do_quotes &= 1; // 1 when the count is even
+      if (!do_quotes) { // uneven: quotes count only if this row or the one above ends in a backslash
+        inquote = false;
+        if (ch_at(l, l->len - 1) == '\\') {
+          do_quotes = 1;
+          if (in_start == -1) inquote = true, in_start = 1;
+          else if (back) inquote = true;
+        }
+        if (pos.r > 0) {
+          const Line *up = &b->row[pos.r - 1];
+          if (ch_at(up, up->len - 1) == '\\') {
+            do_quotes = 1;
+            if (in_start == -1) {
+              inquote = at_start != 0;
+              if (inquote) in_start = 1;
+            } else if (!back) {
+              inquote = true;
+            }
+          }
+        }
+      }
+    }
+    if (in_start == -1) in_start = 0;
+
+    int c = ch_at(l, pos.c);
+    if (c == 0) { // a row end with no backslash before it closes any quote
+      if (pos.c == 0 || ch_at(l, pos.c - 1) != '\\') inquote = false, in_start = 0;
+      continue;
+    }
+    if (c == '"') {
+      if (do_quotes && !(slashes_before(l, pos.c) & 1)) inquote = !inquote, in_start = 0;
+      continue;
+    }
+    if (c == '\'' && smart && init != '\'' && find != '\'') { // skip 'x' and '\x'
+      if (back) {
+        if (pos.c > 1 && ch_at(l, pos.c - 2) == '\'') {
+          pos.c -= 2;
+          continue;
+        }
+        if (pos.c > 2 && ch_at(l, pos.c - 2) == '\\' && ch_at(l, pos.c - 3) == '\'') {
+          pos.c -= 3;
+          continue;
+        }
+      } else if (ch_at(l, pos.c + 1)) {
+        if (ch_at(l, pos.c + 1) == '\\' && ch_at(l, pos.c + 2) && ch_at(l, pos.c + 3) == '\'') {
+          pos.c += 3;
+          continue;
+        }
+        if (ch_at(l, pos.c + 2) == '\'') {
+          pos.c += 2;
+          continue;
+        }
+      }
+    }
+    if ((inquote && in_start != 1) || (c != init && c != find)) continue;
+    if ((slashes_before(l, pos.c) & 1) != esc) continue;
+    if (c == init) depth++;
+    else if (depth-- == 0) break;
+  }
+  *p = pos;
+  return true;
+}
+
+// % with no count: from the first bracket at or after the cursor to its partner
 bool mot_match(const Buf *b, Pos *p) {
   static const char pairs[] = "()[]{}";
+  const Line *l = &b->row[p->r];
   Pos at = *p;
-  int open = 0, shut = 0, dir = 0;
-  for (; at.c < len_of(b, at.r); at.c++) {
-    const char *f = buf_ch(b, at) ? strchr(pairs, buf_ch(b, at)) : NULL;
-    if (!f) continue;
-    int i = (int)(f - pairs);
-    dir = i % 2 ? -1 : 1;
-    open = pairs[i];
-    shut = pairs[i + dir];
-    break;
-  }
-  if (!dir) return false;
-  for (int depth = 0;;) {
-    if ((dir > 0 ? inc(b, &at) : dec(b, &at)) == -1) return false;
-    int c = buf_ch(b, at);
-    if (c == open) depth++;
-    else if (c == shut && depth-- == 0) break;
-  }
+  if (at.c >= l->len && at.c) at.c--;
+  const char *f = NULL;
+  for (; at.c < l->len; at.c++)
+    if ((f = strchr(pairs, l->c[at.c].ch))) break;
+  if (!f) return false;
+  int i = (int)(f - pairs);
+  bool back = i % 2;
+  if (!mot_pair(b, &at, pairs[i], pairs[back ? i - 1 : i + 1], back, true, slashes_before(l, at.c) & 1)) return false;
   *p = at;
   return true;
 }

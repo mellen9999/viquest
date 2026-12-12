@@ -1,10 +1,12 @@
-// operators: what happens to the text between where the cursor was and where a move ended.
-// the range rules are vim's (ops.c: do_pending_operator, op_delete).
+// operators and the other commands that change text. the range rules are vim's
+// (ops.c: do_pending_operator, op_delete, op_change, op_yank, do_put, do_join).
 #include "vi.h"
+#include "cell.h"
 #include <string.h>
 
 static bool before(Pos a, Pos b) { return a.r < b.r || (a.r == b.r && a.c < b.c); }
 static bool blank(int c) { return c == ' ' || c == '\t'; }
+static int moved(const Vi *v, Pos from) { return from.r != v->cur.r || from.c != v->cur.c ? EV_MOVED : 0; }
 
 // vim inindent(): nothing but blanks stands before p
 static bool in_indent(const Buf *b, Pos p) {
@@ -14,15 +16,41 @@ static bool in_indent(const Buf *b, Pos p) {
   return c >= p.c;
 }
 
-int op_delete(Vi *v, Pos a, Pos z, bool incl, bool line) {
+// normal mode never rests past the last character of a row
+static void rest(Vi *v) {
+  int last = v->buf.row[v->cur.r].len - 1;
+  if (v->cur.c > last) v->cur.c = last < 0 ? 0 : last;
+  v->want = v->cur.c;
+}
+
+// the text of a range, packed for a register. end: the first cell of the last row that is not taken
+static int pack_range(const Buf *b, Pos a, int rows, int end, bool line, uint8_t *out) {
+  int o = 0;
+  for (int i = 0; i < rows; i++) {
+    const Line *l = &b->row[a.r + i];
+    int from = !line && i == 0 ? a.c : 0, to = !line && i == rows - 1 ? end : l->len;
+    if (from > l->len) from = l->len;
+    if (to < from) to = from;
+    o += pack_cells(&l->c[from], to - from, out + o);
+  }
+  return o;
+}
+
+int op_run(Vi *v, int op, Range g) {
   Buf *b = &v->buf;
-  Pos from = v->cur;
+  Pos from = v->cur, a = g.a, z = g.z;
+  bool incl = g.incl, line = g.line;
   if (before(z, a)) {
     Pos t = a;
     a = z;
     z = t;
   }
   int rows = z.r - a.r + 1;
+  bool empty = !line && !incl && rows == 1 && a.c == z.c;
+  if (b->bare && op != 'y') { // nothing is here to cut
+    rest(v);
+    return 0;
+  }
 
   // a move that stops in the first column of a later row does not take that row:
   // it ends on the row before, and takes whole rows if it began in the indent
@@ -40,7 +68,7 @@ int op_delete(Vi *v, Pos a, Pos z, bool incl, bool line) {
     }
   }
   // vi's old habit: a cut over several rows that would leave only blanks takes the rows whole
-  if (!line && rows > 1) {
+  if (op == 'd' && !line && rows > 1) {
     const Line *l = &b->row[z.r];
     int c = z.c;
     if (c < l->len) c += incl;
@@ -48,16 +76,43 @@ int op_delete(Vi *v, Pos a, Pos z, bool incl, bool line) {
     if (c >= l->len && in_indent(b, a)) line = true;
   }
 
+  int end = z.c + incl; // the first cell of the last row that stays
+  if (end > b->row[z.r].len) end = b->row[z.r].len;
+  if (rows == 1 && end < a.c) end = a.c;
+  v->ucur = a;
+  if (op == 'd' && !line && !empty && rows == 1 && b->row[a.r].len == 0) { // D on an empty row: nothing at all happens
+    rest(v);
+    return 0;
+  }
+  v->uforce = op != 'y';
+
+  if (!(empty && op != 'y')) { // a cut of nothing leaves the registers alone
+    uint8_t text[PACK_MAX];
+    int len = pack_range(b, a, rows, end, line, text);
+    reg_set(v, op != 'y', line || rows > 1 || g.one, text, len, rows, line);
+  }
+  if (op == 'y') {
+    v->cur = a;
+    rest(v);
+    return moved(v, from);
+  }
+
   bool changed = false;
-  if (line) {
+  if (line && op == 'c') { // the rows go, one empty row stays to write on
+    if (rows > 1) {
+      buf_del_rows(b, a.r + 1, rows - 1);
+      v->ucur.r = a.r + 1; // where vim's cursor is when it first saves for undo
+    }
+    changed = rows > 1 || b->row[a.r].len > 0;
+    b->row[a.r].len = 0;
+    v->cur = (Pos){a.r, 0};
+  } else if (line) {
     buf_del_rows(b, a.r, rows);
     changed = true;
     v->cur.r = a.r < b->n ? a.r : b->n - 1;
     v->cur.c = mot_first(b, v->cur.r);
   } else {
     Line *la = &b->row[a.r], *lz = &b->row[z.r];
-    int end = z.c + incl; // the first cell of the last row that stays
-    if (end > lz->len) end = lz->len;
     if (rows == 1) {
       if (end > a.c) {
         buf_del(b, a.r, a.c, end - a.c);
@@ -65,16 +120,155 @@ int op_delete(Vi *v, Pos a, Pos z, bool incl, bool line) {
       }
     } else {
       int tail = lz->len - end;
-      if (a.c + tail > BUF_COLS) return EV_BELL; // the joined row would not fit: refuse, change nothing
+      if (a.c + tail > BUF_COLS) return v->full = true, EV_BELL; // the joined row would not fit: refuse, change nothing
       memmove(&la->c[a.c], &lz->c[end], (size_t)tail * sizeof(Cell));
       la->len = a.c + tail;
       buf_del_rows(b, a.r + 1, rows - 1);
       changed = true;
     }
     v->cur = a;
-    int last = b->row[a.r].len - 1;
-    if (v->cur.c > last) v->cur.c = last < 0 ? 0 : last;
   }
+  if (op == 'c') { // the cursor may rest past the end: writing begins there
+    if (v->cur.c > b->row[v->cur.r].len) v->cur.c = b->row[v->cur.r].len;
+  } else {
+    rest(v);
+  }
+  return (changed ? EV_CHANGED : 0) | moved(v, from);
+}
+
+// row i of a packed text
+static const uint8_t *row_at(const uint8_t *s, int i) {
+  while (i-- > 0) s += 1 + s[0] * sizeof(Cell);
+  return s;
+}
+
+// what a register pours out is plain text: the letters, never the thing they were cut from.
+// so nothing alive, no door and no heart can be copied
+static void put_cells(Line *l, int c, const uint8_t *row) {
+  int n = row[0];
+  memmove(&l->c[c + n], &l->c[c], (size_t)(l->len - c) * sizeof(Cell));
+  for (int i = 0; i < n; i++) l->c[c + i] = (Cell){(char)row[1 + i * (int)sizeof(Cell)], 0, 0};
+  l->len += n;
+}
+
+int op_put(Vi *v, bool above, int n) {
+  const Reg *g = reg_get(v);
+  v->uforce = true; // vim saves for undo before it looks in the register
+  if (!g) return EV_BELL;
+  Buf *b = &v->buf;
+  Pos from = v->cur;
+  uint8_t text[REG_POOL];
+  memcpy(text, v->rpool + g->off, g->len);
+  int rows = g->rows;
+
+  if (g->line) {
+    int at = above ? v->cur.r : v->cur.r + 1;
+    if (b->n + rows * n > BUF_ROWS) return v->full = true, EV_BELL;
+    buf_ins_rows(b, at, rows * n);
+    for (int i = 0; i < rows * n; i++) put_cells(&b->row[at + i], 0, row_at(text, i % rows));
+    v->cur = (Pos){at, mot_first(b, at)};
+    v->want = v->cur.c;
+    return EV_CHANGED | moved(v, from);
+  }
+
+  Line *l = &b->row[v->cur.r];
+  int col = v->cur.c + (!above && l->len > 0);
+  if (rows == 1) {
+    int len = text[0];
+    if (l->len + len * n > BUF_COLS) return v->full = true, EV_BELL;
+    for (int i = 0; i < n; i++) put_cells(l, col, text);
+    b->bare = false;
+    if (len) v->cur.c = col + len * n - 1;
+    rest(v);
+    return (len ? EV_CHANGED : 0) | moved(v, from);
+  }
+  // text with row ends in it: the row splits around it. several copies run on, each from the end of the one before
+  int total = (rows - 1) * n, first = text[0], last = row_at(text, rows - 1)[0];
+  if (b->n + total > BUF_ROWS || col + first > BUF_COLS || last + first > BUF_COLS || last + (l->len - col) > BUF_COLS) return v->full = true, EV_BELL;
+  int r = v->cur.r;
+  buf_split(b, r, col);
+  buf_ins_rows(b, r + 1, total - 1);
+  for (int k = 0; k < n; k++) {
+    int base = r + k * (rows - 1);
+    put_cells(&b->row[base], b->row[base].len, text);
+    for (int i = 1; i < rows; i++) put_cells(&b->row[base + i], 0, row_at(text, i));
+  }
+  v->cur = (Pos){r, col};
+  rest(v);
+  return EV_CHANGED | moved(v, from);
+}
+
+int op_join(Vi *v, int n) {
+  Buf *b = &v->buf;
+  Pos from = v->cur;
+  int r = v->cur.r;
+  if (n < 2) n = 2;
+  if (r + n > b->n) {
+    if (n <= 2) return EV_BELL;
+    n = b->n - r;
+    v->rec.count = n; // vim repeats it with the number of rows it found, not the number asked for
+  }
+  // how the joined row will read: each next row loses its leading blanks and gains one space,
+  // unless it is empty, opens with ), or the text so far ends in a space
+  Line out = b->row[r];
+  int col = 0, e1 = out.len > 0 ? out.c[out.len - 1].ch : 0;
+  for (int t = 1; t < n; t++) {
+    const Line *l = &b->row[r + t];
+    int s = 0, space = 0;
+    while (s < l->len && blank(l->c[s].ch)) s++;
+    if (s < l->len && l->c[s].ch != ')' && out.len != 0 && e1 != '\t' && e1 != ' ') space = 1;
+    if (out.len + space + l->len - s > BUF_COLS) return v->full = true, EV_BELL;
+    col = out.len;
+    if (space) out.c[out.len++] = (Cell){' ', 0, 0};
+    memcpy(&out.c[out.len], &l->c[s], (size_t)(l->len - s) * sizeof(Cell));
+    out.len += l->len - s;
+    e1 = l->len - s > 0 ? l->c[l->len - 1].ch : 0;
+  }
+  v->uforce = true;
+  b->row[r] = out;
+  if (n > 1) buf_del_rows(b, r + 1, n - 1);
+  v->cur.c = col;
+  rest(v);
+  return (n > 1 ? EV_CHANGED : 0) | moved(v, from);
+}
+
+int op_tilde(Vi *v, int n) {
+  Line *l = &v->buf.row[v->cur.r];
+  Pos from = v->cur;
+  if (!l->len) return EV_BELL;
+  bool changed = false;
+  v->uforce = true;
+  for (; n > 0 && v->cur.c < l->len; n--, v->cur.c++) {
+    char *c = &l->c[v->cur.c].ch;
+    if (*c >= 'a' && *c <= 'z') *c = (char)(*c - 32), changed = true;
+    else if (*c >= 'A' && *c <= 'Z') *c = (char)(*c + 32), changed = true;
+  }
+  rest(v);
+  return (changed ? EV_CHANGED : 0) | moved(v, from);
+}
+
+int op_replace(Vi *v, int ch, int n) {
+  Buf *b = &v->buf;
+  Line *l = &b->row[v->cur.r];
+  Pos from = v->cur;
+  if (v->cur.c + n > l->len) return EV_BELL;
+  if (ch == K_ENTER) { // the letters go and the row breaks there
+    if (b->n >= BUF_ROWS) return v->full = true, EV_BELL;
+    v->uforce = true;
+    buf_del(b, v->cur.r, v->cur.c, n);
+    buf_split(b, v->cur.r, v->cur.c);
+    v->cur = (Pos){v->cur.r + 1, 0};
+    v->want = 0;
+    return EV_CHANGED | EV_MOVED;
+  }
+  if (ch < 32 || ch > 126) return EV_BELL;
+  v->uforce = true;
+  bool changed = false;
+  for (int i = 0; i < n; i++) {
+    changed |= l->c[v->cur.c + i].ch != ch;
+    l->c[v->cur.c + i].ch = (char)ch;
+  }
+  v->cur.c += n - 1;
   v->want = v->cur.c;
-  return (changed ? EV_CHANGED : 0) | (from.r != v->cur.r || from.c != v->cur.c ? EV_MOVED : 0);
+  return (changed ? EV_CHANGED : 0) | moved(v, from);
 }

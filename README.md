@@ -52,6 +52,7 @@ viquest --selfcheck                              # replay the whole game, no ter
 build/debug/viquest-test play stair5 2wx trace   # watch a room after some keys
 build/debug/viquest-test solve stair4 lxw234 12  # shortest clean way through a room
 build/debug/viquest-test run 120 trace           # the first 120 keys of the replay, screen by screen
+build/debug/viquest-test fuzz 3000000 7          # a longer soak of random keys, seed 7
 ```
 
 `src/core` is the whole game with no io: keys in, a 60x20 grid of glyphs out. `src/tty` is the terminal. `data/*.scr` are the screens: a map and, under it, a tag layer saying what each cell is.

@@ -1,17 +1,18 @@
 #!/bin/sh
 # remake test/golden.txt: real vim's answers to every case in test/golden_hand.txt plus a few thousand
 # random ones from the test binary (same seed every time, so the same cases).
+# <F5> in a case stands before typed text, see tools/golden.lua.
 # uses nvim here if there is one, else on the machine named by VIQUEST_ORACLE (default: titan) over ssh.
 # nothing is written on that machine: the script goes in on stdin, the answers come back on stdout.
 set -eu
 cd "$(dirname "$0")/.."
 oracle() {
-  if command -v nvim >/dev/null 2>&1; then nvim --clean --headless -l -
-  else ssh -o BatchMode=yes -o ConnectTimeout=10 "${VIQUEST_ORACLE:-titan}" 'nvim --clean --headless -l -'
+  if command -v nvim >/dev/null 2>&1; then timeout 300 nvim --clean --headless -l -
+  else timeout 300 ssh -o BatchMode=yes -o ConnectTimeout=10 "${VIQUEST_ORACLE:-titan}" 'nvim --clean --headless -l -'
   fi
 }
 cases=test/golden.cases.tmp
-{ cat test/golden_hand.txt; build/debug/viquest-test cases "${VIQUEST_CASES:-6000}"; } > "$cases"
+{ cat test/golden_hand.txt; build/debug/viquest-test cases "${VIQUEST_CASES:-14000}"; } > "$cases"
 { printf 'local cases = [==[\n'; cat "$cases"; printf ']==]\n'; cat tools/golden.lua; } | oracle > test/golden.txt.tmp
 want=$(grep -vc '^#' "$cases")
 rm -f "$cases"

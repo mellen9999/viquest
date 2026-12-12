@@ -9,11 +9,13 @@
 enum { MAX_THING = 64, START_HEARTS = 3, FLOW_GAP = 6, FLOW_HEAL = 3, SPIT_AT = 3, SAVE_MAX = 8192 };
 enum { ST_TITLE, ST_PLAY, ST_CARD, ST_QUIT };
 enum { CARD_ITEM, CARD_HEART, CARD_DEAD, CARD_END, CARD_KEYS, CARD_NEW };
+enum { CODEX_ROWS = SCR_H - 6 }; // keys on one page of the codex
 enum { MEDAL_NONE, MEDAL_BRONZE, MEDAL_SILVER, MEDAL_GOLD, MEDAL_STAR }; // star: fewer keys than par
 
 typedef struct {
   uint8_t kind, hp0, hp, charge;
   bool wound; // a walker about to bite, a spitter about to spit, a lamp that is lit
+  bool slain; // it died once already. a thing brought back by u gives no flow the second time
   long t0;    // the tick a lamp was lit
   char name[16];
 } Thing;
@@ -28,6 +30,8 @@ typedef struct {
   long tick, last_kill, last_hurt; // last_hurt: the tick a heart was lost, for the hud
   uint32_t items;
   Pos entry;                // where the hero came in. the void drops them back here
+  Pos feet;                 // where the hero last stood outside insert mode, and on what.
+  Cell ground;              // a hero who is writing lands on nothing until esc
   int entry_door;
   int resp_scr, resp_door;  // where death, or the next start, puts them
   int steps;                // keys spent on this visit
@@ -55,7 +59,7 @@ bool game_load(Game *g, const char *text);            // false: not a save this 
 
 // room.c: the rules of one screen
 void room_enter(Game *g, int scr, int door);
-void room_tick(Game *g, Pos before, Cell under); // where the hero stood, and on what, before the key
+void room_tick(Game *g);                  // one key went by: g->feet and g->ground are from before it
 void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 int room_foes(const Game *g);
 int room_lamps(const Game *g, bool lit);

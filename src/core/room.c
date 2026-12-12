@@ -73,6 +73,7 @@ void room_enter(Game *g, int scr, int door) {
   g->warned = false;
   memset(g->th, 0, sizeof g->th);
   buf_clear(&g->vi.buf);
+  vi_fresh(&g->vi); // a new place: nothing here to undo yet. what the hero carries in registers stays
   g->vi.buf.n = d->rows;
 
   Pos start = {0, 0};
@@ -122,10 +123,16 @@ static void hurt(Game *g, const char *why, const char *who) {
   game_say(g, why, who);
 }
 
-static void killed(Game *g, const Thing *t) {
-  g->flow = g->last_kill >= 0 && g->tick - g->last_kill <= FLOW_GAP ? g->flow + 1 : 1;
-  g->last_kill = g->tick;
-  if (g->flow >= FLOW_HEAL && g->hearts < g->max_hearts) {
+static void killed(Game *g, Thing *t) {
+  bool again = t->slain;
+  t->slain = true;
+  if (!again) {
+    g->flow = g->last_kill >= 0 && g->tick - g->last_kill <= FLOW_GAP ? g->flow + 1 : 1;
+    g->last_kill = g->tick;
+  }
+  if (again) {
+    game_say(g, "the %s dies again.", t->name);
+  } else if (g->flow >= FLOW_HEAL && g->hearts < g->max_hearts) {
     g->hearts++;
     game_say(g, "the %s dies. flow x%d: a heart returns.", t->name, g->flow);
   } else if (g->flow > 1) {
@@ -138,24 +145,30 @@ static void killed(Game *g, const Thing *t) {
     if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0) hurt(g, "the %s lashes back. cut them all in one stroke.", g->th[i].name);
 }
 
-// recount every thing's letters. letters are hit points. also notice a door cut out of the world
+// recount every thing's letters. letters are hit points, so the text is always the truth: what u brings
+// back lives again. also notice a door cut out of the world, and keep what vi cannot know in step with it
 static void census(Game *g) {
   int cnt[MAX_THING] = {0}, was[MAX_THING];
   bool door[MAX_DOOR + 1] = {false};
-  const Buf *b = &g->vi.buf;
+  Buf *b = &g->vi.buf;
   const ScrDef *d = &g->w.scr[g->scr];
   for (int r = 0; r < b->n; r++)
     for (int c = 0; c < b->row[r].len; c++) {
-      const Cell *x = &b->row[r].c[c];
-      if (is_thing(x->kind) && x->id < MAX_THING) cnt[x->id]++;
+      Cell *x = &b->row[r].c[c];
+      // a chest or a heart already taken stays taken, whatever u puts back
+      if ((x->kind == KD_CHEST && g->chest_taken[g->scr]) || (x->kind == KD_HEART && g->heart_taken[g->scr])) *x = (Cell){' ', KD_NONE, 0};
+      if (is_thing(x->kind) && (x->id == 0 || x->id > g->nth)) *x = (Cell){x->ch, KD_NONE, 0}; // no such thing here
+      if (x->kind == KD_RING) x->ch = g->th[x->id].wound ? '*' : 'o';
+      if (is_thing(x->kind)) cnt[x->id]++;
       if (x->kind == KD_DOOR && x->id <= MAX_DOOR) door[x->id] = true;
     }
   for (int i = 1; i <= g->nth; i++) {
     was[i] = g->th[i].hp;
-    if (was[i]) g->th[i].hp = (uint8_t)(cnt[i] > 250 ? 250 : cnt[i]);
+    g->th[i].hp = (uint8_t)(cnt[i] > 250 ? 250 : cnt[i]);
   }
   for (int i = 1; i <= g->nth; i++) {
     Thing *t = &g->th[i];
+    if (!was[i] && t->hp && is_foe(t->kind)) game_say(g, "the %s is back.", t->name);
     if (t->hp >= was[i]) continue;
     if (t->kind == KD_FRIEND) hurt(g, "you cut the %s. it was no foe of yours.", t->name);
     else if (!is_foe(t->kind)) continue;
@@ -392,14 +405,24 @@ static void gutter(Game *g) {
     }
 }
 
-void room_tick(Game *g, Pos before, Cell under) {
+static bool dies(Game *g) {
+  if (g->hearts > 0) return false;
+  g->deaths++;
+  g->state = ST_CARD;
+  g->card = CARD_DEAD;
+  return true;
+}
+
+void room_tick(Game *g) {
   const ScrDef *d = &g->w.scr[g->scr];
   g->steps++;
   g->tick++;
   if (g->flow && g->tick - g->last_kill > FLOW_GAP) g->flow = 0; // the chain went cold
   census(g);
+  if (dies(g)) return; // the cut itself was the end: no door, no chest after that
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur);
-  bool fresh = !same(before, g->vi.cur) || (now && (now->kind != under.kind || now->id != under.id));
+  bool fresh = !same(g->feet, g->vi.cur) || (now && (now->kind != g->ground.kind || now->id != g->ground.id));
+  if (g->vi.mode == MODE_INSERT) fresh = false; // writing, not walking: the landing comes at esc
   if (fresh && land(g)) return;
   foes_act(g);
   regrow(g);
@@ -411,9 +434,5 @@ void room_tick(Game *g, Pos before, Cell under) {
         game_say(g, "a door grinds open.");
         break;
       }
-  if (g->hearts <= 0) {
-    g->deaths++;
-    g->state = ST_CARD;
-    g->card = CARD_DEAD;
-  }
+  dies(g);
 }

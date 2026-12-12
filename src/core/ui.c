@@ -67,15 +67,16 @@ static void map(const Game *g, Screen *s) {
   Pos p = g->vi.cur;
   // the room sits in the middle of the pane, by its authored size so it does not drift as rows are cut.
   // a row joined longer than the pane scrolls sideways to keep the hero in view
+  // and rows written past the foot of the pane scroll up the same way
   int oy = MAP_R + (MAP_H - d->rows) / 2, ox = MAP_C + (MAP_W - d->cols) / 2;
-  int left = p.c >= MAP_W ? p.c - MAP_W + 1 : 0;
-  if (left) ox = MAP_C;
-  for (int r = 0; r < b->n && r < MAP_H; r++)
-    for (int c = left; c < b->row[r].len && c - left < MAP_W; c++) cell(g, s, oy + r, ox + c - left, &b->row[r].c[c]);
-  if (p.r < MAP_H) {
-    int ch = buf_ch(b, p);
-    put(s, oy + p.r, ox + p.c - left, ch && ch != ' ' ? ch : '@', C_WHITE, A_REV | A_BOLD);
-  }
+  int left = 0, top = 0;
+  if (p.c >= MAP_C + MAP_W - ox) ox = MAP_C, left = p.c >= MAP_W ? p.c - MAP_W + 1 : 0;
+  if (p.r >= MAP_R + MAP_H - oy) oy = MAP_R, top = p.r >= MAP_H ? p.r - MAP_H + 1 : 0;
+  for (int r = top; r < b->n && oy + r - top < MAP_R + MAP_H; r++)
+    for (int c = left; c < b->row[r].len && ox + c - left < MAP_C + MAP_W; c++) cell(g, s, oy + r - top, ox + c - left, &b->row[r].c[c]);
+  int ch = buf_ch(b, p);
+  bool writing = g->vi.mode == MODE_INSERT; // the hero is where the next letter goes
+  put(s, oy + p.r - top, ox + p.c - left, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD);
 }
 
 static void hud(const Game *g, Screen *s) {
@@ -114,14 +115,23 @@ static void hud(const Game *g, Screen *s) {
   if (flow_w) c = text(s, 0, c, buf, C_YELLOW, A_BOLD);
   put(s, 0, c, ' ', C_WHITE, 0);
 
-  c = 2;
-  for (int i = 0; i < SK_N; i++)
-    if ((g->vi.keys & (1u << i)) && key_bar[i][0]) c = text(s, 1, c, key_bar[i], C_WHITE, A_BOLD) + 1;
+  int room = SCR_W - 4;
   if (d->par > 0) {
     static const char *const medal[] = {"", " bronze", " silver", " gold", " star"};
     snprintf(buf, sizeof buf, "par %d%s", d->par, medal[g->medal[g->scr]]);
     text(s, 1, SCR_W - 2 - (int)strlen(buf), buf, g->medal[g->scr] >= MEDAL_GOLD ? C_YELLOW : C_WHITE, 0);
+    room -= (int)strlen(buf) + 1;
   }
+  // the key bar: when the hero holds more than fits, the oldest keys make way. :keys still lists them all
+  int from = 0, wide = 0;
+  for (int i = 0; i < SK_N; i++)
+    if ((g->vi.keys & (1u << i)) && key_bar[i][0]) wide += (int)strlen(key_bar[i]) + 1;
+  for (; wide - 1 > room - (from ? 3 : 0) && from < SK_N; from++)
+    if ((g->vi.keys & (1u << from)) && key_bar[from][0]) wide -= (int)strlen(key_bar[from]) + 1;
+  c = 2;
+  if (from) c = text(s, 1, c, "..", C_WHITE, 0) + 1;
+  for (int i = from; i < SK_N; i++)
+    if ((g->vi.keys & (1u << i)) && key_bar[i][0]) c = text(s, 1, c, key_bar[i], C_WHITE, A_BOLD) + 1;
 
   for (int i = 0; i < 3; i++) text(s, RULE_LO + 1 + i, 2, g->msg[i], C_WHITE, i >= 3 - g->msg_new ? A_BOLD : 0);
 
@@ -129,11 +139,16 @@ static void hud(const Game *g, Screen *s) {
     snprintf(buf, sizeof buf, " :%s_ ", g->cmdline);
     text(s, LAST, 1, buf, C_WHITE, A_BOLD);
   } else {
-    c = text(s, LAST, 1, " NORMAL ", C_WHITE, A_BOLD);
+    bool writing = g->vi.mode == MODE_INSERT;
+    c = text(s, LAST, 1, writing ? " INSERT " : " NORMAL ", writing ? C_GREEN : C_WHITE, A_BOLD);
     if (g->vi.show[0]) {
       c = text(s, LAST, c, g->vi.show, C_YELLOW, A_BOLD);
       put(s, LAST, c, ' ', C_WHITE, 0);
     }
+  }
+  if (g->vi.mode == MODE_INSERT) { // : and K are letters now. say the one key that is not
+    text(s, LAST, SCR_W - 2 - 23, " esc: stop writing ", C_WHITE, 0);
+    return;
   }
   static const char *const legend[] = {"K hint", ":keys", ":e! retry", ":q quit"};
   c = SCR_W - 2 - 38;
@@ -152,6 +167,7 @@ static void hud(const Game *g, Screen *s) {
 // a box over the map. the first line is the headline
 static void card(Screen *s, const char lines[][52], int n, const char *go) {
   int top = MAP_R + 1, h = n + 4, left = 3, right = SCR_W - 4;
+  if (top + h > RULE_LO) top = MAP_R, h = n + 3; // a long one fills the pane and drops its empty line
   for (int r = top; r < top + h; r++)
     for (int c = left; c <= right; c++) {
       bool edge_r = r == top || r == top + h - 1, edge_c = c == left || c == right;
@@ -169,23 +185,27 @@ static void codex(const Game *g, Screen *s) {
   put(s, 2, 0, G_LT, C_WHITE, 0);
   put(s, 2, SCR_W - 1, G_RT, C_WHITE, 0);
   text(s, 1, 2, "the keys you hold", C_YELLOW, A_BOLD);
-  int r = 3;
-  for (int i = 0; i < SK_N && r < LAST - 1; i++) {
-    if (!(g->vi.keys & (1u << i))) continue;
+  int r = 3, skip = g->card_arg, left = 0;
+  for (int i = 0; i < SK_N; i++) {
+    if (!(g->vi.keys & (1u << i)) || skip-- > 0) continue;
+    if (r >= 3 + CODEX_ROWS) {
+      left++;
+      continue;
+    }
     text(s, r, 2, key_keys[i], C_WHITE, A_BOLD);
     text(s, r++, 13, key_help[i], C_WHITE, 0);
   }
-  text(s, LAST - 1, SCR_W - 8, "enter", C_GREEN, A_BOLD);
+  text(s, LAST - 1, SCR_W - (left ? 13 : 8), left ? "enter more" : "enter", C_GREEN, A_BOLD);
 }
 
 static void cards(const Game *g, Screen *s) {
-  char l[6][52] = {{0}};
+  char l[10][52] = {{0}};
   int n = 0;
   const char *go = "enter";
   switch (g->card) {
   case CARD_ITEM:
     snprintf(l[n++], 52, "you found the %s. %s.", item_name[g->card_arg], item_blurb[g->card_arg]);
-    for (int i = 0; i < SK_N && n < 5; i++)
+    for (int i = 0; i < SK_N && n < 9; i++)
       if (key_item[i] == g->card_arg) {
         snprintf(l[n++], 52, "%s", key_keys[i]);
         snprintf(l[n++], 52, "  %.49s", key_help[i]);

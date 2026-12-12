@@ -1,7 +1,7 @@
 // the vi engine. pure: feed it one key at a time, read back the buffer and cursor.
 // behaviour follows vim defaults and is checked against real vim's answers (test/golden.txt).
-// known gaps, on purpose: % treats quotes, backslashes, comments and #if as plain text,
-// and { } know nothing of nroff macros.
+// known gaps, on purpose: % does not pair /* */ or #if #else #endif, { } know nothing of nroff macros,
+// and . after a change whose command now fails types nothing (vim would run the typed text as commands).
 #pragma once
 #include "buf.h"
 
@@ -15,21 +15,55 @@ enum {
 };
 
 enum { WANT_END = 1 << 20 }; // the aimed column after $: the end of whatever row comes next
+enum { MODE_NORMAL, MODE_INSERT };
+
+// registers: 0 holds the last yank, 1-9 the last big cuts, then the small cut ("-), then a-z
+enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3 }; // quote: "" typed out
+enum { REG_POOL = 12288, UNDO_N = 64, UNDO_POOL = 16384, REC_MAX = 128 };
+enum { PACK_ROW = 1 + BUF_COLS * 3, PACK_MAX = BUF_ROWS * PACK_ROW }; // rows packed as: length byte, then the cells
+
+typedef struct { uint16_t off, len; uint8_t rows; bool line; } Reg;      // rows 0: empty. line: whole rows
+typedef struct { uint16_t off, len; uint8_t top, nold, nnew; bool bare_old, bare_new; Pos cur; } Undo; // nold rows are stored, nnew rows stand in the buffer from row top
+typedef struct { uint8_t key[REC_MAX]; int n, count, reg, ins; bool up, ok; } Rec; // one command as typed, less its count and register. ins: where its typed text starts, 0 none
 
 typedef struct {
   Buf buf;
   Pos cur;
   int want;            // the column j and k aim for
+  int mode;
   int count, opcount;  // digits typed now, and digits typed before the operator. 0 = none
-  int op;              // an operator waiting for its move (d), 0 none
-  int wait;            // a key waiting for one more key (f t F T g), 0 none
+  int op;              // an operator waiting for its move (d c y), 0 none
+  int wait;            // a key waiting for one more key (f t F T g r " and i a after an operator), 0 none
   int find, find_ch;   // the last f t F T and its letter, for ; and ,
   int via;             // the move that carried the cursor in the last command, 0 if it was not a plain move
   uint32_t keys;       // bit per SK_* the hero owns
   int locked;          // SK_* the last key needed and did not have
   char show[12];       // pending keys, for the status line
+  bool full;           // a command was refused for lack of room in the buffer. whoever reads it clears it
+  bool wart;           // . repeated a change whose command failed this time. vim would then run the typed text
+                       // as commands. this engine types nothing, on purpose. whoever reads it clears it
+
+  int reg;             // the register named for this command, REG_NONE when none was
+  bool reg_up;         // named in capitals: add to it
+  int reg_last;        // the register p uses when none is named
+  Reg regs[REG_N];
+  uint8_t rpool[REG_POOL];
+  int rused;
+
+  Undo un[UNDO_N];     // changes, oldest first. the first un_at are done, the rest undone
+  int un_n, un_at;
+  uint8_t upool[UNDO_POOL];
+  int uused;
+  Buf ubase;           // the text before the command now running
+  bool uopen, uforce;  // uforce: the command counts as a change even if the text came out the same
+  Pos ucur;            // where undo puts the cursor back
+
+  Rec rec, dot;        // the command being typed, and the last change, for .
+  int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
 } Vi;
 
+void vi_init(Vi *v);         // an empty buffer, no keys owned, no history
+void vi_fresh(Vi *v);        // forget undo history (after loading new text)
 void vi_reset(Vi *v);        // drop anything half typed
 bool vi_idle(const Vi *v);   // nothing half typed
 int vi_key(Vi *v, int key);  // returns EV_* bits
@@ -42,11 +76,44 @@ bool mot_down(const Buf *b, Pos *p, int n);
 bool mot_up(const Buf *b, Pos *p, int n);
 bool mot_word(const Buf *b, Pos *p, int n, bool big, bool eol);
 bool mot_back(const Buf *b, Pos *p, int n, bool big);
-bool mot_end(const Buf *b, Pos *p, int n, bool big, bool stop);
+bool mot_end(const Buf *b, Pos *p, int n, bool big, bool stop, bool empty);
+int mot_inc(const Buf *b, Pos *p); // one cell on, over row ends: 0 moved, 2 onto a row's end, 1 onto the next row, -1 no more
+int mot_dec(const Buf *b, Pos *p); // one cell back: 0 moved, 1 onto the end of the row above, -1 no more
 int mot_first(const Buf *b, int r); // the column of a row's first non-blank
 bool mot_find(const Buf *b, Pos *p, int n, int ch, bool fwd, bool till, bool again);
 bool mot_para(const Buf *b, Pos *p, int n, bool fwd, bool *incl);
 bool mot_match(const Buf *b, Pos *p);
+bool mot_pair(const Buf *b, Pos *p, int init, int find, bool back, bool smart, bool esc);
 
-// operators (op.c). a is where the cursor was, z where the move ended. returns EV_* bits
-int op_delete(Vi *v, Pos a, Pos z, bool incl, bool line);
+// text objects (textobj.c): iw a( i" ap and the rest. which: i or a. false: there is none here,
+// and *z is where the failed search leaves the cursor
+bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl, bool *line);
+
+// operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
+typedef struct { Pos a, z; bool incl, line, one; } Range; // one: a move whose cut always goes to register 1
+int op_run(Vi *v, int op, Range g);           // d c y
+int op_put(Vi *v, bool before, int n);        // p P
+int op_join(Vi *v, int n);                    // J
+int op_tilde(Vi *v, int n);                   // ~
+int op_replace(Vi *v, int ch, int n);         // r
+
+// insert mode (insert.c)
+int ins_begin(Vi *v, int cmd, int n);         // i a I A o O, or c once its cut is done (cmd 'c')
+int ins_key(Vi *v, int key);
+
+// registers (reg.c)
+void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line);
+const Reg *reg_get(const Vi *v);              // what p would put, NULL when nothing
+int reg_name(int key);                        // the register a key names after ", less than REG_QUOTE when none
+int pack_cells(const Cell *c, int n, uint8_t *out);
+bool pool_put(uint8_t *pool, int cap, int *used, int off, int old, const uint8_t *data, int n);
+
+// undo (undo.c)
+void undo_open(Vi *v);                        // a command that may change the text begins
+void undo_close(Vi *v);                       // it is over: remember what it changed
+bool undo_step(Vi *v, bool redo);             // false: nothing to undo
+
+// normal.c, for the other modes
+void vi_rec(Vi *v, int key);
+void vi_commit(Vi *v);                        // the command just typed is now what . repeats
+int vi_finish(Vi *v, int ev);

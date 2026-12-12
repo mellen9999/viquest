@@ -6,6 +6,7 @@
 bool game_init(Game *g) {
   memset(g, 0, sizeof *g);
   if (!world_parse(&g->w, world_src)) return false;
+  vi_init(&g->vi);
   g->state = ST_TITLE;
   g->scr = -1;
   g->last_kill = g->last_hurt = -1;
@@ -35,6 +36,7 @@ static void run_cmd(Game *g) {
   } else if (!strcmp(c, "keys")) {
     g->state = ST_CARD;
     g->card = CARD_KEYS;
+    g->card_arg = 0;
   } else if (!strcmp(c, "w")) {
     game_say(g, "the game saves itself as you go.");
   } else if (*c) {
@@ -75,16 +77,20 @@ static void play_key(Game *g, int k) {
     game_say(g, "arrows are dead here. walk with h j k l.");
     return;
   }
-  Pos before = g->vi.cur;
-  const Cell *at = buf_at(&g->vi.buf, before);
-  Cell under = at ? *at : (Cell){0};
+  if (g->vi.mode != MODE_INSERT) {
+    const Cell *at = buf_at(&g->vi.buf, g->vi.cur);
+    g->feet = g->vi.cur;
+    g->ground = at ? *at : (Cell){0};
+  }
   int ev = vi_key(&g->vi, k);
+  if (g->vi.full) game_say(g, "the page is full. nothing more fits here.");
+  g->vi.full = g->vi.wart = false;
   if (ev & EV_LOCKED) {
     game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);
   } else if (ev & EV_NOKEY) {
     if (k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
   } else {
-    room_tick(g, before, under); // every key that vi took is one tick of the world
+    room_tick(g); // every key that vi took is one tick of the world
   }
 }
 
@@ -118,6 +124,14 @@ void game_key(Game *g, int k) {
       break;
     }
     if (k != K_ENTER && !(g->card == CARD_KEYS && k == K_ESC)) break;
+    if (g->card == CARD_KEYS && k == K_ENTER) { // the codex has a second page once the hero holds enough
+      int held = 0;
+      for (int i = 0; i < SK_N; i++) held += (g->vi.keys >> i) & 1;
+      if (g->card_arg + CODEX_ROWS < held) {
+        g->card_arg += CODEX_ROWS;
+        break;
+      }
+    }
     g->state = ST_PLAY;
     if (g->card == CARD_DEAD) { // back to the door of this place, three hearts
       g->hearts = START_HEARTS;
