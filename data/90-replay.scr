@@ -72,7 +72,12 @@ replay $
 replay Gwdw$
 replay w<CR>G2wio<Esc>$
 replay 2jean<Esc>3jA<Space>open<Esc>jIit<Space><Esc>G
-replay 2jOone<Esc>5jJjothen<Esc>G$
+# the torn leaf is where the ways part: west for the sigil, east for the chart, then on south
+replay 4j0
+replay 2j^3wCshut<Esc>jSgo<Space>back<Esc>Ggg
+replay $
+replay 2jfashar<Esc>2j0fo2sa<Esc>Ggg
+replay 2kOone<Esc>5jJjothen<Esc>G
 replay 2j4wcwopen<Esc>2jhrn2jb4~$
 replay 3j3ccthe<Space>end<Esc>jxjwx$
 replay G<CR>$

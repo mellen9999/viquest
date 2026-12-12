@@ -7,29 +7,31 @@
 screen page1
 title the first page
 zone script
+at 0 0
 ragged
 say a lock: two posts and the words between. stand in it and it says what it wants to read.
 hint G, then w onto the word that should not be there. dw cuts it. the door hears the lock and opens.
 map
-|  ^
+|  #
 |
 |  under the land, doors listen to what is written.
 |
 |  [not open]                    >
 tag
-|  1
+|  5
 |
 |
 |
 |  L        L                    2
-door 1 under 5
-door 2 page2 1 slay
+door 5 under 5
+door 2 slay
 lock open
-proof 1 2 5 Gwdw$
+proof 5 2 5 Gwdw$
 
 screen page2
 title the inkwell
 zone script
+at 1 0
 ragged
 say a chest, and a lock that is one letter short. cutting will not mend it.
 hint take the chest. G, then 2w puts you on the p. i, then o, then esc: the letter goes in before you.
@@ -40,20 +42,20 @@ map
 |
 |  [now pen]                     >
 tag
-|  1    CCCCCCC
+|  4    CCCCCCC
 |
 |
 |
 |  L       L                     2
-door 1 page1 2
-door 2 page3 1 slay
+door 2 slay
 chest quill
 lock now open
-proof 1 2 9 w<CR>G2wio<Esc>$
+proof 4 2 9 w<CR>G2wio<Esc>$
 
 screen page3
 title the margin
 zone script
+at 2 0
 ragged
 say i writes before you. a writes after you. A writes at the end of the row, I at its start.
 hint 2j, e, then a n esc. on the next lock's first row: A, a space, open, esc. on its second: I, it, a space, esc.
@@ -66,9 +68,9 @@ map
 |    the gate is
 |    is open
 |  }
-|                                >
+|  v
 tag
-|  1
+|  4
 |
 |  L   L
 |
@@ -76,55 +78,114 @@ tag
 |
 |
 |  L
-|                                2
-door 1 page2 2
-door 2 page4 1 slay
+|  3
+door 3 slay
 lock open
 lock the gate is open / it is open
-proof 1 2 22 2jean<Esc>3jA<Space>open<Esc>jIit<Space><Esc>G
+proof 4 3 22 2jean<Esc>3jA<Space>open<Esc>jIit<Space><Esc>G
 
 screen page4
 title the torn leaf
 zone script
+at 2 1
 ragged
 say rows are missing here, and one is torn in two. o opens a row below you, O above. J joins the row below onto yours.
 hint on the two: O, one, esc. on the gate: J. on the now: o, then, esc.
 map
-|  <
+|  ^
 |  {
 |    two
 |  }
-|
+|<                               >
 |  {
 |    the gate
 |    is open
 |    now
-|  }                             >
+|  }
+|  v
 tag
 |  1
 |  L
 |
 |  L
-|
+|4                               2
 |  L
 |
 |
 |
-|  L                             2
-door 1 page3 2
-door 2 page5 1 slay
+|  L
+|  3
+door 3 slay
 lock one / two
 lock the gate is open / now / then
-proof 1 2 19 2jOone<Esc>5jJjothen<Esc>G$
+proof 1 3 18 2jOone<Esc>5jJjothen<Esc>G
+
+screen page8
+title the palimpsest
+zone script
+at 1 1
+ragged
+say the door shuts behind you. C cuts from where you stand to the end of the row and leaves you writing. S does it to the whole row.
+hint 2j, ^, 3w: the o of open. C, shut, esc. j, then S, go back, esc. G is the sigil. gg is the door.
+map
+|                                >
+|  {
+|    the door is open wide and far
+|    nothing to see
+|  }
+|
+|  sigil
+tag
+|                                2
+|  L
+|
+|
+|  L
+|
+|  KKKKK
+door 2 slay
+pick sigil
+lock the door is shut / go back
+proof 2 2 24 2j^3wCshut<Esc>jSgo<Space>back<Esc>Ggg
+
+screen page9
+title the narrow margin
+zone script
+at 3 1
+ragged
+say the door shuts behind you. s cuts the one letter under you and leaves you writing. a number first cuts that many.
+hint 2j, fa: s, har, esc. then 2j, 0, fo: 2s, a, esc. G is the chart. gg is the door.
+map
+|<
+|
+|  [cat]
+|
+|  [boot]
+|
+|  chart
+tag
+|4
+|
+|  L   L
+|
+|  L    L
+|
+|  KKKKK
+door 4 slay
+pick chart
+lock chart
+lock bat
+proof 4 4 21 2jfashar<Esc>2j0fo2sa<Esc>Ggg
 
 screen page5
 title the corrector
 zone script
+at 2 2
 ragged
 say three small wrongs. c and a move: cut, then write. r and a letter: swap one. ~: turn its case.
 hint 4w lands on shut: cw, open, esc. on the m: r, then n. on the o of open: 4~.
 map
-|  <
+|  ^
 |
 |  [the gate is shut]
 |
@@ -139,8 +200,7 @@ tag
 |  L    L
 |
 |  L           L                 2
-door 1 page4 2
-door 2 page6 1 slay
+door 2 sigil slay
 lock the gate is open
 lock open
 lock OPEN sesame
@@ -149,6 +209,7 @@ proof 1 2 22 2j4wcwopen<Esc>2jhrn2jb4~$
 screen page6
 title the blot
 zone script
+at 3 2
 ragged
 say three blots on one page, and they are one beast: cut one alone and the rest strike. the lock wants other words.
 hint 3j, then 3cc: three rows go in one stroke and you are writing. the end, esc. then the rats: stand on one and x.
@@ -163,7 +224,7 @@ map
 |
 |  r                        r    >
 tag
-|  1
+|  4
 |__________________________________
 |L
 |  BBBB
@@ -172,30 +233,29 @@ tag
 |L_________________________________
 |__________________________________
 |  W                        W    2
-door 1 page5 2
-door 2 colophon 1 slay
+door 2 slay
 lock the end
 regrow 1
-proof 1 2 19 3j3ccthe<Space>end<Esc>jxjwx$
+proof 4 2 19 3j3ccthe<Space>end<Esc>jxjwx$
 
 screen colophon
 title the colophon
 zone script
+at 4 2
 ragged
 say the scribe's last line. a heart for the one who can write.
-hint G, or walk. the way on is the >.
+hint G, or walk. the way on is down, by the #.
 map
 |  <
 |
 |  written by hand, and by hand unwritten.
 |
-|  heart                         >
+|  heart                         #
 tag
-|  1
+|  4
 |
 |
 |
-|  HHHHH                         2
-door 1 page6 2
-door 2 glass1 1
-proof 1 0 1 G
+|  HHHHH                         5
+door 5 glass1 1
+proof 4 0 1 G
