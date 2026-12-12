@@ -18,7 +18,7 @@ tag
 |        T           VVVVVV
 |                    VVVVV2
 |        t           VVVVVV
-door 1 shelves 2
+door 1 shelves 3
 door 2 briar2 1 slay hook
 proof 1 2 7 wxGxkf>
 
@@ -135,5 +135,5 @@ tag
 |  1     HHHHH     2
 |
 door 1 briar6 2
-door 2 shelves 2 out
+door 2 shelves 3 out
 proof 1 2 3 w<CR>w

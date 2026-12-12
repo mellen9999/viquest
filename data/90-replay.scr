@@ -39,7 +39,7 @@ replay w<CR>w
 # the fork again, the hanging door, the dry well, the shelves
 replay 3jf>
 replay w<CR>G
-replay 3Gx5G
+replay 4GxG<CR>G
 # the briar
 replay wxGxkf>
 replay w<CR>wdw
@@ -48,8 +48,8 @@ replay j3dd
 replay wdtawdt>
 replay 2j3ddj
 replay w<CR>w
-# the shelves again: the last row's heart, then east through the hedge
-replay G<CR>6kf>
+# the shelves again, then east through the hedge
+replay 3k$
 replay 2j5ddj
 replay w<CR>5}
 replay w<CR>%l%l%l
