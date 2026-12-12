@@ -4,85 +4,87 @@
 screen glass1
 title the reading room
 zone lens
+at 1 0
 ragged
 say a chest. and a lock with one wrong word, right under it.
 hint take the chest, then 4j: you stand in the middle of locked. ciw, open, esc. iw is the word you stand in, all of it.
 map
-|  <    [lens]
+|  #    [lens]
 |
 |  seen through glass, a word is one thing.
 |
 |  [my locked gate]
 |
-|  >
+|  v
 tag
-|  1    CCCCCC
+|  5    CCCCCC
 |
 |
 |
 |  L              L
 |
-|  2
-door 1 colophon 5
-door 2 glass2 1 slay
+|  3
+door 5 colophon 5
+door 3 slay
 chest lens
 lock my open gate
-proof 1 2 13 w<CR>4jciwopen<Esc>G
+proof 5 3 13 w<CR>4jciwopen<Esc>G
 
 screen glass2
 title the far sight
 zone lens
+at 1 1
 ragged
 say quotes and brackets are things too. the lens finds them from where you stand in the row.
 hint 2j. then ci" and come in, esc: i" is what the quotes hold. then ci( and once, esc.
 map
-|  <
+|  ^                                >
 |
 |  [the sign says "keep out" (twice)]
 |
-|  >
+|  <
 tag
-|  1
+|  1                                2
 |
 |  L                                L
 |
-|  2
-door 1 glass1 2
-door 2 glass3 1 slay
+|  4
+door 4 slay
 lock the sign says "come in" (once)
-proof 1 2 22 2jci"come<Space>in<Esc>ci(once<Esc>G
+proof 1 4 22 2jci"come<Space>in<Esc>ci(once<Esc>G
 
 screen glass3
 title the overgrown line
 zone lens
+at 0 1
 ragged
 say thorns have grown into the lock. a thorn cut in part grows back. aw is a word and the gap beside it.
 hint 2j drops you into the middle of a thorn: daw takes all of it, from anywhere in it. 2w puts you at the start of the next, where dw will do.
 map
-|         <
+|  ^      >
 |
 |  [the thorn gate is briar open]
 |
-|  >
+|  v
 tag
-|         1
+|  1      2
 |
 |  L    GGGGG         GGGGG     L
 |
-|  2
-door 1 glass2 2
-door 2 glass4 1 slay
+|  3
+door 3 slay
 lock the gate is open
-proof 1 2 10 2jdaw2wdwG
+proof 2 3 10 2jdaw2wdwG
 
 screen glass4
 title the crowded page
 zone lens
+at 0 2
 ragged
 say a page lock, with rows that do not belong. ip is a block of rows. ap takes the empty row after it too.
 hint 5j stands in the block that is wrong. dap: the block and one empty row go. dip would leave two. (} and d} can do it too.)
 map
-|  <
+|  ^
 |
 |{
 |  the gate is open
@@ -105,14 +107,14 @@ tag
 |
 |L
 |  2
-door 1 glass3 2
-door 2 glass5 1 slay
+door 2 sigil slay
 lock the gate is open /  / now go
 proof 1 2 5 j}d}G
 
 screen glass5
 title the eye
 zone lens
+at 1 2
 ragged
 say eight eyes, one beast, and it looks out through the lock. the scribes are no foes of yours: spare them.
 hint 2j, then ci{: all that the braces ahead hold goes in one stroke, and nothing else. shut, esc.
@@ -125,38 +127,85 @@ map
 |
 |  >
 tag
-|  1
+|  4
 |
 |  PPPPPP LBBB BBB
 |  BBB BBB BBB
 |  BBB BBBL PPPPPP
 |
 |  2
-door 1 glass4 2
-door 2 glass6 1 slay
+door 2 slay
 lock shut
-proof 1 2 11 2jci{shut<Esc>G
+proof 4 2 11 2jci{shut<Esc>G
 
 screen glass6
 title the last leaf
 zone lens
+at 2 2
 ragged
 say a heart for the one who sees a word, a pair, a block of rows as one thing. stairs lead down.
-hint G, or walk. then $ for the >.
+hint G, or walk. then $ for the #.
 map
 |  <
 |
 |  a word. a pair. a block of rows.
 |  each one a thing you can take whole.
 |
-|  heart                         >
+|  heart                         #
 tag
-|  1
+|  4
 |
 |
 |
 |
-|  HHHHH                         2
-door 1 glass5 2
-door 2 jar1 1
-proof 1 0 1 G
+|  HHHHH                         5
+door 5 jar1 1
+proof 4 0 1 G
+
+screen glass7
+title the stamped leaf
+zone lens
+at 0 0
+ragged
+say the door shuts behind you. three small things, each held by its own pair: < >, ' ', ( ). i takes what a pair holds. a takes the pair too.
+hint 2k. ci< and open, esc. ci' and yes, esc. then da( and the last one is gone, brackets and all. gg is the sigil. G is the door.
+map
+|  sigil
+|
+|  [set <closed> 'no' (please)]
+|
+|  v
+tag
+|  KKKKK
+|
+|  L                          L
+|
+|  3
+door 3 slay
+pick sigil
+lock set <open> 'yes'
+proof 3 3 23 2kci<open<Esc>ci'yes<Esc>da(ggG
+
+screen glass8
+title the index
+zone lens
+at 2 1
+ragged
+say the door shuts behind you. two lists in one row. the lens finds the next pair ahead of you. to reach the one after it, stand on its bracket.
+hint 2j. ci[ and none, esc. f[ puts you on the next bracket: ci[ and short, esc. G is the chart. gg is the door.
+map
+|<
+|
+|  {the list [one two three] is [long]}
+|
+|  chart
+tag
+|4
+|
+|  L                                  L
+|
+|  KKKKK
+door 4 slay
+pick chart
+lock the list [none] is [short]
+proof 4 4 24 2jci[none<Esc>f[ci[short<Esc>Ggg

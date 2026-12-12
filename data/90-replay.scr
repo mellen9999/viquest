@@ -83,8 +83,13 @@ replay 3j3ccthe<Space>end<Esc>jxjwx$
 replay G<CR>$
 # the lens
 replay w<CR>4jciwopen<Esc>G
-replay 2jci"come<Space>in<Esc>ci(once<Esc>G
-replay 2jdaw2wdwG
+# east of the far sight for the chart, north of the overgrown line for the sigil
+replay $
+replay 2jci[none<Esc>f[ci[short<Esc>Ggg
+replay 2j0ci"come<Space>in<Esc>ci(once<Esc>G
+replay ^
+replay 2kci<open<Esc>ci'yes<Esc>da(ggG
+replay 2j2wdaw2wdwG
 replay j}d}G
 replay 2jci{shut<Esc>G
 replay G<CR>$
