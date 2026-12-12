@@ -87,24 +87,24 @@ title the still place
 zone hollow
 at 2 2
 ragged
-say no echo here. a heart. you can take back what you did, and do again what you did. few need more.
-hint G, or walk.
+say no echo here. a heart, and a stair that goes on down. you can take back what you did, and do again what you did.
+hint G is the heart. $ from there is the stair.
 map
 |  <
 |
 |  what is done can be undone.
 |  what is done can be done again.
 |
-|  heart
+|  heart        #
 tag
 |  4
 |
 |
 |
 |
-|  HHHHH
-end
-proof 4 0 1 G
+|  HHHHH        5
+door 5 lode1 5
+proof 4 5 3 G<CR>$
 
 screen hollow5
 title the long wall

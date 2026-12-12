@@ -444,11 +444,12 @@ static bool land(Game *g) {
   const ScrDef *d = &g->w.scr[g->scr];
   Cell *x = (Cell *)buf_at(&g->vi.buf, g->vi.cur);
   if (!x) return false;
-  bool hooked = vi_hooked(&g->vi);
+  bool hooked = vi_hooked(&g->vi), called = vi_called(&g->vi);
   bool hook = x->kind == KD_RING || (x->kind == KD_DOOR && d->door[x->id].hook);
+  bool call = x->kind == KD_DOOR && d->door[x->id].call;
   bool ground = x->kind == KD_NONE || x->kind == KD_SCENE || x->kind == KD_LOCK || x->kind == KD_VOID;
   bool onto = x->kind != g->ground.kind || x->id != g->ground.id; // not one more letter of the same thing
-  if (!ground && onto && (!hook || hooked)) shade_landed(g, hook);
+  if (!ground && onto && (!hook || hooked) && (!call || called)) shade_landed(g, hook ? 'f' : call ? '/' : 0);
   switch (x->kind) {
   case KD_VOID:
     fall(g, "you fall into the void.%s");
@@ -470,6 +471,12 @@ static bool land(Game *g) {
   case KD_DOOR:
     if (d->door[x->id].hook && !hooked) {
       fall(g, "this door hangs over the void. only f and its letter can reach it.%s");
+      return false;
+    }
+    if (call && !called) { // not let in. and turned back, when the step the hero came from is still there under the same thing
+      const Cell *was = buf_at(&g->vi.buf, g->feet);
+      game_say(g, "the door does not stir. it answers only to its name: / and the name, then enter.");
+      if (was && was->kind == g->ground.kind && was->id == g->ground.id) g->vi.cur = g->feet, g->vi.want = g->feet.c;
       return false;
     }
     if (d->door[x->id].sigil && !(g->unlocked[g->scr] >> x->id & 1)) {
@@ -690,6 +697,7 @@ void room_tick(Game *g) {
   if (dies(g)) return; // the cut itself was the end: no door, no chest after that
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur);
   bool fresh = !same(g->feet, g->vi.cur) || (now && (now->kind != g->ground.kind || now->id != g->ground.id));
+  if (now && now->kind == KD_DOOR && g->w.scr[g->scr].door[now->id].call && vi_called(&g->vi)) fresh = true; // called by name from its own step
   if (g->vi.mode == MODE_INSERT) fresh = false; // writing, not walking: the landing comes at esc
   if (fresh && land(g)) return;
   int in = g->vi.mode == MODE_INSERT ? g->in_lock : room_lock_at(g, g->vi.cur);

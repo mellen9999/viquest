@@ -37,6 +37,7 @@ typedef struct {
   int to_scr, to_door;
   bool slay; // sealed until every monster here is dead and every lamp is lit
   bool hook; // hangs over the void: holds only a hero who came by f t ; ,
+  bool call; // answers only to its name: opens to a hero who came by / ? n N * #
   bool out;  // one way: the far door does not lead back here
   bool sigil; // sealed until a sigil is spent on it. it stays open after
   bool crack; // a weak place in an arena's wall: shut until a blade cuts it out. it stays open after

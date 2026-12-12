@@ -13,6 +13,7 @@ typedef struct { uint8_t cmd, n, ch; } Step; // one stroke. cmd g: gg. n 0: no c
 static bool same(Pos a, Pos b) { return a.r == b.r && a.c == b.c; }
 static bool plain(int kind) { return kind == KD_NONE || kind == KD_SCENE || kind == KD_LOCK; } // ground a walk may touch
 static bool finds(int cmd) { return cmd == 'f' || cmd == 't' || cmd == 'F' || cmd == 'T'; }
+static bool seeks(int cmd) { return cmd == 'n' || cmd == 'N' || cmd == '*' || cmd == '#'; }
 static int cost(Step s) { return 1 + (s.cmd == 'g') + (s.ch != 0) + (s.n > 9 ? 2 : s.n > 0); }
 
 static int spell(Step s, char *out) {
@@ -31,8 +32,10 @@ void shade_begin(Game *g) {
   s->at = s->rest = g->vi.cur;
   s->want = g->vi.want;
   s->held = g->vi.keys;
+  memcpy(s->pat, g->vi.pat, sizeof s->pat);
+  s->pat_dir = g->vi.pat_dir;
   s->keys = s->rest_keys = 0;
-  s->cut = s->cut_now = s->over = s->live = false;
+  s->cut = s->cut_now = s->over = s->live = s->lined = false;
   for (int i = 1; i <= g->nth; i++) // what moves, spits or grows by itself makes every later tick a guess
     if (g->th[i].hp && (g->th[i].kind == KD_WALKER || g->th[i].kind == KD_SPIT || g->th[i].kind == KD_BOSS || g->th[i].kind == KD_GROW)) s->live = true;
 }
@@ -48,6 +51,8 @@ static void scratch(const Game *g, Vi *v) {
   v->cur = g->shade.at;
   v->want = g->shade.want;
   v->keys = g->shade.held;
+  memcpy(v->pat, g->shade.pat, sizeof v->pat);
+  v->pat_dir = g->shade.pat_dir;
 }
 
 typedef struct {
@@ -58,17 +63,25 @@ typedef struct {
   bool goal[CELLS]; // any of these cells will do: a thing is reached by any of its letters
   int best, max;    // the goal cell reached in the fewest keys so far, -1 none
   int start, want;  // where the search began, and the column j and k aimed for there
-  bool hook;
+  int by;           // f: the last stroke must be a find. /: it must be a search. 0: any will do
+  Hits hits;        // where n and N go on this page, when seek says there is a pattern to go by
+  bool seek;
+  Pos word;         // the goal as a word, for * and #: only from a word like it can they land there
+  int word_len;
 } Search;
 
 static void relax(Search *q, Pos from, int d, Step s) {
-  Pos to;
+  Pos to = from;
   q->v->cur = from;
   q->v->want = from.r * BUF_COLS + from.c == q->start ? q->want : from.c;
-  if (!vi_peek(q->v, s.cmd, s.n ? s.n : 1, s.n != 0, s.ch, &to)) return;
+  if (s.cmd == 'n' || s.cmd == 'N') { // the page's matches are worked out once, not once a cell
+    if (!find_step(&q->v->buf, &q->hits, &to, s.n ? s.n : 1, (q->v->pat_dir == '?') != (s.cmd == 'N')) || same(to, from)) return;
+  } else if (!vi_peek(q->v, s.cmd, s.n ? s.n : 1, s.n != 0, s.ch, &to)) {
+    return;
+  }
   if (s.n && to.r != from.r && strchr("wbeWBE", s.cmd)) return; // a counted hop is read off one row. across rows it is a guess
   int t = to.r * BUF_COLS + to.c, nd = d + cost(s);
-  if (nd > q->max || nd >= q->dist[t] || (q->goal[t] && q->hook && !finds(s.cmd))) return;
+  if (nd > q->max || nd >= q->dist[t] || (q->goal[t] && q->by && !(q->by == 'f' ? finds(s.cmd) : seeks(s.cmd)))) return;
   q->dist[t] = (uint8_t)nd;
   q->prev[t] = (uint16_t)(from.r * BUF_COLS + from.c);
   q->how[t] = s;
@@ -91,6 +104,15 @@ static void strokes(Search *q, Pos p, int d) {
     for (int n = 2; n <= 3; n++)
       for (const char *k = "{}"; *k; k++) relax(q, p, d, (Step){(uint8_t)*k, (uint8_t)n, 0});
   }
+  if (q->seek)
+    for (int n = 0; n <= (q->v->keys >> SK_COUNT & 1 ? 3 : 0); n += n ? 1 : 2)
+      for (const char *k = "nN"; *k; k++) relax(q, p, d, (Step){(uint8_t)*k, (uint8_t)n, 0});
+  int at, len;
+  if (q->word_len && find_ident(b, p, &at, &len) && len == q->word_len) { // a twin of the goal: * or # may fly there
+    bool twin = true;
+    for (int i = 0; twin && i < len; i++) twin = l->c[at + i].ch == b->row[q->word.r].c[q->word.c + i].ch;
+    for (const char *k = "*#"; twin && *k; k++) relax(q, p, d, (Step){(uint8_t)*k, 0, 0});
+  }
   if (!(q->v->keys >> SK_FIND & 1)) return;
   bool tried[128] = {false};
   for (int c = 0; c < l->len; c++) {
@@ -104,7 +126,7 @@ static void strokes(Search *q, Pos p, int d) {
 
 // the keys as typed, and as shown: strokes apart. false: the engine would not take them, or they
 // touch something on the way, or they end somewhere else
-static bool walks(const Game *g, Vi *v, const char *keys, Pos to, bool hook) {
+static bool walks(const Game *g, Vi *v, const char *keys, Pos to, int by) {
   scratch(g, v);
   for (const char *k = keys; *k; k++) {
     int ev = vi_key(v, (unsigned char)*k);
@@ -112,53 +134,95 @@ static bool walks(const Game *g, Vi *v, const char *keys, Pos to, bool hook) {
     const Cell *x = buf_at(&v->buf, v->cur);
     if (k[1] && vi_idle(v) && !(ev & EV_PENDING) && !(x && plain(x->kind))) return false;
   }
-  return vi_idle(v) && same(v->cur, to) && (!hook || vi_hooked(v));
+  return vi_idle(v) && same(v->cur, to) && (by == 'f' ? vi_hooked(v) : by != '/' || vi_called(v));
 }
 
-// the fewest keys that walk from where the stretch began to *to, at most max, landing between strokes
-// only on plain ground. whole: any letter of the thing at *to will do, and *to becomes the one reached.
-// hook: the last stroke must be a find. one: a single key or nothing, for the world moves once a key
-// and a room that is alive will not be the same room by the second.
-// returns the key count, 0 when there is no such way
-static int walk(const Game *g, Pos *to, bool whole, int max, bool hook, bool one, char *raw, char *show) {
-  static Search q;
-  Vi *v = &sv;
-  scratch(g, v);
-  Pos from = v->cur;
-  const Cell *aim = buf_at(&v->buf, *to);
+// the fewest keys from one cell to a goal, at most max, landing between strokes only on plain ground.
+// the keys are added to raw as typed and to show strokes apart. returns their count, 0: no such way
+static int route(Search *q, Pos from, int max, char *raw, char *show, Pos *to) {
+  Vi *v = q->v;
   if (max > REACH) max = REACH;
-  if (max > 1 && one) max = 1;
-  if (max < 1 || !aim) return 0;
-  q.v = v;
-  q.start = from.r * BUF_COLS + from.c;
-  q.want = v->want;
-  q.best = -1;
-  q.max = max;
-  q.hook = hook;
-  memset(q.goal, 0, sizeof q.goal);
-  memset(q.dist, 255, sizeof q.dist);
-  q.goal[to->r * BUF_COLS + to->c] = true;
-  for (int r = 0; whole && r < v->buf.n; r++)
-    for (int c = 0; c < v->buf.row[r].len; c++)
-      if (v->buf.row[r].c[c].kind == aim->kind && v->buf.row[r].c[c].id == aim->id) q.goal[r * BUF_COLS + c] = true;
-  if (q.goal[from.r * BUF_COLS + from.c]) return 0; // already there
-  q.dist[from.r * BUF_COLS + from.c] = 0;
-  for (int d = 0; d < max && (q.best < 0 || q.dist[q.best] > d + 1); d++)
+  if (max < 1) return 0;
+  q->start = from.r * BUF_COLS + from.c;
+  q->want = v->want;
+  q->best = -1;
+  q->max = max;
+  q->seek = (v->keys >> SK_SEARCH & 1) && find_map(v, &q->hits);
+  memset(q->dist, 255, sizeof q->dist);
+  q->dist[q->start] = 0;
+  for (int d = 0; d < max && (q->best < 0 || q->dist[q->best] > d + 1); d++)
     for (int r = 0; r < v->buf.n; r++)
       for (int c = 0; c < v->buf.row[r].len; c++)
-        if (q.dist[r * BUF_COLS + c] == d && (!d || plain(v->buf.row[r].c[c].kind))) strokes(&q, (Pos){r, c}, d);
-  if (q.best < 0) return 0;
-  *to = (Pos){q.best / BUF_COLS, q.best % BUF_COLS};
+        if (q->dist[r * BUF_COLS + c] == d && (!d || plain(v->buf.row[r].c[c].kind))) strokes(q, (Pos){r, c}, d);
+  if (q->best < 0) return 0;
+  *to = (Pos){q->best / BUF_COLS, q->best % BUF_COLS};
   Step path[REACH];
-  int n = 0;
-  for (int t = q.best; q.dist[t] && n < REACH; t = q.prev[t]) path[n++] = q.how[t];
-  int len = 0, shown = 0;
+  int n = 0, len = 0, shown = (int)strlen(show);
+  for (int t = q->best; q->dist[t] && n < REACH; t = q->prev[t]) path[n++] = q->how[t];
+  raw += strlen(raw);
   while (n--) {
     if (shown) show[shown++] = ' ';
     len += spell(path[n], raw + len);
     shown += spell(path[n], show + shown);
   }
-  return walks(g, v, raw, *to, hook) ? len : 0;
+  return len;
+}
+
+// the fewest keys that walk from where the stretch began to *to, at most max. whole: any letter of the
+// thing at *to will do, and *to becomes the one reached. by: what the last stroke must be (see Search).
+// one: a single key or nothing, for the world moves once a key and a room that is alive will not be the
+// same room by the second. two ways are tried: with the pattern n had when the stretch began, and by
+// typing first the search line the hero has typed since. returns the key count, 0 when there is no such way
+static int walk(const Game *g, Pos *to, bool whole, int max, int by, bool one, char *raw, char *show) {
+  static Search q;
+  Vi *v = &sv;
+  scratch(g, v);
+  Pos from = v->cur, end = *to;
+  const Cell *aim = buf_at(&v->buf, *to);
+  if (max > 1 && one) max = 1;
+  if (max < 1 || !aim) return 0;
+  q.v = v;
+  q.by = by;
+  memset(q.goal, 0, sizeof q.goal);
+  q.goal[to->r * BUF_COLS + to->c] = true;
+  for (int r = 0; whole && r < v->buf.n; r++)
+    for (int c = 0; c < v->buf.row[r].len; c++)
+      if (v->buf.row[r].c[c].kind == aim->kind && v->buf.row[r].c[c].id == aim->id) q.goal[r * BUF_COLS + c] = true;
+  if (q.goal[from.r * BUF_COLS + from.c]) return 0; // already there
+  q.word = *to;
+  q.word_len = 0;
+  int at, wide;
+  if ((v->keys >> SK_STAR & 1) && find_ident(&v->buf, *to, &at, &wide) && q.goal[to->r * BUF_COLS + at]) q.word.c = at, q.word_len = wide;
+  raw[0] = show[0] = 0;
+  int len = route(&q, from, max, raw, show, &end);
+
+  const char *pat = g->vi.pat;
+  int typed = (int)strlen(pat) + 2;
+  if (!one && by != 'f' && (v->keys >> SK_SEARCH & 1) && pat[0] && !strchr(pat, '\\') && typed <= max && typed + REACH * 4 < SHADE_TIP && (!len || typed < len)) {
+    char raw2[SHADE_TIP], show2[2 * SHADE_TIP];
+    scratch(g, v);
+    int ev = vi_key(v, g->vi.pat_dir);
+    for (const char *k = pat; *k; k++) ev |= vi_key(v, (unsigned char)*k);
+    ev |= vi_key(v, K_ENTER);
+    Pos mid = v->cur, end2 = mid;
+    const Cell *x = buf_at(&v->buf, mid);
+    snprintf(raw2, sizeof raw2, "%c%.*s\r", g->vi.pat_dir, SHADE_TIP - 3, pat);
+    snprintf(show2, sizeof show2, "%c%.*s<enter>", g->vi.pat_dir, SHADE_TIP - 3, pat);
+    int len2 = 0;
+    if (!(ev & (EV_BELL | EV_LOCKED | EV_NOKEY | EV_CHANGED)) && vi_called(v)) {
+      if (q.goal[mid.r * BUF_COLS + mid.c]) len2 = typed;
+      else if (x && plain(x->kind) && (len2 = route(&q, mid, max - typed, raw2, show2, &end2)) > 0) len2 += typed;
+    }
+    if (len2 && (!len || len2 < len)) {
+      len = len2;
+      end = end2;
+      memcpy(raw, raw2, sizeof raw2);
+      memcpy(show, show2, sizeof show2);
+    }
+  }
+  if (!len) return 0;
+  *to = end;
+  return walks(g, v, raw, *to, by) ? len : 0;
 }
 
 static void tell(Game *g, int kind, const char *raw, const char *show, int len, int n, Pos at, int id) {
@@ -171,20 +235,21 @@ static void tell(Game *g, int kind, const char *raw, const char *show, int len, 
   snprintf(s->tip, sizeof s->tip, "%s", raw);
 }
 
-static void walk_tip(Game *g, int kind, Pos to, int n, bool hook) {
+static void walk_tip(Game *g, int kind, Pos to, int n, int by) {
   char raw[SHADE_TIP], show[2 * SHADE_TIP];
   const Cell *x = buf_at(&g->shade.buf, to);
   if (kind == TIP_CUT && !(x && plain(x->kind))) return; // where the cutting began was not ground to stand on then
-  int len = n > WASTE ? walk(g, &to, kind == TIP_WALK, n - WASTE, hook, g->shade.live, raw, show) : 0;
+  if (!by && g->shade.lined) by = '/';
+  int len = n > WASTE ? walk(g, &to, kind == TIP_WALK, n - WASTE, by, g->shade.live, raw, show) : 0;
   if (len) tell(g, kind, raw, show, len, n, to, 0);
 }
 
 // the hero has come to rest on a thing that holds them. called before the thing has its say
-void shade_landed(Game *g, bool hook) {
+void shade_landed(Game *g, int by) {
   Shade *s = &g->shade;
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur), *was = buf_at(&s->buf, g->vi.cur);
   bool stood = now && was && now->kind == was->kind && now->id == was->id; // it was here all along
-  if (!s->cut && !s->over && stood) walk_tip(g, TIP_WALK, g->vi.cur, s->keys, hook);
+  if (!s->cut && !s->over && stood) walk_tip(g, TIP_WALK, g->vi.cur, s->keys, by);
   s->over = true;
 }
 
@@ -267,6 +332,7 @@ void shade_killed(Game *g, int id) {
 void shade_typed(Game *g, int ev) {
   Shade *s = &g->shade;
   s->keys++;
+  if (g->vi.via == '/' || g->vi.via == '?') s->lined = true;
   bool deed = ev & (EV_CHANGED | EV_YANKED); // a yank is a deed too: the keys that led to it were not a walk
   s->cut_now = deed && !s->cut;
   if (deed) s->cut = true;

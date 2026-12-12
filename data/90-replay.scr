@@ -114,4 +114,16 @@ replay 3joecho<Esc>..Ggg
 replay G
 replay 2jfbdw;.;.G
 replay 2jdGu3$
+replay G<CR>$
+# the lode
+replay w<CR>/seam<CR>
+replay /drift<CR>nn
+# west of the crossing for the sigil, east for the chart, then on south
+replay 3jfu#
+replay 4j^d?cinder<CR>Ggg
+replay 3j*
+replay /shut<CR>cwopen<Esc>n.n.n.Ggg
+replay b
+replay 2jf-d/open<CR>G
+replay /vein<CR>d/old<CR>$
 replay G<CR>

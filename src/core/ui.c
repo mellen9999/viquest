@@ -101,7 +101,10 @@ static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock
   case KD_BOSS: fg = C_MAGENTA; attr = A_BOLD; break;
   case KD_CHEST: case KD_PICK: fg = C_YELLOW; attr = A_BOLD; break;
   case KD_HEART: fg = C_RED; attr = A_BOLD; break;
-  case KD_DOOR: fg = room_sealed(g, x->id) ? C_YELLOW : C_GREEN; attr = A_BOLD; break;
+  case KD_DOOR: // underlined: it answers only to its name
+    fg = room_sealed(g, x->id) ? C_YELLOW : C_GREEN;
+    attr = A_BOLD | (g->w.scr[g->scr].door[x->id].call ? A_UNDER : 0);
+    break;
   case KD_SCENE: fg = C_CYAN; break;
   case KD_FRIEND: fg = C_CYAN; attr = A_BOLD; break;
   case KD_RING: fg = C_YELLOW; attr = t->wound ? A_BOLD : 0; break;

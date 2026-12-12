@@ -27,12 +27,15 @@ typedef struct {
 } Msg;
 
 // the shade's memory of one stretch: from the last stop to the next
-enum { TIP_NONE, TIP_WALK, TIP_CUT, TIP_KILL, SHADE_TIP = 24 };
+enum { TIP_NONE, TIP_WALK, TIP_CUT, TIP_KILL, SHADE_TIP = 40 };
 typedef struct {
   Buf buf;       // the text when the stretch began
   Pos at;        // where the hero stood then
   int want;      // and the column j and k aimed for
   uint32_t held; // and the keys they held
+  char pat[PAT_MAX + 1]; // and what n would have looked for, and which way
+  int pat_dir;
+  bool lined;    // a name was typed in this stretch. it serves n from here on, so only a shorter search is worth telling
   int keys;      // keys typed since
   Pos rest;      // where the hero last stood between commands, the text still untouched
   int rest_keys; // and the keys that took
@@ -109,5 +112,5 @@ bool room_sealed(const Game *g, int door);
 void shade_begin(Game *g);             // a stretch begins here
 void shade_typed(Game *g, int ev);     // vi took a key. before the world moves
 void shade_settle(Game *g);            // after it has
-void shade_landed(Game *g, bool hook); // the hero has come to rest on a thing. hook: one that only a find reaches
+void shade_landed(Game *g, int by);     // the hero has come to rest on a thing. by: f when only a find reaches it, / when only a search does
 void shade_killed(Game *g, int id);    // that foe died

@@ -12,7 +12,6 @@ enum { ONE, STAR, PLUS, OPT };
 enum { ODD = -2 };
 typedef struct { uint8_t set[16], kind, many; } Atom;
 typedef struct { Atom a[PAT_MAX]; int n; } Prog;
-typedef struct { uint8_t end[BUF_ROWS][BUF_COLS + 1]; } Hits; // per column: 0 when no match begins there, else one more than where its match ends
 typedef struct { const Prog *g; const Line *l; uint8_t dead[PAT_MAX][BUF_COLS / 8 + 1]; } Try; // dead: bit c of atom i, no match from there
 
 static bool blank(int c) { return c == ' ' || c == '\t'; }
@@ -188,7 +187,7 @@ static bool seek(const Buf *b, const Hits *h, Pos *p, bool back) {
   if (back && from.c == 0) r--, home = false;
   for (int lap = 0; lap < 2; lap++) {
     for (; r >= 0 && r < b->n; r += back ? -1 : 1, home = false) {
-      int len = b->row[r].len, m = first(h, r, 0, len), at = -1;
+      int len = b->row[r].len, m = h->any[r] ? first(h, r, 0, len) : -1, at = -1;
       if (!back) { // a match on the row's end counts as one column less, so /$ does not stick there
         while (home && m >= 0 && m - (m >= len) < from.c + 1) m = after(h, r, m, len);
         at = m;
@@ -207,22 +206,31 @@ static bool seek(const Buf *b, const Hits *h, Pos *p, bool back) {
   return false;
 }
 
-bool find_go(const Vi *v, Pos *p, int n, bool rev) {
+bool find_map(const Vi *v, Hits *h) {
   const Buf *b = &v->buf;
   Prog g;
-  Hits h;
-  Pos to = *p;
   if (!v->pat[0] || !compile(v->pat, &g)) return false;
   for (int r = 0; r < b->n; r++) {
     Try t = {&g, &b->row[r], {{0}}};
-    for (int c = 0; c <= b->row[r].len; c++) h.end[r][c] = (uint8_t)(match_here(&t, 0, c) + 1);
+    h->any[r] = false;
+    for (int c = 0; c <= b->row[r].len; c++) h->any[r] |= (h->end[r][c] = (uint8_t)(match_here(&t, 0, c) + 1)) != 0;
   }
+  return true;
+}
+
+bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back) {
+  Pos to = *p;
   while (n-- > 0)
-    if (!seek(b, &h, &to, (v->pat_dir == '?') != rev)) return false;
+    if (!seek(b, h, &to, back)) return false;
   int last = b->row[to.r].len - 1; // a match on a row's end: normal mode rests on the last character
   if (to.c > last) to.c = last < 0 ? 0 : last;
   *p = to;
   return true;
+}
+
+bool find_go(const Vi *v, Pos *p, int n, bool rev) {
+  Hits h;
+  return find_map(v, &h) && find_step(&v->buf, &h, p, n, (v->pat_dir == '?') != rev);
 }
 
 bool find_set(Vi *v, int dir, const char *typed) {

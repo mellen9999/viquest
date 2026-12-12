@@ -83,6 +83,7 @@ void vi_reset(Vi *v);        // drop anything half typed
 bool vi_idle(const Vi *v);   // nothing half typed
 int vi_key(Vi *v, int key);  // returns EV_* bits
 bool vi_hooked(const Vi *v); // the last command was a find (f t F T ; ,) that moved the cursor
+bool vi_called(const Vi *v); // the last command was a search (/ ? n N * #) that found its match, be it right where the cursor stood
 // where one move would take the cursor from where it stands, without making it. cmd g: gg. ch: the letter
 // for f t F T. false: the hero does not hold the key, or the move fails, or it goes nowhere
 bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to);
@@ -112,6 +113,11 @@ bool find_set(Vi *v, int dir, const char *typed);        // the line typed after
 bool find_star(Vi *v, int cmd);                           // * and #: the word under or after the cursor becomes the pattern. false: no word
 bool find_ident(const Buf *b, Pos p, int *at, int *n);    // that word: its first column and its length
 bool find_go(const Vi *v, Pos *p, int n, bool rev);       // the nth match from p. rev: against the pattern's own way. false: none, p stays
+// the same in two steps, for whoever looks many times over one page: every match on it, then the walk from one to the next.
+// end: 0 when no match begins at that column, else one more than where it ends. any: the row holds one
+typedef struct { uint8_t end[BUF_ROWS][BUF_COLS + 1]; bool any[BUF_ROWS]; } Hits;
+bool find_map(const Vi *v, Hits *h);                                   // false: no pattern, or one that is not read here
+bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back); // the nth match from p. false: none, p stays
 
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
 typedef struct { Pos a, z; bool incl, line, one; } Range; // one: a move whose cut always goes to register 1

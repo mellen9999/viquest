@@ -280,7 +280,7 @@ static void walkable(int scr, bool seen[RM_ROWS][RM_COLS]) {
       int nw = g.vi.want > W ? W : g.vi.want;
       const Cell *x = buf_at(&g.vi.buf, n);
       if (x && (x->kind == KD_VOID || x->kind == KD_RING)) continue;
-      if (x && x->kind == KD_DOOR && same_pos(n, p) == false && (d->door[x->id].sigil || d->door[x->id].hook)) { // a shut door is a wall
+      if (x && x->kind == KD_DOOR && same_pos(n, p) == false && (d->door[x->id].sigil || d->door[x->id].hook || d->door[x->id].call)) { // a shut door is a wall
         seen[n.r][n.c] = true;
         continue;
       }
@@ -299,15 +299,19 @@ static void test_gates(void) {
   for (int i = 0; i < g.w.n; i++) {
     const ScrDef *d = &g.w.scr[i];
     walkable(i, seen);
+    bool door[MAX_DOOR + 1] = {false}; // a door spelled as a word is reached when any letter of it is
+    for (int r = 0; r < d->rows; r++)
+      for (int c = 0; c < d->cols; c++)
+        if (tag_kind(d->tag[r][c]) == KD_DOOR && seen[r][c]) door[d->tag[r][c] - '0'] = true;
+    for (int k = 1; k <= MAX_DOOR; k++) {
+      bool want_far = d->far >> k & 1 || (d->door[k].hook && !d->arena);
+      if (d->door[k].used) CHECK(door[k] != want_far, "%s: door %d %s on foot", d->name, k, want_far ? "can be reached" : "cannot be reached");
+    }
     for (int r = 0; r < d->rows; r++)
       for (int c = 0; c < d->cols; c++) {
         char t = d->tag[r][c];
         int kind = tag_kind(t);
-        if (kind == KD_DOOR) {
-          bool far = d->far >> (t - '0') & 1;
-          bool want_far = far || (d->door[t - '0'].hook && !d->arena);
-          CHECK(seen[r][c] != want_far, "%s: door %c %s on foot", d->name, t, want_far ? "can be reached" : "cannot be reached");
-        } else if (kind == KD_HEART) {
+        if (kind == KD_HEART) {
           CHECK(seen[r][c] != d->far_heart, "%s: the heart %s on foot", d->name, d->far_heart ? "can be reached" : "cannot be reached");
         } else if (kind == KD_PICK) {
           CHECK(seen[r][c] != d->far_pick, "%s: the pick %s on foot", d->name, d->far_pick ? "can be reached" : "cannot be reached");
@@ -699,6 +703,55 @@ static void test_search(void) {
   g.vi.keys = ~0u;
   feed("/the<CR>");
   CHECK(g.vi.cur.r == at.r && g.vi.cur.c == at.c && buf_ch(&g.vi.buf, at) == 't', "search: /the did not land on the");
+}
+
+// the lode: a door spelled as a word answers only to a hero who came by its name
+static void test_lode(void) {
+  static Screen scr;
+  int lode1 = world_find(&g.w, "lode1"), lode2 = world_find(&g.w, "lode2");
+  in_room("lode1", "w<CR>");
+  Pos was = g.vi.cur;
+  feed("G");
+  CHECK(g.scr == lode1 && g.vi.cur.r == was.r && g.vi.cur.c == was.c && game_said(&g, "answers only to its name"), "lode: a walk onto a called door was not turned back");
+  CHECK(g.hearts == START_HEARTS && g.shade.told == 0, "lode: being turned back cost something");
+  game_draw(&g, &scr);
+  int under = 0;
+  for (int r = 0; r < SCR_H; r++)
+    for (int c = 0; c + 3 < SCR_W; c++)
+      if (scr.px[r][c].ch == 's' && scr.px[r][c + 1].ch == 'e' && scr.px[r][c + 2].ch == 'a' && scr.px[r][c + 3].ch == 'm')
+        for (int k = 0; k < 4; k++) under += scr.px[r][c + k].fg == C_GREEN && (scr.px[r][c + k].attr & A_UNDER);
+  CHECK(under == 4, "lode: a called door is not drawn green and underlined (%d of 4 letters)", under);
+  feed("/seam<CR>");
+  CHECK(g.scr == lode2 && g.shade.told == 0, "lode: the door did not open to its name");
+  static const char *const again[] = {"/seam<CR>", "?seam<CR>", "n", "N", "*", "#"};
+  for (size_t i = 0; i < sizeof again / sizeof *again; i++) { // back up the stair the hero stands on the word itself
+    feed("jk");
+    CHECK(g.scr == lode1 && buf_at(&g.vi.buf, g.vi.cur)->kind == KD_DOOR, "lode: the way back up did not end on the door");
+    feed("l");
+    CHECK(g.scr == lode1, "lode: a step along a called door opened it");
+    feed(again[i]);
+    CHECK(g.scr == lode2, "lode: %s from the door's own step did not open it", again[i]);
+  }
+  feed("*");
+  CHECK(g.scr == lode2, "lode: a plain door was called from its own step");
+  feed("4j");
+  CHECK(g.scr == lode2 && g.vi.cur.r == 0 && game_said(&g, "answers only to its name"), "lode: a jump onto a called door was not turned back");
+  in_room("lode2", "/drift<CR>/drift<CR>/drift<CR>");
+  CHECK(game_said(&g, "shade: /drift<enter> 2n walks that in 9 keys, not 21."), "lode: a name typed three times went unremarked");
+  in_room("lode6", "/shut<CR>cwopen<Esc>");
+  CHECK(g.shade.told == 0, "lode: the shade would rather walk than hear a name that serves n after (%s)", g.shade.tip);
+  in_room("lode6", "3j5wcwopen<Esc>");
+  CHECK(g.shade.told == 0, "lode: the shade spoke of the shortest walk (%s)", g.shade.tip);
+  in_room("lode6", "3jwwwwwcw");
+  CHECK(game_said(&g, "shade: 3j 5w walks that in 4 keys, not 7."), "lode: a slow walk to the first lock went unremarked");
+  in_room("lode3", "/shaft<CR>n");
+  CHECK(game_said(&g, "shade: 4G * walks that in 3 keys, not 8."), "lode: the shade does not know * from a twin");
+  in_room("lode3", "3jfu*");
+  CHECK(g.scr == world_find(&g.w, "lode3"), "lode: * from the middle sump found the door, not the last sump");
+  feed("2#");
+  CHECK(g.scr == world_find(&g.w, "lode5"), "lode: 2# from the last sump did not reach the door");
+  in_room("lode7", "/vein<CR>dw");
+  CHECK(g.hearts == 0 && g.state == ST_CARD, "lode: ten veins left standing took %d hearts of three", START_HEARTS - g.hearts);
 }
 
 static void test_fuzz(int rounds) {
@@ -1222,6 +1275,7 @@ int main(int argc, char **argv) {
     test_grid();
     test_waves();
     test_search();
+    test_lode();
     test_replay();
     test_save();
     test_save_old();

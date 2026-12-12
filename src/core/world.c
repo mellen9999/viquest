@@ -282,6 +282,7 @@ bool world_parse(World *w, const char *src) {
         s = word(s, arg, sizeof arg);
         if (!strcmp(arg, "slay")) o->slay = true;
         else if (!strcmp(arg, "hook")) o->hook = true;
+        else if (!strcmp(arg, "call")) o->call = true;
         else if (!strcmp(arg, "out")) o->out = true;
         else if (!strcmp(arg, "sigil")) o->sigil = true;
         else if (!strcmp(arg, "crack")) o->crack = true;

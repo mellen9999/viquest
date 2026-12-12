@@ -46,6 +46,7 @@ bool vi_idle(const Vi *v) { return !v->count && !v->op && !v->wait && v->reg == 
 static bool in(const char *set, int k) { return k > 0 && k < 127 && strchr(set, k); }
 
 bool vi_hooked(const Vi *v) { return in("ftFT;,", v->via); }
+bool vi_called(const Vi *v) { return in("/?nN*#", v->via); }
 
 static int row_len(const Vi *v, int r) { return v->buf.row[r].len; }
 static bool blank(int c) { return c == ' ' || c == '\t'; }
@@ -216,11 +217,17 @@ bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
   char tok[3] = {(char)cmd, cmd == 'g' ? 'g' : 0, 0};
   int sk = key_skill(tok);
   if (sk < 0 || !(v->keys & (1u << sk)) || (counted && !(v->keys & (1u << SK_COUNT)))) return false;
-  int find = v->find, find_ch = v->find_ch;
+  int find = v->find, find_ch = v->find_ch, dir = v->pat_dir, miss = v->miss;
+  char pat[sizeof v->pat];
   if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
-  Mo m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
+  if (in("*#", cmd)) memcpy(pat, v->pat, sizeof pat);
+  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false};
+  if (!in("*#", cmd) || find_star(v, cmd)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
+  if (in("*#", cmd)) memcpy(v->pat, pat, sizeof pat);
   v->find = find;
   v->find_ch = find_ch;
+  v->pat_dir = dir;
+  v->miss = miss;
   if (m.res != MO_OK) return false;
   int last = row_len(v, m.to.r) - 1;
   if (m.to.c > last) m.to.c = last;
@@ -238,7 +245,7 @@ static int go(Vi *v, int cmd, Mo m) {
   bool moved = from.r != v->cur.r || from.c != v->cur.c;
   int ev = (m.res == MO_OK ? 0 : EV_BELL) | (moved ? EV_MOVED : 0);
   ev = vi_finish(v, ev);
-  v->via = moved ? cmd : 0;
+  v->via = moved || (m.res == MO_OK && in("/?nN*#", cmd)) ? cmd : 0; // a search may find the very place it began at
   return ev;
 }
 
