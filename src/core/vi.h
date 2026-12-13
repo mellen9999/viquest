@@ -4,8 +4,9 @@
 // . after a change whose command now fails types nothing (vim would run the typed text as commands),
 // a search pattern is read for the common part of vim's regex and refused for the rest (search.c),
 // and the marks are a-z, A-Z and the jump-back mark (' or `): the others vim keeps are refused (mark.c).
-// visual mode is v, V and the block (^V). refused in it: r and enter, and . and ^R typed while a selection
-// is open. dv, dV and d^V are refused too. a block reads every cell as one column wide: no tab gets into the text.
+// visual mode is v, V and the block (^V), and dv dV d^V take any move by the letter, by the row or as a block.
+// refused: r and enter over v or V (vim writes a ^M into every cell). a block reads every cell as one column
+// wide: no tab gets into the text.
 #pragma once
 #include "buf.h"
 
@@ -65,6 +66,8 @@ typedef struct {
   int mode;
   int count, opcount;  // digits typed now, and digits typed before the operator. 0 = none
   int op;              // an operator waiting for its move (d c y), 0 none
+  int force;           // dv dV d^V: the move is to be taken by the letter, by whole rows, or as a block's corners. 0 none
+  bool force_one;      // and after d^V, the move was one whose cut always goes to register 1 (% / } and the like)
   int wait;            // a key waiting for one more key (f t F T g r " and i a after an operator), 0 none
   int find, find_ch;   // the last f t F T and its letter, for ; and ,
   char line[PAT_MAX + 1]; // the search line as typed so far, and the key that opened it (/ or ?)
@@ -84,6 +87,7 @@ typedef struct {
   Spot was[2];         // the last selection, for gv: where it began and where the cursor stood. was[0].r < 0: none yet
   int was_mode, was_want; // and its kind, and the column it aimed for
   int vis_orig;         // vim's VIsual_mode_orig: a kind . left behind when it took rows whole. the next gv opens that kind. 0: none
+  int vis_kind;        // vim's VIsual_mode: the kind of the last selection, as the last command left it. . over I or A reads it
   int lit;             // the kind of selection the last command worked on, 0 if it worked on none
   int vis_w;           // . is laying out a block: how many columns wide
   int sel_mode, sel_rows, sel_cols; // the last selection an operator worked on, for a count before v V ^V (resel_VIsual). mode 0: none
@@ -92,13 +96,15 @@ typedef struct {
   // op 0: none. col len: the top row's part of the block. pre: the length of the row past it (c: of the row).
   // at: where the block's top row begins, where the cursor goes back to. from: where the writing began.
   // ind: how many blanks led the top row then: vim reads more leading blanks after as indent that kicked in
-  struct { int op, col, len, pre, at, from, ind; Blk k; } bins;
+  struct { int op, col, len, pre, at, from, ind, rows; Blk k; } bins; // rows: how many the text had when the writing began
   uint32_t keys;       // bit per SK_* the hero owns
   int locked;          // SK_* the last key needed and did not have
   char show[12];       // pending keys, for the status line
   bool full;           // a command was refused for lack of room in the buffer. whoever reads it clears it
-  bool wart;           // . repeated a change whose command failed this time. vim would then run the typed text
-                       // as commands. this engine types nothing, on purpose. whoever reads it clears it
+  bool wart;           // a vim slip met, where this engine does the plain thing on purpose: . repeated a change whose
+                       // command failed (vim would run the typed text as commands, this types nothing), or a block's
+                       // c was written onto rows that a backspace had pulled up (vim's u then misses the last of them,
+                       // this one puts them all back). whoever reads it clears it
 
   bool gap;            // a command vim has and this engine leaves out on purpose was asked for. whoever reads it clears it
   bool rewound;        // u or ^R just put rows back, back_rows of them from row back_top. whoever reads it clears it
@@ -229,6 +235,9 @@ enum { VIS_MOVE = -1 };
 // n: its count.
 // returns EV_* bits, or VIS_MOVE: it is a move like any other, for normal.c to make
 int vis_key(Vi *v, int cmd, int key, int n, bool counted);
+// d^V: the two ends of a move become a block's corners and op works on it as if it had been drawn. want: the column aimed for.
+// empty: an exclusive move that went nowhere, which d cuts nothing of and c only writes at
+int vis_forced(Vi *v, int op, Pos from, Pos to, int want, bool empty);
 void vis_redo(Vi *v, const Rec *d);           // . lays out a selection as big as the one the command was typed over
 Blk blk_of(const Vi *v);                      // the block the open selection covers
 

@@ -3073,3 +3073,179 @@ ab\nc	0,0	dd A<F5><Esc>
 ab	0,0	dd <C-v> A<F5><Esc> u
 ab	0,0	dd <C-v> A<F5><Esc> x
 ab	0,0	dd <C-v> I<F5><Esc>
+# dv dV d^V: a move taken by the letter, by rows, or as a block. r and enter over a block. . and ^R with a selection open
+abc def ghi\nxyz uvw qrs\nlmn	0,5	dvj
+abc def ghi\nxyz uvw qrs\nlmn	0,0	dvj
+abc def ghi\nxyz uvw qrs\nlmn	0,5	dvk
+abc def ghi\nxyz uvw qrs\nlmn	1,5	dvd
+abc def ghi\nxyz uvw qrs\nlmn	1,5	cvd<F5>Q<Esc>
+abc def ghi\nxyz uvw qrs\nlmn	1,5	yvd
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dve
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dvw
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dVw
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d<C-v>j
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d<C-v>jw
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d<C-v>w
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d<C-v>j$
+abc def ghi\nxyz uvw qrs\nlmn	0,4	$ d<C-v>j
+abc def ghi\nxyz uvw qrs\nlmn	0,4	$ d<C-v>h
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d<C-v>j gv
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d<C-v>j 1v
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d2vw
+abc def ghi\nxyz uvw qrs\nlmn	0,0	d2v2w
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dvVw
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dv$
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dvl
+abc def ghi\nxyz uvw qrs\nlmn	0,10	dvl
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dvw j.
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d<C-v>j l.
+abc def ghi\nxyz uvw qrs\nlmn	0,4	c<C-v>j<F5>QQ<Esc>
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dviw
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dvaw
+abc def ghi\nxyz uvw qrs\nlmn	0,4	d<C-v>iw
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dvG
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dv}
+abc def ghi\nxyz uvw qrs\nlmn	0,4	dVe
+abc def ghi\nxyz uvw qrs\nlmn	0,4	vy d<C-v>j
+abc def ghi\nxyz uvw qrs\nlmn	1,4	y<C-v>k
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	dvd
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	2dvd
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	cvc<F5>Q<Esc>
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	yvy P
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	2yvy P
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	d<C-v>d
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	d2<C-v>d
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	y<C-v>y P
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	c<C-v>c<F5>Q<Esc>
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	dVd
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	dvd .
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j dvd
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j yvy P
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j 2yvy P
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j$ 2yvy P
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j$ d<C-v>d
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j$ 2d<C-v>d
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j$ dvk
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j$ d<C-v>k
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j$ d<C-v>k gv
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	d<C-v>G
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	d<C-v>/qrs<CR>
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	d<C-v>e
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	dvG
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	dvgg
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	j dvgg
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	ma j dv'a
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	ma j dv`a
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	ma j d<C-v>'a
+  abc def\n    xyz uvw qrs\n lmn opq	0,6	d<C-v>}
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ d<C-v>G
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ d<C-v>}
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ jd<C-v>gg
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ d<C-v>w
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ d<C-v>3w
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	ma $ jd<C-v>'a
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	ma $ jd<C-v>`a
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ jd<C-v>?def<CR>
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ jd<C-v>3b
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ jd<C-v>0
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ jd<C-v>^
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ 2jd<C-v>%
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ d<C-v>2j
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ d<C-v>iw
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ jd<C-v>Fq
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ jd<C-v>l
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ 2jd<C-v>h
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ d<C-v>n
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ b d<C-v>j
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$bd<C-v>j
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	$ /def<CR> d<C-v>j
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	d<C-v>$
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	d<C-v>2$
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	jd<C-v>k$
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	y<C-v>j gv
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	y<C-v>j 2v
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	y<C-v>j u
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	d<C-v>j u gv
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	d<C-v>j u
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	dvj u
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	2d2v3w
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	d2v3w
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	dv2w
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	d2vVw
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	d2v2v2w
+abc (def) ghi\nxyz uvw qrs tuv\nlmn opq rs\nab)	0,4	3dv
+a\nbcd	0,0	$ d<C-v>gg
+a\nbcd	0,0	$ d<C-v>0
+a\nbcd	0,0	d<C-v>0
+a\nbcd	0,0	$ d<C-v>ip
+a\nbcd	0,0	d<C-v>ip
+a\nbcd	0,0	d<C-v>gg
+a\nbcd	0,0	$ y<C-v>0 P
+a\nbcd	0,0	$ d<C-v>l
+b \nxy	0,0	c<C-v>ip<F5>x<Esc>
+b \nxy	0,0	$ c<C-v>ip<F5>x<Esc>
+b \nxy	0,0	d<C-v>ip
+b \nxy	0,0	l d<C-v>ip
+b \nxy	0,0	l d<C-v>0
+b \nxy	0,0	ld<C-v>0
+b \nxy	0,0	$ d<C-v>0
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>jjlr<CR>
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>jjjlr<CR>
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>2j$r<CR>
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>jjlr<CR> u
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>jjlr<CR> j.
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>jjlr<CR> gv
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>jjlr<CR> P
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>r<CR>
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	$<C-v>r<CR>
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	$<C-v>jjr<CR>
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>jjlr<CR> u <C-r>
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	l<C-v>3jlr<CR> u
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	<C-v>3jhr<CR>
+abc	0,0	v.
+abc	0,0	vl.d
+abc	0,0	x u vl<C-r>
+abc	0,0	x u vl<C-r>d
+abc	0,0	vl3.
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	jma k<C-v>jlr<CR> 'a
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	jjma gg<C-v>jlr<CR> 'a
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	jjjma gg<C-v>jjlr<CR> `a
+abc def ghi\nxy\nlmn opq rst\n  uvw	0,1	jmA k<C-v>jlr<CR> 'A
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vI<F5>x<Esc> . d<C-v>j gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vI<F5>x<Esc> . d<C-v>j <C-v>ld gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vI<F5>x<Esc> . dvj <C-v>ld gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vI<F5>x<Esc> . <C-v>ld gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vI<F5>x<Esc> . y<C-v>j gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vI<F5>x<Esc> . dw <C-v>ld gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	2,3	vI<F5>,<Esc> . c<C-v>''<F5>Q<Esc> gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	2,3	vI<F5>,<Esc> . c<C-v>j<F5>Q<Esc> gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	2,3	vI<F5>,<Esc> . d<C-v>'' gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	2,3	vI<F5>,<Esc> . d<C-v>j gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	2,3	vI<F5>,<Esc> . c<C-v>l<F5>Q<Esc> gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	2,3	vI<F5>,<Esc> . c<C-v>k<F5>Q<Esc> gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	2,3	vI<F5>,<Esc> . 2y<C-v>e c<C-v>k<F5>Q<Esc> gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	2,3	vI<F5>,<Esc> 2y<C-v>e . c<C-v>k<F5>Q<Esc> gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjI<F5>,<Esc> 3l y<C-v>e . gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjI<F5>,<Esc> 3l . gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjI<F5>,<Esc> 3l yvj . gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjI<F5>,<Esc> <C-v>y 3l . gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjI<F5>,<Esc> 3l y<C-v>e . <C-v>d gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjI<F5>,<Esc> 3l . <C-v>d gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjI<F5>,<Esc> <C-v>y 3l . <C-v>d gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjA<F5>,<Esc> 3l y<C-v>e . <C-v>d gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjD 3l y<C-v>e . <C-v>d gv
+abcdef\nghijkl\nmnopqr\nstuvwx\nyzabcd	0,1	vjD 3l <C-v>y . <C-v>d gv
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc>
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$ p
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$ "-p
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$ "1p
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$ "2p
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$ c<C-v>^<F5>a<Esc> "1p
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$ c<C-v>^<F5>a<Esc> "2p
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$ c<C-v>^<F5>a<Esc> "-p
+ ])(\n  c [c(b 	1,1	c<C-v>}<F5><BS><Esc> 2dv$ c<C-v>^<F5>a<Esc>
+   \n, {  	0,2	<C-v> $ J
+   \n, {  	0,2	<C-v> $ J dVd
+   \n, {  	0,2	<C-v> $ J h
+   \n, {  	0,2	<C-v> $ J dvl

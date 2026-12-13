@@ -145,11 +145,14 @@ static Blk take_blk(Vi *v) {
     v->vis_orig = 0;
     v->was_want = v->want;
   }
-  v->rec.vis = K_CTRL_V;
-  v->rec.rows = k.bot - k.top + 1;
-  v->rec.cols = k.max ? WANT_END : k.ec - k.sc + 1;
-  v->rec.count = 0;
-  if (!v->vis_redo) v->sel_mode = K_CTRL_V, v->sel_rows = v->rec.rows, v->sel_cols = v->rec.cols;
+  if (!v->force) { // after d^V, . types the move again
+    v->rec.vis = K_CTRL_V;
+    v->rec.rows = k.bot - k.top + 1;
+    v->rec.cols = k.max ? WANT_END : k.ec - k.sc + 1;
+    v->rec.count = 0;
+  }
+  int rows = k.bot - k.top + 1, cols = k.max ? WANT_END : k.ec - k.sc + 1;
+  if (!v->vis_redo) v->sel_mode = K_CTRL_V, v->sel_rows = rows, v->sel_cols = cols;
   v->svcol = k.sc;
   v->evcol = k.ec;
   v->vis = 0;
@@ -186,7 +189,7 @@ static int over(Vi *v, int cmd, int ch) {
     return land(v, ev, from);
   }
   // these take the rows whole. vim notes the kind they were typed over, for gv. . runs them as x c y over rows
-  if (in("XDCSY", cmd) && !v->vis_redo) v->vis_orig = v->vis;
+  if (in("XDCSY", cmd) && !v->vis_redo) v->vis_orig = v->vis, v->vis_kind = 'V';
   Range g = take(v, in("XDCSY", cmd) ? 'V' : v->vis, op == 'J');
   undo_open(v);
   if (in("dcy", op)) {
@@ -199,6 +202,20 @@ static int over(Vi *v, int cmd, int ch) {
     ev = op_over(v, op, ch, g);
   }
   if (op != 'y') vi_commit(v);
+  return land(v, ev, from);
+}
+
+int vis_forced(Vi *v, int op, Pos from, Pos to, int want, bool empty) {
+  v->vis = v->vis_kind = K_CTRL_V;
+  v->vis_at = from;
+  v->cur = to;
+  v->want = want;
+  if (!empty || op == 'y') return over(v, op, 0);
+  take_blk(v); // remembered for gv all the same
+  undo_open(v);
+  int ev = op_run(v, op, (Range){v->cur, v->cur, false, false, false, false});
+  if (op == 'c') return ev | ins_begin(v, 'c', 1);
+  vi_commit(v);
   return land(v, ev, from);
 }
 
@@ -306,7 +323,11 @@ static void corner(Vi *v) {
 static int rows_write(Vi *v, int cmd, int n, bool counted) {
   const Buf *b = &v->buf;
   Pos from = v->cur;
-  v->vis_orig = v->vis; // under . too, where vim leaves this note behind for the next selection to take
+  // under . too, where vim leaves this note behind for the next selection to take. it then notes the kind
+  // of the last selection, whatever it was, and nothing when that was a block (v_visop)
+  if (!v->vis_redo) v->vis_orig = v->vis;
+  else if (v->vis_kind != K_CTRL_V) v->vis_orig = v->vis_kind;
+  v->vis_kind = 'V';
   Range g = take(v, 'V', false);
   v->rec.count = counted ? n : 0; // . writes it as many times again, whatever count it is given
   if (cmd == 'A') {
@@ -362,7 +383,7 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
     v->want = v->cur.c;
     return vi_finish(v, (ok ? 0 : EV_BELL) | moved(v, from));
   }
-  if (cmd == '.' || cmd == K_CTRL_R) return v->gap = true, vi_finish(v, EV_BELL); // left out
+  if (cmd == '.' || cmd == K_CTRL_R) return vi_finish(v, EV_BELL); // vim will not repeat or redo with a selection open (checkclearopq)
   if (in("IA", cmd)) {
     if ((lock = vi_gate(v, cmd)) > 0) return lock;
     // left out: vim writes it again by reading back its own record of the command, which stops at the first
@@ -379,7 +400,8 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
   }
   if (in("dxXDcsCSyYJ~uUr", cmd)) {
     if ((lock = vi_gate(v, cmd == 'u' || cmd == 'U' ? '~' : cmd)) > 0) return lock;
-    if (cmd == 'r' && (key < 32 || key > 126)) return v->gap = true, vi_finish(v, EV_BELL); // enter too: vim would put a ^M in every cell
+    // enter breaks the rows of a block. over v or V, vim would put a ^M in every cell: left out
+    if (cmd == 'r' && (key < 32 || key > 126) && !(key == K_ENTER && v->vis == K_CTRL_V)) return v->gap = true, vi_finish(v, EV_BELL);
     return over(v, cmd, key);
   }
   if (in("pP", cmd)) {

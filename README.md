@@ -50,7 +50,8 @@ from a phone: ssh to the machine, then `viquest`.
 - a yellow `Y` is a beacon. it lights only for one who flies to it by a mark, and some burn only a few keys: light them all before the first dies. what lies in a beacon's room is held fast until they all burn. twin beacons stand in two rooms, and only a big letter is fast enough to light both
 - `v` lights the cell you stand on, and every move spreads the light from there. `V` lights whole rows. the next stroke works on all that is lit, and `.` does it again over as much. nothing you pass while the light is out is landed on, until it closes
 - in the gloam there is no light but yours: a foe there is a blue shape, and only a stroke over a selection cuts it. any other cut finds nothing
-- `.` and `ctrl-r` typed while a selection is lit, `r` then enter over one, and `dv` `dV` `d ctrl-v` are not here. ask for one and the game says so
+- `v`, `V` or `ctrl-v` between a stroke and its move makes the move go by the letter, by whole rows, or as a block: `dvj` cuts from here to the same spot a row down, and `d ctrl-v j` cuts this column off two rows
+- `r` then enter over a block breaks each of its rows there. over `v` or `V` it is not here: ask and the game says so
 - each dungeon holds one item, and an item is a set of vi keys. gaps you cannot cross yet open up when you come back with it
 - rooms sit on a grid: a door in the east wall leads to the room to the east. the corner of the screen maps the rooms you have seen, and `:map` shows it whole. a chart, once found, draws in the rest: every room, and the chest and the heart still waiting. `>` is a room with a way out: a stair, or a door into another place
 - a yellow door wants a sigil. one lies somewhere in the same dungeon. it opens one door, and that door stays open

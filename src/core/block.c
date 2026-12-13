@@ -58,7 +58,7 @@ static void copy(Vi *v, Blk k, bool cut) {
     o += 1 + (c.len + c.pad) * (int)sizeof(Cell);
   }
   if (k.max && w > 0) w--;
-  reg_set(v, cut, rows > 1, text, o, rows, false, w);
+  reg_set(v, cut, rows > 1 || v->force_one, text, o, rows, false, w);
 }
 
 // d x X D: each row's part of the block goes. change: c, which may cut a row that is already empty
@@ -93,6 +93,7 @@ static int change(Vi *v, Blk k) {
   v->bins.op = 'c';
   v->bins.col = v->cur.c;
   v->bins.pre = v->buf.row[k.top].len;
+  v->bins.rows = v->buf.n;
   v->bins.k = k;
   return ev;
 }
@@ -170,6 +171,8 @@ void blk_esc(Vi *v, bool stop) {
     pad[r] = op == 'A' && c.shrt && !k.max ? k.ec - b->row[r].len + 1 : 0;
     if (c.shrt && op != 'A') at[r] = -1;
     else if (b->row[r].len + n + pad[r] > BUF_COLS) return (void)(v->full = true);
+    // c, after a backspace pulled the rows up: vim saved the rows as they stood for u, and this one is past them
+    else if (op == 'c' && r + v->bins.rows - b->n > k.bot) v->wart = true;
   }
   if (op != 'c' && last > top) undo_save(v, top + 1, last - top, last - top); // c saved these rows when it cut
   for (int r = top + 1; r <= last; r++)
@@ -178,10 +181,32 @@ void blk_esc(Vi *v, bool stop) {
   rest(v);
 }
 
+// r and enter: each row that reaches the block loses its part of it and breaks there, the rest going on a new
+// row below (op_replace). vim moves the marks from two rows down: one on the row just below stays, on the new row
+static int split(Vi *v, Blk k) {
+  Buf *b = &v->buf;
+  int adds = 0;
+  for (int r = k.top; r <= k.bot; r++) adds += prep(b, r, k, 'r').len > 0;
+  if (b->n + adds > BUF_ROWS) return v->full = true, EV_BELL;
+  v->uforce = true;
+  undo_save(v, k.top, k.bot - k.top + 1, -1);
+  for (int r = k.top, bot = k.bot; r <= bot; r++) {
+    Cut c = prep(b, r, k, 'r');
+    if (!c.len) continue;
+    buf_del(b, r, c.col, c.len);
+    buf_split(b, r, c.col);
+    mark_rows(v, r + 2, INT16_MAX, 1, 0);
+    r++, bot++;
+  }
+  rest(v);
+  return adds ? EV_CHANGED : 0;
+}
+
 // r ~ u U: every letter of the block's part of each row
 static int over(Vi *v, int op, int ch, Blk k) {
   Buf *b = &v->buf;
   if (op == 'r' && b->bare) return 0;
+  if (op == 'r' && ch == K_ENTER) return split(v, k);
   v->uforce = true;
   undo_save(v, k.top, k.bot - k.top + 1, k.bot - k.top + 1);
   bool changed = false;

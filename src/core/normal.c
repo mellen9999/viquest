@@ -20,6 +20,7 @@ void vi_init(Vi *v) {
   buf_clear(&v->buf);
   v->reg_last = REG_NONE;
   v->locked = -1;
+  v->vis_kind = 'v';
   mark_reset(v);
   vi_reset(v);
 }
@@ -34,7 +35,8 @@ void vi_fresh(Vi *v) {
 }
 
 void vi_reset(Vi *v) {
-  v->count = v->opcount = v->op = v->wait = 0;
+  v->count = v->opcount = v->op = v->force = v->wait = 0;
+  v->force_one = false;
   v->reg = REG_NONE;
   v->reg_up = false;
   v->rec.n = v->rec.ins = v->rec.vis = 0;
@@ -192,6 +194,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
     break;
   case '%':
     m.want = W_OK;
+    m.incl = true; // N% too, though it takes rows: d^V reads it (nv_percent)
     if (counted) { // N%: the row that far down the buffer
       m.line = true;
       if (n > 100) {
@@ -202,7 +205,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
       if (p->r > b->n - 1) p->r = b->n - 1;
       p->c = mot_first(b, p->r);
     } else {
-      m.incl = m.one = true;
+      m.one = true;
       if (!mot_match(b, p)) m.res = MO_FAIL;
     }
     break;
@@ -272,8 +275,23 @@ static int go(Vi *v, int cmd, Mo m) {
   return ev;
 }
 
-// d c y over what a move covered
+// d c y over what a move covered. after dv dV d^V the move is taken by the letter (an inclusive move goes
+// exclusive and back, rows go by the letter), by rows, or as a block (do_pending_operator: motion_force)
 static int operate(Vi *v, int op, Mo m) {
+  if (v->force) { // the move's end is a real place now: in its row, not past it (coladvance)
+    int last = row_len(v, m.to.r) - 1;
+    m.to.c = m.to.c > last ? (last < 0 ? 0 : last) : m.to.c;
+  }
+  if (v->force == 'V') m.line = true;
+  if (v->force == 'v') m.incl = !m.line && !m.incl, m.line = false;
+  if (v->force == K_CTRL_V) { // vim reads the column it aims for before the move has set it: only $ and a $ before it reach the rows' ends
+    int want = m.want == W_END ? WANT_END : v->want;
+    v->force_one = m.one;
+    // empty: an exclusive move whose block's two corners meet. aimed at the rows' ends, the far corner is past the
+    // row's last character, so they meet only on an empty row (get_op_vcol)
+    bool meet = m.from.r == m.to.r && (want == WANT_END ? !row_len(v, m.to.r) : m.from.c == m.to.c);
+    return vis_forced(v, op, m.from, m.to, want, !m.incl && meet);
+  }
   undo_open(v);
   int ev = op_run(v, op, (Range){m.from, m.to, m.incl, m.line, m.one, false});
   if (op == 'c' && !(ev & EV_BELL)) return ev | ins_begin(v, 'c', 1);
@@ -304,6 +322,7 @@ static int again(Vi *v, int n, bool counted) {
   }
   if (v->mode != MODE_NORMAL) ev |= vi_key(v, K_ESC);
   v->lit = lit; // what it worked on was lit, whatever was typed after
+  if (d.vis) v->vis_kind = d.vis;
   v->vis = 0;
   v->vis_redo = false;
   vi_finish(v, 0);
@@ -343,6 +362,7 @@ static int run(Vi *v, int k, int cmd) {
     Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false};
     if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
     if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
+    else if (n > 1) m.to.c = v->want < row_len(v, m.to.r) ? v->want : row_len(v, m.to.r) > 0 ? row_len(v, m.to.r) - 1 : 0; // y keeps the column it aims for: dv d^V read it
     return operate(v, op, m);
   }
 
@@ -364,7 +384,6 @@ static int run(Vi *v, int k, int cmd) {
 
   lock = vi_gate(v, cmd);
   // a count or an operator followed by something that is not a move is thrown away, like vim
-  if (v->op && (cmd == 'v' || cmd == 'V' || cmd == K_CTRL_V)) v->gap = true; // dv dV d^V, left out: vim would make the coming move go by letters, rows, or a block
   if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rm\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
 
@@ -463,6 +482,15 @@ static int normal(Vi *v, int k) {
       vi_rec(v, k);
       return pending(v, k);
     }
+    if (v->op && (k == 'v' || k == 'V' || k == K_CTRL_V)) { // dv dV d^V. the last one typed wins, and a count typed before it multiplies
+      if ((lock = vi_gate(v, k)) > 0) return lock;
+      v->force = k;
+      if (v->count) v->opcount = (v->opcount ? v->opcount : 1) * v->count > 9999 ? 9999 : (v->opcount ? v->opcount : 1) * v->count;
+      v->count = 0;
+      vi_rec(v, k);
+      if (k == K_CTRL_V) pending(v, '^');
+      return pending(v, k == K_CTRL_V ? 'V' : k);
+    }
     if (in("dcy", k) && !v->op && !v->vis) {
       if ((lock = vi_gate(v, k)) > 0) return lock;
       v->op = k;
@@ -512,5 +540,7 @@ int vi_key(Vi *v, int k) {
   v->ufresh = false;
   v->locked = -1;
   v->via = v->lit = 0;
-  return v->mode == MODE_INSERT ? ins_key(v, k) : v->mode == MODE_SEARCH ? line_key(v, k) : normal(v, k);
+  int ev = v->mode == MODE_INSERT ? ins_key(v, k) : v->mode == MODE_SEARCH ? line_key(v, k) : normal(v, k);
+  if (v->vis) v->vis_kind = v->vis;
+  return ev;
 }

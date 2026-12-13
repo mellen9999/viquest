@@ -824,7 +824,9 @@ static void test_gloam(void) {
   game_draw(&g, &scr);
   CHECK(on_bar(&scr, " VISUAL BLOCK ") && g.vi.vis == K_CTRL_V, "gloam: ^V does not say so on the bar");
   feed(".");
-  CHECK(game_said(&g, "has not learned it yet") && g.vi.vis == K_CTRL_V, "gloam: . over a selection did not say it is not here yet");
+  CHECK(!game_said(&g, "has not learned it yet") && g.vi.vis == K_CTRL_V, "gloam: . with a selection open did not just beep, as vim's does");
+  feed("<Esc>vr<CR>");
+  CHECK(game_said(&g, "has not learned it yet") && g.vi.vis == 'v', "gloam: r and enter over v did not say it is not here yet");
   feed("<Esc>");
   in_room("gloam1", "3Gx");
   feed("K");
@@ -1509,8 +1511,9 @@ static void gen_visual(int *lit, bool *was, bool *sure) {
 }
 
 // block mode, and the rest that came with it: a count before v V ^V, I and A over any selection, O.
-// lit, was and sure as for gen_visual. lit 'b': a block
-static void gen_block(int *lit, bool *was, bool *sure) {
+// lit, was and sure as for gen_visual. lit 'b': a block. more: and what came after (r and enter over a block,
+// . and ^R typed with a selection open)
+static void gen_block(int *lit, bool *was, bool *sure, bool more) {
   static const char *const open[] = {"<C-v>", "<C-v>", "<C-v>", "v", "V"};
   uint32_t kind = rng() % 32;
   if (!*lit) {
@@ -1527,6 +1530,9 @@ static void gen_block(int *lit, bool *was, bool *sure) {
     } else {
       gen_cmd(2);
     }
+  } else if (more && kind < 2) {
+    gen_count(2);
+    fputs(rng() % 2 ? "." : "<C-r>", stdout);
   } else if (kind < 9) {
     gen_move();
   } else if (kind < 10) {
@@ -1556,17 +1562,37 @@ static void gen_block(int *lit, bool *was, bool *sure) {
     gen_reg();
     fputs(op, stdout);
     if (strchr("csCSIA", *op)) gen_text();
-    if (*op == 'r') gen_char(gen_alpha[rng() % (sizeof gen_alpha - 1)]);
+    if (*op == 'r' && more && *lit == 'b' && rng() % 3 == 0) printf("<CR>");
+    else if (*op == 'r') gen_char(gen_alpha[rng() % (sizeof gen_alpha - 1)]);
     *lit = 0, *was = true;
   }
 }
 
+// an operator made to take its move by the letter, by rows, or as a block: dv dV d^V, a count before or after
+static void gen_force(void) {
+  static const char *const force[] = {"v", "v", "V", "<C-v>", "<C-v>", "<C-v>"};
+  int op = "dddccyy"[rng() % 7];
+  gen_reg();
+  gen_count(3);
+  putchar(op);
+  gen_count(2);
+  fputs(force[rng() % 6], stdout);
+  if (rng() % 8 == 0) gen_count(2), fputs(force[rng() % 6], stdout); // the last one typed wins
+  uint32_t over = rng() % 12;
+  if (over < 6) gen_move();
+  else if (over < 8) gen_object();
+  else if (over < 9) gen_search();
+  else if (over < 10) printf("%c%c", "'`"[rng() % 2], "ab'"[rng() % 3]);
+  else gen_count(3), putchar(op);
+  if (op == 'c') gen_text();
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
-// and the rest full of blocks.
+// then up to `blk` full of blocks, and the rest full of moves taken another way (dv dV d^V) among the blocks.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1591,7 +1617,8 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
-      else gen_block(&lit, &was, &sure);
+      else if (i < blk || lit || rng() % 3) gen_block(&lit, &was, &sure, i >= blk);
+      else gen_force();
       if (k > 1) putchar(' ');
     }
     putchar('\n');

@@ -69,7 +69,7 @@ int op_run(Vi *v, int op, Range g) {
     }
   }
   // vi's old habit: a cut over several rows that would leave only blanks takes the rows whole
-  if (op == 'd' && !g.vis && !line && rows > 1) {
+  if (op == 'd' && !g.vis && !v->force && !line && rows > 1) {
     const Line *l = &b->row[z.r];
     int c = z.c;
     if (c < l->len) c += incl;
