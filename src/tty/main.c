@@ -101,18 +101,19 @@ static bool save_put(const char *text, size_t n) {
   return ok;
 }
 
-// after every key: if what would be saved has changed, save it
-static void save_sync(void) {
-  if (save_off) return;
+// after every key: if what would be saved has changed, save it. true when that failed, and the game said so
+static bool save_sync(void) {
+  if (save_off) return false;
   size_t n = game_save(&game, fresh, sizeof fresh);
-  if (!n || (n == saved_len && !memcmp(fresh, saved, n))) return;
+  if (!n || (n == saved_len && !memcmp(fresh, saved, n))) return false;
   if (save_put(fresh, n)) {
     memcpy(saved, fresh, n);
     saved_len = n;
-  } else {
-    save_off = true;
-    game_say(&game, "no save this run: cannot write %.30s", save_dir[0] ? save_dir : "anywhere");
+    return false;
   }
+  save_off = true;
+  game_say(&game, "no save this run: cannot write %.30s", save_dir[0] ? save_dir : "anywhere");
+  return true;
 }
 
 static int selfcheck(void) {
@@ -163,14 +164,13 @@ int main(int argc, char **argv) {
     game_draw(&game, &screen);
     out_frame(&screen, w, h, full);
     full = false;
+    if (save_sync()) continue; // after the frame is out: a slow disk (a phone's) never holds back what the key did
     int k = term_key();
     if (k == T_EOF) break;
     if (k == T_RESIZE || k == T_REDRAW) full = true;
-    else {
-      game_key(&game, k);
-      save_sync();
-    }
+    else game_key(&game, k);
   }
+  save_sync();
   term_restore();
   return 0;
 }
