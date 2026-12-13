@@ -1,6 +1,6 @@
 // the vi engine. pure: feed it one key at a time, read back the buffer and cursor.
 // behaviour follows vim defaults and is checked against real vim's answers (test/golden.txt).
-// known gaps, on purpose: % does not pair /* */ or #if #else #endif, { } know nothing of nroff macros,
+// known gaps, on purpose: % does not pair /* */ or #if #else #endif,
 // . after a change whose command now fails types nothing (vim would run the typed text as commands),
 // a search pattern is read for the common part of vim's regex and refused for the rest (search.c),
 // and the marks are a-z, A-Z, the jump-back mark (' or `), [ ] < > and ^: the others vim keeps are refused (mark.c).
@@ -209,7 +209,11 @@ bool mot_end(const Buf *b, Pos *p, int n, bool big, bool stop, bool empty);
 bool mot_bend(const Buf *b, Pos *p, int n, bool big);
 int mot_inc(const Buf *b, Pos *p); // one cell on, over row ends: 0 moved, 2 onto a row's end, 1 onto the next row, -1 no more
 int mot_dec(const Buf *b, Pos *p); // one cell back: 0 moved, 1 onto the end of the row above, -1 no more
+int mot_incl(const Buf *b, Pos *p); // the same, and never left on a row's end unless the buffer ends there
+int mot_decl(const Buf *b, Pos *p);
 int mot_first(const Buf *b, int r); // the column of a row's first non-blank
+bool mot_parabreak(const Buf *b, int r); // the row begins a paragraph: empty, or an nroff macro
+bool mot_sent(const Buf *b, Pos *p, int n, bool fwd); // ( ). *p may be left on a row's end
 bool mot_find(const Buf *b, Pos *p, int n, int ch, bool fwd, bool till, bool again);
 bool mot_para(const Buf *b, Pos *p, int n, bool fwd, bool *incl);
 bool mot_match(const Buf *b, Pos *p);
@@ -220,7 +224,9 @@ bool mot_pair(const Buf *b, Pos *p, int init, int find, bool back, bool smart, b
 // s: a selection is open, from s->at to cur, of kind s->mode. the object stretches it, or takes its place:
 // *z is then where the cursor goes, and s says where the other end and the kind end up. NULL: none is open
 typedef struct { Pos at; int mode; } Sel;
-bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl, bool *line, Sel *s);
+typedef struct { Pos at[2]; int n; } Jumps; // the jumps an object made on its way, n of them: the last two kept, the latest last
+bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl, bool *line, Sel *s, Jumps *j);
+bool obj_sent(const Buf *b, Pos cur, bool around, int n, Pos *a, Pos *z, bool *incl, Sel *s, Jumps *j);
 
 // search (search.c). the pattern is the one last set
 bool find_set(Vi *v, int dir, const char *typed);        // the line typed after / or ? becomes the pattern. false: nothing to look for
@@ -247,6 +253,7 @@ bool find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]);
 int mark_index(int key);                                  // a-z: 0-25, A-Z: 26-51, else -1
 void mark_reset(Vi *v);                                   // no marks, and '' leads to where the cursor stands
 void mark_jump(Vi *v);                                    // a jump begins here: '' will lead back
+void mark_jumps(Vi *v, const Jumps *j);                   // the jumps an object made, as if made one by one
 void mark_check(Vi *v);                                   // a command is over. a jump that went nowhere leaves '' as it was
 bool mark_get(const Vi *v, int key, Spot *at);            // where ' or ` and this key lead. false: nowhere, and why is in *at.r (MISS_*)
 void mark_rows(Vi *v, int r1, int r2, int by, int after); // rows r1..r2 moved by `by` (MARK_GONE: cut), every row below by `after`

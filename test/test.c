@@ -1407,6 +1407,7 @@ static int beam(int argc, char **argv) {
 static const char gen_alpha[] = "ab_c1  .,(x  -  )[]{}ab  ";
 static const char gen_quoted[] = "ab \"c\" 'x' <a> (b) \"  ' ";
 static const char gen_nested[] = "(a (b) c) ((  )) {x} [(y)] \"a\" <(>) ";
+static const char gen_prose[] = "ab c. d! e? (f.) 'g.' \"h.\" x]  ";
 
 static void gen_count(int max) {
   if (rng() % 3 == 0) printf("%d", 1 + (int)(rng() % (uint32_t)max));
@@ -2104,14 +2105,55 @@ static void gen_ex(int *lit, bool *was, bool *sure) {
   }
 }
 
+// sentences: ( ) and is as, moved over, cut, kept, written over and stretched over with a selection open, with
+// the jumps they make looked back at, and whatever a selection does besides
+static void gen_sent(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 24;
+  if (kind < 7) {
+    if (!*lit && rng() % 2) {
+      int op = "dcy"[rng() % 3];
+      gen_reg();
+      gen_count(3);
+      putchar(op);
+      gen_count(3);
+      putchar("()"[rng() % 2]);
+      if (op == 'c') gen_text();
+    } else {
+      gen_count(4);
+      putchar("()"[rng() % 2]);
+    }
+  } else if (kind < 12) {
+    if (*lit) {
+      gen_count(2);
+      printf("%cs", "ia"[rng() % 2]);
+      *lit = '?';
+    } else {
+      int op = "dcy"[rng() % 3];
+      gen_reg();
+      putchar(op);
+      gen_count(3);
+      printf("%cs", "ia"[rng() % 2]);
+      if (op == 'c') gen_text();
+    }
+  } else if (kind < 14) {
+    printf("%c%c", "'`"[rng() % 2], "'`"[rng() % 2]);
+  } else if (kind < 16 && !*lit) {
+    gen_count(2);
+    putchar("u.p"[rng() % 3]);
+  } else {
+    gen_visual(lit, was, sure);
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
 // then up to `blk` full of blocks, then up to `aut` full of moves taken another way (dv dV d^V) among the blocks,
 // then up to `mov` full of the marks the engine keeps for itself, then up to `gop` full of moves by rows and columns,
-// then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, then up to `mac` full of q and @, and the rest full of the line after :.
+// then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, then up to `mac` full of q and @, then up to `ex`
+// full of the line after :, and the rest full of sentences, over prose with a row of nroff now and then.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -2119,9 +2161,17 @@ static int cases(int n) {
     int len[5];
     const char *alpha = i >= old && rng() % 4 == 0 ? gen_quoted : gen_alpha;
     if (i >= far && rng() % 3 == 0) alpha = gen_nested;
+    if (i >= ex) alpha = gen_prose;
     size_t na = strlen(alpha);
     for (int r = 0; r < rows; r++) {
       if (r) text[o++] = '\\', text[o++] = 'n';
+      if (i >= ex && rng() % 12 == 0) { // a paragraph begins: .PP or .SH
+        const char *m = rng() % 2 ? ".PP" : ".SH a";
+        len[r] = (int)strlen(m);
+        memcpy(text + o, m, (size_t)len[r]);
+        o += (size_t)len[r];
+        continue;
+      }
       uint32_t shape = rng() % 10;
       len[r] = shape == 0 ? 0 : (int)(rng() % 14);
       int indent = shape == 1 ? len[r] : shape < 4 ? (int)(rng() % 4) : 0; // empty rows, blank rows, indented rows
@@ -2137,6 +2187,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= ex) gen_sent(&lit, &was, &sure);
       else if (i >= mac) gen_ex(&lit, &was, &sure);
       else if (i >= gm) gen_macro(&lit, &was, &sure);
       else if (i >= gp) gen_over(&lit, &was, &sure);

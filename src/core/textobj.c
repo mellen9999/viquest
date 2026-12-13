@@ -1,4 +1,4 @@
-// text objects: iw aw, the bracket pairs, the quotes, ip ap. vim's own algorithms
+// text objects: iw aw, the bracket pairs, the quotes, ip ap (and is as, in sentence.c). vim's own algorithms
 // (textobject.c: current_word, current_block, current_quote, current_par), kept step for step.
 // each has two lives: after an operator it names a range, and with a selection open it stretches that
 // selection, or lays a new one when the selection is still the one cell it began as.
@@ -17,19 +17,6 @@ static int cls(const Buf *b, Pos p, bool big) {
   if (big) return 1;
   bool word = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_';
   return word ? 2 : 1;
-}
-
-// vim incl() and decl(): step, and step once more off a row's end
-static int incl(const Buf *b, Pos *p) {
-  int r = mot_inc(b, p);
-  if (r >= 1 && p->c) r = mot_inc(b, p);
-  return r;
-}
-
-static int decl(const Buf *b, Pos *p) {
-  int r = mot_dec(b, p);
-  if (r == 1 && p->c) r = mot_dec(b, p);
-  return r;
 }
 
 // back to where this run of one class begins, within the row
@@ -88,7 +75,7 @@ static bool word(const Buf *b, Pos cur, bool around, bool big, int n, Pos *a, Po
       if (!mot_end(b, &p, 1, big, true, true)) return *z = p, false;
     } else {
       mot_word(b, &p, 1, big, true);
-      if (p.c == 0) decl(b, &p);
+      if (p.c == 0) mot_decl(b, &p);
       else p.c--;
       if (around) white = true;
     }
@@ -101,15 +88,15 @@ static bool word(const Buf *b, Pos cur, bool around, bool big, int n, Pos *a, Po
     inclusive = true;
     *z = p;
     if (s && before(p, s->at)) { // the cursor is the selection's front end: it grows backward
-      if (decl(b, &p) == -1) return *z = p, false;
+      if (mot_decl(b, &p) == -1) return *z = p, false;
       if (around != (cls(b, p, big) != 0)) {
         if (!back_word(b, &p, big)) return *z = p, false;
       } else {
         if (!back_end(b, &p, big)) return *z = p, false;
-        incl(b, &p);
+        mot_incl(b, &p);
       }
     } else {
-      if (incl(b, &p) == -1) return *z = p, false;
+      if (mot_incl(b, &p) == -1) return *z = p, false;
       if (around != (cls(b, p, big) == 0)) {
         if (!mot_word(b, &p, 1, big, true) && n > 1) return *z = p, false;
         if (p.c == 0) inclusive = false; // just past a row end: leave the row end out
@@ -167,19 +154,19 @@ static bool block(const Buf *b, Pos cur, bool around, int open, int shut, int n,
   end = p;
   bool sol = false;
   while (!around) {
-    incl(b, &start);
+    mot_incl(b, &start);
     sol = p.c == 0;
-    decl(b, &p);
+    mot_decl(b, &p);
     while (in_indent(b, p)) {
       sol = true;
-      if (decl(b, &p) != 0) break;
+      if (mot_decl(b, &p) != 0) break;
     }
     if (!s) break;
     if (same(start, end)) return false; // a selection, and nothing is between the brackets
     // no bigger than what was lit already: the block around this one instead, and its inside again
     if (before(start, old_start) || before(old_end, p) || same(start, p)) break;
     p = old_start;
-    decl(b, &p);
+    mot_decl(b, &p);
     if (!mot_pair(b, &p, shut, open, true, true, false)) return false; // this time the way % looks
     start = p;
     if (!mot_pair(b, &p, open, shut, false, true, false)) return false;
@@ -191,7 +178,7 @@ static bool block(const Buf *b, Pos cur, bool around, int open, int shut, int n,
     s->mode = 'v';
   } else {
     *incl_out = false;
-    if (sol) incl(b, &p);
+    if (sol) mot_incl(b, &p);
     else if (!before(p, start)) *incl_out = true;
     else p = start; // nothing between the brackets
   }
@@ -327,7 +314,7 @@ static bool para_more(const Buf *b, int row, int dir, bool around, int n, Pos *z
         row -= dir;
         break;
       }
-      while (row != edge && w == white(b, row + dir)) row += dir;
+      while (row != edge && w == white(b, row + dir) && (w || !mot_parabreak(b, row + (dir > 0)))) row += dir;
       if (!around || row == edge) break;
       prev = w;
     }
@@ -340,7 +327,7 @@ static bool para(const Buf *b, Pos cur, bool around, int n, Pos *a, Pos *z, Sel 
   int start = cur.r, last = b->n - 1;
   if (s && start != s->at.r) return para_more(b, start, start < s->at.r ? -1 : 1, around, n, z);
   bool front = white(b, start), do_white = false;
-  while (start > 0 && white(b, start - 1) == front) start--;
+  while (start > 0 && white(b, start - 1) == front && (front || !mot_parabreak(b, start))) start--;
   int end = start;
   while (end <= last && white(b, end)) end++;
   end--;
@@ -351,7 +338,7 @@ static bool para(const Buf *b, Pos cur, bool around, int n, Pos *a, Pos *z, Sel 
     if (!around) do_white = white(b, end + 1);
     if (around || !do_white) {
       end++;
-      while (end < last && !white(b, end + 1)) end++;
+      while (end < last && !white(b, end + 1) && !mot_parabreak(b, end + 1)) end++;
     }
     if (i == 0 && front && around) break;
     if (around || do_white)
@@ -371,7 +358,7 @@ static bool para(const Buf *b, Pos cur, bool around, int n, Pos *a, Pos *z, Sel 
   return true;
 }
 
-bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl_out, bool *line, Sel *s) {
+bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl_out, bool *line, Sel *s, Jumps *j) {
   bool around = which == 'a';
   *line = false;
   *z = cur;
@@ -383,6 +370,7 @@ bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z,
   case '{': case '}': case 'B': return block(b, cur, around, '{', '}', n, a, z, incl_out, s);
   case '<': case '>': return block(b, cur, around, '<', '>', n, a, z, incl_out, s);
   case '"': case '\'': case '`': return quote(b, cur, around, kind, n, a, z, incl_out, s);
+  case 's': return obj_sent(b, cur, around, n, a, z, incl_out, s, j);
   case 'p':
     *line = true;
     *incl_out = false;

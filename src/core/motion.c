@@ -160,6 +160,19 @@ bool mot_bend(const Buf *b, Pos *p, int n, bool big) {
 int mot_inc(const Buf *b, Pos *p) { return inc(b, p); }
 int mot_dec(const Buf *b, Pos *p) { return dec(b, p); }
 
+// vim incl() and decl(): a step, and one more off a row's end
+int mot_incl(const Buf *b, Pos *p) {
+  int r = inc(b, p);
+  if (r >= 1 && p->c) r = inc(b, p);
+  return r;
+}
+
+int mot_decl(const Buf *b, Pos *p) {
+  int r = dec(b, p);
+  if (r == 1 && p->c) r = dec(b, p);
+  return r;
+}
+
 static bool blank(int c) { return c == ' ' || c == '\t'; }
 
 // ^ and the column a row-wise jump lands on. a row of nothing but blanks gives its last cell
@@ -186,14 +199,31 @@ bool mot_find(const Buf *b, Pos *p, int n, int ch, bool fwd, bool till, bool aga
   return true;
 }
 
-// { and } (vim findpar). a paragraph ends at an empty row. incl: the move takes the last character too
+// do the two letters after a row's . name one of these nroff macros (inmacro)? a blank in one stands for a blank or the row's end
+static bool macro(const char *set, const char *s) {
+  for (; set[0] && set[1]; set += 2)
+    if (set[0] == s[0] && (set[1] == s[1] || (set[1] == ' ' && (!s[1] || s[1] == ' ')))) return true;
+  return false;
+}
+
+// a row that begins a paragraph or a section (vim startPS): an empty one, a form feed first, or an nroff macro
+// such as .PP or .SH from 'paragraphs' and 'sections' as vim ships them
+bool mot_parabreak(const Buf *b, int r) {
+  const Line *l = &b->row[r];
+  if (!l->len || l->c[0].ch == '\f') return true;
+  if (l->c[0].ch != '.') return false;
+  char s[2] = {(char)(l->len > 1 ? l->c[1].ch : 0), (char)(l->len > 2 ? l->c[2].ch : 0)};
+  return macro("SHNHH HUnhsh", s) || macro("IPLPPPQPP TPHPLIPpLpItpplpipbp", s);
+}
+
+// { and } (vim findpar). a paragraph ends where another begins. incl: the move takes the last character too
 bool mot_para(const Buf *b, Pos *p, int n, bool fwd, bool *incl) {
   int cur = p->r, dir = fwd ? 1 : -1;
   while (n-- > 0) {
     bool text = false;
     for (bool first = true;; first = false) {
       if (len_of(b, cur) != 0) text = true;
-      if (!first && text && len_of(b, cur) == 0) break;
+      if (!first && text && mot_parabreak(b, cur)) break;
       if (cur + dir < 0 || cur + dir >= b->n) {
         if (n) return false;
         break;

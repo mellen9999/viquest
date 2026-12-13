@@ -394,7 +394,9 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
     Pos a, z;
     bool incl, line, fresh = s.at.r == v->cur.r && s.at.c == v->cur.c;
     if (fresh && in("()b[]{}B<>", cmd & 0xff)) mark_jump(v); // looking for a block from one cell is a jump, found or not
-    bool ok = obj_find(&v->buf, v->cur, cmd >> 8 & 0xff, cmd & 0xff, n, &a, &z, &incl, &line, &s);
+    Jumps j = {0};
+    bool ok = obj_find(&v->buf, v->cur, cmd >> 8 & 0xff, cmd & 0xff, n, &a, &z, &incl, &line, &s, &j);
+    mark_jumps(v, &j);
     v->cur = z;
     v->vis_at = s.at;
     v->vis = s.mode;

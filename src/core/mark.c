@@ -36,6 +36,13 @@ void mark_jump(Vi *v) {
   v->pc = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
 }
 
+// the jumps an object made, one by one: only the last two can still be seen
+void mark_jumps(Vi *v, const Jumps *j) {
+  if (!j->n || v->gbusy) return;
+  v->pc_was = j->n > 1 ? (Spot){(int16_t)j->at[0].r, (int16_t)j->at[0].c} : v->pc;
+  v->pc = (Spot){(int16_t)j->at[1].r, (int16_t)j->at[1].c};
+}
+
 void mark_check(Vi *v) {
   if (v->pc_was.r >= 0 && (v->pc.r < 0 || (v->pc.r == v->cur.r && v->pc.c == v->cur.c))) v->pc = v->pc_was;
   v->pc_was.r = -1;

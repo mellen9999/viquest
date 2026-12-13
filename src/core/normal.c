@@ -15,6 +15,7 @@ typedef struct {
   bool incl, line, one;
   int col;
   bool keep; // see Range
+  Jumps j;   // the jumps an object made on its way (is as)
 } Mo;
 
 static const char gkeys[] = "gvieEJpP~uU&"; // the keys that may follow g
@@ -206,13 +207,13 @@ static bool before(Pos a, Pos b) { return a.r < b.r || (a.r == b.r && a.c < b.c)
 // where a move would take the cursor, and how an operator should read it. op: the operator waiting, 0 none
 static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   const Buf *b = &v->buf;
-  Mo m = {v->cur, v->cur, MO_OK, W_SET, false, false, false, 0, false};
+  Mo m = {v->cur, v->cur, MO_OK, W_SET, false, false, false, 0, false, {{{0}}, 0}};
   Pos *p = &m.to;
   bool big = cmd == 'W' || cmd == 'B' || cmd == 'E';
   int last = row_len(v, p->r) - 1;
 
   if (cmd & CMD_OBJ) {
-    if (!obj_find(b, v->cur, cmd >> 8 & 0xff, cmd & 0xff, n, &m.from, &m.to, &m.incl, &m.line, NULL)) m.res = MO_FAIL;
+    if (!obj_find(b, v->cur, cmd >> 8 & 0xff, cmd & 0xff, n, &m.from, &m.to, &m.incl, &m.line, NULL, &m.j)) m.res = MO_FAIL;
     return m;
   }
   switch (cmd) {
@@ -338,6 +339,11 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
     m.one = true;
     if (!mot_para(b, p, n, cmd == '}', &m.incl)) m.res = MO_FAIL;
     break;
+  case '(': case ')': // a cut of any size goes to "1 (nv_brace). left on a row's end, the move takes its last letter
+    m.one = true;
+    if (!mot_sent(b, p, n, cmd == ')')) m.res = MO_FAIL;
+    else if (!v->vis && p->c > 0 && p->c >= row_len(v, p->r)) p->c--, m.incl = true;
+    break;
   case '%':
     m.want = W_OK;
     m.incl = true; // N% too, though it takes rows: d^V reads it (nv_percent)
@@ -394,7 +400,7 @@ bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
   char pat[sizeof v->pat];
   if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
   if (in("*#", cmd)) memcpy(pat, v->pat, sizeof pat);
-  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false};
+  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false, {{{0}}, 0}};
   if (!in("*#", cmd) || find_star(v, cmd)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
   if (in("*#", cmd)) memcpy(v->pat, pat, sizeof pat), v->plast = plast;
   v->find = find;
@@ -559,7 +565,7 @@ static int run(Vi *v, int k, int cmd) {
     cmd = cmd == 'x' || cmd == 's' ? 'l' : cmd == 'X' ? 'h' : '$';
   }
   if (rows) { // dd cc yy: whole rows
-    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0, false};
+    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0, false, {{{0}}, 0}};
     if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
     if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
     else if (n > 1) m.to.c = v->want < row_len(v, m.to.r) ? v->want : row_len(v, m.to.r) > 0 ? row_len(v, m.to.r) - 1 : 0; // y keeps the column it aims for: dv d^V read it
@@ -594,7 +600,7 @@ static int run(Vi *v, int k, int cmd) {
   }
 
   lock = vi_gate(v, cmd);
-  if (lock < 0 && in("!()<=>KQUZ[]z", cmd)) v->gap = true; // vim's, left out: sentences, shifts, filters, ex mode, folds
+  if (lock < 0 && in("!<=>KQUZ[]z", cmd)) v->gap = true; // vim's, left out: shifts, filters, ex mode, folds
   // a count or an operator followed by something that is not a move is thrown away, like vim
   if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
@@ -610,8 +616,9 @@ static int run(Vi *v, int k, int cmd) {
     v->miss_mark = v->mark_ch;
     v->miss_by = op ? 0 : cmd;
   }
-  if (m.res != MO_FAIL && (in("G{}%/?nN*#'`HML", cmd) || cmd == CMD_GG)) mark_jump(v); // these are jumps: '' leads back
+  if (m.res != MO_FAIL && (in("G{}()%/?nN*#'`HML", cmd) || cmd == CMD_GG)) mark_jump(v); // these are jumps: '' leads back
   if ((cmd & CMD_OBJ) && in("()b[]{}B<>", cmd & 0xff)) mark_jump(v); // and so is looking for a block, found or not (current_block)
+  mark_jumps(v, &m.j); // and each step of looking for a sentence
   if (!op || m.res == MO_FAIL) return go(v, cmd, m); // an operator whose move fails is dropped: only the move's own effect stays
   return operate(v, op, m);
 }

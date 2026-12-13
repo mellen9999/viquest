@@ -13,10 +13,10 @@ working title. the whole road: the surface (three dungeons, four finds along the
 | hook | `f t F T ; ,` |
 | ladder | `gg G` `H M L` |
 | blade | `d` + any move, `dd`, `D` |
-| stride | `{ }` |
+| stride | `{ }` paragraphs, `( )` sentences |
 | twin | `%` |
 | quill | `i a I A` `o O` `c C s S` `R` `r ~ J gJ`, `g~ gu gU` + any move |
-| lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` |
+| lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` `is as` |
 | bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1` |
 | echo | `.` `u` `^R` |
 | lodestone | `/` `?` + a name and enter, `n N`, `* #` |

@@ -5122,3 +5122,1932 @@ abc\nxyz	0,1	R<C-v>q<Esc>
 abc\nxyz	0,1	i<C-v><Space><Esc>
 abc\nxyz	0,1	qa a<C-v>z<Esc> q j@a
 abc\nxyz	0,1	cw<C-v>k<Esc> u
+# sentences: ( ) is as, and the rows that begin a paragraph for { } ( ) ip: empty ones and nroff's .PP .SH and their kin
+one two. three four.  five six! seven? eight	0,0	)
+one two. three four.  five six! seven? eight	0,0	(
+one two. three four.  five six! seven? eight	0,0	2)
+one two. three four.  five six! seven? eight	0,0	2(
+one two. three four.  five six! seven? eight	0,0	3)
+one two. three four.  five six! seven? eight	0,0	d)
+one two. three four.  five six! seven? eight	0,0	d(
+one two. three four.  five six! seven? eight	0,0	c)X<Esc>
+one two. three four.  five six! seven? eight	0,0	y)P
+one two. three four.  five six! seven? eight	0,0	dis
+one two. three four.  five six! seven? eight	0,0	das
+one two. three four.  five six! seven? eight	0,0	cisX<Esc>
+one two. three four.  five six! seven? eight	0,0	yasP
+one two. three four.  five six! seven? eight	0,0	d2is
+one two. three four.  five six! seven? eight	0,0	d2as
+one two. three four.  five six! seven? eight	0,0	vis
+one two. three four.  five six! seven? eight	0,0	vas
+one two. three four.  five six! seven? eight	0,0	visd
+one two. three four.  five six! seven? eight	0,0	vasd
+one two. three four.  five six! seven? eight	0,0	v)d
+one two. three four.  five six! seven? eight	0,0	v(d
+one two. three four.  five six! seven? eight	0,0	visisd
+one two. three four.  five six! seven? eight	0,0	vasasd
+one two. three four.  five six! seven? eight	0,0	v2isd
+one two. three four.  five six! seven? eight	0,0	vjisd
+one two. three four.  five six! seven? eight	0,0	vkasd
+one two. three four.  five six! seven? eight	0,0	vhhisd
+one two. three four.  five six! seven? eight	0,0	vllasd
+one two. three four.  five six! seven? eight	0,0	)''
+one two. three four.  five six! seven? eight	0,0	das``
+one two. three four.  five six! seven? eight	0,0	d)u
+one two. three four.  five six! seven? eight	0,0	d)"1p
+one two. three four.  five six! seven? eight	0,0	dis"1p
+one two. three four.  five six! seven? eight	0,0	5)
+one two. three four.  five six! seven? eight	0,0	9(
+one two. three four.  five six! seven? eight	0,0	d9)
+one two. three four.  five six! seven? eight	0,0	v)
+one two. three four.  five six! seven? eight	0,0	v3)
+one two. three four.  five six! seven? eight	0,0	)d(
+one two. three four.  five six! seven? eight	0,0	visy`<
+one two. three four.  five six! seven? eight	0,0	Vis
+one two. three four.  five six! seven? eight	0,0	Visd
+one two. three four.  five six! seven? eight	0,0	"adas"ap
+one two. three four.  five six! seven? eight	0,0	d).
+one two. three four.  five six! seven? eight	0,5	)
+one two. three four.  five six! seven? eight	0,5	(
+one two. three four.  five six! seven? eight	0,5	2)
+one two. three four.  five six! seven? eight	0,5	2(
+one two. three four.  five six! seven? eight	0,5	3)
+one two. three four.  five six! seven? eight	0,5	d)
+one two. three four.  five six! seven? eight	0,5	d(
+one two. three four.  five six! seven? eight	0,5	c)X<Esc>
+one two. three four.  five six! seven? eight	0,5	y)P
+one two. three four.  five six! seven? eight	0,5	dis
+one two. three four.  five six! seven? eight	0,5	das
+one two. three four.  five six! seven? eight	0,5	cisX<Esc>
+one two. three four.  five six! seven? eight	0,5	yasP
+one two. three four.  five six! seven? eight	0,5	d2is
+one two. three four.  five six! seven? eight	0,5	d2as
+one two. three four.  five six! seven? eight	0,5	vis
+one two. three four.  five six! seven? eight	0,5	vas
+one two. three four.  five six! seven? eight	0,5	visd
+one two. three four.  five six! seven? eight	0,5	vasd
+one two. three four.  five six! seven? eight	0,5	v)d
+one two. three four.  five six! seven? eight	0,5	v(d
+one two. three four.  five six! seven? eight	0,5	visisd
+one two. three four.  five six! seven? eight	0,5	vasasd
+one two. three four.  five six! seven? eight	0,5	v2isd
+one two. three four.  five six! seven? eight	0,5	vjisd
+one two. three four.  five six! seven? eight	0,5	vkasd
+one two. three four.  five six! seven? eight	0,5	vhhisd
+one two. three four.  five six! seven? eight	0,5	vllasd
+one two. three four.  five six! seven? eight	0,5	)''
+one two. three four.  five six! seven? eight	0,5	das``
+one two. three four.  five six! seven? eight	0,5	d)u
+one two. three four.  five six! seven? eight	0,5	d)"1p
+one two. three four.  five six! seven? eight	0,5	dis"1p
+one two. three four.  five six! seven? eight	0,5	5)
+one two. three four.  five six! seven? eight	0,5	9(
+one two. three four.  five six! seven? eight	0,5	d9)
+one two. three four.  five six! seven? eight	0,5	v)
+one two. three four.  five six! seven? eight	0,5	v3)
+one two. three four.  five six! seven? eight	0,5	)d(
+one two. three four.  five six! seven? eight	0,5	visy`<
+one two. three four.  five six! seven? eight	0,5	Vis
+one two. three four.  five six! seven? eight	0,5	Visd
+one two. three four.  five six! seven? eight	0,5	"adas"ap
+one two. three four.  five six! seven? eight	0,5	d).
+one two. three four.  five six! seven? eight	0,9	)
+one two. three four.  five six! seven? eight	0,9	(
+one two. three four.  five six! seven? eight	0,9	2)
+one two. three four.  five six! seven? eight	0,9	2(
+one two. three four.  five six! seven? eight	0,9	3)
+one two. three four.  five six! seven? eight	0,9	d)
+one two. three four.  five six! seven? eight	0,9	d(
+one two. three four.  five six! seven? eight	0,9	c)X<Esc>
+one two. three four.  five six! seven? eight	0,9	y)P
+one two. three four.  five six! seven? eight	0,9	dis
+one two. three four.  five six! seven? eight	0,9	das
+one two. three four.  five six! seven? eight	0,9	cisX<Esc>
+one two. three four.  five six! seven? eight	0,9	yasP
+one two. three four.  five six! seven? eight	0,9	d2is
+one two. three four.  five six! seven? eight	0,9	d2as
+one two. three four.  five six! seven? eight	0,9	vis
+one two. three four.  five six! seven? eight	0,9	vas
+one two. three four.  five six! seven? eight	0,9	visd
+one two. three four.  five six! seven? eight	0,9	vasd
+one two. three four.  five six! seven? eight	0,9	v)d
+one two. three four.  five six! seven? eight	0,9	v(d
+one two. three four.  five six! seven? eight	0,9	visisd
+one two. three four.  five six! seven? eight	0,9	vasasd
+one two. three four.  five six! seven? eight	0,9	v2isd
+one two. three four.  five six! seven? eight	0,9	vjisd
+one two. three four.  five six! seven? eight	0,9	vkasd
+one two. three four.  five six! seven? eight	0,9	vhhisd
+one two. three four.  five six! seven? eight	0,9	vllasd
+one two. three four.  five six! seven? eight	0,9	)''
+one two. three four.  five six! seven? eight	0,9	das``
+one two. three four.  five six! seven? eight	0,9	d)u
+one two. three four.  five six! seven? eight	0,9	d)"1p
+one two. three four.  five six! seven? eight	0,9	dis"1p
+one two. three four.  five six! seven? eight	0,9	5)
+one two. three four.  five six! seven? eight	0,9	9(
+one two. three four.  five six! seven? eight	0,9	d9)
+one two. three four.  five six! seven? eight	0,9	v)
+one two. three four.  five six! seven? eight	0,9	v3)
+one two. three four.  five six! seven? eight	0,9	)d(
+one two. three four.  five six! seven? eight	0,9	visy`<
+one two. three four.  five six! seven? eight	0,9	Vis
+one two. three four.  five six! seven? eight	0,9	Visd
+one two. three four.  five six! seven? eight	0,9	"adas"ap
+one two. three four.  five six! seven? eight	0,9	d).
+one two. three four.  five six! seven? eight	0,22	)
+one two. three four.  five six! seven? eight	0,22	(
+one two. three four.  five six! seven? eight	0,22	2)
+one two. three four.  five six! seven? eight	0,22	2(
+one two. three four.  five six! seven? eight	0,22	3)
+one two. three four.  five six! seven? eight	0,22	d)
+one two. three four.  five six! seven? eight	0,22	d(
+one two. three four.  five six! seven? eight	0,22	c)X<Esc>
+one two. three four.  five six! seven? eight	0,22	y)P
+one two. three four.  five six! seven? eight	0,22	dis
+one two. three four.  five six! seven? eight	0,22	das
+one two. three four.  five six! seven? eight	0,22	cisX<Esc>
+one two. three four.  five six! seven? eight	0,22	yasP
+one two. three four.  five six! seven? eight	0,22	d2is
+one two. three four.  five six! seven? eight	0,22	d2as
+one two. three four.  five six! seven? eight	0,22	vis
+one two. three four.  five six! seven? eight	0,22	vas
+one two. three four.  five six! seven? eight	0,22	visd
+one two. three four.  five six! seven? eight	0,22	vasd
+one two. three four.  five six! seven? eight	0,22	v)d
+one two. three four.  five six! seven? eight	0,22	v(d
+one two. three four.  five six! seven? eight	0,22	visisd
+one two. three four.  five six! seven? eight	0,22	vasasd
+one two. three four.  five six! seven? eight	0,22	v2isd
+one two. three four.  five six! seven? eight	0,22	vjisd
+one two. three four.  five six! seven? eight	0,22	vkasd
+one two. three four.  five six! seven? eight	0,22	vhhisd
+one two. three four.  five six! seven? eight	0,22	vllasd
+one two. three four.  five six! seven? eight	0,22	)''
+one two. three four.  five six! seven? eight	0,22	das``
+one two. three four.  five six! seven? eight	0,22	d)u
+one two. three four.  five six! seven? eight	0,22	d)"1p
+one two. three four.  five six! seven? eight	0,22	dis"1p
+one two. three four.  five six! seven? eight	0,22	5)
+one two. three four.  five six! seven? eight	0,22	9(
+one two. three four.  five six! seven? eight	0,22	d9)
+one two. three four.  five six! seven? eight	0,22	v)
+one two. three four.  five six! seven? eight	0,22	v3)
+one two. three four.  five six! seven? eight	0,22	)d(
+one two. three four.  five six! seven? eight	0,22	visy`<
+one two. three four.  five six! seven? eight	0,22	Vis
+one two. three four.  five six! seven? eight	0,22	Visd
+one two. three four.  five six! seven? eight	0,22	"adas"ap
+one two. three four.  five six! seven? eight	0,22	d).
+one two. three four.  five six! seven? eight	0,40	)
+one two. three four.  five six! seven? eight	0,40	(
+one two. three four.  five six! seven? eight	0,40	2)
+one two. three four.  five six! seven? eight	0,40	2(
+one two. three four.  five six! seven? eight	0,40	3)
+one two. three four.  five six! seven? eight	0,40	d)
+one two. three four.  five six! seven? eight	0,40	d(
+one two. three four.  five six! seven? eight	0,40	c)X<Esc>
+one two. three four.  five six! seven? eight	0,40	y)P
+one two. three four.  five six! seven? eight	0,40	dis
+one two. three four.  five six! seven? eight	0,40	das
+one two. three four.  five six! seven? eight	0,40	cisX<Esc>
+one two. three four.  five six! seven? eight	0,40	yasP
+one two. three four.  five six! seven? eight	0,40	d2is
+one two. three four.  five six! seven? eight	0,40	d2as
+one two. three four.  five six! seven? eight	0,40	vis
+one two. three four.  five six! seven? eight	0,40	vas
+one two. three four.  five six! seven? eight	0,40	visd
+one two. three four.  five six! seven? eight	0,40	vasd
+one two. three four.  five six! seven? eight	0,40	v)d
+one two. three four.  five six! seven? eight	0,40	v(d
+one two. three four.  five six! seven? eight	0,40	visisd
+one two. three four.  five six! seven? eight	0,40	vasasd
+one two. three four.  five six! seven? eight	0,40	v2isd
+one two. three four.  five six! seven? eight	0,40	vjisd
+one two. three four.  five six! seven? eight	0,40	vkasd
+one two. three four.  five six! seven? eight	0,40	vhhisd
+one two. three four.  five six! seven? eight	0,40	vllasd
+one two. three four.  five six! seven? eight	0,40	)''
+one two. three four.  five six! seven? eight	0,40	das``
+one two. three four.  five six! seven? eight	0,40	d)u
+one two. three four.  five six! seven? eight	0,40	d)"1p
+one two. three four.  five six! seven? eight	0,40	dis"1p
+one two. three four.  five six! seven? eight	0,40	5)
+one two. three four.  five six! seven? eight	0,40	9(
+one two. three four.  five six! seven? eight	0,40	d9)
+one two. three four.  five six! seven? eight	0,40	v)
+one two. three four.  five six! seven? eight	0,40	v3)
+one two. three four.  five six! seven? eight	0,40	)d(
+one two. three four.  five six! seven? eight	0,40	visy`<
+one two. three four.  five six! seven? eight	0,40	Vis
+one two. three four.  five six! seven? eight	0,40	Visd
+one two. three four.  five six! seven? eight	0,40	"adas"ap
+one two. three four.  five six! seven? eight	0,40	d).
+a b.\nc d. e f\n\ng h.) i j." k	0,0	)
+a b.\nc d. e f\n\ng h.) i j." k	0,0	(
+a b.\nc d. e f\n\ng h.) i j." k	0,0	2)
+a b.\nc d. e f\n\ng h.) i j." k	0,0	2(
+a b.\nc d. e f\n\ng h.) i j." k	0,0	3)
+a b.\nc d. e f\n\ng h.) i j." k	0,0	d)
+a b.\nc d. e f\n\ng h.) i j." k	0,0	d(
+a b.\nc d. e f\n\ng h.) i j." k	0,0	c)X<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	0,0	y)P
+a b.\nc d. e f\n\ng h.) i j." k	0,0	dis
+a b.\nc d. e f\n\ng h.) i j." k	0,0	das
+a b.\nc d. e f\n\ng h.) i j." k	0,0	cisX<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	0,0	yasP
+a b.\nc d. e f\n\ng h.) i j." k	0,0	d2is
+a b.\nc d. e f\n\ng h.) i j." k	0,0	d2as
+a b.\nc d. e f\n\ng h.) i j." k	0,0	vis
+a b.\nc d. e f\n\ng h.) i j." k	0,0	vas
+a b.\nc d. e f\n\ng h.) i j." k	0,0	visd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	vasd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	v)d
+a b.\nc d. e f\n\ng h.) i j." k	0,0	v(d
+a b.\nc d. e f\n\ng h.) i j." k	0,0	visisd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	vasasd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	v2isd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	vjisd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	vkasd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	vhhisd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	vllasd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	)''
+a b.\nc d. e f\n\ng h.) i j." k	0,0	das``
+a b.\nc d. e f\n\ng h.) i j." k	0,0	d)u
+a b.\nc d. e f\n\ng h.) i j." k	0,0	d)"1p
+a b.\nc d. e f\n\ng h.) i j." k	0,0	dis"1p
+a b.\nc d. e f\n\ng h.) i j." k	0,0	5)
+a b.\nc d. e f\n\ng h.) i j." k	0,0	9(
+a b.\nc d. e f\n\ng h.) i j." k	0,0	d9)
+a b.\nc d. e f\n\ng h.) i j." k	0,0	v)
+a b.\nc d. e f\n\ng h.) i j." k	0,0	v3)
+a b.\nc d. e f\n\ng h.) i j." k	0,0	)d(
+a b.\nc d. e f\n\ng h.) i j." k	0,0	visy`<
+a b.\nc d. e f\n\ng h.) i j." k	0,0	Vis
+a b.\nc d. e f\n\ng h.) i j." k	0,0	Visd
+a b.\nc d. e f\n\ng h.) i j." k	0,0	"adas"ap
+a b.\nc d. e f\n\ng h.) i j." k	0,0	d).
+a b.\nc d. e f\n\ng h.) i j." k	1,3	)
+a b.\nc d. e f\n\ng h.) i j." k	1,3	(
+a b.\nc d. e f\n\ng h.) i j." k	1,3	2)
+a b.\nc d. e f\n\ng h.) i j." k	1,3	2(
+a b.\nc d. e f\n\ng h.) i j." k	1,3	3)
+a b.\nc d. e f\n\ng h.) i j." k	1,3	d)
+a b.\nc d. e f\n\ng h.) i j." k	1,3	d(
+a b.\nc d. e f\n\ng h.) i j." k	1,3	c)X<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	1,3	y)P
+a b.\nc d. e f\n\ng h.) i j." k	1,3	dis
+a b.\nc d. e f\n\ng h.) i j." k	1,3	das
+a b.\nc d. e f\n\ng h.) i j." k	1,3	cisX<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	1,3	yasP
+a b.\nc d. e f\n\ng h.) i j." k	1,3	d2is
+a b.\nc d. e f\n\ng h.) i j." k	1,3	d2as
+a b.\nc d. e f\n\ng h.) i j." k	1,3	vis
+a b.\nc d. e f\n\ng h.) i j." k	1,3	vas
+a b.\nc d. e f\n\ng h.) i j." k	1,3	visd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	vasd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	v)d
+a b.\nc d. e f\n\ng h.) i j." k	1,3	v(d
+a b.\nc d. e f\n\ng h.) i j." k	1,3	visisd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	vasasd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	v2isd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	vjisd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	vkasd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	vhhisd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	vllasd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	)''
+a b.\nc d. e f\n\ng h.) i j." k	1,3	das``
+a b.\nc d. e f\n\ng h.) i j." k	1,3	d)u
+a b.\nc d. e f\n\ng h.) i j." k	1,3	d)"1p
+a b.\nc d. e f\n\ng h.) i j." k	1,3	dis"1p
+a b.\nc d. e f\n\ng h.) i j." k	1,3	5)
+a b.\nc d. e f\n\ng h.) i j." k	1,3	9(
+a b.\nc d. e f\n\ng h.) i j." k	1,3	d9)
+a b.\nc d. e f\n\ng h.) i j." k	1,3	v)
+a b.\nc d. e f\n\ng h.) i j." k	1,3	v3)
+a b.\nc d. e f\n\ng h.) i j." k	1,3	)d(
+a b.\nc d. e f\n\ng h.) i j." k	1,3	visy`<
+a b.\nc d. e f\n\ng h.) i j." k	1,3	Vis
+a b.\nc d. e f\n\ng h.) i j." k	1,3	Visd
+a b.\nc d. e f\n\ng h.) i j." k	1,3	"adas"ap
+a b.\nc d. e f\n\ng h.) i j." k	1,3	d).
+a b.\nc d. e f\n\ng h.) i j." k	2,0	)
+a b.\nc d. e f\n\ng h.) i j." k	2,0	(
+a b.\nc d. e f\n\ng h.) i j." k	2,0	2)
+a b.\nc d. e f\n\ng h.) i j." k	2,0	2(
+a b.\nc d. e f\n\ng h.) i j." k	2,0	3)
+a b.\nc d. e f\n\ng h.) i j." k	2,0	d)
+a b.\nc d. e f\n\ng h.) i j." k	2,0	d(
+a b.\nc d. e f\n\ng h.) i j." k	2,0	c)X<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	2,0	y)P
+a b.\nc d. e f\n\ng h.) i j." k	2,0	dis
+a b.\nc d. e f\n\ng h.) i j." k	2,0	das
+a b.\nc d. e f\n\ng h.) i j." k	2,0	cisX<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	2,0	yasP
+a b.\nc d. e f\n\ng h.) i j." k	2,0	d2is
+a b.\nc d. e f\n\ng h.) i j." k	2,0	d2as
+a b.\nc d. e f\n\ng h.) i j." k	2,0	vis
+a b.\nc d. e f\n\ng h.) i j." k	2,0	vas
+a b.\nc d. e f\n\ng h.) i j." k	2,0	visd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	vasd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	v)d
+a b.\nc d. e f\n\ng h.) i j." k	2,0	v(d
+a b.\nc d. e f\n\ng h.) i j." k	2,0	visisd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	vasasd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	v2isd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	vjisd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	vkasd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	vhhisd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	vllasd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	)''
+a b.\nc d. e f\n\ng h.) i j." k	2,0	das``
+a b.\nc d. e f\n\ng h.) i j." k	2,0	d)u
+a b.\nc d. e f\n\ng h.) i j." k	2,0	d)"1p
+a b.\nc d. e f\n\ng h.) i j." k	2,0	dis"1p
+a b.\nc d. e f\n\ng h.) i j." k	2,0	5)
+a b.\nc d. e f\n\ng h.) i j." k	2,0	9(
+a b.\nc d. e f\n\ng h.) i j." k	2,0	d9)
+a b.\nc d. e f\n\ng h.) i j." k	2,0	v)
+a b.\nc d. e f\n\ng h.) i j." k	2,0	v3)
+a b.\nc d. e f\n\ng h.) i j." k	2,0	)d(
+a b.\nc d. e f\n\ng h.) i j." k	2,0	visy`<
+a b.\nc d. e f\n\ng h.) i j." k	2,0	Vis
+a b.\nc d. e f\n\ng h.) i j." k	2,0	Visd
+a b.\nc d. e f\n\ng h.) i j." k	2,0	"adas"ap
+a b.\nc d. e f\n\ng h.) i j." k	2,0	d).
+a b.\nc d. e f\n\ng h.) i j." k	3,2	)
+a b.\nc d. e f\n\ng h.) i j." k	3,2	(
+a b.\nc d. e f\n\ng h.) i j." k	3,2	2)
+a b.\nc d. e f\n\ng h.) i j." k	3,2	2(
+a b.\nc d. e f\n\ng h.) i j." k	3,2	3)
+a b.\nc d. e f\n\ng h.) i j." k	3,2	d)
+a b.\nc d. e f\n\ng h.) i j." k	3,2	d(
+a b.\nc d. e f\n\ng h.) i j." k	3,2	c)X<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	3,2	y)P
+a b.\nc d. e f\n\ng h.) i j." k	3,2	dis
+a b.\nc d. e f\n\ng h.) i j." k	3,2	das
+a b.\nc d. e f\n\ng h.) i j." k	3,2	cisX<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	3,2	yasP
+a b.\nc d. e f\n\ng h.) i j." k	3,2	d2is
+a b.\nc d. e f\n\ng h.) i j." k	3,2	d2as
+a b.\nc d. e f\n\ng h.) i j." k	3,2	vis
+a b.\nc d. e f\n\ng h.) i j." k	3,2	vas
+a b.\nc d. e f\n\ng h.) i j." k	3,2	visd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	vasd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	v)d
+a b.\nc d. e f\n\ng h.) i j." k	3,2	v(d
+a b.\nc d. e f\n\ng h.) i j." k	3,2	visisd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	vasasd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	v2isd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	vjisd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	vkasd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	vhhisd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	vllasd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	)''
+a b.\nc d. e f\n\ng h.) i j." k	3,2	das``
+a b.\nc d. e f\n\ng h.) i j." k	3,2	d)u
+a b.\nc d. e f\n\ng h.) i j." k	3,2	d)"1p
+a b.\nc d. e f\n\ng h.) i j." k	3,2	dis"1p
+a b.\nc d. e f\n\ng h.) i j." k	3,2	5)
+a b.\nc d. e f\n\ng h.) i j." k	3,2	9(
+a b.\nc d. e f\n\ng h.) i j." k	3,2	d9)
+a b.\nc d. e f\n\ng h.) i j." k	3,2	v)
+a b.\nc d. e f\n\ng h.) i j." k	3,2	v3)
+a b.\nc d. e f\n\ng h.) i j." k	3,2	)d(
+a b.\nc d. e f\n\ng h.) i j." k	3,2	visy`<
+a b.\nc d. e f\n\ng h.) i j." k	3,2	Vis
+a b.\nc d. e f\n\ng h.) i j." k	3,2	Visd
+a b.\nc d. e f\n\ng h.) i j." k	3,2	"adas"ap
+a b.\nc d. e f\n\ng h.) i j." k	3,2	d).
+a b.\nc d. e f\n\ng h.) i j." k	3,8	)
+a b.\nc d. e f\n\ng h.) i j." k	3,8	(
+a b.\nc d. e f\n\ng h.) i j." k	3,8	2)
+a b.\nc d. e f\n\ng h.) i j." k	3,8	2(
+a b.\nc d. e f\n\ng h.) i j." k	3,8	3)
+a b.\nc d. e f\n\ng h.) i j." k	3,8	d)
+a b.\nc d. e f\n\ng h.) i j." k	3,8	d(
+a b.\nc d. e f\n\ng h.) i j." k	3,8	c)X<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	3,8	y)P
+a b.\nc d. e f\n\ng h.) i j." k	3,8	dis
+a b.\nc d. e f\n\ng h.) i j." k	3,8	das
+a b.\nc d. e f\n\ng h.) i j." k	3,8	cisX<Esc>
+a b.\nc d. e f\n\ng h.) i j." k	3,8	yasP
+a b.\nc d. e f\n\ng h.) i j." k	3,8	d2is
+a b.\nc d. e f\n\ng h.) i j." k	3,8	d2as
+a b.\nc d. e f\n\ng h.) i j." k	3,8	vis
+a b.\nc d. e f\n\ng h.) i j." k	3,8	vas
+a b.\nc d. e f\n\ng h.) i j." k	3,8	visd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	vasd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	v)d
+a b.\nc d. e f\n\ng h.) i j." k	3,8	v(d
+a b.\nc d. e f\n\ng h.) i j." k	3,8	visisd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	vasasd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	v2isd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	vjisd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	vkasd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	vhhisd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	vllasd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	)''
+a b.\nc d. e f\n\ng h.) i j." k	3,8	das``
+a b.\nc d. e f\n\ng h.) i j." k	3,8	d)u
+a b.\nc d. e f\n\ng h.) i j." k	3,8	d)"1p
+a b.\nc d. e f\n\ng h.) i j." k	3,8	dis"1p
+a b.\nc d. e f\n\ng h.) i j." k	3,8	5)
+a b.\nc d. e f\n\ng h.) i j." k	3,8	9(
+a b.\nc d. e f\n\ng h.) i j." k	3,8	d9)
+a b.\nc d. e f\n\ng h.) i j." k	3,8	v)
+a b.\nc d. e f\n\ng h.) i j." k	3,8	v3)
+a b.\nc d. e f\n\ng h.) i j." k	3,8	)d(
+a b.\nc d. e f\n\ng h.) i j." k	3,8	visy`<
+a b.\nc d. e f\n\ng h.) i j." k	3,8	Vis
+a b.\nc d. e f\n\ng h.) i j." k	3,8	Visd
+a b.\nc d. e f\n\ng h.) i j." k	3,8	"adas"ap
+a b.\nc d. e f\n\ng h.) i j." k	3,8	d).
+  x y.  z\n\n\n w. v	0,0	)
+  x y.  z\n\n\n w. v	0,0	(
+  x y.  z\n\n\n w. v	0,0	2)
+  x y.  z\n\n\n w. v	0,0	2(
+  x y.  z\n\n\n w. v	0,0	3)
+  x y.  z\n\n\n w. v	0,0	d)
+  x y.  z\n\n\n w. v	0,0	d(
+  x y.  z\n\n\n w. v	0,0	c)X<Esc>
+  x y.  z\n\n\n w. v	0,0	y)P
+  x y.  z\n\n\n w. v	0,0	dis
+  x y.  z\n\n\n w. v	0,0	das
+  x y.  z\n\n\n w. v	0,0	cisX<Esc>
+  x y.  z\n\n\n w. v	0,0	yasP
+  x y.  z\n\n\n w. v	0,0	d2is
+  x y.  z\n\n\n w. v	0,0	d2as
+  x y.  z\n\n\n w. v	0,0	vis
+  x y.  z\n\n\n w. v	0,0	vas
+  x y.  z\n\n\n w. v	0,0	visd
+  x y.  z\n\n\n w. v	0,0	vasd
+  x y.  z\n\n\n w. v	0,0	v)d
+  x y.  z\n\n\n w. v	0,0	v(d
+  x y.  z\n\n\n w. v	0,0	visisd
+  x y.  z\n\n\n w. v	0,0	vasasd
+  x y.  z\n\n\n w. v	0,0	v2isd
+  x y.  z\n\n\n w. v	0,0	vjisd
+  x y.  z\n\n\n w. v	0,0	vkasd
+  x y.  z\n\n\n w. v	0,0	vhhisd
+  x y.  z\n\n\n w. v	0,0	vllasd
+  x y.  z\n\n\n w. v	0,0	)''
+  x y.  z\n\n\n w. v	0,0	das``
+  x y.  z\n\n\n w. v	0,0	d)u
+  x y.  z\n\n\n w. v	0,0	d)"1p
+  x y.  z\n\n\n w. v	0,0	dis"1p
+  x y.  z\n\n\n w. v	0,0	5)
+  x y.  z\n\n\n w. v	0,0	9(
+  x y.  z\n\n\n w. v	0,0	d9)
+  x y.  z\n\n\n w. v	0,0	v)
+  x y.  z\n\n\n w. v	0,0	v3)
+  x y.  z\n\n\n w. v	0,0	)d(
+  x y.  z\n\n\n w. v	0,0	visy`<
+  x y.  z\n\n\n w. v	0,0	Vis
+  x y.  z\n\n\n w. v	0,0	Visd
+  x y.  z\n\n\n w. v	0,0	"adas"ap
+  x y.  z\n\n\n w. v	0,0	d).
+  x y.  z\n\n\n w. v	0,4	)
+  x y.  z\n\n\n w. v	0,4	(
+  x y.  z\n\n\n w. v	0,4	2)
+  x y.  z\n\n\n w. v	0,4	2(
+  x y.  z\n\n\n w. v	0,4	3)
+  x y.  z\n\n\n w. v	0,4	d)
+  x y.  z\n\n\n w. v	0,4	d(
+  x y.  z\n\n\n w. v	0,4	c)X<Esc>
+  x y.  z\n\n\n w. v	0,4	y)P
+  x y.  z\n\n\n w. v	0,4	dis
+  x y.  z\n\n\n w. v	0,4	das
+  x y.  z\n\n\n w. v	0,4	cisX<Esc>
+  x y.  z\n\n\n w. v	0,4	yasP
+  x y.  z\n\n\n w. v	0,4	d2is
+  x y.  z\n\n\n w. v	0,4	d2as
+  x y.  z\n\n\n w. v	0,4	vis
+  x y.  z\n\n\n w. v	0,4	vas
+  x y.  z\n\n\n w. v	0,4	visd
+  x y.  z\n\n\n w. v	0,4	vasd
+  x y.  z\n\n\n w. v	0,4	v)d
+  x y.  z\n\n\n w. v	0,4	v(d
+  x y.  z\n\n\n w. v	0,4	visisd
+  x y.  z\n\n\n w. v	0,4	vasasd
+  x y.  z\n\n\n w. v	0,4	v2isd
+  x y.  z\n\n\n w. v	0,4	vjisd
+  x y.  z\n\n\n w. v	0,4	vkasd
+  x y.  z\n\n\n w. v	0,4	vhhisd
+  x y.  z\n\n\n w. v	0,4	vllasd
+  x y.  z\n\n\n w. v	0,4	)''
+  x y.  z\n\n\n w. v	0,4	das``
+  x y.  z\n\n\n w. v	0,4	d)u
+  x y.  z\n\n\n w. v	0,4	d)"1p
+  x y.  z\n\n\n w. v	0,4	dis"1p
+  x y.  z\n\n\n w. v	0,4	5)
+  x y.  z\n\n\n w. v	0,4	9(
+  x y.  z\n\n\n w. v	0,4	d9)
+  x y.  z\n\n\n w. v	0,4	v)
+  x y.  z\n\n\n w. v	0,4	v3)
+  x y.  z\n\n\n w. v	0,4	)d(
+  x y.  z\n\n\n w. v	0,4	visy`<
+  x y.  z\n\n\n w. v	0,4	Vis
+  x y.  z\n\n\n w. v	0,4	Visd
+  x y.  z\n\n\n w. v	0,4	"adas"ap
+  x y.  z\n\n\n w. v	0,4	d).
+  x y.  z\n\n\n w. v	1,0	)
+  x y.  z\n\n\n w. v	1,0	(
+  x y.  z\n\n\n w. v	1,0	2)
+  x y.  z\n\n\n w. v	1,0	2(
+  x y.  z\n\n\n w. v	1,0	3)
+  x y.  z\n\n\n w. v	1,0	d)
+  x y.  z\n\n\n w. v	1,0	d(
+  x y.  z\n\n\n w. v	1,0	c)X<Esc>
+  x y.  z\n\n\n w. v	1,0	y)P
+  x y.  z\n\n\n w. v	1,0	dis
+  x y.  z\n\n\n w. v	1,0	das
+  x y.  z\n\n\n w. v	1,0	cisX<Esc>
+  x y.  z\n\n\n w. v	1,0	yasP
+  x y.  z\n\n\n w. v	1,0	d2is
+  x y.  z\n\n\n w. v	1,0	d2as
+  x y.  z\n\n\n w. v	1,0	vis
+  x y.  z\n\n\n w. v	1,0	vas
+  x y.  z\n\n\n w. v	1,0	visd
+  x y.  z\n\n\n w. v	1,0	vasd
+  x y.  z\n\n\n w. v	1,0	v)d
+  x y.  z\n\n\n w. v	1,0	v(d
+  x y.  z\n\n\n w. v	1,0	visisd
+  x y.  z\n\n\n w. v	1,0	vasasd
+  x y.  z\n\n\n w. v	1,0	v2isd
+  x y.  z\n\n\n w. v	1,0	vjisd
+  x y.  z\n\n\n w. v	1,0	vkasd
+  x y.  z\n\n\n w. v	1,0	vhhisd
+  x y.  z\n\n\n w. v	1,0	vllasd
+  x y.  z\n\n\n w. v	1,0	)''
+  x y.  z\n\n\n w. v	1,0	das``
+  x y.  z\n\n\n w. v	1,0	d)u
+  x y.  z\n\n\n w. v	1,0	d)"1p
+  x y.  z\n\n\n w. v	1,0	dis"1p
+  x y.  z\n\n\n w. v	1,0	5)
+  x y.  z\n\n\n w. v	1,0	9(
+  x y.  z\n\n\n w. v	1,0	d9)
+  x y.  z\n\n\n w. v	1,0	v)
+  x y.  z\n\n\n w. v	1,0	v3)
+  x y.  z\n\n\n w. v	1,0	)d(
+  x y.  z\n\n\n w. v	1,0	visy`<
+  x y.  z\n\n\n w. v	1,0	Vis
+  x y.  z\n\n\n w. v	1,0	Visd
+  x y.  z\n\n\n w. v	1,0	"adas"ap
+  x y.  z\n\n\n w. v	1,0	d).
+  x y.  z\n\n\n w. v	2,0	)
+  x y.  z\n\n\n w. v	2,0	(
+  x y.  z\n\n\n w. v	2,0	2)
+  x y.  z\n\n\n w. v	2,0	2(
+  x y.  z\n\n\n w. v	2,0	3)
+  x y.  z\n\n\n w. v	2,0	d)
+  x y.  z\n\n\n w. v	2,0	d(
+  x y.  z\n\n\n w. v	2,0	c)X<Esc>
+  x y.  z\n\n\n w. v	2,0	y)P
+  x y.  z\n\n\n w. v	2,0	dis
+  x y.  z\n\n\n w. v	2,0	das
+  x y.  z\n\n\n w. v	2,0	cisX<Esc>
+  x y.  z\n\n\n w. v	2,0	yasP
+  x y.  z\n\n\n w. v	2,0	d2is
+  x y.  z\n\n\n w. v	2,0	d2as
+  x y.  z\n\n\n w. v	2,0	vis
+  x y.  z\n\n\n w. v	2,0	vas
+  x y.  z\n\n\n w. v	2,0	visd
+  x y.  z\n\n\n w. v	2,0	vasd
+  x y.  z\n\n\n w. v	2,0	v)d
+  x y.  z\n\n\n w. v	2,0	v(d
+  x y.  z\n\n\n w. v	2,0	visisd
+  x y.  z\n\n\n w. v	2,0	vasasd
+  x y.  z\n\n\n w. v	2,0	v2isd
+  x y.  z\n\n\n w. v	2,0	vjisd
+  x y.  z\n\n\n w. v	2,0	vkasd
+  x y.  z\n\n\n w. v	2,0	vhhisd
+  x y.  z\n\n\n w. v	2,0	vllasd
+  x y.  z\n\n\n w. v	2,0	)''
+  x y.  z\n\n\n w. v	2,0	das``
+  x y.  z\n\n\n w. v	2,0	d)u
+  x y.  z\n\n\n w. v	2,0	d)"1p
+  x y.  z\n\n\n w. v	2,0	dis"1p
+  x y.  z\n\n\n w. v	2,0	5)
+  x y.  z\n\n\n w. v	2,0	9(
+  x y.  z\n\n\n w. v	2,0	d9)
+  x y.  z\n\n\n w. v	2,0	v)
+  x y.  z\n\n\n w. v	2,0	v3)
+  x y.  z\n\n\n w. v	2,0	)d(
+  x y.  z\n\n\n w. v	2,0	visy`<
+  x y.  z\n\n\n w. v	2,0	Vis
+  x y.  z\n\n\n w. v	2,0	Visd
+  x y.  z\n\n\n w. v	2,0	"adas"ap
+  x y.  z\n\n\n w. v	2,0	d).
+  x y.  z\n\n\n w. v	3,1	)
+  x y.  z\n\n\n w. v	3,1	(
+  x y.  z\n\n\n w. v	3,1	2)
+  x y.  z\n\n\n w. v	3,1	2(
+  x y.  z\n\n\n w. v	3,1	3)
+  x y.  z\n\n\n w. v	3,1	d)
+  x y.  z\n\n\n w. v	3,1	d(
+  x y.  z\n\n\n w. v	3,1	c)X<Esc>
+  x y.  z\n\n\n w. v	3,1	y)P
+  x y.  z\n\n\n w. v	3,1	dis
+  x y.  z\n\n\n w. v	3,1	das
+  x y.  z\n\n\n w. v	3,1	cisX<Esc>
+  x y.  z\n\n\n w. v	3,1	yasP
+  x y.  z\n\n\n w. v	3,1	d2is
+  x y.  z\n\n\n w. v	3,1	d2as
+  x y.  z\n\n\n w. v	3,1	vis
+  x y.  z\n\n\n w. v	3,1	vas
+  x y.  z\n\n\n w. v	3,1	visd
+  x y.  z\n\n\n w. v	3,1	vasd
+  x y.  z\n\n\n w. v	3,1	v)d
+  x y.  z\n\n\n w. v	3,1	v(d
+  x y.  z\n\n\n w. v	3,1	visisd
+  x y.  z\n\n\n w. v	3,1	vasasd
+  x y.  z\n\n\n w. v	3,1	v2isd
+  x y.  z\n\n\n w. v	3,1	vjisd
+  x y.  z\n\n\n w. v	3,1	vkasd
+  x y.  z\n\n\n w. v	3,1	vhhisd
+  x y.  z\n\n\n w. v	3,1	vllasd
+  x y.  z\n\n\n w. v	3,1	)''
+  x y.  z\n\n\n w. v	3,1	das``
+  x y.  z\n\n\n w. v	3,1	d)u
+  x y.  z\n\n\n w. v	3,1	d)"1p
+  x y.  z\n\n\n w. v	3,1	dis"1p
+  x y.  z\n\n\n w. v	3,1	5)
+  x y.  z\n\n\n w. v	3,1	9(
+  x y.  z\n\n\n w. v	3,1	d9)
+  x y.  z\n\n\n w. v	3,1	v)
+  x y.  z\n\n\n w. v	3,1	v3)
+  x y.  z\n\n\n w. v	3,1	)d(
+  x y.  z\n\n\n w. v	3,1	visy`<
+  x y.  z\n\n\n w. v	3,1	Vis
+  x y.  z\n\n\n w. v	3,1	Visd
+  x y.  z\n\n\n w. v	3,1	"adas"ap
+  x y.  z\n\n\n w. v	3,1	d).
+  x y.  z\n\n\n w. v	3,4	)
+  x y.  z\n\n\n w. v	3,4	(
+  x y.  z\n\n\n w. v	3,4	2)
+  x y.  z\n\n\n w. v	3,4	2(
+  x y.  z\n\n\n w. v	3,4	3)
+  x y.  z\n\n\n w. v	3,4	d)
+  x y.  z\n\n\n w. v	3,4	d(
+  x y.  z\n\n\n w. v	3,4	c)X<Esc>
+  x y.  z\n\n\n w. v	3,4	y)P
+  x y.  z\n\n\n w. v	3,4	dis
+  x y.  z\n\n\n w. v	3,4	das
+  x y.  z\n\n\n w. v	3,4	cisX<Esc>
+  x y.  z\n\n\n w. v	3,4	yasP
+  x y.  z\n\n\n w. v	3,4	d2is
+  x y.  z\n\n\n w. v	3,4	d2as
+  x y.  z\n\n\n w. v	3,4	vis
+  x y.  z\n\n\n w. v	3,4	vas
+  x y.  z\n\n\n w. v	3,4	visd
+  x y.  z\n\n\n w. v	3,4	vasd
+  x y.  z\n\n\n w. v	3,4	v)d
+  x y.  z\n\n\n w. v	3,4	v(d
+  x y.  z\n\n\n w. v	3,4	visisd
+  x y.  z\n\n\n w. v	3,4	vasasd
+  x y.  z\n\n\n w. v	3,4	v2isd
+  x y.  z\n\n\n w. v	3,4	vjisd
+  x y.  z\n\n\n w. v	3,4	vkasd
+  x y.  z\n\n\n w. v	3,4	vhhisd
+  x y.  z\n\n\n w. v	3,4	vllasd
+  x y.  z\n\n\n w. v	3,4	)''
+  x y.  z\n\n\n w. v	3,4	das``
+  x y.  z\n\n\n w. v	3,4	d)u
+  x y.  z\n\n\n w. v	3,4	d)"1p
+  x y.  z\n\n\n w. v	3,4	dis"1p
+  x y.  z\n\n\n w. v	3,4	5)
+  x y.  z\n\n\n w. v	3,4	9(
+  x y.  z\n\n\n w. v	3,4	d9)
+  x y.  z\n\n\n w. v	3,4	v)
+  x y.  z\n\n\n w. v	3,4	v3)
+  x y.  z\n\n\n w. v	3,4	)d(
+  x y.  z\n\n\n w. v	3,4	visy`<
+  x y.  z\n\n\n w. v	3,4	Vis
+  x y.  z\n\n\n w. v	3,4	Visd
+  x y.  z\n\n\n w. v	3,4	"adas"ap
+  x y.  z\n\n\n w. v	3,4	d).
+no end here\nstill none	0,3	)
+no end here\nstill none	0,3	(
+no end here\nstill none	0,3	2)
+no end here\nstill none	0,3	2(
+no end here\nstill none	0,3	3)
+no end here\nstill none	0,3	d)
+no end here\nstill none	0,3	d(
+no end here\nstill none	0,3	c)X<Esc>
+no end here\nstill none	0,3	y)P
+no end here\nstill none	0,3	dis
+no end here\nstill none	0,3	das
+no end here\nstill none	0,3	cisX<Esc>
+no end here\nstill none	0,3	yasP
+no end here\nstill none	0,3	d2is
+no end here\nstill none	0,3	d2as
+no end here\nstill none	0,3	vis
+no end here\nstill none	0,3	vas
+no end here\nstill none	0,3	visd
+no end here\nstill none	0,3	vasd
+no end here\nstill none	0,3	v)d
+no end here\nstill none	0,3	v(d
+no end here\nstill none	0,3	visisd
+no end here\nstill none	0,3	vasasd
+no end here\nstill none	0,3	v2isd
+no end here\nstill none	0,3	vjisd
+no end here\nstill none	0,3	vkasd
+no end here\nstill none	0,3	vhhisd
+no end here\nstill none	0,3	vllasd
+no end here\nstill none	0,3	)''
+no end here\nstill none	0,3	das``
+no end here\nstill none	0,3	d)u
+no end here\nstill none	0,3	d)"1p
+no end here\nstill none	0,3	dis"1p
+no end here\nstill none	0,3	5)
+no end here\nstill none	0,3	9(
+no end here\nstill none	0,3	d9)
+no end here\nstill none	0,3	v)
+no end here\nstill none	0,3	v3)
+no end here\nstill none	0,3	)d(
+no end here\nstill none	0,3	visy`<
+no end here\nstill none	0,3	Vis
+no end here\nstill none	0,3	Visd
+no end here\nstill none	0,3	"adas"ap
+no end here\nstill none	0,3	d).
+no end here\nstill none	1,5	)
+no end here\nstill none	1,5	(
+no end here\nstill none	1,5	2)
+no end here\nstill none	1,5	2(
+no end here\nstill none	1,5	3)
+no end here\nstill none	1,5	d)
+no end here\nstill none	1,5	d(
+no end here\nstill none	1,5	c)X<Esc>
+no end here\nstill none	1,5	y)P
+no end here\nstill none	1,5	dis
+no end here\nstill none	1,5	das
+no end here\nstill none	1,5	cisX<Esc>
+no end here\nstill none	1,5	yasP
+no end here\nstill none	1,5	d2is
+no end here\nstill none	1,5	d2as
+no end here\nstill none	1,5	vis
+no end here\nstill none	1,5	vas
+no end here\nstill none	1,5	visd
+no end here\nstill none	1,5	vasd
+no end here\nstill none	1,5	v)d
+no end here\nstill none	1,5	v(d
+no end here\nstill none	1,5	visisd
+no end here\nstill none	1,5	vasasd
+no end here\nstill none	1,5	v2isd
+no end here\nstill none	1,5	vjisd
+no end here\nstill none	1,5	vkasd
+no end here\nstill none	1,5	vhhisd
+no end here\nstill none	1,5	vllasd
+no end here\nstill none	1,5	)''
+no end here\nstill none	1,5	das``
+no end here\nstill none	1,5	d)u
+no end here\nstill none	1,5	d)"1p
+no end here\nstill none	1,5	dis"1p
+no end here\nstill none	1,5	5)
+no end here\nstill none	1,5	9(
+no end here\nstill none	1,5	d9)
+no end here\nstill none	1,5	v)
+no end here\nstill none	1,5	v3)
+no end here\nstill none	1,5	)d(
+no end here\nstill none	1,5	visy`<
+no end here\nstill none	1,5	Vis
+no end here\nstill none	1,5	Visd
+no end here\nstill none	1,5	"adas"ap
+no end here\nstill none	1,5	d).
+hi.there. ok.\n.PP\nnext one. two	0,0	)
+hi.there. ok.\n.PP\nnext one. two	0,0	(
+hi.there. ok.\n.PP\nnext one. two	0,0	2)
+hi.there. ok.\n.PP\nnext one. two	0,0	2(
+hi.there. ok.\n.PP\nnext one. two	0,0	3)
+hi.there. ok.\n.PP\nnext one. two	0,0	d)
+hi.there. ok.\n.PP\nnext one. two	0,0	d(
+hi.there. ok.\n.PP\nnext one. two	0,0	c)X<Esc>
+hi.there. ok.\n.PP\nnext one. two	0,0	y)P
+hi.there. ok.\n.PP\nnext one. two	0,0	dis
+hi.there. ok.\n.PP\nnext one. two	0,0	das
+hi.there. ok.\n.PP\nnext one. two	0,0	cisX<Esc>
+hi.there. ok.\n.PP\nnext one. two	0,0	yasP
+hi.there. ok.\n.PP\nnext one. two	0,0	d2is
+hi.there. ok.\n.PP\nnext one. two	0,0	d2as
+hi.there. ok.\n.PP\nnext one. two	0,0	vis
+hi.there. ok.\n.PP\nnext one. two	0,0	vas
+hi.there. ok.\n.PP\nnext one. two	0,0	visd
+hi.there. ok.\n.PP\nnext one. two	0,0	vasd
+hi.there. ok.\n.PP\nnext one. two	0,0	v)d
+hi.there. ok.\n.PP\nnext one. two	0,0	v(d
+hi.there. ok.\n.PP\nnext one. two	0,0	visisd
+hi.there. ok.\n.PP\nnext one. two	0,0	vasasd
+hi.there. ok.\n.PP\nnext one. two	0,0	v2isd
+hi.there. ok.\n.PP\nnext one. two	0,0	vjisd
+hi.there. ok.\n.PP\nnext one. two	0,0	vkasd
+hi.there. ok.\n.PP\nnext one. two	0,0	vhhisd
+hi.there. ok.\n.PP\nnext one. two	0,0	vllasd
+hi.there. ok.\n.PP\nnext one. two	0,0	)''
+hi.there. ok.\n.PP\nnext one. two	0,0	das``
+hi.there. ok.\n.PP\nnext one. two	0,0	d)u
+hi.there. ok.\n.PP\nnext one. two	0,0	d)"1p
+hi.there. ok.\n.PP\nnext one. two	0,0	dis"1p
+hi.there. ok.\n.PP\nnext one. two	0,0	5)
+hi.there. ok.\n.PP\nnext one. two	0,0	9(
+hi.there. ok.\n.PP\nnext one. two	0,0	d9)
+hi.there. ok.\n.PP\nnext one. two	0,0	v)
+hi.there. ok.\n.PP\nnext one. two	0,0	v3)
+hi.there. ok.\n.PP\nnext one. two	0,0	)d(
+hi.there. ok.\n.PP\nnext one. two	0,0	visy`<
+hi.there. ok.\n.PP\nnext one. two	0,0	Vis
+hi.there. ok.\n.PP\nnext one. two	0,0	Visd
+hi.there. ok.\n.PP\nnext one. two	0,0	"adas"ap
+hi.there. ok.\n.PP\nnext one. two	0,0	d).
+hi.there. ok.\n.PP\nnext one. two	0,10	)
+hi.there. ok.\n.PP\nnext one. two	0,10	(
+hi.there. ok.\n.PP\nnext one. two	0,10	2)
+hi.there. ok.\n.PP\nnext one. two	0,10	2(
+hi.there. ok.\n.PP\nnext one. two	0,10	3)
+hi.there. ok.\n.PP\nnext one. two	0,10	d)
+hi.there. ok.\n.PP\nnext one. two	0,10	d(
+hi.there. ok.\n.PP\nnext one. two	0,10	c)X<Esc>
+hi.there. ok.\n.PP\nnext one. two	0,10	y)P
+hi.there. ok.\n.PP\nnext one. two	0,10	dis
+hi.there. ok.\n.PP\nnext one. two	0,10	das
+hi.there. ok.\n.PP\nnext one. two	0,10	cisX<Esc>
+hi.there. ok.\n.PP\nnext one. two	0,10	yasP
+hi.there. ok.\n.PP\nnext one. two	0,10	d2is
+hi.there. ok.\n.PP\nnext one. two	0,10	d2as
+hi.there. ok.\n.PP\nnext one. two	0,10	vis
+hi.there. ok.\n.PP\nnext one. two	0,10	vas
+hi.there. ok.\n.PP\nnext one. two	0,10	visd
+hi.there. ok.\n.PP\nnext one. two	0,10	vasd
+hi.there. ok.\n.PP\nnext one. two	0,10	v)d
+hi.there. ok.\n.PP\nnext one. two	0,10	v(d
+hi.there. ok.\n.PP\nnext one. two	0,10	visisd
+hi.there. ok.\n.PP\nnext one. two	0,10	vasasd
+hi.there. ok.\n.PP\nnext one. two	0,10	v2isd
+hi.there. ok.\n.PP\nnext one. two	0,10	vjisd
+hi.there. ok.\n.PP\nnext one. two	0,10	vkasd
+hi.there. ok.\n.PP\nnext one. two	0,10	vhhisd
+hi.there. ok.\n.PP\nnext one. two	0,10	vllasd
+hi.there. ok.\n.PP\nnext one. two	0,10	)''
+hi.there. ok.\n.PP\nnext one. two	0,10	das``
+hi.there. ok.\n.PP\nnext one. two	0,10	d)u
+hi.there. ok.\n.PP\nnext one. two	0,10	d)"1p
+hi.there. ok.\n.PP\nnext one. two	0,10	dis"1p
+hi.there. ok.\n.PP\nnext one. two	0,10	5)
+hi.there. ok.\n.PP\nnext one. two	0,10	9(
+hi.there. ok.\n.PP\nnext one. two	0,10	d9)
+hi.there. ok.\n.PP\nnext one. two	0,10	v)
+hi.there. ok.\n.PP\nnext one. two	0,10	v3)
+hi.there. ok.\n.PP\nnext one. two	0,10	)d(
+hi.there. ok.\n.PP\nnext one. two	0,10	visy`<
+hi.there. ok.\n.PP\nnext one. two	0,10	Vis
+hi.there. ok.\n.PP\nnext one. two	0,10	Visd
+hi.there. ok.\n.PP\nnext one. two	0,10	"adas"ap
+hi.there. ok.\n.PP\nnext one. two	0,10	d).
+hi.there. ok.\n.PP\nnext one. two	1,0	)
+hi.there. ok.\n.PP\nnext one. two	1,0	(
+hi.there. ok.\n.PP\nnext one. two	1,0	2)
+hi.there. ok.\n.PP\nnext one. two	1,0	2(
+hi.there. ok.\n.PP\nnext one. two	1,0	3)
+hi.there. ok.\n.PP\nnext one. two	1,0	d)
+hi.there. ok.\n.PP\nnext one. two	1,0	d(
+hi.there. ok.\n.PP\nnext one. two	1,0	c)X<Esc>
+hi.there. ok.\n.PP\nnext one. two	1,0	y)P
+hi.there. ok.\n.PP\nnext one. two	1,0	dis
+hi.there. ok.\n.PP\nnext one. two	1,0	das
+hi.there. ok.\n.PP\nnext one. two	1,0	cisX<Esc>
+hi.there. ok.\n.PP\nnext one. two	1,0	yasP
+hi.there. ok.\n.PP\nnext one. two	1,0	d2is
+hi.there. ok.\n.PP\nnext one. two	1,0	d2as
+hi.there. ok.\n.PP\nnext one. two	1,0	vis
+hi.there. ok.\n.PP\nnext one. two	1,0	vas
+hi.there. ok.\n.PP\nnext one. two	1,0	visd
+hi.there. ok.\n.PP\nnext one. two	1,0	vasd
+hi.there. ok.\n.PP\nnext one. two	1,0	v)d
+hi.there. ok.\n.PP\nnext one. two	1,0	v(d
+hi.there. ok.\n.PP\nnext one. two	1,0	visisd
+hi.there. ok.\n.PP\nnext one. two	1,0	vasasd
+hi.there. ok.\n.PP\nnext one. two	1,0	v2isd
+hi.there. ok.\n.PP\nnext one. two	1,0	vjisd
+hi.there. ok.\n.PP\nnext one. two	1,0	vkasd
+hi.there. ok.\n.PP\nnext one. two	1,0	vhhisd
+hi.there. ok.\n.PP\nnext one. two	1,0	vllasd
+hi.there. ok.\n.PP\nnext one. two	1,0	)''
+hi.there. ok.\n.PP\nnext one. two	1,0	das``
+hi.there. ok.\n.PP\nnext one. two	1,0	d)u
+hi.there. ok.\n.PP\nnext one. two	1,0	d)"1p
+hi.there. ok.\n.PP\nnext one. two	1,0	dis"1p
+hi.there. ok.\n.PP\nnext one. two	1,0	5)
+hi.there. ok.\n.PP\nnext one. two	1,0	9(
+hi.there. ok.\n.PP\nnext one. two	1,0	d9)
+hi.there. ok.\n.PP\nnext one. two	1,0	v)
+hi.there. ok.\n.PP\nnext one. two	1,0	v3)
+hi.there. ok.\n.PP\nnext one. two	1,0	)d(
+hi.there. ok.\n.PP\nnext one. two	1,0	visy`<
+hi.there. ok.\n.PP\nnext one. two	1,0	Vis
+hi.there. ok.\n.PP\nnext one. two	1,0	Visd
+hi.there. ok.\n.PP\nnext one. two	1,0	"adas"ap
+hi.there. ok.\n.PP\nnext one. two	1,0	d).
+hi.there. ok.\n.PP\nnext one. two	1,2	)
+hi.there. ok.\n.PP\nnext one. two	1,2	(
+hi.there. ok.\n.PP\nnext one. two	1,2	2)
+hi.there. ok.\n.PP\nnext one. two	1,2	2(
+hi.there. ok.\n.PP\nnext one. two	1,2	3)
+hi.there. ok.\n.PP\nnext one. two	1,2	d)
+hi.there. ok.\n.PP\nnext one. two	1,2	d(
+hi.there. ok.\n.PP\nnext one. two	1,2	c)X<Esc>
+hi.there. ok.\n.PP\nnext one. two	1,2	y)P
+hi.there. ok.\n.PP\nnext one. two	1,2	dis
+hi.there. ok.\n.PP\nnext one. two	1,2	das
+hi.there. ok.\n.PP\nnext one. two	1,2	cisX<Esc>
+hi.there. ok.\n.PP\nnext one. two	1,2	yasP
+hi.there. ok.\n.PP\nnext one. two	1,2	d2is
+hi.there. ok.\n.PP\nnext one. two	1,2	d2as
+hi.there. ok.\n.PP\nnext one. two	1,2	vis
+hi.there. ok.\n.PP\nnext one. two	1,2	vas
+hi.there. ok.\n.PP\nnext one. two	1,2	visd
+hi.there. ok.\n.PP\nnext one. two	1,2	vasd
+hi.there. ok.\n.PP\nnext one. two	1,2	v)d
+hi.there. ok.\n.PP\nnext one. two	1,2	v(d
+hi.there. ok.\n.PP\nnext one. two	1,2	visisd
+hi.there. ok.\n.PP\nnext one. two	1,2	vasasd
+hi.there. ok.\n.PP\nnext one. two	1,2	v2isd
+hi.there. ok.\n.PP\nnext one. two	1,2	vjisd
+hi.there. ok.\n.PP\nnext one. two	1,2	vkasd
+hi.there. ok.\n.PP\nnext one. two	1,2	vhhisd
+hi.there. ok.\n.PP\nnext one. two	1,2	vllasd
+hi.there. ok.\n.PP\nnext one. two	1,2	)''
+hi.there. ok.\n.PP\nnext one. two	1,2	das``
+hi.there. ok.\n.PP\nnext one. two	1,2	d)u
+hi.there. ok.\n.PP\nnext one. two	1,2	d)"1p
+hi.there. ok.\n.PP\nnext one. two	1,2	dis"1p
+hi.there. ok.\n.PP\nnext one. two	1,2	5)
+hi.there. ok.\n.PP\nnext one. two	1,2	9(
+hi.there. ok.\n.PP\nnext one. two	1,2	d9)
+hi.there. ok.\n.PP\nnext one. two	1,2	v)
+hi.there. ok.\n.PP\nnext one. two	1,2	v3)
+hi.there. ok.\n.PP\nnext one. two	1,2	)d(
+hi.there. ok.\n.PP\nnext one. two	1,2	visy`<
+hi.there. ok.\n.PP\nnext one. two	1,2	Vis
+hi.there. ok.\n.PP\nnext one. two	1,2	Visd
+hi.there. ok.\n.PP\nnext one. two	1,2	"adas"ap
+hi.there. ok.\n.PP\nnext one. two	1,2	d).
+hi.there. ok.\n.PP\nnext one. two	2,3	)
+hi.there. ok.\n.PP\nnext one. two	2,3	(
+hi.there. ok.\n.PP\nnext one. two	2,3	2)
+hi.there. ok.\n.PP\nnext one. two	2,3	2(
+hi.there. ok.\n.PP\nnext one. two	2,3	3)
+hi.there. ok.\n.PP\nnext one. two	2,3	d)
+hi.there. ok.\n.PP\nnext one. two	2,3	d(
+hi.there. ok.\n.PP\nnext one. two	2,3	c)X<Esc>
+hi.there. ok.\n.PP\nnext one. two	2,3	y)P
+hi.there. ok.\n.PP\nnext one. two	2,3	dis
+hi.there. ok.\n.PP\nnext one. two	2,3	das
+hi.there. ok.\n.PP\nnext one. two	2,3	cisX<Esc>
+hi.there. ok.\n.PP\nnext one. two	2,3	yasP
+hi.there. ok.\n.PP\nnext one. two	2,3	d2is
+hi.there. ok.\n.PP\nnext one. two	2,3	d2as
+hi.there. ok.\n.PP\nnext one. two	2,3	vis
+hi.there. ok.\n.PP\nnext one. two	2,3	vas
+hi.there. ok.\n.PP\nnext one. two	2,3	visd
+hi.there. ok.\n.PP\nnext one. two	2,3	vasd
+hi.there. ok.\n.PP\nnext one. two	2,3	v)d
+hi.there. ok.\n.PP\nnext one. two	2,3	v(d
+hi.there. ok.\n.PP\nnext one. two	2,3	visisd
+hi.there. ok.\n.PP\nnext one. two	2,3	vasasd
+hi.there. ok.\n.PP\nnext one. two	2,3	v2isd
+hi.there. ok.\n.PP\nnext one. two	2,3	vjisd
+hi.there. ok.\n.PP\nnext one. two	2,3	vkasd
+hi.there. ok.\n.PP\nnext one. two	2,3	vhhisd
+hi.there. ok.\n.PP\nnext one. two	2,3	vllasd
+hi.there. ok.\n.PP\nnext one. two	2,3	)''
+hi.there. ok.\n.PP\nnext one. two	2,3	das``
+hi.there. ok.\n.PP\nnext one. two	2,3	d)u
+hi.there. ok.\n.PP\nnext one. two	2,3	d)"1p
+hi.there. ok.\n.PP\nnext one. two	2,3	dis"1p
+hi.there. ok.\n.PP\nnext one. two	2,3	5)
+hi.there. ok.\n.PP\nnext one. two	2,3	9(
+hi.there. ok.\n.PP\nnext one. two	2,3	d9)
+hi.there. ok.\n.PP\nnext one. two	2,3	v)
+hi.there. ok.\n.PP\nnext one. two	2,3	v3)
+hi.there. ok.\n.PP\nnext one. two	2,3	)d(
+hi.there. ok.\n.PP\nnext one. two	2,3	visy`<
+hi.there. ok.\n.PP\nnext one. two	2,3	Vis
+hi.there. ok.\n.PP\nnext one. two	2,3	Visd
+hi.there. ok.\n.PP\nnext one. two	2,3	"adas"ap
+hi.there. ok.\n.PP\nnext one. two	2,3	d).
+(a b.) c. 'd e!' f	0,1	)
+(a b.) c. 'd e!' f	0,1	(
+(a b.) c. 'd e!' f	0,1	2)
+(a b.) c. 'd e!' f	0,1	2(
+(a b.) c. 'd e!' f	0,1	3)
+(a b.) c. 'd e!' f	0,1	d)
+(a b.) c. 'd e!' f	0,1	d(
+(a b.) c. 'd e!' f	0,1	c)X<Esc>
+(a b.) c. 'd e!' f	0,1	y)P
+(a b.) c. 'd e!' f	0,1	dis
+(a b.) c. 'd e!' f	0,1	das
+(a b.) c. 'd e!' f	0,1	cisX<Esc>
+(a b.) c. 'd e!' f	0,1	yasP
+(a b.) c. 'd e!' f	0,1	d2is
+(a b.) c. 'd e!' f	0,1	d2as
+(a b.) c. 'd e!' f	0,1	vis
+(a b.) c. 'd e!' f	0,1	vas
+(a b.) c. 'd e!' f	0,1	visd
+(a b.) c. 'd e!' f	0,1	vasd
+(a b.) c. 'd e!' f	0,1	v)d
+(a b.) c. 'd e!' f	0,1	v(d
+(a b.) c. 'd e!' f	0,1	visisd
+(a b.) c. 'd e!' f	0,1	vasasd
+(a b.) c. 'd e!' f	0,1	v2isd
+(a b.) c. 'd e!' f	0,1	vjisd
+(a b.) c. 'd e!' f	0,1	vkasd
+(a b.) c. 'd e!' f	0,1	vhhisd
+(a b.) c. 'd e!' f	0,1	vllasd
+(a b.) c. 'd e!' f	0,1	)''
+(a b.) c. 'd e!' f	0,1	das``
+(a b.) c. 'd e!' f	0,1	d)u
+(a b.) c. 'd e!' f	0,1	d)"1p
+(a b.) c. 'd e!' f	0,1	dis"1p
+(a b.) c. 'd e!' f	0,1	5)
+(a b.) c. 'd e!' f	0,1	9(
+(a b.) c. 'd e!' f	0,1	d9)
+(a b.) c. 'd e!' f	0,1	v)
+(a b.) c. 'd e!' f	0,1	v3)
+(a b.) c. 'd e!' f	0,1	)d(
+(a b.) c. 'd e!' f	0,1	visy`<
+(a b.) c. 'd e!' f	0,1	Vis
+(a b.) c. 'd e!' f	0,1	Visd
+(a b.) c. 'd e!' f	0,1	"adas"ap
+(a b.) c. 'd e!' f	0,1	d).
+(a b.) c. 'd e!' f	0,7	)
+(a b.) c. 'd e!' f	0,7	(
+(a b.) c. 'd e!' f	0,7	2)
+(a b.) c. 'd e!' f	0,7	2(
+(a b.) c. 'd e!' f	0,7	3)
+(a b.) c. 'd e!' f	0,7	d)
+(a b.) c. 'd e!' f	0,7	d(
+(a b.) c. 'd e!' f	0,7	c)X<Esc>
+(a b.) c. 'd e!' f	0,7	y)P
+(a b.) c. 'd e!' f	0,7	dis
+(a b.) c. 'd e!' f	0,7	das
+(a b.) c. 'd e!' f	0,7	cisX<Esc>
+(a b.) c. 'd e!' f	0,7	yasP
+(a b.) c. 'd e!' f	0,7	d2is
+(a b.) c. 'd e!' f	0,7	d2as
+(a b.) c. 'd e!' f	0,7	vis
+(a b.) c. 'd e!' f	0,7	vas
+(a b.) c. 'd e!' f	0,7	visd
+(a b.) c. 'd e!' f	0,7	vasd
+(a b.) c. 'd e!' f	0,7	v)d
+(a b.) c. 'd e!' f	0,7	v(d
+(a b.) c. 'd e!' f	0,7	visisd
+(a b.) c. 'd e!' f	0,7	vasasd
+(a b.) c. 'd e!' f	0,7	v2isd
+(a b.) c. 'd e!' f	0,7	vjisd
+(a b.) c. 'd e!' f	0,7	vkasd
+(a b.) c. 'd e!' f	0,7	vhhisd
+(a b.) c. 'd e!' f	0,7	vllasd
+(a b.) c. 'd e!' f	0,7	)''
+(a b.) c. 'd e!' f	0,7	das``
+(a b.) c. 'd e!' f	0,7	d)u
+(a b.) c. 'd e!' f	0,7	d)"1p
+(a b.) c. 'd e!' f	0,7	dis"1p
+(a b.) c. 'd e!' f	0,7	5)
+(a b.) c. 'd e!' f	0,7	9(
+(a b.) c. 'd e!' f	0,7	d9)
+(a b.) c. 'd e!' f	0,7	v)
+(a b.) c. 'd e!' f	0,7	v3)
+(a b.) c. 'd e!' f	0,7	)d(
+(a b.) c. 'd e!' f	0,7	visy`<
+(a b.) c. 'd e!' f	0,7	Vis
+(a b.) c. 'd e!' f	0,7	Visd
+(a b.) c. 'd e!' f	0,7	"adas"ap
+(a b.) c. 'd e!' f	0,7	d).
+(a b.) c. 'd e!' f	0,11	)
+(a b.) c. 'd e!' f	0,11	(
+(a b.) c. 'd e!' f	0,11	2)
+(a b.) c. 'd e!' f	0,11	2(
+(a b.) c. 'd e!' f	0,11	3)
+(a b.) c. 'd e!' f	0,11	d)
+(a b.) c. 'd e!' f	0,11	d(
+(a b.) c. 'd e!' f	0,11	c)X<Esc>
+(a b.) c. 'd e!' f	0,11	y)P
+(a b.) c. 'd e!' f	0,11	dis
+(a b.) c. 'd e!' f	0,11	das
+(a b.) c. 'd e!' f	0,11	cisX<Esc>
+(a b.) c. 'd e!' f	0,11	yasP
+(a b.) c. 'd e!' f	0,11	d2is
+(a b.) c. 'd e!' f	0,11	d2as
+(a b.) c. 'd e!' f	0,11	vis
+(a b.) c. 'd e!' f	0,11	vas
+(a b.) c. 'd e!' f	0,11	visd
+(a b.) c. 'd e!' f	0,11	vasd
+(a b.) c. 'd e!' f	0,11	v)d
+(a b.) c. 'd e!' f	0,11	v(d
+(a b.) c. 'd e!' f	0,11	visisd
+(a b.) c. 'd e!' f	0,11	vasasd
+(a b.) c. 'd e!' f	0,11	v2isd
+(a b.) c. 'd e!' f	0,11	vjisd
+(a b.) c. 'd e!' f	0,11	vkasd
+(a b.) c. 'd e!' f	0,11	vhhisd
+(a b.) c. 'd e!' f	0,11	vllasd
+(a b.) c. 'd e!' f	0,11	)''
+(a b.) c. 'd e!' f	0,11	das``
+(a b.) c. 'd e!' f	0,11	d)u
+(a b.) c. 'd e!' f	0,11	d)"1p
+(a b.) c. 'd e!' f	0,11	dis"1p
+(a b.) c. 'd e!' f	0,11	5)
+(a b.) c. 'd e!' f	0,11	9(
+(a b.) c. 'd e!' f	0,11	d9)
+(a b.) c. 'd e!' f	0,11	v)
+(a b.) c. 'd e!' f	0,11	v3)
+(a b.) c. 'd e!' f	0,11	)d(
+(a b.) c. 'd e!' f	0,11	visy`<
+(a b.) c. 'd e!' f	0,11	Vis
+(a b.) c. 'd e!' f	0,11	Visd
+(a b.) c. 'd e!' f	0,11	"adas"ap
+(a b.) c. 'd e!' f	0,11	d).
+(a b.) c. 'd e!' f	0,17	)
+(a b.) c. 'd e!' f	0,17	(
+(a b.) c. 'd e!' f	0,17	2)
+(a b.) c. 'd e!' f	0,17	2(
+(a b.) c. 'd e!' f	0,17	3)
+(a b.) c. 'd e!' f	0,17	d)
+(a b.) c. 'd e!' f	0,17	d(
+(a b.) c. 'd e!' f	0,17	c)X<Esc>
+(a b.) c. 'd e!' f	0,17	y)P
+(a b.) c. 'd e!' f	0,17	dis
+(a b.) c. 'd e!' f	0,17	das
+(a b.) c. 'd e!' f	0,17	cisX<Esc>
+(a b.) c. 'd e!' f	0,17	yasP
+(a b.) c. 'd e!' f	0,17	d2is
+(a b.) c. 'd e!' f	0,17	d2as
+(a b.) c. 'd e!' f	0,17	vis
+(a b.) c. 'd e!' f	0,17	vas
+(a b.) c. 'd e!' f	0,17	visd
+(a b.) c. 'd e!' f	0,17	vasd
+(a b.) c. 'd e!' f	0,17	v)d
+(a b.) c. 'd e!' f	0,17	v(d
+(a b.) c. 'd e!' f	0,17	visisd
+(a b.) c. 'd e!' f	0,17	vasasd
+(a b.) c. 'd e!' f	0,17	v2isd
+(a b.) c. 'd e!' f	0,17	vjisd
+(a b.) c. 'd e!' f	0,17	vkasd
+(a b.) c. 'd e!' f	0,17	vhhisd
+(a b.) c. 'd e!' f	0,17	vllasd
+(a b.) c. 'd e!' f	0,17	)''
+(a b.) c. 'd e!' f	0,17	das``
+(a b.) c. 'd e!' f	0,17	d)u
+(a b.) c. 'd e!' f	0,17	d)"1p
+(a b.) c. 'd e!' f	0,17	dis"1p
+(a b.) c. 'd e!' f	0,17	5)
+(a b.) c. 'd e!' f	0,17	9(
+(a b.) c. 'd e!' f	0,17	d9)
+(a b.) c. 'd e!' f	0,17	v)
+(a b.) c. 'd e!' f	0,17	v3)
+(a b.) c. 'd e!' f	0,17	)d(
+(a b.) c. 'd e!' f	0,17	visy`<
+(a b.) c. 'd e!' f	0,17	Vis
+(a b.) c. 'd e!' f	0,17	Visd
+(a b.) c. 'd e!' f	0,17	"adas"ap
+(a b.) c. 'd e!' f	0,17	d).
+end.\n	0,0	)
+end.\n	0,0	(
+end.\n	0,0	2)
+end.\n	0,0	2(
+end.\n	0,0	3)
+end.\n	0,0	d)
+end.\n	0,0	d(
+end.\n	0,0	c)X<Esc>
+end.\n	0,0	y)P
+end.\n	0,0	dis
+end.\n	0,0	das
+end.\n	0,0	cisX<Esc>
+end.\n	0,0	yasP
+end.\n	0,0	d2is
+end.\n	0,0	d2as
+end.\n	0,0	vis
+end.\n	0,0	vas
+end.\n	0,0	visd
+end.\n	0,0	vasd
+end.\n	0,0	v)d
+end.\n	0,0	v(d
+end.\n	0,0	visisd
+end.\n	0,0	vasasd
+end.\n	0,0	v2isd
+end.\n	0,0	vjisd
+end.\n	0,0	vkasd
+end.\n	0,0	vhhisd
+end.\n	0,0	vllasd
+end.\n	0,0	)''
+end.\n	0,0	das``
+end.\n	0,0	d)u
+end.\n	0,0	d)"1p
+end.\n	0,0	dis"1p
+end.\n	0,0	5)
+end.\n	0,0	9(
+end.\n	0,0	d9)
+end.\n	0,0	v)
+end.\n	0,0	v3)
+end.\n	0,0	)d(
+end.\n	0,0	visy`<
+end.\n	0,0	Vis
+end.\n	0,0	Visd
+end.\n	0,0	"adas"ap
+end.\n	0,0	d).
+end.\n	0,3	)
+end.\n	0,3	(
+end.\n	0,3	2)
+end.\n	0,3	2(
+end.\n	0,3	3)
+end.\n	0,3	d)
+end.\n	0,3	d(
+end.\n	0,3	c)X<Esc>
+end.\n	0,3	y)P
+end.\n	0,3	dis
+end.\n	0,3	das
+end.\n	0,3	cisX<Esc>
+end.\n	0,3	yasP
+end.\n	0,3	d2is
+end.\n	0,3	d2as
+end.\n	0,3	vis
+end.\n	0,3	vas
+end.\n	0,3	visd
+end.\n	0,3	vasd
+end.\n	0,3	v)d
+end.\n	0,3	v(d
+end.\n	0,3	visisd
+end.\n	0,3	vasasd
+end.\n	0,3	v2isd
+end.\n	0,3	vjisd
+end.\n	0,3	vkasd
+end.\n	0,3	vhhisd
+end.\n	0,3	vllasd
+end.\n	0,3	)''
+end.\n	0,3	das``
+end.\n	0,3	d)u
+end.\n	0,3	d)"1p
+end.\n	0,3	dis"1p
+end.\n	0,3	5)
+end.\n	0,3	9(
+end.\n	0,3	d9)
+end.\n	0,3	v)
+end.\n	0,3	v3)
+end.\n	0,3	)d(
+end.\n	0,3	visy`<
+end.\n	0,3	Vis
+end.\n	0,3	Visd
+end.\n	0,3	"adas"ap
+end.\n	0,3	d).
+end.\n	1,0	)
+end.\n	1,0	(
+end.\n	1,0	2)
+end.\n	1,0	2(
+end.\n	1,0	3)
+end.\n	1,0	d)
+end.\n	1,0	d(
+end.\n	1,0	c)X<Esc>
+end.\n	1,0	y)P
+end.\n	1,0	dis
+end.\n	1,0	das
+end.\n	1,0	cisX<Esc>
+end.\n	1,0	yasP
+end.\n	1,0	d2is
+end.\n	1,0	d2as
+end.\n	1,0	vis
+end.\n	1,0	vas
+end.\n	1,0	visd
+end.\n	1,0	vasd
+end.\n	1,0	v)d
+end.\n	1,0	v(d
+end.\n	1,0	visisd
+end.\n	1,0	vasasd
+end.\n	1,0	v2isd
+end.\n	1,0	vjisd
+end.\n	1,0	vkasd
+end.\n	1,0	vhhisd
+end.\n	1,0	vllasd
+end.\n	1,0	)''
+end.\n	1,0	das``
+end.\n	1,0	d)u
+end.\n	1,0	d)"1p
+end.\n	1,0	dis"1p
+end.\n	1,0	5)
+end.\n	1,0	9(
+end.\n	1,0	d9)
+end.\n	1,0	v)
+end.\n	1,0	v3)
+end.\n	1,0	)d(
+end.\n	1,0	visy`<
+end.\n	1,0	Vis
+end.\n	1,0	Visd
+end.\n	1,0	"adas"ap
+end.\n	1,0	d).
+x.  \n  y.  	0,0	)
+x.  \n  y.  	0,0	(
+x.  \n  y.  	0,0	2)
+x.  \n  y.  	0,0	2(
+x.  \n  y.  	0,0	3)
+x.  \n  y.  	0,0	d)
+x.  \n  y.  	0,0	d(
+x.  \n  y.  	0,0	c)X<Esc>
+x.  \n  y.  	0,0	y)P
+x.  \n  y.  	0,0	dis
+x.  \n  y.  	0,0	das
+x.  \n  y.  	0,0	cisX<Esc>
+x.  \n  y.  	0,0	yasP
+x.  \n  y.  	0,0	d2is
+x.  \n  y.  	0,0	d2as
+x.  \n  y.  	0,0	vis
+x.  \n  y.  	0,0	vas
+x.  \n  y.  	0,0	visd
+x.  \n  y.  	0,0	vasd
+x.  \n  y.  	0,0	v)d
+x.  \n  y.  	0,0	v(d
+x.  \n  y.  	0,0	visisd
+x.  \n  y.  	0,0	vasasd
+x.  \n  y.  	0,0	v2isd
+x.  \n  y.  	0,0	vjisd
+x.  \n  y.  	0,0	vkasd
+x.  \n  y.  	0,0	vhhisd
+x.  \n  y.  	0,0	vllasd
+x.  \n  y.  	0,0	)''
+x.  \n  y.  	0,0	das``
+x.  \n  y.  	0,0	d)u
+x.  \n  y.  	0,0	d)"1p
+x.  \n  y.  	0,0	dis"1p
+x.  \n  y.  	0,0	5)
+x.  \n  y.  	0,0	9(
+x.  \n  y.  	0,0	d9)
+x.  \n  y.  	0,0	v)
+x.  \n  y.  	0,0	v3)
+x.  \n  y.  	0,0	)d(
+x.  \n  y.  	0,0	visy`<
+x.  \n  y.  	0,0	Vis
+x.  \n  y.  	0,0	Visd
+x.  \n  y.  	0,0	"adas"ap
+x.  \n  y.  	0,0	d).
+x.  \n  y.  	0,3	)
+x.  \n  y.  	0,3	(
+x.  \n  y.  	0,3	2)
+x.  \n  y.  	0,3	2(
+x.  \n  y.  	0,3	3)
+x.  \n  y.  	0,3	d)
+x.  \n  y.  	0,3	d(
+x.  \n  y.  	0,3	c)X<Esc>
+x.  \n  y.  	0,3	y)P
+x.  \n  y.  	0,3	dis
+x.  \n  y.  	0,3	das
+x.  \n  y.  	0,3	cisX<Esc>
+x.  \n  y.  	0,3	yasP
+x.  \n  y.  	0,3	d2is
+x.  \n  y.  	0,3	d2as
+x.  \n  y.  	0,3	vis
+x.  \n  y.  	0,3	vas
+x.  \n  y.  	0,3	visd
+x.  \n  y.  	0,3	vasd
+x.  \n  y.  	0,3	v)d
+x.  \n  y.  	0,3	v(d
+x.  \n  y.  	0,3	visisd
+x.  \n  y.  	0,3	vasasd
+x.  \n  y.  	0,3	v2isd
+x.  \n  y.  	0,3	vjisd
+x.  \n  y.  	0,3	vkasd
+x.  \n  y.  	0,3	vhhisd
+x.  \n  y.  	0,3	vllasd
+x.  \n  y.  	0,3	)''
+x.  \n  y.  	0,3	das``
+x.  \n  y.  	0,3	d)u
+x.  \n  y.  	0,3	d)"1p
+x.  \n  y.  	0,3	dis"1p
+x.  \n  y.  	0,3	5)
+x.  \n  y.  	0,3	9(
+x.  \n  y.  	0,3	d9)
+x.  \n  y.  	0,3	v)
+x.  \n  y.  	0,3	v3)
+x.  \n  y.  	0,3	)d(
+x.  \n  y.  	0,3	visy`<
+x.  \n  y.  	0,3	Vis
+x.  \n  y.  	0,3	Visd
+x.  \n  y.  	0,3	"adas"ap
+x.  \n  y.  	0,3	d).
+x.  \n  y.  	1,1	)
+x.  \n  y.  	1,1	(
+x.  \n  y.  	1,1	2)
+x.  \n  y.  	1,1	2(
+x.  \n  y.  	1,1	3)
+x.  \n  y.  	1,1	d)
+x.  \n  y.  	1,1	d(
+x.  \n  y.  	1,1	c)X<Esc>
+x.  \n  y.  	1,1	y)P
+x.  \n  y.  	1,1	dis
+x.  \n  y.  	1,1	das
+x.  \n  y.  	1,1	cisX<Esc>
+x.  \n  y.  	1,1	yasP
+x.  \n  y.  	1,1	d2is
+x.  \n  y.  	1,1	d2as
+x.  \n  y.  	1,1	vis
+x.  \n  y.  	1,1	vas
+x.  \n  y.  	1,1	visd
+x.  \n  y.  	1,1	vasd
+x.  \n  y.  	1,1	v)d
+x.  \n  y.  	1,1	v(d
+x.  \n  y.  	1,1	visisd
+x.  \n  y.  	1,1	vasasd
+x.  \n  y.  	1,1	v2isd
+x.  \n  y.  	1,1	vjisd
+x.  \n  y.  	1,1	vkasd
+x.  \n  y.  	1,1	vhhisd
+x.  \n  y.  	1,1	vllasd
+x.  \n  y.  	1,1	)''
+x.  \n  y.  	1,1	das``
+x.  \n  y.  	1,1	d)u
+x.  \n  y.  	1,1	d)"1p
+x.  \n  y.  	1,1	dis"1p
+x.  \n  y.  	1,1	5)
+x.  \n  y.  	1,1	9(
+x.  \n  y.  	1,1	d9)
+x.  \n  y.  	1,1	v)
+x.  \n  y.  	1,1	v3)
+x.  \n  y.  	1,1	)d(
+x.  \n  y.  	1,1	visy`<
+x.  \n  y.  	1,1	Vis
+x.  \n  y.  	1,1	Visd
+x.  \n  y.  	1,1	"adas"ap
+x.  \n  y.  	1,1	d).
+x.  \n  y.  	1,4	)
+x.  \n  y.  	1,4	(
+x.  \n  y.  	1,4	2)
+x.  \n  y.  	1,4	2(
+x.  \n  y.  	1,4	3)
+x.  \n  y.  	1,4	d)
+x.  \n  y.  	1,4	d(
+x.  \n  y.  	1,4	c)X<Esc>
+x.  \n  y.  	1,4	y)P
+x.  \n  y.  	1,4	dis
+x.  \n  y.  	1,4	das
+x.  \n  y.  	1,4	cisX<Esc>
+x.  \n  y.  	1,4	yasP
+x.  \n  y.  	1,4	d2is
+x.  \n  y.  	1,4	d2as
+x.  \n  y.  	1,4	vis
+x.  \n  y.  	1,4	vas
+x.  \n  y.  	1,4	visd
+x.  \n  y.  	1,4	vasd
+x.  \n  y.  	1,4	v)d
+x.  \n  y.  	1,4	v(d
+x.  \n  y.  	1,4	visisd
+x.  \n  y.  	1,4	vasasd
+x.  \n  y.  	1,4	v2isd
+x.  \n  y.  	1,4	vjisd
+x.  \n  y.  	1,4	vkasd
+x.  \n  y.  	1,4	vhhisd
+x.  \n  y.  	1,4	vllasd
+x.  \n  y.  	1,4	)''
+x.  \n  y.  	1,4	das``
+x.  \n  y.  	1,4	d)u
+x.  \n  y.  	1,4	d)"1p
+x.  \n  y.  	1,4	dis"1p
+x.  \n  y.  	1,4	5)
+x.  \n  y.  	1,4	9(
+x.  \n  y.  	1,4	d9)
+x.  \n  y.  	1,4	v)
+x.  \n  y.  	1,4	v3)
+x.  \n  y.  	1,4	)d(
+x.  \n  y.  	1,4	visy`<
+x.  \n  y.  	1,4	Vis
+x.  \n  y.  	1,4	Visd
+x.  \n  y.  	1,4	"adas"ap
+x.  \n  y.  	1,4	d).
+a\n.PP\nb\nc\n.SH x\nd	0,0	}
+a\n.PP\nb\nc\n.SH x\nd	0,0	{
+a\n.PP\nb\nc\n.SH x\nd	0,0	2}
+a\n.PP\nb\nc\n.SH x\nd	0,0	d}
+a\n.PP\nb\nc\n.SH x\nd	0,0	dip
+a\n.PP\nb\nc\n.SH x\nd	0,0	dap
+a\n.PP\nb\nc\n.SH x\nd	0,0	vipd
+a\n.PP\nb\nc\n.SH x\nd	0,0	vapd
+a\n.PP\nb\nc\n.SH x\nd	0,0	vipipd
+a\n.PP\nb\nc\n.SH x\nd	0,0	Vjipd
+a\n.PP\nb\nc\n.SH x\nd	0,0	Vkapd
+a\n.PP\nb\nc\n.SH x\nd	0,0	y}P
+a\n.PP\nb\nc\n.SH x\nd	0,0	3}
+a\n.PP\nb\nc\n.SH x\nd	0,0	)
+a\n.PP\nb\nc\n.SH x\nd	0,0	2)
+a\n.PP\nb\nc\n.SH x\nd	0,0	d)
+a\n.PP\nb\nc\n.SH x\nd	0,0	dis
+a\n.PP\nb\nc\n.SH x\nd	0,0	das
+a\n.PP\nb\nc\n.SH x\nd	1,0	}
+a\n.PP\nb\nc\n.SH x\nd	1,0	{
+a\n.PP\nb\nc\n.SH x\nd	1,0	2}
+a\n.PP\nb\nc\n.SH x\nd	1,0	d}
+a\n.PP\nb\nc\n.SH x\nd	1,0	dip
+a\n.PP\nb\nc\n.SH x\nd	1,0	dap
+a\n.PP\nb\nc\n.SH x\nd	1,0	vipd
+a\n.PP\nb\nc\n.SH x\nd	1,0	vapd
+a\n.PP\nb\nc\n.SH x\nd	1,0	vipipd
+a\n.PP\nb\nc\n.SH x\nd	1,0	Vjipd
+a\n.PP\nb\nc\n.SH x\nd	1,0	Vkapd
+a\n.PP\nb\nc\n.SH x\nd	1,0	y}P
+a\n.PP\nb\nc\n.SH x\nd	1,0	3}
+a\n.PP\nb\nc\n.SH x\nd	1,0	)
+a\n.PP\nb\nc\n.SH x\nd	1,0	2)
+a\n.PP\nb\nc\n.SH x\nd	1,0	d)
+a\n.PP\nb\nc\n.SH x\nd	1,0	dis
+a\n.PP\nb\nc\n.SH x\nd	1,0	das
+a\n.PP\nb\nc\n.SH x\nd	2,0	}
+a\n.PP\nb\nc\n.SH x\nd	2,0	{
+a\n.PP\nb\nc\n.SH x\nd	2,0	2}
+a\n.PP\nb\nc\n.SH x\nd	2,0	d}
+a\n.PP\nb\nc\n.SH x\nd	2,0	dip
+a\n.PP\nb\nc\n.SH x\nd	2,0	dap
+a\n.PP\nb\nc\n.SH x\nd	2,0	vipd
+a\n.PP\nb\nc\n.SH x\nd	2,0	vapd
+a\n.PP\nb\nc\n.SH x\nd	2,0	vipipd
+a\n.PP\nb\nc\n.SH x\nd	2,0	Vjipd
+a\n.PP\nb\nc\n.SH x\nd	2,0	Vkapd
+a\n.PP\nb\nc\n.SH x\nd	2,0	y}P
+a\n.PP\nb\nc\n.SH x\nd	2,0	3}
+a\n.PP\nb\nc\n.SH x\nd	2,0	)
+a\n.PP\nb\nc\n.SH x\nd	2,0	2)
+a\n.PP\nb\nc\n.SH x\nd	2,0	d)
+a\n.PP\nb\nc\n.SH x\nd	2,0	dis
+a\n.PP\nb\nc\n.SH x\nd	2,0	das
+a\n.PP\nb\nc\n.SH x\nd	3,0	}
+a\n.PP\nb\nc\n.SH x\nd	3,0	{
+a\n.PP\nb\nc\n.SH x\nd	3,0	2}
+a\n.PP\nb\nc\n.SH x\nd	3,0	d}
+a\n.PP\nb\nc\n.SH x\nd	3,0	dip
+a\n.PP\nb\nc\n.SH x\nd	3,0	dap
+a\n.PP\nb\nc\n.SH x\nd	3,0	vipd
+a\n.PP\nb\nc\n.SH x\nd	3,0	vapd
+a\n.PP\nb\nc\n.SH x\nd	3,0	vipipd
+a\n.PP\nb\nc\n.SH x\nd	3,0	Vjipd
+a\n.PP\nb\nc\n.SH x\nd	3,0	Vkapd
+a\n.PP\nb\nc\n.SH x\nd	3,0	y}P
+a\n.PP\nb\nc\n.SH x\nd	3,0	3}
+a\n.PP\nb\nc\n.SH x\nd	3,0	)
+a\n.PP\nb\nc\n.SH x\nd	3,0	2)
+a\n.PP\nb\nc\n.SH x\nd	3,0	d)
+a\n.PP\nb\nc\n.SH x\nd	3,0	dis
+a\n.PP\nb\nc\n.SH x\nd	3,0	das
+a\n.PP\nb\nc\n.SH x\nd	4,0	}
+a\n.PP\nb\nc\n.SH x\nd	4,0	{
+a\n.PP\nb\nc\n.SH x\nd	4,0	2}
+a\n.PP\nb\nc\n.SH x\nd	4,0	d}
+a\n.PP\nb\nc\n.SH x\nd	4,0	dip
+a\n.PP\nb\nc\n.SH x\nd	4,0	dap
+a\n.PP\nb\nc\n.SH x\nd	4,0	vipd
+a\n.PP\nb\nc\n.SH x\nd	4,0	vapd
+a\n.PP\nb\nc\n.SH x\nd	4,0	vipipd
+a\n.PP\nb\nc\n.SH x\nd	4,0	Vjipd
+a\n.PP\nb\nc\n.SH x\nd	4,0	Vkapd
+a\n.PP\nb\nc\n.SH x\nd	4,0	y}P
+a\n.PP\nb\nc\n.SH x\nd	4,0	3}
+a\n.PP\nb\nc\n.SH x\nd	4,0	)
+a\n.PP\nb\nc\n.SH x\nd	4,0	2)
+a\n.PP\nb\nc\n.SH x\nd	4,0	d)
+a\n.PP\nb\nc\n.SH x\nd	4,0	dis
+a\n.PP\nb\nc\n.SH x\nd	4,0	das
+a\n.PP\nb\nc\n.SH x\nd	5,0	}
+a\n.PP\nb\nc\n.SH x\nd	5,0	{
+a\n.PP\nb\nc\n.SH x\nd	5,0	2}
+a\n.PP\nb\nc\n.SH x\nd	5,0	d}
+a\n.PP\nb\nc\n.SH x\nd	5,0	dip
+a\n.PP\nb\nc\n.SH x\nd	5,0	dap
+a\n.PP\nb\nc\n.SH x\nd	5,0	vipd
+a\n.PP\nb\nc\n.SH x\nd	5,0	vapd
+a\n.PP\nb\nc\n.SH x\nd	5,0	vipipd
+a\n.PP\nb\nc\n.SH x\nd	5,0	Vjipd
+a\n.PP\nb\nc\n.SH x\nd	5,0	Vkapd
+a\n.PP\nb\nc\n.SH x\nd	5,0	y}P
+a\n.PP\nb\nc\n.SH x\nd	5,0	3}
+a\n.PP\nb\nc\n.SH x\nd	5,0	)
+a\n.PP\nb\nc\n.SH x\nd	5,0	2)
+a\n.PP\nb\nc\n.SH x\nd	5,0	d)
+a\n.PP\nb\nc\n.SH x\nd	5,0	dis
+a\n.PP\nb\nc\n.SH x\nd	5,0	das
+.P\nx\n.H\ny\n.Pq\nz	0,0	}
+.P\nx\n.H\ny\n.Pq\nz	0,0	{
+.P\nx\n.H\ny\n.Pq\nz	0,0	2}
+.P\nx\n.H\ny\n.Pq\nz	0,0	d}
+.P\nx\n.H\ny\n.Pq\nz	0,0	dip
+.P\nx\n.H\ny\n.Pq\nz	0,0	dap
+.P\nx\n.H\ny\n.Pq\nz	0,0	vipd
+.P\nx\n.H\ny\n.Pq\nz	0,0	vapd
+.P\nx\n.H\ny\n.Pq\nz	0,0	vipipd
+.P\nx\n.H\ny\n.Pq\nz	0,0	Vjipd
+.P\nx\n.H\ny\n.Pq\nz	0,0	Vkapd
+.P\nx\n.H\ny\n.Pq\nz	0,0	y}P
+.P\nx\n.H\ny\n.Pq\nz	0,0	3}
+.P\nx\n.H\ny\n.Pq\nz	0,0	)
+.P\nx\n.H\ny\n.Pq\nz	0,0	2)
+.P\nx\n.H\ny\n.Pq\nz	0,0	d)
+.P\nx\n.H\ny\n.Pq\nz	0,0	dis
+.P\nx\n.H\ny\n.Pq\nz	0,0	das
+.P\nx\n.H\ny\n.Pq\nz	1,0	}
+.P\nx\n.H\ny\n.Pq\nz	1,0	{
+.P\nx\n.H\ny\n.Pq\nz	1,0	2}
+.P\nx\n.H\ny\n.Pq\nz	1,0	d}
+.P\nx\n.H\ny\n.Pq\nz	1,0	dip
+.P\nx\n.H\ny\n.Pq\nz	1,0	dap
+.P\nx\n.H\ny\n.Pq\nz	1,0	vipd
+.P\nx\n.H\ny\n.Pq\nz	1,0	vapd
+.P\nx\n.H\ny\n.Pq\nz	1,0	vipipd
+.P\nx\n.H\ny\n.Pq\nz	1,0	Vjipd
+.P\nx\n.H\ny\n.Pq\nz	1,0	Vkapd
+.P\nx\n.H\ny\n.Pq\nz	1,0	y}P
+.P\nx\n.H\ny\n.Pq\nz	1,0	3}
+.P\nx\n.H\ny\n.Pq\nz	1,0	)
+.P\nx\n.H\ny\n.Pq\nz	1,0	2)
+.P\nx\n.H\ny\n.Pq\nz	1,0	d)
+.P\nx\n.H\ny\n.Pq\nz	1,0	dis
+.P\nx\n.H\ny\n.Pq\nz	1,0	das
+.P\nx\n.H\ny\n.Pq\nz	2,0	}
+.P\nx\n.H\ny\n.Pq\nz	2,0	{
+.P\nx\n.H\ny\n.Pq\nz	2,0	2}
+.P\nx\n.H\ny\n.Pq\nz	2,0	d}
+.P\nx\n.H\ny\n.Pq\nz	2,0	dip
+.P\nx\n.H\ny\n.Pq\nz	2,0	dap
+.P\nx\n.H\ny\n.Pq\nz	2,0	vipd
+.P\nx\n.H\ny\n.Pq\nz	2,0	vapd
+.P\nx\n.H\ny\n.Pq\nz	2,0	vipipd
+.P\nx\n.H\ny\n.Pq\nz	2,0	Vjipd
+.P\nx\n.H\ny\n.Pq\nz	2,0	Vkapd
+.P\nx\n.H\ny\n.Pq\nz	2,0	y}P
+.P\nx\n.H\ny\n.Pq\nz	2,0	3}
+.P\nx\n.H\ny\n.Pq\nz	2,0	)
+.P\nx\n.H\ny\n.Pq\nz	2,0	2)
+.P\nx\n.H\ny\n.Pq\nz	2,0	d)
+.P\nx\n.H\ny\n.Pq\nz	2,0	dis
+.P\nx\n.H\ny\n.Pq\nz	2,0	das
+.P\nx\n.H\ny\n.Pq\nz	3,0	}
+.P\nx\n.H\ny\n.Pq\nz	3,0	{
+.P\nx\n.H\ny\n.Pq\nz	3,0	2}
+.P\nx\n.H\ny\n.Pq\nz	3,0	d}
+.P\nx\n.H\ny\n.Pq\nz	3,0	dip
+.P\nx\n.H\ny\n.Pq\nz	3,0	dap
+.P\nx\n.H\ny\n.Pq\nz	3,0	vipd
+.P\nx\n.H\ny\n.Pq\nz	3,0	vapd
+.P\nx\n.H\ny\n.Pq\nz	3,0	vipipd
+.P\nx\n.H\ny\n.Pq\nz	3,0	Vjipd
+.P\nx\n.H\ny\n.Pq\nz	3,0	Vkapd
+.P\nx\n.H\ny\n.Pq\nz	3,0	y}P
+.P\nx\n.H\ny\n.Pq\nz	3,0	3}
+.P\nx\n.H\ny\n.Pq\nz	3,0	)
+.P\nx\n.H\ny\n.Pq\nz	3,0	2)
+.P\nx\n.H\ny\n.Pq\nz	3,0	d)
+.P\nx\n.H\ny\n.Pq\nz	3,0	dis
+.P\nx\n.H\ny\n.Pq\nz	3,0	das
+.P\nx\n.H\ny\n.Pq\nz	4,0	}
+.P\nx\n.H\ny\n.Pq\nz	4,0	{
+.P\nx\n.H\ny\n.Pq\nz	4,0	2}
+.P\nx\n.H\ny\n.Pq\nz	4,0	d}
+.P\nx\n.H\ny\n.Pq\nz	4,0	dip
+.P\nx\n.H\ny\n.Pq\nz	4,0	dap
+.P\nx\n.H\ny\n.Pq\nz	4,0	vipd
+.P\nx\n.H\ny\n.Pq\nz	4,0	vapd
+.P\nx\n.H\ny\n.Pq\nz	4,0	vipipd
+.P\nx\n.H\ny\n.Pq\nz	4,0	Vjipd
+.P\nx\n.H\ny\n.Pq\nz	4,0	Vkapd
+.P\nx\n.H\ny\n.Pq\nz	4,0	y}P
+.P\nx\n.H\ny\n.Pq\nz	4,0	3}
+.P\nx\n.H\ny\n.Pq\nz	4,0	)
+.P\nx\n.H\ny\n.Pq\nz	4,0	2)
+.P\nx\n.H\ny\n.Pq\nz	4,0	d)
+.P\nx\n.H\ny\n.Pq\nz	4,0	dis
+.P\nx\n.H\ny\n.Pq\nz	4,0	das
+.P\nx\n.H\ny\n.Pq\nz	5,0	}
+.P\nx\n.H\ny\n.Pq\nz	5,0	{
+.P\nx\n.H\ny\n.Pq\nz	5,0	2}
+.P\nx\n.H\ny\n.Pq\nz	5,0	d}
+.P\nx\n.H\ny\n.Pq\nz	5,0	dip
+.P\nx\n.H\ny\n.Pq\nz	5,0	dap
+.P\nx\n.H\ny\n.Pq\nz	5,0	vipd
+.P\nx\n.H\ny\n.Pq\nz	5,0	vapd
+.P\nx\n.H\ny\n.Pq\nz	5,0	vipipd
+.P\nx\n.H\ny\n.Pq\nz	5,0	Vjipd
+.P\nx\n.H\ny\n.Pq\nz	5,0	Vkapd
+.P\nx\n.H\ny\n.Pq\nz	5,0	y}P
+.P\nx\n.H\ny\n.Pq\nz	5,0	3}
+.P\nx\n.H\ny\n.Pq\nz	5,0	)
+.P\nx\n.H\ny\n.Pq\nz	5,0	2)
+.P\nx\n.H\ny\n.Pq\nz	5,0	d)
+.P\nx\n.H\ny\n.Pq\nz	5,0	dis
+.P\nx\n.H\ny\n.Pq\nz	5,0	das
+a b\n.LP\n\n.IP\nc d\n	0,0	}
+a b\n.LP\n\n.IP\nc d\n	0,0	{
+a b\n.LP\n\n.IP\nc d\n	0,0	2}
+a b\n.LP\n\n.IP\nc d\n	0,0	d}
+a b\n.LP\n\n.IP\nc d\n	0,0	dip
+a b\n.LP\n\n.IP\nc d\n	0,0	dap
+a b\n.LP\n\n.IP\nc d\n	0,0	vipd
+a b\n.LP\n\n.IP\nc d\n	0,0	vapd
+a b\n.LP\n\n.IP\nc d\n	0,0	vipipd
+a b\n.LP\n\n.IP\nc d\n	0,0	Vjipd
+a b\n.LP\n\n.IP\nc d\n	0,0	Vkapd
+a b\n.LP\n\n.IP\nc d\n	0,0	y}P
+a b\n.LP\n\n.IP\nc d\n	0,0	3}
+a b\n.LP\n\n.IP\nc d\n	0,0	)
+a b\n.LP\n\n.IP\nc d\n	0,0	2)
+a b\n.LP\n\n.IP\nc d\n	0,0	d)
+a b\n.LP\n\n.IP\nc d\n	0,0	dis
+a b\n.LP\n\n.IP\nc d\n	0,0	das
+a b\n.LP\n\n.IP\nc d\n	1,0	}
+a b\n.LP\n\n.IP\nc d\n	1,0	{
+a b\n.LP\n\n.IP\nc d\n	1,0	2}
+a b\n.LP\n\n.IP\nc d\n	1,0	d}
+a b\n.LP\n\n.IP\nc d\n	1,0	dip
+a b\n.LP\n\n.IP\nc d\n	1,0	dap
+a b\n.LP\n\n.IP\nc d\n	1,0	vipd
+a b\n.LP\n\n.IP\nc d\n	1,0	vapd
+a b\n.LP\n\n.IP\nc d\n	1,0	vipipd
+a b\n.LP\n\n.IP\nc d\n	1,0	Vjipd
+a b\n.LP\n\n.IP\nc d\n	1,0	Vkapd
+a b\n.LP\n\n.IP\nc d\n	1,0	y}P
+a b\n.LP\n\n.IP\nc d\n	1,0	3}
+a b\n.LP\n\n.IP\nc d\n	1,0	)
+a b\n.LP\n\n.IP\nc d\n	1,0	2)
+a b\n.LP\n\n.IP\nc d\n	1,0	d)
+a b\n.LP\n\n.IP\nc d\n	1,0	dis
+a b\n.LP\n\n.IP\nc d\n	1,0	das
+a b\n.LP\n\n.IP\nc d\n	2,0	}
+a b\n.LP\n\n.IP\nc d\n	2,0	{
+a b\n.LP\n\n.IP\nc d\n	2,0	2}
+a b\n.LP\n\n.IP\nc d\n	2,0	d}
+a b\n.LP\n\n.IP\nc d\n	2,0	dip
+a b\n.LP\n\n.IP\nc d\n	2,0	dap
+a b\n.LP\n\n.IP\nc d\n	2,0	vipd
+a b\n.LP\n\n.IP\nc d\n	2,0	vapd
+a b\n.LP\n\n.IP\nc d\n	2,0	vipipd
+a b\n.LP\n\n.IP\nc d\n	2,0	Vjipd
+a b\n.LP\n\n.IP\nc d\n	2,0	Vkapd
+a b\n.LP\n\n.IP\nc d\n	2,0	y}P
+a b\n.LP\n\n.IP\nc d\n	2,0	3}
+a b\n.LP\n\n.IP\nc d\n	2,0	)
+a b\n.LP\n\n.IP\nc d\n	2,0	2)
+a b\n.LP\n\n.IP\nc d\n	2,0	d)
+a b\n.LP\n\n.IP\nc d\n	2,0	dis
+a b\n.LP\n\n.IP\nc d\n	2,0	das
+a b\n.LP\n\n.IP\nc d\n	3,0	}
+a b\n.LP\n\n.IP\nc d\n	3,0	{
+a b\n.LP\n\n.IP\nc d\n	3,0	2}
+a b\n.LP\n\n.IP\nc d\n	3,0	d}
+a b\n.LP\n\n.IP\nc d\n	3,0	dip
+a b\n.LP\n\n.IP\nc d\n	3,0	dap
+a b\n.LP\n\n.IP\nc d\n	3,0	vipd
+a b\n.LP\n\n.IP\nc d\n	3,0	vapd
+a b\n.LP\n\n.IP\nc d\n	3,0	vipipd
+a b\n.LP\n\n.IP\nc d\n	3,0	Vjipd
+a b\n.LP\n\n.IP\nc d\n	3,0	Vkapd
+a b\n.LP\n\n.IP\nc d\n	3,0	y}P
+a b\n.LP\n\n.IP\nc d\n	3,0	3}
+a b\n.LP\n\n.IP\nc d\n	3,0	)
+a b\n.LP\n\n.IP\nc d\n	3,0	2)
+a b\n.LP\n\n.IP\nc d\n	3,0	d)
+a b\n.LP\n\n.IP\nc d\n	3,0	dis
+a b\n.LP\n\n.IP\nc d\n	3,0	das
+a b\n.LP\n\n.IP\nc d\n	4,0	}
+a b\n.LP\n\n.IP\nc d\n	4,0	{
+a b\n.LP\n\n.IP\nc d\n	4,0	2}
+a b\n.LP\n\n.IP\nc d\n	4,0	d}
+a b\n.LP\n\n.IP\nc d\n	4,0	dip
+a b\n.LP\n\n.IP\nc d\n	4,0	dap
+a b\n.LP\n\n.IP\nc d\n	4,0	vipd
+a b\n.LP\n\n.IP\nc d\n	4,0	vapd
+a b\n.LP\n\n.IP\nc d\n	4,0	vipipd
+a b\n.LP\n\n.IP\nc d\n	4,0	Vjipd
+a b\n.LP\n\n.IP\nc d\n	4,0	Vkapd
+a b\n.LP\n\n.IP\nc d\n	4,0	y}P
+a b\n.LP\n\n.IP\nc d\n	4,0	3}
+a b\n.LP\n\n.IP\nc d\n	4,0	)
+a b\n.LP\n\n.IP\nc d\n	4,0	2)
+a b\n.LP\n\n.IP\nc d\n	4,0	d)
+a b\n.LP\n\n.IP\nc d\n	4,0	dis
+a b\n.LP\n\n.IP\nc d\n	4,0	das
+a b\n.LP\n\n.IP\nc d\n	5,0	}
+a b\n.LP\n\n.IP\nc d\n	5,0	{
+a b\n.LP\n\n.IP\nc d\n	5,0	2}
+a b\n.LP\n\n.IP\nc d\n	5,0	d}
+a b\n.LP\n\n.IP\nc d\n	5,0	dip
+a b\n.LP\n\n.IP\nc d\n	5,0	dap
+a b\n.LP\n\n.IP\nc d\n	5,0	vipd
+a b\n.LP\n\n.IP\nc d\n	5,0	vapd
+a b\n.LP\n\n.IP\nc d\n	5,0	vipipd
+a b\n.LP\n\n.IP\nc d\n	5,0	Vjipd
+a b\n.LP\n\n.IP\nc d\n	5,0	Vkapd
+a b\n.LP\n\n.IP\nc d\n	5,0	y}P
+a b\n.LP\n\n.IP\nc d\n	5,0	3}
+a b\n.LP\n\n.IP\nc d\n	5,0	)
+a b\n.LP\n\n.IP\nc d\n	5,0	2)
+a b\n.LP\n\n.IP\nc d\n	5,0	d)
+a b\n.LP\n\n.IP\nc d\n	5,0	dis
+a b\n.LP\n\n.IP\nc d\n	5,0	das
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	}
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	{
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	2}
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	d}
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	dip
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	dap
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	vipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	vapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	vipipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	Vjipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	Vkapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	y}P
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	3}
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	)
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	2)
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	d)
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	dis
+x\n.sh\n.nh y\n.bp\nz\n.pp	0,0	das
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	}
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	{
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	2}
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	d}
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	dip
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	dap
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	vipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	vapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	vipipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	Vjipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	Vkapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	y}P
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	3}
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	)
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	2)
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	d)
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	dis
+x\n.sh\n.nh y\n.bp\nz\n.pp	1,0	das
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	}
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	{
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	2}
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	d}
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	dip
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	dap
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	vipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	vapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	vipipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	Vjipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	Vkapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	y}P
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	3}
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	)
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	2)
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	d)
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	dis
+x\n.sh\n.nh y\n.bp\nz\n.pp	2,0	das
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	}
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	{
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	2}
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	d}
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	dip
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	dap
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	vipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	vapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	vipipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	Vjipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	Vkapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	y}P
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	3}
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	)
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	2)
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	d)
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	dis
+x\n.sh\n.nh y\n.bp\nz\n.pp	3,0	das
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	}
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	{
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	2}
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	d}
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	dip
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	dap
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	vipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	vapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	vipipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	Vjipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	Vkapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	y}P
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	3}
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	)
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	2)
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	d)
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	dis
+x\n.sh\n.nh y\n.bp\nz\n.pp	4,0	das
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	}
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	{
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	2}
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	d}
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	dip
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	dap
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	vipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	vapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	vipipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	Vjipd
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	Vkapd
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	y}P
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	3}
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	)
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	2)
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	d)
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	dis
+x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	das
