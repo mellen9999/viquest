@@ -68,6 +68,9 @@ typedef struct {
   Pos feet;                 // where the hero last stood outside insert mode, and on what.
   Cell ground;              // a hero who is writing lands on nothing until esc
   int entry_door;
+  Cell was[ROOM_H][ROOM_W]; // an arena's rows before this key: what a change did to each row is read against them
+  int was_len[ROOM_H];
+  bool was_ok;
   bool knock;               // this key walked against the wall the hero's door is in: it takes them through
   int resp_scr, resp_door;  // where death, or the next start, puts them
   int steps;                // keys spent on this visit

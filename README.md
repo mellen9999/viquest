@@ -37,7 +37,7 @@ from a phone: ssh to the machine, then `viquest`.
 
 ## how it works
 
-- you are `@`. red things bite. `~` is the void: land on it and you fall back to the door. green `>` `<` `^` `v` are doors
+- you are `@`. red things bite. `~` is the void: land on it and you fall back to the door. it never moves, whatever you cut or write. green `>` `<` `^` `v` are doors
 - a monster is its word and its hit points are its letters. `x` cuts one. a number first cuts that many: `7x`
 - one standing next to you blinks before it bites. step onto it and `x`. keep moving and nothing can bite you
 - underlined ones spit down their row if you stay in sight. purple ones grow cut letters back, so cut them whole

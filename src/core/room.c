@@ -213,6 +213,7 @@ void room_enter(Game *g, int scr, int door) {
   g->scr = scr;
   g->seen[scr] = true;
   g->entry_door = door;
+  g->was_ok = false; // the rows the last key began from were another room's
   g->steps = 0;
   g->wave = 0;
   g->nth = 0;
@@ -343,12 +344,109 @@ static void reshape(Game *g) {
 // an arena's walls hold. it is 58 wide and 7 deep whatever is cut or written: ground comes in from the
 // east and the south as the text closes up, what is pushed past a wall is gone, and a door in a wall
 // stays where the wall is while the row slides by. and only a hero's own step takes them through one:
-// when a change to the text leaves them standing in a doorway, they step aside
+// when a change to the text leaves them standing in a doorway, they step aside.
+// the void is the room's too: no stroke moves it, closes it up, cuts it or makes more. to the letters each void
+// is what the east wall is: those before it close up to its edge, bare ground coming in there, and what is
+// pushed against it falls in. nothing past a void moves for a change made before it
+static const Cell bare = {' ', KD_NONE, 0};
+static bool hole(const Cell *x) { return x->kind == KD_VOID; }
+
+// the void runs of a row: where each begins, and how long it is
+static int runs(const Cell *c, int n, int *at, int *len) {
+  int k = 0;
+  for (int i = 0; i < n; i++)
+    if (!hole(&c[i])) continue;
+    else if (i && hole(&c[i - 1])) len[k - 1]++;
+    else at[k] = i, len[k++] = 1;
+  return k;
+}
+
+// one row, after a stroke that left the rows where they were. the letters between two voids are a lane: each new
+// cell is given the lane it belongs to, every lane is laid from its west edge with ground after it, and what no
+// longer fits falls in, from its east end. the last lane runs to the wall, which cuts it in reshape. a door in
+// the wall is never what falls
+static void hold_row(Game *g, int r) {
+  Line *l = &g->vi.buf.row[r];
+  const Cell *o = g->was[r];
+  int ol = g->was_len[r], nl = l->len;
+  int oat[ROOM_W], olen[ROOM_W], nat[BUF_COLS], nlen[BUF_COLS];
+  int on = runs(o, ol, oat, olen), nn = runs(l->c, nl, nat, nlen);
+  bool kept = on == nn, same = kept;
+  for (int k = 0; kept && k < on; k++) kept = olen[k] == nlen[k], same = kept && same && oat[k] == nat[k];
+  if (same) return;
+  static int lane_of[ROOM_W + 1], lane[BUF_COLS], spot[BUF_COLS + 1];
+  for (int i = 0, k = 0; i <= ol; i++) { // the lane of each old cell, -1 in the void
+    while (k < on && i >= oat[k] + olen[k]) k++;
+    lane_of[i] = k < on && i >= oat[k] ? -1 : k;
+  }
+  // lane[j]: the lane new cell j goes to. -1: it is on the void, at old cell spot[j]: the void itself, or a letter
+  // that fell in
+  if (kept) { // the void came through whole, only moved: run k is run k
+    for (int j = 0, k = 0; j < nl; j++) {
+      while (k < nn && j >= nat[k] + nlen[k]) k++;
+      lane[j] = k < nn && j >= nat[k] ? -1 : k;
+      spot[j] = lane[j] < 0 ? oat[k] + j - nat[k] : 0;
+    }
+  } else { // it was cut, joined or brought: what came before and after the change keeps its place
+    int p = 0, s = 0;
+    while (p < ol && p < nl && !memcmp(&o[p], &l->c[p], sizeof(Cell))) p++;
+    while (s < ol - p && s < nl - p && !memcmp(&o[ol - 1 - s], &l->c[nl - 1 - s], sizeof(Cell))) s++;
+    int at = lane_of[p], k = 0; // where the change began. in the void: at its west edge the lane before it, else after
+    while (at < 0 && oat[k] + olen[k] <= p) k++;
+    if (at < 0) at = p == oat[k] ? k : k + 1;
+    bool swap = nl - s - p == ol - s - p; // as long as it was: cell for cell
+    for (int j = 0; j < nl; j++) {
+      int i = j < p ? j : j >= nl - s ? j - nl + ol : swap ? j : -1; // the old cell it is, if one
+      lane[j] = i < 0 ? at : lane_of[i];
+      spot[j] = i;
+      if (lane[j] >= 0 && hole(&l->c[j])) l->c[j] = bare; // void brought into a lane is ground
+    }
+  }
+  static Line out;
+  out.len = on ? oat[on - 1] + olen[on - 1] : 0;
+  for (int k = 0; k < on; k++) memcpy(&out.c[oat[k]], &o[oat[k]], (size_t)olen[k] * sizeof(Cell));
+  bool ends = g->vi.mode == MODE_INSERT || g->vi.vis;
+  for (int k = 0; k <= on; k++) {
+    int from = k ? oat[k - 1] + olen[k - 1] : 0, end = k < on ? oat[k] : BUF_COLS, n = 0, c = from;
+    for (int j = 0; j < nl; j++) n += lane[j] == k;
+    for (int j = nl - 1; j >= 0 && n > end - from; j--)
+      if (lane[j] == k && !wall_door(&l->c[j])) lane[j] = -2, spot[j] = end - !ends, n--; // pushed in: its spot is the edge
+    for (int j = 0; j < nl; j++)
+      if (lane[j] == k) spot[j] = c, out.c[c++] = l->c[j];
+    if (k < on) while (c < end) out.c[c++] = bare;
+    if (c > out.len) out.len = c;
+  }
+  spot[nl] = out.len;
+  Pos *cur = &g->vi.cur;
+  if (cur->r == r && cur->c <= nl) {
+    int c = spot[cur->c] < 0 ? 0 : spot[cur->c];
+    if (c != cur->c) cur->c = c, g->vi.want = c;
+  }
+  memcpy(l->c, out.c, (size_t)out.len * sizeof(Cell));
+  l->len = out.len;
+}
+
+// after the rows are mended: the void lies where it lay before the stroke, under rows that came or went too. what
+// came onto it fell in, and void that went anywhere else is ground
+static void hold_void(Game *g) {
+  Buf *b = &g->vi.buf;
+  for (int r = 0; r < ROOM_H && r < b->n; r++)
+    for (int c = 0; c < b->row[r].len && c < ROOM_W; c++) {
+      bool was = c < g->was_len[r] && hole(&g->was[r][c]);
+      Cell *x = &b->row[r].c[c];
+      if (was) *x = g->was[r][c];
+      else if (hole(x)) *x = bare;
+    }
+}
+
 static void mend(Game *g) {
   const ScrDef *d = &g->w.scr[g->scr];
   if (!d->arena) return;
   Buf *b = &g->vi.buf;
   Pos *cur = &g->vi.cur;
+  bool hold = g->was_ok && !g->rewound; // u and ^R give back a whole earlier text, void and all
+  g->was_ok = false;
+  for (int r = 0; hold && b->n == ROOM_H && r < ROOM_H; r++) hold_row(g, r);
   bool ends = g->vi.mode == MODE_INSERT || g->vi.vis; // writing, or lighting, the hero may stand on a row's end
   bool whole = b->n == ROOM_H && cur->r < ROOM_H && cur->c <= ROOM_W - !ends;
   int doors = 0;
@@ -361,6 +459,7 @@ static void mend(Game *g) {
     if (d->door[k].used) whole = wall_door(x) && x->id == k && doors-- > 0;
   }
   if (!whole || doors) reshape(g); // most keys leave nothing to mend
+  if (hold) hold_void(g);
   const Cell *on = buf_at(b, *cur);
   if (wall_door(on) && g->wrote && g->vi.mode != MODE_INSERT) cur->c += on->id == DR_W ? 1 : -1;
 }

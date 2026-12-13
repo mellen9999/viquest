@@ -1,7 +1,8 @@
 # the surface: where it starts. hands and a knife, and boots from the first chest.
 #
 # every screen: a map, and under it a tag layer of the same shape saying what each cell is.
-#   @ start   1-6 door   V void   C chest   H heart   S scenery   O lamp on a ring   P friend
+#   @ start   1-6 door   V void (in an arena it holds still: what is cut before it closes up to its edge,
+#   what is pushed into it falls in)   C chest   H heart   S scenery   O lamp on a ring   P friend
 #   F foe that stays   W walker   T spitter   G thorn (regrows every tick)   B boss (regrows, linked)
 #   K a thing to pick up (the screen's `pick`)   L a lock's post   Y a beacon (lit only by a mark)
 #   a run of one letter is one thing. the small letter is the same kind, for two things that touch.
@@ -90,7 +91,7 @@ screen stairhead
 title the stair head
 zone surface
 at 2 0
-say ~ is the void. land in it and you fall back to the door. the # is a stair down.
+say ~ is the void. land in it and you fall back to the door. it never moves, whatever you cut or write. the # is a stair down.
 hint the heart and the way east are past the void, and w would land you in it. nothing you hold crosses it yet. take the stair: w.
 map
 |                        ~~~~

@@ -465,6 +465,50 @@ static bool whole_arena(void) {
   return true;
 }
 
+// the void holds still in an arena: the letters do what vi says, and each void is to them what the east wall is
+static bool void_held(const Buf *was) {
+  const Buf *b = &g.vi.buf;
+  if (b->n != was->n) return false;
+  for (int r = 0; r < b->n; r++)
+    for (int c = 0; c < ROOM_W; c++)
+      if ((b->row[r].c[c].kind == KD_VOID) != (was->row[r].c[c].kind == KD_VOID)) return false;
+  return true;
+}
+
+static bool row_reads(int r, int c, const char *t) {
+  for (int i = 0; t[i]; i++)
+    if (c + i >= g.vi.buf.row[r].len || g.vi.buf.row[r].c[c + i].ch != t[i]) return false;
+  return true;
+}
+
+static void test_void(void) {
+  static Buf first, cut;
+  in_room("stairhead", "2kw"); // on the cairn, the canyon five cells past it
+  first = g.vi.buf;
+  feed("x");
+  CHECK(void_held(&first) && row_reads(1, 8, "airn") && row_reads(1, 12, "            ~~~~"), "void: x before the canyon slid it");
+  cut = g.vi.buf;
+  feed("u");
+  CHECK(!memcmp(g.vi.buf.row, first.row, sizeof(Line) * (size_t)first.n), "void: u did not give the cairn back as it was");
+  feed("<C-r>");
+  CHECK(!memcmp(g.vi.buf.row, cut.row, sizeof(Line) * (size_t)cut.n), "void: ^R did not cut it again the same way");
+  feed("xxxx");
+  CHECK(void_held(&first) && row_reads(1, 0, "                        ~~~~"), "void: the whole cairn cut opened a way round the canyon");
+  in_room("stairhead", "2kw");
+  feed("izzzzzzzzzzzzzzzzzzzz<Esc>");
+  CHECK(void_held(&first) && row_reads(1, 8, "zzzzzzzzzzzzzzzz~~~~ ") && g.vi.cur.r == 1 && g.vi.cur.c < 24, "void: what was written before the canyon did not fall in, or the hero went with it (at %d)", g.vi.cur.c);
+  in_room("stairhead", "13l20x"); // the heart row, through the canyon
+  CHECK(void_held(&first) && row_reads(3, 24, "~~~~heart") && g.vi.cur.c == 13, "void: a cut through the canyon brought the heart across"); // it closes up on its own side
+  in_room("stairhead", "2kwo<Esc>");
+  CHECK(void_held(&first), "void: a new row moved the void");
+  feed("dd");
+  CHECK(void_held(&first), "void: a row cut moved the void");
+  in_room("stairhead", "2kwy$0P");
+  CHECK(void_held(&first), "void: void copied and poured made more of it");
+  feed("kjd3j");
+  CHECK(void_held(&first) && whole_arena(), "void: cutting rows of it took it away");
+}
+
 // the grid's promises: walls that hold, doors that stay, sigils that open one door for good
 // cracked walls and what rises out of an emptied floor
 static void test_waves(void) {
@@ -515,7 +559,7 @@ static void test_waves(void) {
   feed("3kf^");
   CHECK(g.scr == root && game_said(&g, "something here still lives"), "wave: the door opened before the last of it");
   feed("jdG");
-  CHECK(room_foes(&g) == 0 && g.opened[root] && cells_of(KD_VOID) == 0 && whole_arena(), "wave: dG did not end it");
+  CHECK(room_foes(&g) == 0 && g.opened[root] && cells_of(KD_VOID) == 3 * ROOM_W - 1 && whole_arena(), "wave: dG did not end it, or took the void with it (%d void)", cells_of(KD_VOID)); // the void holds, as anywhere
   // the top bar when it is full: past eight hearts they are counted, and nothing runs into anything
   in_room("briar6", "2kd2k");
   static Screen top;
@@ -1185,6 +1229,7 @@ static void test_fuzz(int rounds) {
                              "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f" "qqa@@a\n" "\x01\x01\x18\x18g?g?" "\\\\()|1{}" "[(])[[]][]";
   static Screen s;
   static Game begun;
+  static Buf held;
   int tips = 0;
   game_init(&g);
   for (int i = 0; i < rounds; i++) {
@@ -1196,9 +1241,15 @@ static void test_fuzz(int rounds) {
     if (g.state != ST_PLAY && rng() % 2) k = K_ENTER;
     if (g.state == ST_PLAY && rng() % 3000 == 0) room_enter(&g, (int)(rng() % (uint32_t)g.w.n), (int)(rng() % 3));
     if (g.scr >= 0 && g.shade.keys == 0) begun = g; // a stretch begins here
-    int told = g.shade.told, burned = 0, burns = 0;
+    int told = g.shade.told, burned = 0, burns = 0, scr = g.scr, steps = g.steps, wave = g.wave;
     for (int t = 1; t <= g.nth; t++) burned += g.th[t].kind == KD_BEACON && g.th[t].wound;
+    bool arena = g.state == ST_PLAY && g.scr >= 0 && g.w.scr[g.scr].arena && g.vi.buf.n == ROOM_H;
+    if (arena) held = g.vi.buf;
     game_key(&g, k);
+    if (arena && g.state == ST_PLAY && g.scr == scr && g.steps == steps + 1 && g.wave == wave && !g.rewound && !void_held(&held)) {
+      CHECK(false, "fuzz: round %d key %d moved the void in %s", i, k, g.w.scr[g.scr].name);
+      return;
+    }
     for (int t = 1; t <= g.nth; t++) burns += g.th[t].kind == KD_BEACON && g.th[t].wound;
     if (g.state == ST_PLAY && g.steps > 0 && burns > burned && !vi_marked(&g.vi)) { // steps 0: just come in, to beacons lit for good
       CHECK(false, "fuzz: round %d a beacon in %s lit for a hero who came by no mark", i, g.w.scr[g.scr].name);
@@ -2824,6 +2875,7 @@ int main(int argc, char **argv) {
     test_shade();
     test_grid();
     test_waves();
+    test_void();
     test_search();
     test_over();
     test_reel();

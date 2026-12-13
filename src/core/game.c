@@ -139,6 +139,12 @@ static void play_key(Game *g, int k) {
   bool out = vi_idle(&g->vi) && !g->vi.vis && on && on->kind == KD_DOOR && on->id >= DR_N && on->id <= DR_W &&
              !g->w.scr[g->scr].door[on->id].hook && k == " kljh"[on->id];
   Pos was = g->vi.cur;
+  const Buf *b = &g->vi.buf;
+  g->was_ok = g->w.scr[g->scr].arena && b->n == ROOM_H;
+  for (int r = 0; g->was_ok && r < ROOM_H; r++) {
+    g->was_len[r] = b->row[r].len < ROOM_W ? b->row[r].len : ROOM_W;
+    memcpy(g->was[r], b->row[r].c, (size_t)g->was_len[r] * sizeof(Cell));
+  }
   int ev = stroke(g, k);
   g->knock = out && g->vi.cur.r == was.r && g->vi.cur.c == was.c && !(ev & EV_CHANGED);
   char host[sizeof g->vi.line] = ""; // the game's own word, at the end of a line
