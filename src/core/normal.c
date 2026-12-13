@@ -16,6 +16,7 @@ typedef struct {
   int col;
   bool keep; // see Range
   Jumps j;   // the jumps an object made on its way (is as)
+  bool odd;  // a search failed on a pattern this engine does not read
 } Mo;
 
 static const char gkeys[] = "gvieEJpP~uU?&\x01\x18"; // the keys that may follow g. the last two are ^A ^X
@@ -209,7 +210,7 @@ static bool before(Pos a, Pos b) { return a.r < b.r || (a.r == b.r && a.c < b.c)
 // where a move would take the cursor, and how an operator should read it. op: the operator waiting, 0 none
 static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   const Buf *b = &v->buf;
-  Mo m = {v->cur, v->cur, MO_OK, W_SET, false, false, false, 0, false, {{{0}}, 0}};
+  Mo m = {v->cur, v->cur, MO_OK, W_SET, false, false, false, 0, false, {{{0}}, 0}, false};
   Pos *p = &m.to;
   bool big = cmd == 'W' || cmd == 'B' || cmd == 'E';
   int last = row_len(v, p->r) - 1;
@@ -378,8 +379,10 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   case '/': case '?': case 'n': case 'N': case '*': case '#': { // * and # look from where their word begins
     int len;
     m.one = true;
-    if ((in("*#", cmd) && !find_ident(b, *p, &p->c, &len)) || !find_go(v, p, n, cmd == 'N')) {
+    int got = in("*#", cmd) && !find_ident(b, *p, &p->c, &len) ? 0 : find_go(v, p, n, cmd == 'N');
+    if (got <= 0) {
       m.res = MO_FAIL;
+      m.odd = got < 0;
       *p = v->cur;
     }
     break;
@@ -402,7 +405,7 @@ bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
   char pat[sizeof v->pat];
   if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
   if (in("*#", cmd)) memcpy(pat, v->pat, sizeof pat);
-  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false, {{{0}}, 0}};
+  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false, {{{0}}, 0}, false};
   if (!in("*#", cmd) || find_star(v, cmd)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
   if (in("*#", cmd)) memcpy(v->pat, pat, sizeof pat), v->plast = plast;
   v->find = find;
@@ -576,7 +579,7 @@ static int run(Vi *v, int k, int cmd) {
     cmd = cmd == 'x' || cmd == 's' ? 'l' : cmd == 'X' ? 'h' : '$';
   }
   if (rows) { // dd cc yy: whole rows
-    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0, false, {{{0}}, 0}};
+    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0, false, {{{0}}, 0}, false};
     if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
     if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
     else if (n > 1) m.to.c = v->want < row_len(v, m.to.r) ? v->want : row_len(v, m.to.r) > 0 ? row_len(v, m.to.r) - 1 : 0; // y keeps the column it aims for: dv d^V read it
@@ -619,7 +622,7 @@ static int run(Vi *v, int k, int cmd) {
   if (in("*#", cmd) && !find_star(v, cmd)) return vi_finish(v, EV_BELL);
   if (in("nN", cmd) && find_pat(v)[0]) find_last(v); // n takes up :s's pattern when that was used last, for good
   Mo m = motion(v, cmd, n, counted, op);
-  if (m.res == MO_FAIL && in("/?nN*#", cmd)) v->miss = find_pat(v)[0] ? MISS_PAT : MISS_OLD;
+  if (m.res == MO_FAIL && in("/?nN*#", cmd)) v->miss = !find_pat(v)[0] ? MISS_OLD : m.odd ? MISS_ODD : MISS_PAT;
   if (m.res == MO_FAIL && in("'`", cmd)) {
     Spot why;
     mark_get(v, v->mark_ch, &why);

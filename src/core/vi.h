@@ -234,11 +234,12 @@ bool obj_sent(const Buf *b, Pos cur, bool around, int n, Pos *a, Pos *z, bool *i
 bool find_set(Vi *v, int dir, const char *typed);        // the line typed after / or ? becomes the pattern. false: nothing to look for
 bool find_star(Vi *v, int cmd);                           // * and #: the word under or after the cursor becomes the pattern. false: no word
 bool find_ident(const Buf *b, Pos p, int *at, int *n);    // that word: its first column and its length
-bool find_go(const Vi *v, Pos *p, int n, bool rev);       // the nth match from p. rev: against the pattern's own way. false: none, p stays
-// the same in two steps, for whoever looks many times over one page: every match on it, then the walk from one to the next.
-// end: 0 when no match begins at that column, else one more than where it ends. any: the row holds one
+int find_go(const Vi *v, Pos *p, int n, bool rev);        // the nth match from p. rev: against the pattern's own way. 0: none, p stays. -1: not read here
+// the same in two steps, for whoever looks many times over one page: the matches on it, then the walk from one to the next.
+// end: 0 when the walk along the row meets no match at that column, else one more than where the one it meets ends.
+// any: the row holds one
 typedef struct { uint8_t end[BUF_ROWS][BUF_COLS + 1]; bool any[BUF_ROWS]; } Hits;
-bool find_map(const Vi *v, Hits *h);                                   // false: no pattern, or one that is not read here
+bool find_map(const Vi *v, Hits *h);                                   // false: no pattern, one that is not read here, or one too slow to try
 // the nth match from p. past: the cursor may rest on a row's end, as it may with a selection open. false: none, p stays
 bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past);
 const char *find_pat(const Vi *v);                        // the pattern n would look for: the last one used, which may be :s's
@@ -247,9 +248,14 @@ void find_last(Vi *v);                                     // a search with none
 // (vim: skip_regexp). after ?, \? is a plain ?. out gets the pattern (NULL: not wanted). returns how far it ran. -1: too long, or a set not read here
 int find_scan(const char *s, int dir, char *out);
 bool find_read(const char *pat);                           // false: the pattern holds something this engine does not read
-// every match on one row, for :s and :g: end[c] is 0 when none begins at column c, else one more than where it ends.
-// false: none at all
-bool find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]);
+// the matches on one row, as Hits keeps them, for :g and a search after :. 1: a match. 0: none at all. -1: not
+// read here, or too much to try
+int find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]);
+// the first match from column c on, for :s (vim_regexec_multi): where it and each group begin and end, group 0 the
+// whole match, -1 a group that took nothing. 1: found. 0: none. -1: not read here, or too much to try
+enum { GROUPS = 10 };
+typedef struct { int16_t m[GROUPS], e[GROUPS]; } Groups;
+int find_next(const char *pat, const Line *l, int c, Groups *at);
 
 // marks (mark.c)
 int mark_index(int key);                                  // a-z: 0-25, A-Z: 26-51, else -1

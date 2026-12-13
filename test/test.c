@@ -697,6 +697,15 @@ static void test_search(void) {
   TYPE("/.*a*.*a*.*a*.*a*.*a*.*a*.*a*.*a*.*a*.*a*.*a*x$<CR>9999n9999N");
   CHECK(v.cur.r == BUF_ROWS - 1 && v.cur.c == 0 && !v.miss, "search: the worst pattern landed at %d,%d", v.cur.r, v.cur.c);
   CHECK((clock() - t0) / CLOCKS_PER_SEC < 5, "search: the worst pattern on a full page took too long");
+  load_text(&v, "aaa ab\\nab");
+  v.miss = 0;
+  TYPE("/\\(a\\|\\<lt>\\)\\+<CR>"); // vim's NFA engine gives up on this one, and its other engine takes over
+  CHECK(v.miss == MISS_ODD && v.cur.r == 0 && v.cur.c == 0, "search: a pattern too much to try was not refused (miss %d)", v.miss);
+  v.gap = false;
+  TYPE(":%s/b\\|\\(a\\|\\<lt>\\)\\+/x/g<CR>");
+  CHECK(v.gap && v.buf.row[0].len == 6 && v.buf.row[1].c[1].ch == 'b', "search: :s changed rows with a pattern too much to try");
+  TYPE("/\\(\\a\\)\\1\\|b\\(\\l\\)\\@<CR>");
+  CHECK(v.miss == MISS_ODD, "search: \\@ was not refused (miss %d)", v.miss);
 #undef TYPE
 
   in_room("page4", "d2/th");
@@ -1079,7 +1088,7 @@ static void test_pass(void) {
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
-                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f" "qqa@@a\n" "\x01\x01\x18\x18g?g?";
+                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f" "qqa@@a\n" "\x01\x01\x18\x18g?g?" "\\\\()|1{}";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -1409,6 +1418,7 @@ static const char gen_quoted[] = "ab \"c\" 'x' <a> (b) \"  ' ";
 static const char gen_nested[] = "(a (b) c) ((  )) {x} [(y)] \"a\" <(>) ";
 static const char gen_prose[] = "ab c. d! e? (f.) 'g.' \"h.\" x]  ";
 static const char gen_numbers[] = "12 0x1f -3 0b10 9 aB- 007 Zx  ";
+static const char gen_rxtext[] = "aab ba Ab b_1 a  ";
 
 static void gen_count(int max) {
   if (rng() % 3 == 0) printf("%d", 1 + (int)(rng() % (uint32_t)max));
@@ -2204,16 +2214,145 @@ static void gen_num(int *lit, bool *was, bool *sure) {
   }
 }
 
+// patterns with groups, branches and counts, written to a buffer first so one too long for the engine is made again
+static char gen_rx_buf[128];
+static size_t gen_rx_len;
+static int gen_rx_groups, gen_rx_closed; // groups opened so far, and a bit for each one closed
+
+static void gen_rx_put(const char *s) {
+  size_t n = strlen(s);
+  if (gen_rx_len + n < sizeof gen_rx_buf) memcpy(gen_rx_buf + gen_rx_len, s, n + 1);
+  gen_rx_len += n;
+}
+
+static bool gen_rx_alt(int depth);
+
+// one atom. returns whether it may take nothing
+static bool gen_rx_atom(int depth) {
+  static const char *const one[] = {"a", "a", "b", "B", "<Space>", "_", "1", ".", "[ab]", "[^a<Space>]", "\\a", "\\w", "\\s", "\\l", "\\u"};
+  uint32_t k = rng() % 16;
+  if (k < 10 || (k < 13 && depth >= 2) || (k == 13 && !gen_rx_closed)) {
+    gen_rx_put(one[rng() % (sizeof one / sizeof *one)]);
+    return false;
+  }
+  if (k < 13) {
+    bool keep = gen_rx_groups < 9 && rng() % 4;
+    int no = keep ? ++gen_rx_groups : 0;
+    gen_rx_put(keep ? "\\(" : "\\%(");
+    bool none = gen_rx_alt(depth + 1);
+    gen_rx_put("\\)");
+    if (keep) gen_rx_closed |= 1 << no;
+    return none;
+  }
+  if (k == 13) {
+    int no;
+    do no = 1 + (int)(rng() % 9);
+    while (!(gen_rx_closed >> no & 1));
+    char ref[4] = {'\\', (char)('0' + no), 0, 0};
+    gen_rx_put(ref);
+  } else {
+    gen_rx_put(k == 14 ? "\\<lt>" : "\\>");
+  }
+  return true;
+}
+
+// an atom and maybe a count. a count with no end is put only on what must take a letter
+static bool gen_rx_piece(int depth) {
+  static const char *const bound[] = {"\\=", "\\{,2}", "\\{0}", "\\{2}", "\\{1,2}", "\\{-1,2}", "\\{3,1}"};
+  static const char *const open[] = {"*", "\\{-}", "\\+", "\\{1,}", "\\{-1,}", "\\{2,}"};
+  bool none = gen_rx_atom(depth);
+  uint32_t m = rng() % 12;
+  if (m < 6) return none;
+  if (none || m < 9) {
+    uint32_t b = rng() % 7;
+    gen_rx_put(bound[b]);
+    return none || b < 3;
+  }
+  uint32_t o = rng() % 6;
+  gen_rx_put(open[o]);
+  return o < 2;
+}
+
+// branches split by \|, each a few pieces, maybe pinned to a row's start or end
+static bool gen_rx_alt(int depth) {
+  bool none = false;
+  for (int b = rng() % 4 ? 1 : 2; b > 0; b--) {
+    bool all = true;
+    if (rng() % 8 == 0) gen_rx_put("^");
+    for (int n = 1 + (int)(rng() % (depth ? 2 : 3)); n > 0; n--) all &= gen_rx_piece(depth);
+    if (rng() % 8 == 0) gen_rx_put("$");
+    if (b > 1) gen_rx_put("\\|");
+    none |= all;
+  }
+  return none;
+}
+
+static void gen_rx_pat(void) {
+  do {
+    gen_rx_len = 0, gen_rx_buf[0] = 0, gen_rx_groups = gen_rx_closed = 0;
+    if (rng() % 8 == 0) gen_rx_put("\\c");
+    gen_rx_alt(0);
+  } while (gen_rx_len > 36);
+  fputs(gen_rx_buf, stdout);
+}
+
+// what :s writes: the groups, the whole match, and letters turned
+static void gen_rx_sub(void) {
+  static const char *const bits[] = {"\\1", "\\1", "\\2", "\\3", "\\0", "&", "x", "[\\1]", "\\u\\1", "-", "\\U\\2", "\\r"};
+  for (int n = (int)(rng() % 4); n > 0; n--) fputs(bits[rng() % (sizeof bits / sizeof *bits)], stdout);
+}
+
+// searches with groups, branches and counts, and :s and :g with them, \1 to \9 in what :s writes
+static void gen_rx(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 24;
+  if (kind < 8) {
+    if (!*lit && rng() % 3 == 0) {
+      int op = "dcy"[rng() % 3];
+      gen_reg();
+      putchar(op);
+      putchar("/?"[rng() % 4 == 0]);
+      gen_rx_pat();
+      fputs("<CR>", stdout);
+      if (op == 'c') gen_text();
+    } else {
+      gen_count(3);
+      putchar("/?"[rng() % 4 == 0]);
+      gen_rx_pat();
+      fputs("<CR>", stdout);
+    }
+  } else if (kind < 11) {
+    gen_count(3);
+    putchar("nN"[rng() % 2]);
+  } else if (kind < 16 && !*lit) {
+    fputs((const char *const[]){":s/", ":%s/", ":.,$s/", ":2s/"}[rng() % 4], stdout);
+    gen_rx_pat();
+    putchar('/');
+    gen_rx_sub();
+    fputs((const char *const[]){"/", "/g", "/g", ""}[rng() % 4], stdout);
+    fputs("<CR>", stdout);
+  } else if (kind < 17 && !*lit) {
+    fputs(rng() % 3 ? ":g/" : ":v/", stdout);
+    gen_rx_pat();
+    fputs((const char *const[]){"/d", "/s//-/", "/norm<Space>x"}[rng() % 3], stdout);
+    fputs("<CR>", stdout);
+  } else if (kind < 19 && !*lit) {
+    gen_count(2);
+    putchar("u.&"[rng() % 3]);
+  } else {
+    gen_visual(lit, was, sure);
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
 // then up to `blk` full of blocks, then up to `aut` full of moves taken another way (dv dV d^V) among the blocks,
 // then up to `mov` full of the marks the engine keeps for itself, then up to `gop` full of moves by rows and columns,
 // then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, then up to `mac` full of q and @, then up to `ex`
-// full of the line after :, then up to `sen` full of sentences, over prose with a row of nroff now and then, and the rest
-// full of numbers for ^A ^X and letters for g?.
+// full of the line after :, then up to `sen` full of sentences, over prose with a row of nroff now and then, then up
+// to `num` full of numbers for ^A ^X and letters for g?, and the rest full of patterns with groups and counts.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -2221,7 +2360,7 @@ static int cases(int n) {
     int len[5];
     const char *alpha = i >= old && rng() % 4 == 0 ? gen_quoted : gen_alpha;
     if (i >= far && rng() % 3 == 0) alpha = gen_nested;
-    if (i >= ex) alpha = i >= sen ? gen_numbers : gen_prose;
+    if (i >= ex) alpha = i >= num ? gen_rxtext : i >= sen ? gen_numbers : gen_prose;
     size_t na = strlen(alpha);
     for (int r = 0; r < rows; r++) {
       if (r) text[o++] = '\\', text[o++] = 'n';
@@ -2247,6 +2386,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= num) gen_rx(&lit, &was, &sure);
       else if (i >= sen) gen_num(&lit, &was, &sure);
       else if (i >= ex) gen_sent(&lit, &was, &sure);
       else if (i >= mac) gen_ex(&lit, &was, &sure);

@@ -23,7 +23,7 @@ working title. the whole road: the surface (three dungeons, four finds along the
 | chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts, `'[ '] '< '> '^` and `gi` |
 | lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J`, `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |
 | reel | `qa` keeps every key you type in `a` until `q`, `@a` plays them back as one stroke, `3@a` three times, `@@` the last again. words yanked into a register play as keys too |
-| crown | `:` opens vim's line: `:s/a/b/` writes b for a on your row (`g` after: every a), `&` again, `g&` on every row, `:3` goes to row 3, a range like `:2,5` or `:%` reaches rows, `:g/a/d` cuts every row with a in it, `:g/a/norm keys` types keys on each, `:d :y :m :t :j :pu :k`, `:u :red`, `@:` the last line again |
+| crown | `:` opens vim's line: `:s/a/b/` writes b for a on your row (`g` after: every a, `\1` in b: what a group in a took), `&` again, `g&` on every row, `:3` goes to row 3, a range like `:2,5` or `:%` reaches rows, `:g/a/d` cuts every row with a in it, `:g/a/norm keys` types keys on each, `:d :y :m :t :j :pu :k`, `:u :red`, `@:` the last line again |
 
 ## play
 
@@ -46,7 +46,7 @@ from a phone: ssh to the machine, then `viquest`.
 - what you cut or copy waits in a bottle (a register), and `p` pours it out as plain text: the letters, never the monster, door or heart they were
 - `u` takes back your last change and what it brings back lives again, but a door that has opened stays open, and a kill made twice gives no flow
 - writing is not walking: nothing you pass in insert mode is landed on, and the world still moves once per key. what you write is plain text. it stops a spitter's sight like any other
-- `/` and a name, then enter, flies to the next place that name stands, and `?` looks back the other way. `n` flies on to the next, `N` to the one before, and `*` and `#` do it for the word you stand on. the name is a pattern as vi reads one: `.` `*` `^` `$` `[a-z]` `\<` and their kin. a sign the lodestone does not read, it says so
+- `/` and a name, then enter, flies to the next place that name stands, and `?` looks back the other way. `n` flies on to the next, `N` to the one before, and `*` and `#` do it for the word you stand on. the name is a pattern as vi reads one: `.` `*` `^` `$` `[a-z]` `\<` and their kin, `\(` `\)` groups, `\|` for either, `\{2,3}` counts, `\1` for what a group took, `\c` for either case. a sign the lodestone does not read, it says so
 - a green underlined word is a door that answers only to its name: fly to it with any of those keys and it opens. walk onto it and it does not stir
 - `ma` chalks the letter a on the spot you stand on. `` `a `` flies back to that spot, `'a` to the head of its row, and after any leap ` `` ` and `''` fly back to where it began. a small letter is rubbed out when you leave the room. a big one lasts: `` `A `` flies back to it from any room, and `:marks` lists them
 - some marks chalk themselves: `` `[ `` and `` `] `` fly to where your last change or copy began and ended, `` `< `` and `` `> `` to the ends of the last light, `` `^ `` to where you last stopped writing, and `gi` starts writing there again

@@ -4,7 +4,8 @@
 // last row, and the commands that edit by the row: s & && ~ g v d y m t co j pu norm k mark p u red noh, with | between.
 // a name vi does not know at all is the host's to read, when the line was typed by hand (EV_HOST).
 // left out, refused out loud (vi.gap): > < ! a i c and the rest of vim's that change text, a range given backwards
-// (vim asks whether to swap it), a pattern this engine does not read, a search offset, the c and i flags of :s,
+// (vim asks whether to swap it), a pattern this engine does not read or finds too much to try (where vim's NFA engine
+// gives up and its backtracking one takes over), a search offset, the c and i flags of :s,
 // \n \t \b and \= in what :s writes, and the registers * + # / . % : = after :d :y :pu.
 #include "vi.h"
 #include "cell.h"
@@ -132,8 +133,11 @@ static const char *last(const Vi *v, int which) {
 
 // every match of a pattern over the text
 static bool map(const Buf *b, const char *pat, Hits *h) {
-  if (!find_read(pat)) return false;
-  for (int r = 0; r < b->n; r++) h->any[r] = find_row(pat, &b->row[r], h->end[r]);
+  for (int r = 0; r < b->n; r++) {
+    int got = find_row(pat, &b->row[r], h->end[r]);
+    if (got < 0) return false;
+    h->any[r] = got;
+  }
   return true;
 }
 
@@ -487,11 +491,11 @@ static int normal(Vi *v, Cmd *c) {
 }
 
 // the text :s writes for one match, cell by cell (vim_regsub, then do_sub's pass that takes the backslashes out).
-// & and \0: what matched. \1 to \9: nothing, as no pattern here has groups. \u \l: the next letter's case,
-// \U \L: every letter's after, \e \E: no more. \r, or a ^M as it is, breaks the row: -1 in out.
+// & and \0: what matched. \1 to \9: what that group took, nothing when it took nothing. \u \l: the next letter's
+// case, \U \L: every letter's after, \e \E: no more. \r, or a ^M as it is, breaks the row: -1 in out.
 // 1: done, into out[*n]. 0: left out (\n \t \b, or another key that is no letter). -1: too long
 enum { OUT_MAX = 3 * BUF_COLS };
-static int writes(const char *sub, const Line *l, int m, int e, int *out, int *n) {
+static int writes(const char *sub, const Line *l, const Groups *g, int *out, int *n) {
   int one = 0, all = 0, k = 0;
   for (const char *s = sub; *s;) {
     int c = (unsigned char)*s++, no = -1;
@@ -507,8 +511,7 @@ static int writes(const char *sub, const Line *l, int m, int e, int *out, int *n
       }
     }
     int from = 0, to = 1;
-    if (no == 0) from = m, to = e;
-    else if (no > 0) to = 0;
+    if (no >= 0) from = g->m[no] < 0 ? 0 : g->m[no], to = g->m[no] < 0 ? 0 : g->e[no];
     else if (c == '\\' && *s) {
       c = (unsigned char)*s++;
       if (c == 'r') c = K_ENTER;
@@ -548,10 +551,24 @@ static bool tilde(Vi *v, const char *sub, char *out) {
   return true;
 }
 
-static int first_at(const uint8_t *end, int from, int len) {
-  for (int c = from; c <= len; c++)
-    if (end[c]) return c;
-  return -1;
+// the matches :s takes on a row, into at (do_sub): each the first from where the last one ended. an empty one just
+// where the last one ended counts for nothing: the looking goes on one letter further, and at the row's end it
+// stops (vi's own way). returns how many. -1: too much to try
+static int sub_matches(const Vi *v, const Line *l, Groups *at) {
+  int ns = 0, matchcol = 0, prev = -1;
+  for (Groups g;;) {
+    int got = find_next(v->spat, l, matchcol, &g);
+    if (got <= 0) return got < 0 ? -1 : ns;
+    if (matchcol == prev && g.e[0] == matchcol) {
+      if (matchcol >= l->len) break;
+      matchcol++;
+    } else {
+      matchcol = prev = g.e[0];
+      at[ns++] = g;
+    }
+    if (!v->sub_all || matchcol >= l->len) break;
+  }
+  return ns;
 }
 
 // :s & && ~ (do_sub)
@@ -630,35 +647,23 @@ static int sub(Vi *v, Cmd *c, char **next) {
   if (typed[0] == '\\' && typed[1] == '=') return gap(v); // an expression
   if (!tilde(v, typed, text)) return v->full = true, EV_BELL;
 
-  int dummy, chk = writes(text, &(Line){0}, 0, 0, (int[OUT_MAX]){0}, &dummy);
+  int dummy, chk = writes(text, &(Line){0}, &(Groups){{0}, {0}}, (int[OUT_MAX]){0}, &dummy);
   if (!chk) return gap(v);
+  static Line orig;
+  static int out[OUT_MAX];
+  static Groups at[BUF_COLS + 1];
+  for (int line = l1; line <= l2 && line <= b->n; line++) // a pattern too slow to try on any row: nothing is changed
+    if (sub_matches(v, &b->row[line - 1], at) < 0) return gap(v);
 
   Pos was = v->cur;
   bool got = false, saved = false;
   int subs = 0, ev = 0;
-  static Line orig;
-  static int out[OUT_MAX];
-  static struct { int m, e; } at[BUF_COLS + 1];
   for (int line = l1; line <= l2 && line <= b->n; line++) {
-    uint8_t end[BUF_COLS + 1];
     int r = line - 1;
-    if (!find_row(v->spat, &b->row[r], end)) continue;
-    if (!got) mark_jump(v), got = true;
     orig = b->row[r];
-    // the matches it takes. an empty one just where the last one ended counts for nothing: the looking goes on
-    // one letter further, and at the row's end it stops (vi's own way)
-    int len = orig.len, ns = 0, matchcol = 0, prev = -1;
-    for (int m = first_at(end, 0, len); m >= 0; m = first_at(end, matchcol, len)) {
-      int e = end[m] - 1;
-      if (matchcol == prev && e == matchcol) {
-        if (matchcol >= len) break;
-        matchcol++;
-      } else {
-        matchcol = prev = e;
-        at[ns].m = m, at[ns++].e = e;
-      }
-      if (!v->sub_all || matchcol >= len) break;
-    }
+    int len = orig.len, ns = sub_matches(v, &orig, at);
+    if (ns <= 0) continue;
+    if (!got) mark_jump(v), got = true;
     subs += ns;
     v->cur.r = r;
     if (v->sub_count) continue;
@@ -666,21 +671,21 @@ static int sub(Vi *v, Cmd *c, char **next) {
     int rows = 1, width = 0, copied = 0;
     for (int i = 0; i < ns; i++) {
       int n;
-      if (writes(text, &orig, at[i].m, at[i].e, out, &n) < 0) return v->full = true, ev | EV_BELL;
-      width += at[i].m - copied;
+      if (writes(text, &orig, &at[i], out, &n) < 0) return v->full = true, ev | EV_BELL;
+      width += at[i].m[0] - copied;
       for (int k = 0; k < n; k++) {
         if (out[k] >= 0) width++;
         else if (width > BUF_COLS) return v->full = true, ev | EV_BELL;
         else rows++, width = 0;
       }
-      copied = at[i].e;
+      copied = at[i].e[0];
     }
     if (width + len - copied > BUF_COLS || b->n + rows - 1 > BUF_ROWS) return v->full = true, ev | EV_BELL;
     Line now = {.hit = orig.hit};
     copied = 0;
     for (int i = 0; i < ns; i++) {
-      int n, m = at[i].m;
-      writes(text, &orig, m, at[i].e, out, &n);
+      int n, m = at[i].m[0];
+      writes(text, &orig, &at[i], out, &n);
       memcpy(&now.c[now.len], &orig.c[copied], (size_t)(m - copied) * sizeof(Cell));
       now.len += m - copied;
       v->cur.c = 0;
@@ -699,7 +704,7 @@ static int sub(Vi *v, Cmd *c, char **next) {
         r++, l2++, v->cur.r++;
       }
       if (!saved) undo_save(v, v->cur.r, 1, -1), saved = true; // u_save_cursor
-      copied = at[i].e;
+      copied = at[i].e[0];
     }
     memcpy(&now.c[now.len], &orig.c[copied], (size_t)(len - copied) * sizeof(Cell));
     now.len += len - copied;
@@ -758,15 +763,23 @@ static int global(Vi *v, Cmd *c) {
   if (!find_read(held_pat)) return gap(v);
   uint8_t end[BUF_COLS + 1];
   if (v->gbusy) { // inside another :g: this row only
-    int r = v->cur.r;
-    if (any && find_row(held_pat, &b->row[r], end) != not) {
+    int r = v->cur.r, got = any ? find_row(held_pat, &b->row[r], end) : 0;
+    if (got < 0) return gap(v);
+    if (any && got != not) {
       v->cur = (Pos){r, 0};
       return run_line(v, *cmd ? cmd : (char[]){"p"});
     }
     return 0;
   }
   int done = 0;
-  for (int r = c->l1 - 1; r < c->l2 && any; r++) done += b->row[r].hit = find_row(held_pat, &b->row[r], end) != not;
+  for (int r = c->l1 - 1; r < c->l2 && any; r++) {
+    int got = find_row(held_pat, &b->row[r], end);
+    if (got < 0) { // too slow to try: no row is marked
+      for (int k = c->l1 - 1; k < r; k++) b->row[k].hit = false;
+      return gap(v);
+    }
+    done += b->row[r].hit = got != not;
+  }
   if (!done) return 0; // vim says so, and it is no error
   mark_jump(v);
   v->gline = false;

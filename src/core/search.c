@@ -1,18 +1,18 @@
 // search: / ? n N * #. where a match may land is vim's (search.c: searchit, do_search. normal.c: nv_ident),
-// and so is how a pattern reads (regexp.c: peekchr, regatom, skip_anyof. search.c: skip_regexp), for the part
-// of it this engine knows: plain text, \ before a sign, . * \+ \= \?, ^ first and $ last, \< \>,
-// [abc] [a-z] [^x], \s \d \w \a \l \u and their capitals. the rest (groups, \| \{ \c \v, offsets after a
-// closing / and so on) is refused out loud as MISS_ODD, never misread.
-// one row at a time: no match runs over a row's end. the search wraps, and case counts.
+// and so is how a pattern reads (regexp.c: peekchr, nfa_reg down to nfa_regatom, skip_anyof. search.c:
+// skip_regexp), for the part of it this engine knows: plain text, \ before a sign, . * \+ \= \? \{n,m} \{-n,m},
+// \( \) \%( \) \| and \1 to \9, ^ and $ where vim reads them so, \< \>, [abc] [a-z] [^x], \s \d \w \a \l \u
+// and their capitals, \c \C \m. the rest (\v \zs \@ \& \n, offsets after a closing / and so on) is refused out
+// loud as MISS_ODD, never misread, and so is a pattern that is too much to try (vim's NFA engine gives up on it
+// too, and its backtracking engine, which reads some patterns otherwise, takes over).
+// what a pattern matches is what vim's NFA engine matches: see run.
+// one row at a time: no match runs over a row's end. the search wraps, and case counts unless \c says not.
 #include "vi.h"
 #include <string.h>
 
-enum { AT_SET, AT_BOL, AT_EOL, AT_BOW, AT_EOW }; // a character out of a set, or a place between characters
-enum { ONE, STAR, PLUS, OPT };
-enum { ODD = -2 };
-typedef struct { uint8_t set[16], kind, many; } Atom;
-typedef struct { Atom a[PAT_MAX]; int n; } Prog;
-typedef struct { const Prog *g; const Line *l; uint8_t dead[PAT_MAX][BUF_COLS / 8 + 1]; } Try; // dead: bit c of atom i, no match from there
+enum { ODD = -2, MAG = 256 };                    // MAG: a sign that means more than itself (vim's Magic())
+enum { PROG_MAX = 256, NODE_MAX = 2 * PAT_MAX }; // the longest program a pattern becomes, and the most parts it is read into
+static const char meta[] = "%&()*+.123456789<=>?@ACDFHIKLMOPSUVWXZ[_acdfhiklmnopsuvwxz{|~"; // after a \ these change what they mean
 
 static bool blank(int c) { return c == ' ' || c == '\t'; }
 static bool digit(int c) { return c >= '0' && c <= '9'; }
@@ -20,18 +20,18 @@ static bool lower(int c) { return c >= 'a' && c <= 'z'; }
 static bool upper(int c) { return c >= 'A' && c <= 'Z'; }
 static bool kw(int c) { return digit(c) || lower(c) || upper(c) || c == '_'; } // 'iskeyword' as vim ships it
 
-static void add(Atom *a, int c) {
-  if (c > 0 && c < 128) a->set[c >> 3] |= (uint8_t)(1 << (c & 7));
+static void add(uint8_t *set, int c) {
+  if (c > 0 && c < 128) set[c >> 3] |= (uint8_t)(1 << (c & 7));
 }
-static bool has(const Atom *a, int c) { return c > 0 && c < 128 && (a->set[c >> 3] >> (c & 7) & 1); }
+static bool has(const uint8_t *set, int c) { return c > 0 && c < 128 && (set[c >> 3] >> (c & 7) & 1); }
 
-// \s \d \w \a \l \u, and in capitals all but those. false: c names no class
-static bool class(Atom *a, int c) {
+// \s \d \w \a \l \u, and in capitals all but those. false: c names no class this engine knows
+static bool class(uint8_t *set, int c) {
   int low = c | 32;
   if (!(lower(c) || upper(c)) || !strchr("sdwalu", low)) return false;
   for (int x = 1; x < 128; x++) {
     bool in = low == 's' ? blank(x) : low == 'd' ? digit(x) : low == 'w' ? kw(x) : low == 'l' ? lower(x) : low == 'u' ? upper(x) : lower(x) || upper(x);
-    if (in == (c == low)) add(a, x);
+    if (in == (c == low)) add(set, x);
   }
   return true;
 }
@@ -53,112 +53,540 @@ static int set_end(const char *p, int i) {
   return i;
 }
 
-// read the set that begins just past a [ (vim: regatom). returns where its ] is, ODD when it holds something not read here
-static int set_read(const char *p, int i, Atom *a) {
-  bool not = p[i] == '^';
+// read the set that begins just past a [ (vim: regatom), leaving a ^ that turns it inside out to *not.
+// returns where its ] is, ODD when it holds something not read here
+static int set_read(const char *p, int i, uint8_t *set, bool *not) {
   int start = -1; // the last single character, for a range to begin at
-  if (not) i++;
-  if (p[i] == ']' || p[i] == '-') add(a, start = p[i++]);
+  if ((*not = p[i] == '^')) i++;
+  if (p[i] == ']' || p[i] == '-') add(set, start = p[i++]);
   while (p[i] && p[i] != ']') {
     if (p[i] == '-') {
       i++;
       if (p[i] == ']' || !p[i] || start < 0) { // no range to make: a plain -
-        add(a, start = '-');
+        add(set, start = '-');
         continue;
       }
       int end = p[i++];
       if (end == '\\' || end == '[' || end < start) return ODD;
-      while (start < end) add(a, ++start);
+      while (start < end) add(set, ++start);
       start = -1;
     } else if (p[i] == '\\' && p[i + 1] && strchr("]^-\\", p[i + 1])) {
-      add(a, start = p[i + 1]);
+      add(set, start = p[i + 1]);
       i += 2;
     } else if ((p[i] == '\\' && p[i + 1] && strchr("nrtebdoxuU", p[i + 1])) || (p[i] == '[' && p[i + 1] && strchr(":=.", p[i + 1]))) {
       return ODD;
     } else {
-      add(a, start = p[i++]);
+      add(set, start = p[i++]);
     }
   }
-  if (not)
-    for (int k = 0; k < 16; k++) a->set[k] ^= 0xff;
   return i;
 }
 
-// read a pattern into atoms. false: it holds something this engine does not read, or vim would call it an error
-static bool compile(const char *p, Prog *g) {
-  static const char unread[] = "%&()123456789@CFHIKMNOPVXZ_cfhikmnopvxz{|rtebn"; // after a \ these are magic to vim
-  memset(g, 0, sizeof *g);
-  int i = 0;
-  if (p[0] == '^') g->a[g->n++].kind = AT_BOL, i = 1;
-  int head = g->n; // a * that leads the pattern, or follows its ^, is a plain star
-  while (p[i] && g->n < PAT_MAX) {
-    Atom *a = &g->a[g->n];
-    int c = p[i++], many = ONE;
-    if (c == '$' && !p[i]) {
-      a->kind = AT_EOL;
-    } else if (c == '\\' && p[i]) {
-      c = p[i++];
-      if (c == '<' || c == '>') a->kind = c == '<' ? AT_BOW : AT_EOW;
-      else if (c == '+') many = PLUS;
-      else if (c == '=' || c == '?') many = OPT;
-      else if (strchr(unread, c)) return false;
-      else if (!class(a, c)) add(a, c);
-    } else if (c == '*' && g->n > head) {
-      many = STAR;
-    } else if (c == '.') {
-      memset(a->set, 0xff, sizeof a->set);
-    } else if (c == '[') {
-      int e = set_end(p, i);
-      if (e == ODD) return false;
-      if (!p[e]) {
-        add(a, c); // nothing closes it: a plain [
-      } else {
-        if (set_read(p, i, a) != e) return false;
-        i = e + 1;
-      }
-    } else if (c == '~') {
-      return false;
+// a pattern is read into parts (vim: regexp.c, nfa_reg down to nfa_regatom), then the parts become a program
+enum { N_SET, N_BOL, N_EOL, N_BOW, N_EOW, N_REF, N_CAT, N_ALT, N_GROUP, N_MULTI };
+typedef struct {
+  uint8_t kind, no;      // no: the group a \( opens (0: \%( keeps none), or the one \1 to \9 names
+  bool fold, not, lazy;  // fold: letters match in either case under \c. not: [^ ]. lazy: \{-
+  int16_t kid, next;     // the first part inside this one, and the part after it
+  int16_t least, most;   // how many times a multi takes its part. most -1: no end to it
+  uint8_t set[16];
+} Node;
+
+// the reader keeps what vim's lexer keeps (peekchr, skipchr): whether a ^ or a * means more than itself
+// hangs on what came just before it
+typedef struct {
+  const char *p;
+  int i, cur, prev, prevprev; // cur: the sign looked at, -1 when none is yet
+  bool at_start, prev_at_start, slash;
+  Node node[NODE_MAX];
+  int n, groups;
+  bool closed[GROUPS], fold, refs;
+} Rx;
+
+static int peek(Rx *x) {
+  if (x->cur >= 0) return x->cur;
+  const char *s = x->p + x->i;
+  int c = x->cur = (unsigned char)s[0];
+  if (c == '.' || c == '[' || c == '~') {
+    x->cur = MAG | c;
+  } else if (c == '*') { // a star that leads, or follows a leading ^, \( \| or \&, is a plain star
+    if (!x->at_start && !(x->prev_at_start && x->prev == (MAG | '^')) && (x->slash || (x->prev != (MAG | '(') && x->prev != (MAG | '&') && x->prev != (MAG | '|')))) x->cur = MAG | c;
+  } else if (c == '^') { // first, or after \( \%( \| \&
+    if (x->at_start || x->prev == (MAG | '(') || x->prev == (MAG | '|') || x->prev == (MAG | '&') || x->prev == (MAG | 'n') || (x->prev == '(' && x->prevprev == (MAG | '%')))
+      x->cur = MAG | c, x->at_start = true, x->prev_at_start = false;
+  } else if (c == '$') { // last, or before \| \) \&
+    const char *t = s + 1;
+    while (t[0] == '\\' && t[1] && strchr("cCmMvVZ", t[1])) t += 2;
+    if (!t[0] || (t[0] == '\\' && t[1] && strchr("|&)n", t[1]))) x->cur = MAG | c;
+  } else if (c == '\\' && s[1]) {
+    int n = (unsigned char)s[1];
+    if (strchr(meta, n)) { // the sign after it, with what it means turned round
+      x->prev_at_start = x->at_start;
+      x->at_start = false;
+      x->i++, x->slash = true, x->cur = -1;
+      int t = peek(x);
+      x->i--, x->slash = false;
+      x->cur = t ^ MAG;
     } else {
-      add(a, c);
-    }
-    if (many == ONE) {
-      g->n++;
-    } else { // it counts the atom before it, which must be a character not counted yet
-      if (!g->n || a[-1].kind != AT_SET || a[-1].many != ONE) return false;
-      a[-1].many = (uint8_t)many;
+      x->cur = n == 'r' ? '\r' : n == 't' ? '\t' : n == 'e' ? 27 : n == 'b' ? '\b' : n;
     }
   }
-  return !p[i];
+  return x->cur;
 }
 
-static bool holds(int kind, const Line *l, int c) {
+static void skip(Rx *x) {
+  int len = x->p[x->i] == '\\';
+  if (x->p[x->i + len]) len++;
+  x->i += len;
+  x->prev_at_start = x->at_start;
+  x->at_start = false;
+  x->prevprev = x->prev;
+  x->prev = x->cur;
+  x->cur = -1;
+}
+
+static int get(Rx *x) {
+  int c = peek(x);
+  skip(x);
+  return c;
+}
+
+static int part(Rx *x, int kind) {
+  if (x->n == NODE_MAX) return -1;
+  Node *n = &x->node[x->n];
+  memset(n, 0, sizeof *n);
+  n->kind = (uint8_t)kind;
+  n->kid = n->next = -1;
+  return x->n++;
+}
+
+static bool multi(int c) { return c == (MAG | '*') || c == (MAG | '+') || c == (MAG | '=') || c == (MAG | '?') || c == (MAG | '{') || c == (MAG | '@'); }
+
+// \{n,m} \{-n,m} \{n} \{n,} \{,m} \{}, and \} may close it (read_limits). false: vim's error
+static bool limits(Rx *x, int *least, int *most, bool *lazy) {
+  const char *s = x->p;
+  int i = x->i, lo = 0, hi = 0;
+  if ((*lazy = s[i] == '-')) i++;
+  int first = i;
+  while (digit(s[i]) && lo < 1000) lo = lo * 10 + s[i++] - '0';
+  if (s[i] == ',') {
+    hi = -1;
+    if (digit(s[++i]))
+      for (hi = 0; digit(s[i]) && hi < 1000;) hi = hi * 10 + s[i++] - '0';
+  } else {
+    hi = digit(s[first]) ? lo : -1;
+  }
+  if (digit(s[i])) return false; // a count too big to unroll
+  if (s[i] == '\\') i++;
+  if (s[i] != '}') return false;
+  if (hi >= 0 && lo > hi) *least = hi, *most = lo;
+  else *least = lo, *most = hi;
+  x->i = i + 1;
+  x->cur = -1, x->prevprev = x->prev, x->prev = '}', x->prev_at_start = x->at_start = false;
+  return true;
+}
+
+static int reg(Rx *x, int paren);
+
+static int atom(Rx *x) {
+  int c = get(x), k = -1;
+  if (c == (MAG | '^') || c == (MAG | '$') || c == (MAG | '<') || c == (MAG | '>'))
+    return part(x, c == (MAG | '^') ? N_BOL : c == (MAG | '$') ? N_EOL : c == (MAG | '<') ? N_BOW : N_EOW);
+  if (c == (MAG | '(')) return reg(x, 1);
+  if (c == (MAG | '%')) return (get(x) & ~MAG) == '(' ? reg(x, 2) : -1; // \%( holds a group it keeps no note of
+  if (c > (MAG | '0') && c <= (MAG | '9')) { // \1: what that group took, once it has closed
+    if (!x->closed[c & 15] || (k = part(x, N_REF)) < 0) return -1;
+    x->node[k].no = (uint8_t)(c & 15);
+    x->refs = true;
+    return k;
+  }
+  if (!c || (k = part(x, N_SET)) < 0) return -1;
+  Node *n = &x->node[k];
+  if (c == (MAG | '.')) {
+    memset(n->set, 0xff, sizeof n->set);
+  } else if (c == (MAG | '[')) {
+    int e = set_end(x->p, x->i);
+    if (e == ODD) return -1;
+    if (!x->p[e]) {
+      add(n->set, '['), n->fold = true; // nothing closes it: a plain [
+    } else {
+      if (set_read(x->p, x->i, n->set, &n->not) != e) return -1;
+      n->fold = true;
+      x->i = e + 1;
+    }
+  } else if (c & MAG) {
+    if (!class(n->set, c & 0xff)) return -1; // \n \z \%x \~ \@ and the like: left out
+  } else {
+    add(n->set, c), n->fold = true;
+  }
+  return k;
+}
+
+static int piece(Rx *x) {
+  int a = atom(x), op = a < 0 ? 0 : peek(x), least = 0, most = -1, k;
+  bool lazy = false;
+  if (a < 0 || !multi(op)) return a;
+  skip(x);
+  if (op == (MAG | '+')) least = 1;
+  else if (op == (MAG | '=') || op == (MAG | '?')) most = 1;
+  else if (op == (MAG | '@') || (op == (MAG | '{') && !limits(x, &least, &most, &lazy))) return -1;
+  if (multi(peek(x))) return -1; // a multi after a multi: vim's error
+  if ((k = part(x, N_MULTI)) < 0) return -1;
+  x->node[k] = (Node){.kind = N_MULTI, .lazy = lazy, .kid = (int16_t)a, .next = -1, .least = (int16_t)least, .most = (int16_t)most};
+  return k;
+}
+
+// parts one after another, to a \| \& \) or the end. \c \C \m between them
+static int concat(Rx *x) {
+  int cat = part(x, N_CAT), last = -1;
+  for (int c = peek(x); cat >= 0 && c && c != (MAG | '|') && c != (MAG | '&') && c != (MAG | ')'); c = peek(x)) {
+    if (c == (MAG | 'c') || c == (MAG | 'C') || c == (MAG | 'm')) {
+      x->fold |= c == (MAG | 'c');
+      bool as = x->prev_at_start;
+      int pr = x->prev, pp = x->prevprev;
+      skip(x);
+      x->at_start = as, x->prev = pr, x->prevprev = pp; // skipchr_keepstart
+      continue;
+    }
+    int k = piece(x);
+    if (k < 0) return -1;
+    *(last < 0 ? &x->node[cat].kid : &x->node[last].next) = (int16_t)k;
+    last = k;
+  }
+  return cat;
+}
+
+// branches split by \|, in \( \) (paren 1), \%( \) (paren 2), or the whole pattern (0)
+static int reg(Rx *x, int paren) {
+  int no = 0, alt = part(x, N_ALT), last = -1, k;
+  if (paren == 1 && (no = ++x->groups) >= GROUPS) return -1;
+  if (alt < 0) return -1;
+  for (;;) {
+    if ((k = concat(x)) < 0 || peek(x) == (MAG | '&')) return -1;
+    *(last < 0 ? &x->node[alt].kid : &x->node[last].next) = (int16_t)k;
+    last = k;
+    if (peek(x) != (MAG | '|')) break;
+    skip(x);
+  }
+  if (paren ? get(x) != (MAG | ')') : peek(x) != 0) return -1; // a \( left open, or a \) that closes nothing
+  if (!paren || (k = part(x, N_GROUP)) < 0) return paren ? -1 : alt;
+  x->closed[no] = true;
+  x->node[k].no = (uint8_t)no;
+  x->node[k].kid = (int16_t)alt;
+  return k;
+}
+
+// the program is the graph vim's NFA engine builds from the same parts (post2nfa), run the way that engine runs it
+// (nfa_regmatch, addstate, addstate_here), for vim takes it before its backtracking engine: threads in a list kept
+// in the order of their priority, one state taken once per list, and a zero-width test such as ^ or \< passed in
+// place, which may leave a thread of lower priority standing where one of higher would have been.
+// SPLIT goes to x first, then y. OPEN and CLOSE set where a group begins and ends (OPEN 0: \%(, which keeps none).
+// REF is \1 to \9, and SKIP walks over the rest of what it took. SPLIT JMP CLOSE are passed through, never listed
+enum { I_SET, I_BOL, I_EOL, I_BOW, I_EOW, I_REF, I_SKIP, I_OPEN, I_CLOSE, I_SPLIT, I_JMP, I_MATCH };
+typedef struct { uint8_t op, no; int16_t x, y; uint8_t set[16]; } Ins;
+typedef struct { Ins in[PROG_MAX]; int n; bool refs, fold; } Prog; // fold: \c, so \1 takes its text in either case
+
+static int emit(Prog *g, int op) {
+  if (g->n == PROG_MAX) return -1;
+  g->in[g->n] = (Ins){.op = (uint8_t)op};
+  return g->n++;
+}
+
+// a part taken at most once (QUEST) or over and over (STAR), with the first try to take it, or lazily to not
+static bool gen(const Rx *x, Prog *g, int k);
+static bool maybe(const Rx *x, Prog *g, const Node *n, bool star) {
+  int s = emit(g, I_SPLIT);
+  if (s < 0 || !gen(x, g, n->kid)) return false;
+  if (star) {
+    int j = emit(g, I_JMP);
+    if (j < 0) return false;
+    g->in[j].x = (int16_t)(s - j);
+  }
+  int out = g->n - s;
+  g->in[s].x = (int16_t)(n->lazy ? out : 1);
+  g->in[s].y = (int16_t)(n->lazy ? 1 : out);
+  return true;
+}
+
+static bool gen(const Rx *x, Prog *g, int k) {
+  const Node *n = &x->node[k];
+  int at;
+  switch (n->kind) {
+  case N_CAT:
+    for (int c = n->kid; c >= 0; c = x->node[c].next)
+      if (!gen(x, g, c)) return false;
+    return true;
+  case N_ALT: { // SPLIT to each but the last, and a JMP past the rest after it. the JMPs are chained through x till the end is known
+    int chain = -1;
+    for (int c = n->kid; c >= 0; c = x->node[c].next) {
+      if (x->node[c].next < 0) {
+        if (!gen(x, g, c)) return false;
+        break;
+      }
+      int s = emit(g, I_SPLIT), j;
+      if (s < 0 || !gen(x, g, c) || (j = emit(g, I_JMP)) < 0) return false;
+      g->in[s].x = 1, g->in[s].y = (int16_t)(g->n - s);
+      g->in[j].x = (int16_t)chain, chain = j;
+    }
+    for (int j = chain, up; j >= 0; j = up) up = g->in[j].x, g->in[j].x = (int16_t)(g->n - j);
+    return true;
+  }
+  case N_GROUP:
+    if ((at = emit(g, I_OPEN)) < 0) return false;
+    g->in[at].no = n->no;
+    if (!gen(x, g, n->kid)) return false;
+    if (!n->no) return true; // \%( closes on nothing (NCLOSE is passed through)
+    if ((at = emit(g, I_CLOSE)) < 0) return false;
+    g->in[at].no = n->no;
+    return true;
+  case N_MULTI: // as vim's NFA engine unrolls it: the least times, then each more one a QUEST, or a STAR for no end
+    for (int i = 0; n->most < 0 || i < n->most; i++) {
+      if (i < n->least) {
+        if (!gen(x, g, n->kid)) return false;
+      } else if (!maybe(x, g, n, n->most < 0)) {
+        return false;
+      } else if (n->most < 0) {
+        break;
+      }
+    }
+    return true;
+  case N_REF:
+    if ((at = emit(g, I_REF)) < 0 || emit(g, I_SKIP) < 0) return false;
+    g->in[at].no = n->no;
+    return true;
+  default:
+    if ((at = emit(g, n->kind == N_SET ? I_SET : I_BOL + n->kind - N_BOL)) < 0) return false;
+    Ins *in = &g->in[at];
+    if (n->kind != N_SET) return true;
+    memcpy(in->set, n->set, sizeof in->set);
+    for (int c = 'a'; c <= 'z' && n->fold && x->fold; c++) // \c: a letter in either case
+      if (has(in->set, c) || has(in->set, c - 32)) add(in->set, c), add(in->set, c - 32);
+    for (int b = 0; b < 16 && n->not; b++) in->set[b] ^= 0xff;
+    return true;
+  }
+}
+
+// read a pattern into a program. false: it holds something this engine does not read, or vim would call it an error
+static bool compile(const char *p, Prog *g) {
+  static Rx x;
+  memset(&x, 0, sizeof x);
+  x.p = p, x.cur = x.prev = x.prevprev = -1, x.at_start = true;
+  int root = reg(&x, 0);
+  g->n = 0, g->refs = x.refs, g->fold = x.fold;
+  return root >= 0 && gen(&x, g, root) && emit(g, I_CLOSE) >= 0 && emit(g, I_MATCH) >= 0; // CLOSE 0: where the whole match ends
+}
+
+static bool holds(int op, const Line *l, int c) {
   int here = c < l->len ? l->c[c].ch : 0, behind = c > 0 ? l->c[c - 1].ch : 0;
-  switch (kind) {
-  case AT_BOL: return c == 0;
-  case AT_EOL: return c >= l->len;
-  case AT_BOW: return kw(here) && !kw(behind);
+  switch (op) {
+  case I_BOL: return c == 0;
+  case I_EOL: return c >= l->len;
+  case I_BOW: return kw(here) && !kw(behind);
   default: return kw(behind) && !kw(here);
   }
 }
 
-// where the match that begins at column c with atom i ends, the way a backtracking matcher finds it:
-// each count takes all it can, then gives back. -1: no match. a place that failed once has failed for
-// good, so no pattern can make this slow
-static int match_here(Try *t, int i, int c) {
-  const Line *l = t->l;
-  if (i == t->g->n) return c;
-  if (t->dead[i][c >> 3] >> (c & 7) & 1) return -1;
-  const Atom *a = &t->g->a[i];
-  int end = -1;
-  if (a->kind != AT_SET) {
-    if (holds(a->kind, l, c)) end = match_here(t, i + 1, c);
-  } else {
-    int least = a->many == ONE || a->many == PLUS, most = a->many == ONE || a->many == OPT ? 1 : l->len, k = 0;
-    while (k < most && c + k < l->len && has(a, l->c[c + k].ch)) k++;
-    for (; end < 0 && k >= least; k--) end = match_here(t, i + 1, c + k);
+static int fold(int c) { return upper(c) ? c + 32 : c; }
+
+// what a thread knows of the groups (vim's regsub_T): use is how many are in use, m and e where each begins and ends, -1: not set
+typedef struct { int8_t use, m[GROUPS], e[GROUPS]; } Subs;
+typedef struct { int16_t pc, count; Subs s; } Thread;
+enum { LIST_MAX = 2 * PROG_MAX, DEPTH_MAX = 1000, WORK_MAX = 1 << 23, HERE = 1 << 12 };
+typedef struct { Thread t[LIST_MAX]; int n, id; } List;
+static struct {
+  const Prog *g;
+  const Line *l;
+  int at, work, id;     // at: the column the lists are at (vim's rex.input). work: what one row has cost so far
+  int depth;
+  int last[PROG_MAX];   // the list each state was last put on (lastlist)
+  List list[2];
+} vm;
+
+static bool same(const Subs *a, const Subs *b) { // sub_equal: where each group in use begins, and ends as well when \1 looks back
+  for (int i = 0, todo = a->use > b->use ? a->use : b->use; i < todo; i++) {
+    if ((i < a->use ? a->m[i] : -1) != (i < b->use ? b->m[i] : -1)) return false;
+    if (vm.g->refs && (i < a->use ? a->e[i] : -1) != (i < b->use ? b->e[i] : -1)) return false;
   }
-  if (end < 0) t->dead[i][c >> 3] |= (uint8_t)(1 << (c & 7));
+  return true;
+}
+
+static bool listed(const List *l, int pc, const Subs *s) { // has_state_with_pos
+  for (int i = 0; i < l->n; i++)
+    if (l->t[i].pc == pc && same(&l->t[i].s, s)) return true;
+  return false;
+}
+
+// put a state on a list, and what it leads to without a letter. off: how far past vm.at it stands, or for
+// addstate_here, -HERE less the place in the list it goes. false: too much to try
+static bool addstate(List *l, int pc, Subs *s, int off_arg) {
+  const Ins *in = &vm.g->in[pc];
+  int off = off_arg, listindex = 0, k;
+  bool here = false, ok = true;
+  if (++vm.work > WORK_MAX || ++vm.depth >= DEPTH_MAX) return false;
+  if (off_arg <= -HERE) here = true, off = 0, listindex = -(off_arg + HERE);
+  if (in->op != I_SPLIT && in->op != I_JMP && in->op != I_CLOSE) {
+    if (in->op == I_BOL && vm.at > 0 && vm.at < vm.l->len) return vm.depth--, true; // ^ will not hold further on
+    if (vm.last[pc] == l->id && in->op != I_SKIP) { // there already
+      if (!vm.g->refs && in->op != I_MATCH) {
+        bool found = false;
+        for (k = 0; here && k < l->n && k < listindex && !found; k++) found = l->t[k].pc == pc; // put in place: only ahead of it counts
+        if (!here || found) return vm.depth--, true;
+      }
+      if (listed(l, pc, s)) return vm.depth--, true;
+    }
+    if (l->n == LIST_MAX) return false;
+    vm.last[pc] = l->id;
+    l->t[l->n++] = (Thread){(int16_t)pc, 0, *s};
+  }
+  if (in->op == I_SPLIT) {
+    ok = addstate(l, pc + in->x, s, off_arg) && addstate(l, pc + in->y, s, off_arg);
+  } else if (in->op == I_JMP) {
+    ok = addstate(l, pc + in->x, s, off_arg);
+  } else if (in->op == I_OPEN && !in->no) {
+    ok = addstate(l, pc + 1, s, off_arg);
+  } else if (in->op == I_OPEN) { // the group begins here: what it had is put back after
+    int no = in->no, use = -1, m = s->m[no], e = s->e[no];
+    if (no >= s->use) {
+      use = s->use;
+      for (k = s->use; k < no; k++) s->m[k] = s->e[k] = -1;
+      s->use = (int8_t)(no + 1);
+    }
+    s->m[no] = (int8_t)(vm.at + off), s->e[no] = -1;
+    ok = addstate(l, pc + 1, s, off_arg);
+    if (use < 0) s->m[no] = (int8_t)m, s->e[no] = (int8_t)e;
+    else s->use = (int8_t)use;
+  } else if (in->op == I_CLOSE) {
+    int no = in->no, use = s->use, m = s->m[no], e = s->e[no];
+    if (s->use <= no) s->use = (int8_t)(no + 1);
+    s->e[no] = (int8_t)(vm.at + off);
+    ok = addstate(l, pc + 1, s, off_arg);
+    s->m[no] = (int8_t)m, s->e[no] = (int8_t)e, s->use = (int8_t)use;
+  }
+  vm.depth--;
+  return ok;
+}
+
+// what a zero-width test leads to goes in the list where the test stood, so its order holds (addstate_here)
+static bool addstate_here(List *l, int pc, Subs *s, int *ip) {
+  int tlen = l->n, listidx = *ip;
+  if (!addstate(l, pc, s, -listidx - HERE)) return false;
+  int count = l->n - tlen;
+  if (listidx + 1 == tlen || count == 0) return true;
+  if (count == 1) {
+    l->t[listidx] = l->t[l->n - 1];
+  } else {
+    if (l->n + count - 1 > LIST_MAX) return false;
+    memmove(&l->t[listidx + count], &l->t[listidx + 1], sizeof(Thread) * (size_t)(l->n - listidx - 1));
+    memmove(&l->t[listidx], &l->t[l->n - 1], sizeof(Thread) * (size_t)count);
+  }
+  l->n--;
+  *ip = listidx - 1;
+  return true;
+}
+
+// \1: the text the group took, here too. a group not set takes nothing (match_backref)
+static bool ref(const Subs *s, int no, int *len) {
+  const Line *l = vm.l;
+  int m = no < s->use ? s->m[no] : -1, e = no < s->use ? s->e[no] : -1, k = 0;
+  *len = 0;
+  if (m < 0 || e < 0) return true;
+  while (k < e - m && vm.at + k < l->len && (l->c[m + k].ch == l->c[vm.at + k].ch || (vm.g->fold && fold(l->c[m + k].ch) == fold(l->c[vm.at + k].ch)))) k++;
+  return k == e - m && (*len = k, true);
+}
+
+// the first match from column c on, the one vim's NFA engine finds when it starts there (nfa_regmatch): where it
+// ends, and what each group took into *got, with where the match begins as group 0. seed: a match may begin
+// further on too, else only at c. -1: no match. ODD: too much to try.
+// a thread that begins further on comes after all that began before it, and takes no state that one of them holds
+// unless that state leads nowhere, so the match found from c is the one found from where it begins
+static int run(int c, Subs *got, bool seed) {
+  List *now = &vm.list[0], *next = &vm.list[1];
+  Subs m = {.use = 1};
+  memset(m.m, -1, sizeof m.m), memset(m.e, -1, sizeof m.e);
+  m.m[0] = (int8_t)c;
+  vm.at = c, vm.depth = 0;
+  now->n = 0, now->id = vm.id + 1;
+  if (!addstate(now, 0, &m, 0)) return ODD;
+  int end = -1;
+  for (int flag = 0;;) {
+    const Line *l = vm.l;
+    int ch = vm.at < l->len ? (unsigned char)l->c[vm.at].ch : 0, len = ch != 0;
+    now = &vm.list[flag], next = &vm.list[flag ^= 1];
+    next->n = 0;
+    now->id = ++vm.id, next->id = vm.id + 1;
+    if (!now->n) break;
+    for (int i = 0; i < now->n; i++) {
+      Thread *t = &now->t[i];
+      const Ins *in = &vm.g->in[t->pc];
+      int to = -1, off = 0, count = 0, n;
+      bool here = false;
+      if (in->op == I_MATCH) { // a match: threads of lower priority are dropped, those of higher go on and may find a longer one
+        *got = t->s, end = t->s.e[0];
+        if (!next->n) len = 0;
+        goto next_char;
+      }
+      if (in->op == I_SET) {
+        if (ch && has(in->set, ch)) to = t->pc + 1, off = len;
+      } else if (in->op >= I_BOL && in->op <= I_EOW) {
+        if (holds(in->op, l, vm.at)) to = t->pc + 1, here = true;
+      } else if (in->op == I_REF) {
+        if (ref(&t->s, in->no, &n)) {
+          if (n == 0) to = t->pc + 2, here = true;
+          else if (n <= len) to = t->pc + 2, off = len;
+          else to = t->pc + 1, off = n, count = n - len;
+        }
+      } else if (in->op == I_SKIP) {
+        if (t->count - len <= 0) to = t->pc + 1, off = len;
+        else to = t->pc, count = t->count - len;
+      }
+      if (to < 0) continue;
+      if (here) {
+        if (!addstate_here(now, to, &t->s, &i)) return ODD;
+      } else {
+        if (!addstate(next, to, &t->s, off)) return ODD;
+        if (count > 0) next->t[next->n - 1].count = (int16_t)count;
+      }
+    }
+    if (seed && end < 0 && len) { // a match may begin at the next column as well, after all the threads now going
+      m.m[0] = (int8_t)(vm.at + len);
+      if (!addstate(next, 0, &m, len)) return ODD;
+    }
+  next_char:
+    if (!len) break;
+    vm.at += len;
+  }
   return end;
+}
+
+static Prog prog; // one search at a time
+
+// read a pattern to search with: one budget of work for the whole search, however many rows it looks at
+static bool load(const char *pat) {
+  vm.work = 0;
+  return compile(pat, &prog);
+}
+
+static void vm_begin(const Prog *g, const Line *l) {
+  vm.g = g, vm.l = l, vm.id = 0;
+  memset(vm.last, 0, sizeof vm.last);
+}
+
+// the matches a search meets on a row, walking it as searchit does: the first from the row's start, then the
+// first from where that one ended, one further when it took nothing, while that is short of the row's end.
+// end[c] - 1 is where the one met at c ends, 0 when none is. -1: too much to try
+static int row_map(const Prog *g, const Line *l, uint8_t end[BUF_COLS + 1]) {
+  bool any = false;
+  Subs s;
+  vm_begin(g, l);
+  memset(end, 0, (size_t)l->len + 1);
+  for (int c = 0, e; c <= l->len;) {
+    if ((e = run(c, &s, true)) == ODD) return -1;
+    if (e < 0) break;
+    end[s.m[0]] = (uint8_t)(e + 1), any = true;
+    c = e == s.m[0] && e < l->len ? e + 1 : e;
+    if (c >= l->len) break;
+  }
+  return any;
 }
 
 // the first column from `from` on where a match begins, -1 when none does. a match may be empty,
@@ -215,28 +643,35 @@ void find_last(Vi *v) {
 }
 
 bool find_read(const char *pat) {
-  Prog g;
-  return compile(pat, &g);
+  return compile(pat, &prog);
 }
 
-bool find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]) {
-  Prog g;
-  bool any = false;
-  if (!compile(pat, &g)) return false;
-  Try t = {&g, l, {{0}}};
-  for (int c = 0; c <= l->len; c++) any |= (end[c] = (uint8_t)(match_here(&t, 0, c) + 1)) != 0;
-  return any;
+int find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]) {
+  return load(pat) ? row_map(&prog, l, end) : -1;
+}
+
+int find_next(const char *pat, const Line *l, int c, Groups *at) {
+  Subs s;
+  if (!load(pat)) return -1;
+  vm_begin(&prog, l);
+  int e = run(c, &s, true);
+  if (e < 0) return e == ODD ? -1 : 0;
+  for (int k = 0; k < GROUPS; k++) {
+    bool set = k < s.use && s.m[k] >= 0 && s.e[k] >= s.m[k];
+    at->m[k] = (int16_t)(set ? s.m[k] : -1);
+    at->e[k] = (int16_t)(set ? s.e[k] : -1);
+  }
+  return 1;
 }
 
 bool find_map(const Vi *v, Hits *h) {
   const Buf *b = &v->buf;
   const char *pat = find_pat(v);
-  Prog g;
-  if (!pat[0] || !compile(pat, &g)) return false;
+  if (!pat[0] || !load(pat)) return false;
   for (int r = 0; r < b->n; r++) {
-    Try t = {&g, &b->row[r], {{0}}};
-    h->any[r] = false;
-    for (int c = 0; c <= b->row[r].len; c++) h->any[r] |= (h->end[r][c] = (uint8_t)(match_here(&t, 0, c) + 1)) != 0;
+    int got = row_map(&prog, &b->row[r], h->end[r]);
+    if (got < 0) return false;
+    h->any[r] = got;
   }
   return true;
 }
@@ -251,9 +686,10 @@ bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past)
   return true;
 }
 
-bool find_go(const Vi *v, Pos *p, int n, bool rev) {
+int find_go(const Vi *v, Pos *p, int n, bool rev) {
   Hits h;
-  return find_map(v, &h) && find_step(&v->buf, &h, p, n, (v->pat_dir == '?') != rev, v->vis);
+  if (!find_map(v, &h)) return -1;
+  return find_step(&v->buf, &h, p, n, (v->pat_dir == '?') != rev, v->vis);
 }
 
 int find_scan(const char *s, int dir, char *out) {
@@ -290,8 +726,7 @@ bool find_set(Vi *v, int dir, const char *typed) {
     if (typed[i] && !v->pat[0]) v->wart = true; // vim's slip, see wart
     find_last(v);
   }
-  Prog g;
-  if (!compile(v->pat, &g)) return v->miss = MISS_ODD, false;
+  if (!find_read(v->pat)) return v->miss = MISS_ODD, false;
   return true;
 }
 
