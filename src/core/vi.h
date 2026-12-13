@@ -22,7 +22,7 @@ enum {
   EV_YANKED = 64,  // text was copied into a register, and the page is as it was
   EV_MARKED = 128, // a mark was set
   EV_REEL = 256,   // keys were kept in a register or played from one: what one key did, many strokes did
-  EV_HOST = 512    // a line typed after : names no command vi knows: it is the host's to read in vi.line
+  EV_HOST = 512    // a line typed after : names no command vi knows, or ZZ ZQ were typed: it is the host's to read in vi.line
 };
 
 enum { WANT_END = 1 << 20 }; // the aimed column after $: the end of whatever row comes next

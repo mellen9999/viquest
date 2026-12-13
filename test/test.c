@@ -722,6 +722,10 @@ static void test_search(void) {
   CHECK((vi_key(&v, 'q') & EV_BELL) && v.gap, "brackets: ]q, nvim's own, was not set aside");
   TYPE("]]");
   CHECK(v.cur.r == 1 && v.cur.c == 0, "brackets: ]] landed at %d,%d", v.cur.r, v.cur.c);
+  vi_key(&v, 'd');
+  CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
+  vi_key(&v, 'Z');
+  CHECK(vi_key(&v, 'Q') == EV_HOST && !strcmp(v.line, "q!") && vi_idle(&v), "ZZ: ZQ is not :q! for the host");
 #undef TYPE
 
   in_room("page4", "d2/th");
@@ -746,6 +750,9 @@ static void test_search(void) {
   g.vi.keys = ~0ull;
   feed("/the<CR>");
   CHECK(g.vi.cur.r == at.r && g.vi.cur.c == at.c && buf_ch(&g.vi.buf, at) == 't', "search: /the did not land on the");
+  g.vi.keys = 0; // ZZ needs nothing held, as :q does
+  feed("ZZ");
+  CHECK(g.state == ST_QUIT, "ZZ: the game did not quit");
 }
 
 // R's stack keeps what r wrote over until insert mode is left, so a hero who never writes can fill it: the oldest

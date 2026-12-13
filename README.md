@@ -65,7 +65,7 @@ from a phone: ssh to the machine, then `viquest`.
 - a room's walls hold: cut or write what you like, it stays 58 by 7 and its doors stay in its walls
 - the shade speaks in cyan when a walk or a kill cost you two keys more than it had to, and names the shorter keys. it only names what you hold, and only what it has tried. play well and it says nothing
 - die and you wake at the door of the place with three hearts. what you carry stays
-- `K` what you stand on, or a hint · `:h` the hint · `:keys` every key you hold · `:e!` wind the room back · `:q` quit
+- `K` what you stand on, or a hint · `:h` the hint · `:keys` every key you hold · `:e!` wind the room back · `:q` or `ZZ` quit
 - it saves itself as you go, to `~/.local/state/viquest/save` (or `$XDG_STATE_HOME/viquest/save`)
 
 the keys do exactly what they do in vim. the engine is checked against real vim's answers on every test run.

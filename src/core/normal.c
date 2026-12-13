@@ -633,7 +633,7 @@ static int run(Vi *v, int k, int cmd) {
   }
 
   lock = vi_gate(v, cmd);
-  if (lock < 0 && in("!<=>KQUZz", cmd)) v->gap = true; // vim's, left out: shifts, filters, ex mode, folds
+  if (lock < 0 && in("!<=>KQUz", cmd)) v->gap = true; // vim's, left out: shifts, filters, ex mode, folds
   // a count or an operator followed by something that is not a move is thrown away, like vim
   if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
@@ -700,7 +700,7 @@ static int normal(Vi *v, int k) {
     return vi_finish(v, had || v->vis ? 0 : EV_NOKEY);
   }
 
-  if (v->wait) { // the second key of f t F T g r " [ ] and of an object
+  if (v->wait) { // the second key of f t F T g r " [ ] Z and of an object
     int first = v->wait;
     v->wait = 0;
     if (first == 'r' && k == K_NL) k = K_ENTER; // r and a line feed breaks the row, as r and enter
@@ -745,6 +745,11 @@ static int normal(Vi *v, int k) {
       return vi_finish(v, ev);
     } else if (first == 'i' || first == 'a') {
       cmd = CMD_OBJ | first << 8 | k;
+    } else if (first == 'Z') { // ZZ is :x and ZQ is :q! (nv_Zet): the host's to read. vim will not under a selection
+      if (v->vis || (k != 'Z' && k != 'Q')) return vi_finish(v, EV_BELL);
+      if (v->playing || v->norm_depth) return v->gap = true, vi_finish(v, EV_BELL); // vim would quit from inside a register
+      strcpy(v->line, k == 'Z' ? "x" : "q!");
+      return vi_finish(v, EV_HOST);
     } else if (first == '[' || first == ']') {
       if (!in(first == '[' ? "({[]" : ")}[]", k)) { // vim's other [ and ] commands, and nvim's own ([q [<space>): left out
         if (in("*/#mM'`fiIdDpPzcrsSqQlLtTaAbB \t\x04\x0c\x11\x14", k)) v->gap = true;
@@ -784,6 +789,11 @@ static int normal(Vi *v, int k) {
       if (v->op) return vi_finish(v, EV_BELL);
       if (k == 'q' && v->playing) return vi_finish(v, 0); // a register playing cannot start or stop a recording
       if (k == 'q' && v->taping >= 0) return tape_stop(v);
+      v->wait = k;
+      return pending(v, k);
+    }
+    if (k == 'Z') { // after an operator vim drops both, and the next key is a command of its own
+      if (v->op) return vi_finish(v, EV_BELL);
       v->wait = k;
       return pending(v, k);
     }
