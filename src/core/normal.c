@@ -20,6 +20,7 @@ typedef struct {
 } Mo;
 
 static const char gkeys[] = "gvieEJpP~uU?&_I*#nN\x01\x18"; // the keys that may follow g. the last two are ^A ^X
+static const char gleft[] = "08adDfFhHjkmMoOqQrRstTVwx^$<@+-,;'`c\x07\x08\t"; // and vim's that are left out here: select mode, screen rows, formatting, the change list and more
 enum { CMD_GAMP = 'g' << 8 | '&' };
 
 void vi_init(Vi *v) {
@@ -136,6 +137,16 @@ static int play_line(Vi *v, int n) {
   return vi_finish(v, 0);
 }
 
+// @. : the last writing typed as keys, less its esc, count times over (do_execreg)
+static int play_dot(Vi *v, int n) {
+  v->played = '.';
+  if (v->li_has <= 0) return v->gap |= v->li_has < 0, vi_finish(v, EV_BELL); // none yet (E29), or too long to keep
+  if ((long)v->li_n * n > AHEAD_MAX - v->ahead_n) return v->full = true, vi_finish(v, EV_BELL);
+  while (n-- > 0)
+    for (int j = v->li_n - 1; j >= 0; j--) v->ahead[v->ahead_n++] = v->li[j];
+  return vi_finish(v, 0);
+}
+
 // @ and a register: its text is typed as keys, count times over, before anything typed after (do_execreg).
 // @@ plays the last one played. _ plays nothing
 static int play(Vi *v, int k) {
@@ -143,7 +154,8 @@ static int play(Vi *v, int k) {
   if (k == '@' && !v->played) return vi_finish(v, EV_BELL);
   if (k == '@') k = v->played;
   if (k == ':') return play_line(v, n);
-  if (k > 0 && k < 127 && strchr(".=/*+", k)) return v->gap = true, vi_finish(v, EV_BELL); // the last writing, an expression, the clipboard
+  if (k == '.') return play_dot(v, n);
+  if (k > 0 && k < 127 && strchr("=/*+", k)) return v->gap = true, vi_finish(v, EV_BELL); // an expression, the clipboard
   int i = k == '"' ? v->reg_last : reg_name(k);
   if (i == REG_HOLE) return v->played = k, vi_finish(v, 0);
   if (i < REG_QUOTE || k == K_NL) return vi_finish(v, EV_BELL); // a register that is none, or ": "/ from inside a register
@@ -497,6 +509,25 @@ static int operate(Vi *v, int op, Mo m) {
   return vi_finish(v, ev);
 }
 
+// ". p P gp gP: the last writing typed again, after a (p) or i (P), count times over, then an esc (do_put). gp and
+// gP then step past it with l, unless the cursor stands on its row's last letter, or on the last row and it is
+// empty. vim saves for undo before the a moves, though no row: u puts the cursor back where it stood, and when
+// nothing was written, below it. what follows makes one change with it
+static int put_dot(Vi *v, int cmd, int n) {
+  bool after = cmd == 'p' || cmd == CMD_GP;
+  int len = row_len(v, v->cur.r);
+  bool past = cmd >> 8 == 'g' && (len ? v->cur.c < len - 1 : v->cur.r < v->buf.n - 1);
+  int ev = ins_again(v, after ? 'a' : 'i', n, false, past ? 'l' : 0);
+  if (ev) return vi_finish(v, ev);
+  if (after) {
+    v->ucur = v->cur;
+    undo_save(v, v->cur.r + 1, 0, -1); // u_save(lnum, lnum + 1): no row, below the cursor's
+    v->uforce = true;
+  }
+  if (!v->uhold) v->uhold = true, v->uheld = false;
+  return vi_finish(v, 0);
+}
+
 static int step(Vi *v, int k);
 
 // . : the last change again. a count given here replaces the one it had, for good if the command runs
@@ -623,8 +654,8 @@ static int run(Vi *v, int k, int cmd) {
     v->op = 0;
     return vis_gn(v, op, was);
   }
-  if ((v->reg == REG_COLON || v->reg == REG_SLASH) && (in("dcy", v->op) || (v->vis ? in("dxXDcsCSyYR", cmd) : !v->op && in("xXDCsSY", cmd))))
-    return v->wart = true, vi_finish(v, EV_BELL); // ": "/ are read only. vim beeps, yet c writes on and a cut may move first (op_delete)
+  if ((v->reg == REG_COLON || v->reg == REG_SLASH || v->reg == REG_DOT) && (in("dcy", v->op) || (v->vis ? in("dxXDcsCSyYR", cmd) : !v->op && in("xXDCsSY", cmd))))
+    return v->wart = true, vi_finish(v, EV_BELL); // ": "/ ". are read only. vim beeps, yet c writes on and a cut may move first (op_delete)
   if (!v->op && (v->vis || cmd == 'v' || cmd == 'V' || cmd == K_CTRL_V || cmd == CMD_GV)) { // a selection is open, or is asked for
     int ev = vis_key(v, cmd, k, n, counted);
     if (ev != VIS_MOVE) return ev;
@@ -678,13 +709,14 @@ static int run(Vi *v, int k, int cmd) {
     undo_open(v);
     if (in("iaIAoOR", cmd)) return ins_begin(v, cmd, n);
     bool put = in("pP", cmd) || cmd == CMD_GP || cmd == CMD_GPP;
+    if (put && v->reg == REG_DOT) return put_dot(v, cmd, n);
     int ev = cmd == 'J' || cmd == CMD_GJ ? op_join(v, counted ? n : 2, cmd == 'J') : cmd == '~' ? op_tilde(v, n) : op_put(v, cmd == 'P' || cmd == CMD_GPP, n, cmd >> 8 == 'g');
     if (!(ev & EV_BELL) || put) vi_commit(v);
     return vi_finish(v, ev);
   }
 
   lock = vi_gate(v, cmd);
-  if (lock < 0 && in("!=KQUz", cmd)) v->gap = true; // vim's, left out: filters, ex mode, folds
+  if (lock < 0 && in("!=KQUz\x02\x04\x05\x06\x15\x19", cmd)) v->gap = true; // vim's, left out: filters, ex mode, folds, the scrolls ^B ^D ^E ^F ^U ^Y
   // a count or an operator followed by something that is not a move is thrown away, like vim
   if (lock < 0 || in("xXDCsSYdcy<>iaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
@@ -758,7 +790,7 @@ static int normal(Vi *v, int k) {
     if (first == 'q') return tape_start(v, k);
     if (first == '@') return play(v, k);
     if (first == '"') {
-      if (k > 0 && k < 127 && strchr(".%#=*+", k)) return v->gap = true, vi_finish(v, EV_BELL); // the last writing, the file, an expression, the clipboard
+      if (k > 0 && k < 127 && strchr("%#=*+", k)) return v->gap = true, vi_finish(v, EV_BELL); // the file, an expression, the clipboard
       int r = reg_name(k);
       if (r == REG_BAD) return vi_finish(v, EV_BELL);
       v->reg = r;
@@ -768,7 +800,7 @@ static int normal(Vi *v, int k) {
     vi_rec(v, k);
     if (first == 'g') {
       if (k == 'i' && (v->op || v->vis)) return v->gap = true, vi_finish(v, EV_BELL); // vim reads gi there as an object, from where writing stopped
-      if (!in(gkeys, k)) return vi_finish(v, EV_BELL);
+      if (!in(gkeys, k)) return v->gap |= in(gleft, k), vi_finish(v, EV_BELL);
       cmd = 'g' << 8 | k;
       if (in("~uU?", k)) { // g~ gu gU g?: operators that change the letters. over a selection they are ~ u U ?
         if (v->vis) {
@@ -997,8 +1029,7 @@ int vi_key(Vi *v, int k) {
   int ev = step(v, k), last = ev;
   if (failed(ev, k, writing)) v->ahead_n = 0;
   if (!v->ahead_n) return ev;
-  v->uhold = true; // vim makes a new change for u only when it reads a key typed by hand (may_sync_undo)
-  v->uheld = false;
+  if (!v->uhold) v->uhold = true, v->uheld = false; // vim makes a new change for u only when it reads a key typed by hand (may_sync_undo). ".p began it already
   for (int n = 0; v->ahead_n; n++) {
     if (n == PLAY_MAX) { // it plays itself and never fails: vim would wait for ctrl-c
       v->ahead_n = 0;

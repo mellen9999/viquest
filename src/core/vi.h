@@ -39,7 +39,7 @@ enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD, MISS_MARK, MISS_MARK_ODD };
 // registers: 0 holds the last yank, 1-9 the last big cuts, then the small cut ("-), then a-z
 // quote: "" typed out. bad: no register. colon and slash: ": and "/, the last line typed after : and the last pattern,
 // which vim fills itself and only lets be read
-enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3, REG_BAD = -4, REG_COLON = -5, REG_SLASH = -6 };
+enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3, REG_BAD = -4, REG_COLON = -5, REG_SLASH = -6, REG_DOT = -7 };
 enum { REG_POOL = 12288, UNDO_N = 64, UNDO_POOL = 16384, REC_MAX = 128 };
 enum { JUMPS_KEEP = 16, JL_N = 100 }; // the jumps an object keeps note of. the jump list's length (JUMPLISTSIZE)
 // q and @: the most keys one recording keeps (a register's row), the most a register may have waiting to play,
@@ -71,6 +71,7 @@ typedef struct {
 // vis: it was typed over a selection, v V or ^V, and . runs it over one as big: rows of them, and cols along
 // (on one row, or in a block: that many cells. on more: up to that column. WANT_END: up to the row's end)
 typedef struct { uint8_t key[REC_MAX]; int n, count, reg, ins; bool up, ok; int vis, rows, cols; } Rec;
+typedef struct { bool on, hex, oct; int uni, cc, i; } Lit; // ^V while writing: a number read so far, i digits of it (get_literal)
 
 typedef struct {
   Buf buf;
@@ -172,10 +173,12 @@ typedef struct {
 
   Rec rec, dot;        // the command being typed, and the last change, for .
   int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
-  bool ins_lit;        // ^V was typed while writing: the next key goes in as it is
+  Lit ins_lit;         // ^V was typed while writing: the keys after it make one letter
   int ins_reg;         // ^R was typed while writing: the next key names a register. 2: ^R^R, its text as it is
   int ins_last;        // the key typed before this one while writing (0^D reads it)
   int ins_row;         // the row it began on: a backspace that joins that row to the one above saves both for undo
+  uint8_t li[REC_MAX]; // the last writing, for ^A ". @. (last_insert): its keys as vim keeps them, an enter a line feed, less the esc
+  int li_n, li_has;    // li_has: 0 none yet, 1 kept, -1 too long to keep
   uint8_t rstack[2 * BUF_ROWS * (BUF_COLS + 1)]; // what R and r wrote over, for a backspace in R to put back (vim's replace stack)
   int rsp;
   // q and @. what q records is the keys as typed, a backspace as vim writes it down (0x80 k b). what @ plays waits
@@ -314,6 +317,7 @@ int op_shift(Vi *v, bool left, int amount, int r1, int r2, Pos from, const Blk *
 // insert mode (insert.c)
 int ins_begin(Vi *v, int cmd, int n);         // i a I A o O, or c once its cut is done (cmd 'c')
 int ins_key(Vi *v, int key);
+int ins_again(Vi *v, int cmd, int count, bool no_esc, int tail); // the last writing typed again: ^A ". (stuff_inserted)
 void ins_over(Vi *v, int was);                 // a letter written over in place, by R or r: was is what stood there, 0 none
 
 // registers (reg.c)

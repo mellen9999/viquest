@@ -1,7 +1,8 @@
 // insert mode: typed text goes into the buffer until <Esc>. what the keys do is vim's
 // (edit.c: edit, ins_bs, ins_eol, ins_esc), with 'backspace' set to cross everything. ^W cuts back a word, ^U to the
 // row's start, and both stop once where the writing began. ^T and ^D push the row's indent out or pull it in, and a tab
-// writes blanks to the next multiple of 8, as vim does with 'expandtab'.
+// writes blanks to the next multiple of 8, as vim does with 'expandtab'. ^V and a number writes the letter of that
+// number. what was written is kept when the writing stops, and ^A (and ^R .) types it again, as ". and @. do.
 // R is insert mode that writes over the letters in its way, and a backspace puts back what it wrote over.
 // what it wrote over goes on vim's replace stack (edit.c, change.c): a 0 for each letter written, then the letter
 // that stood there, if one did. an enter puts two 0s. r puts its letters there too, and only leaving insert mode
@@ -167,6 +168,47 @@ static int type(Vi *v, int k) {
   return EV_CHANGED | EV_MOVED;
 }
 
+// the keys after ^V make one letter (get_literal): up to three digits, o and three octal ones, x and two hex ones, u
+// and four, U and eight, the letter of that number, or else the key itself. a key that ends a number short is read
+// after it, as typed (*k, else 0). . keeps ^V and the letter, a digit as its number in three digits (redo_literal),
+// and a ^D next is no 0^D
+static int literal(Vi *v, int *k, bool keep) {
+  Lit *l = &v->ins_lit;
+  int nc = *k;
+  *k = 0;
+  bool end = false;
+  if (nc == 'x' || nc == 'X') {
+    l->hex = true;
+  } else if (nc == 'o' || nc == 'O') {
+    l->oct = true;
+  } else if (nc == 'u' || nc == 'U') {
+    l->uni = nc;
+  } else {
+    int d = nc >= '0' && nc <= '9' ? nc - '0' : (nc | 32) >= 'a' && (nc | 32) <= 'f' ? (nc | 32) - 'a' + 10 : 99;
+    int base = l->hex || l->uni ? 16 : l->oct ? 8 : 10;
+    if (d >= base) end = true;
+    else l->cc = l->cc < 1 << 24 ? l->cc * base + d : l->cc, l->i++; // past 1 << 24 it is no letter here either way
+  }
+  if (!end) {
+    if (l->cc > 255 && !l->uni) l->cc = 255;
+    nc = 0;
+    if (!(l->hex ? l->i >= 2 : l->uni ? l->i >= (l->uni == 'u' ? 4 : 8) : l->i >= 3)) return EV_PENDING;
+  }
+  int cc = l->i ? l->cc : nc;
+  if (!l->i) nc = 0;
+  *l = (Lit){0};
+  if (cc < 32 || cc > 126) return v->gap = true, EV_BELL; // a sign, an esc, a tab as it is, a letter past ascii
+  int ev = type(v, cc);
+  v->ins_last = K_CTRL_V;
+  if (keep && (ev & EV_CHANGED)) {
+    vi_rec(v, K_CTRL_V);
+    if (cc >= '0' && cc <= '9') vi_rec(v, '0' + cc / 100), vi_rec(v, '0' + cc / 10 % 10), vi_rec(v, '0' + cc % 10);
+    else vi_rec(v, cc);
+  }
+  *k = nc;
+  return ev;
+}
+
 int ins_begin(Vi *v, int cmd, int n) {
   Buf *b = &v->buf;
   Pos from = v->cur;
@@ -198,7 +240,7 @@ int ins_begin(Vi *v, int cmd, int n) {
   v->ins_from = v->cur;
   v->ins_save = true;
   v->ins_cmd = cmd;
-  v->ins_lit = false;
+  v->ins_lit = (Lit){0};
   v->ins_reg = 0;
   v->ins_last = 0;
   v->ins_n = cmd == 'c' ? 1 : n;
@@ -210,12 +252,13 @@ int ins_begin(Vi *v, int cmd, int n) {
 
 // ^R and a register's name: its text is typed, as if by hand (ins_reg, insert_reg). ^R^R: as it is. what vim
 // would read as more than writing (an esc, a tab, a key of its own) is left out, and so are the registers vim
-// fills itself (. = and the rest) but : and /
+// fills itself (= and the rest) but : / and .
 static int ins_paste(Vi *v, int k) {
   bool as_is = v->ins_reg == 2;
   v->ins_reg = 0;
   if (k == K_CTRL_R && !as_is) return v->ins_reg = 2, EV_PENDING;
-  if (k > 0 && k < 127 && strchr(".=%#*+~", k)) return v->gap = true, EV_BELL;
+  if (k == '.') return ins_again(v, 0, 1, true, 0); // the last writing, as ^A types it
+  if (k > 0 && k < 127 && strchr("=%#*+~", k)) return v->gap = true, EV_BELL;
   int i = k == '"' ? v->reg_last : reg_name(k);
   if (i == REG_HOLE) return 0;
   if (i == REG_BAD || k == K_NL) return EV_BELL;
@@ -240,30 +283,35 @@ static int ins_paste(Vi *v, int k) {
 }
 
 int ins_key(Vi *v, int k) {
-  if (v->ins_reg) return ins_paste(v, k);
-  if (k == K_CTRL_R) {
+  int ev = 0;
+  if (v->ins_lit.on) {
+    ev = literal(v, &k, true);
+    if (!k) return ev;
+  }
+  if (v->ins_reg) return ev | ins_paste(v, k);
+  if (k == K_CTRL_R || k == K_CTRL_A) { // ^R and a register's name, ^A the last writing: what they type is typed
     if (!(v->keys & (1ull << SK_IREG))) {
       v->locked = SK_IREG;
-      return EV_LOCKED;
+      return ev | EV_LOCKED;
     }
-    return v->ins_reg = 1, EV_PENDING;
+    v->ins_last = k;
+    if (k == K_CTRL_A) return ev | ins_again(v, 0, 1, true, 0);
+    return v->ins_reg = 1, ev | EV_PENDING;
   }
-  if (v->ins_lit) { // ^V: a letter goes in as typed. after a digit, x, o or u vim reads a number, and any other key goes in as a sign
-    v->ins_lit = false;
-    if (k < 32 || k > 126 || strchr("0123456789xXoOuU", k)) return v->gap = true, EV_BELL;
-  } else if (k == K_CTRL_V) {
-    v->ins_lit = true;
-    return EV_PENDING;
+  if (k == K_CTRL_V) {
+    v->ins_lit = (Lit){.on = true};
+    v->ins_last = k;
+    return ev | EV_PENDING;
   }
-  if (k == K_CTRL_A || k == K_CTRL_X || k == K_CTRL_O) return v->gap = true, EV_NOKEY; // vim's, left out: the last text again, completion, one command
+  if (k == K_CTRL_X || k == K_CTRL_O) return v->gap = true, ev | EV_NOKEY; // vim's, left out: completion, one command
   if ((k == K_CTRL_T || k == K_CTRL_D) && !(v->keys & (1ull << SK_SHIFT))) {
     v->locked = SK_SHIFT;
-    return EV_LOCKED;
+    return ev | EV_LOCKED;
   }
   if (k != K_ESC && k != K_CTRL_C) {
-    int ev = type(v, k);
-    if (ev & EV_CHANGED) vi_rec(v, k);
-    return ev;
+    int got = type(v, k);
+    if (got & EV_CHANGED) vi_rec(v, k);
+    return ev | got;
   }
   // a count: the typed text goes in that many times in all
   int end = v->rec.n;
@@ -277,8 +325,19 @@ int ins_key(Vi *v, int k) {
       mark_rows(v, v->cur.r + 1, INT16_MAX, 1, 0);
       v->cur = (Pos){v->cur.r + 1, 0};
     }
-    for (int j = v->rec.ins; j < end; j++) type(v, v->rec.key[j]);
+    v->ins_last = K_ESC; // what it read last was the esc: a ^D first is no 0^D
+    for (int j = v->rec.ins; j < end; j++) { // through ^V as typed: a digit after it is part of a number
+      int key = v->rec.key[j];
+      if (v->ins_lit.on) literal(v, &key, false);
+      else if (key == K_CTRL_V) v->ins_lit = (Lit){.on = true}, key = 0;
+      if (key) type(v, key);
+    }
   }
+  v->ins_lit = (Lit){0};
+  // the last writing, for ^A ". @. (stop_insert): the keys typed once, an enter kept as a line feed, as vim keeps it
+  v->li_has = v->rec.ok ? 1 : -1;
+  v->li_n = v->rec.ok ? end - v->rec.ins : 0;
+  for (int j = 0; j < v->li_n; j++) v->li[j] = v->rec.key[v->rec.ins + j] == K_ENTER ? K_NL : v->rec.key[v->rec.ins + j];
   vi_rec(v, K_ESC);
   vi_commit(v);
   v->rsp = 0; // stop_insert
@@ -290,5 +349,28 @@ int ins_key(Vi *v, int k) {
   Pos at = v->cur;
   blk_esc(v, k == K_CTRL_C);
   v->want = v->cur.c;
-  return vi_finish(v, back || at.c != v->cur.c ? EV_MOVED : 0);
+  return ev | vi_finish(v, back || at.c != v->cur.c ? EV_MOVED : 0);
+}
+
+// the last writing typed again (stuff_inserted): after cmd if one is given, count times over, an esc after unless
+// no_esc, then tail if one is given. a 0 or ^ at its end goes in after a ^V when no esc follows, or when it begins
+// with ^D and goes in more than once: a ^D after it would read it as 0^D or ^^D
+int ins_again(Vi *v, int cmd, int count, bool no_esc, int tail) {
+  if (!v->li_has) return EV_BELL; // none yet (E29)
+  if (v->li_has < 0) return v->gap = true, EV_BELL;
+  int n = v->li_n, last = 0;
+  if (n && (v->li[n - 1] == '0' || v->li[n - 1] == '^') && (no_esc || (v->li[0] == K_CTRL_D && count > 1))) last = v->li[--n];
+  long len = (cmd != 0) + (long)count * (n + (last == '0' ? 4 : last ? 2 : 0)) + !no_esc + (tail != 0);
+  if (len > AHEAD_MAX - v->ahead_n) return v->full = true, EV_BELL;
+  uint8_t *a = v->ahead; // read from the top down: the first key goes on last
+  if (tail) a[v->ahead_n++] = (uint8_t)tail;
+  if (!no_esc) a[v->ahead_n++] = K_ESC;
+  while (count-- > 0) {
+    if (last == '0') a[v->ahead_n++] = '8', a[v->ahead_n++] = '4', a[v->ahead_n++] = '0';
+    else if (last) a[v->ahead_n++] = '^';
+    if (last) a[v->ahead_n++] = K_CTRL_V;
+    for (int j = n - 1; j >= 0; j--) a[v->ahead_n++] = v->li[j];
+  }
+  if (cmd) a[v->ahead_n++] = (uint8_t)cmd;
+  return 0;
 }

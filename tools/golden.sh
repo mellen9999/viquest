@@ -1,5 +1,5 @@
 #!/bin/sh
-# remake test/golden.txt: real vim's answers to every case in test/golden_hand.txt plus two hundred and thirty thousand
+# remake test/golden.txt: real vim's answers to every case in test/golden_hand.txt plus two hundred and forty thousand
 # random ones from the test binary (same seed every time, so the same cases).
 # <F5> in a case stands before typed text, see tools/golden.lua.
 # uses the command in VIQUEST_NVIM if set (an nvim in a container, say), else nvim here if there is one,
@@ -14,7 +14,7 @@ oracle() {
   fi
 }
 cases=test/golden.cases.tmp
-{ cat test/golden_hand.txt; build/debug/viquest-test cases "${VIQUEST_CASES:-230000}"; } > "$cases"
+{ cat test/golden_hand.txt; build/debug/viquest-test cases "${VIQUEST_CASES:-240000}"; } > "$cases"
 { printf 'local cases = [==[\n'; cat "$cases"; printf ']==]\n'; cat tools/golden.lua; } | oracle > test/golden.txt.tmp
 want=$(grep -vc '^#' "$cases")
 rm -f "$cases"

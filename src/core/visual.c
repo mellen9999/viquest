@@ -277,6 +277,7 @@ static int pour(Vi *v, int cmd, int n) {
   Pos from = v->cur, first, last;
   Reg g;
   uint8_t text[REG_POOL];
+  if (v->reg == REG_DOT) return v->gap = true, vi_finish(v, EV_BELL); // left out: ". over a selection, typed after c (do_put)
   bool have = reg_read(v, &g, text);
   // left out: ": or "/ with nothing in it yet. vim cuts the selection, says so, and leaves it lit
   if (!have && (v->reg == REG_COLON || v->reg == REG_SLASH)) return v->wart = true, vi_finish(v, EV_BELL);

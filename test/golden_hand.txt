@@ -30680,3 +30680,1077 @@ abcdefghij klm\n  nop qrs tuv wxyz	1,1	gg /e<CR> 3G 2i<F5><Tab>.<Esc> <C-i>
 abcdefghij klm\n  nop qrs tuv wxyz	1,15	mx n 5x dG <Tab> R<F5><Tab>z<BS><BS><Esc> `x J :2,3d<CR> <C-o>
 abcdefghij klm\n  nop qrs tuv wxyz	0,10	I<F5><Tab><Esc> J u J y<Tab> <Tab> p R<F5><Tab>z<BS><BS><Esc> 3>> :sort<CR> I<F5><Tab><Esc> I<F5><Tab><Esc> dG 9<C-o>
 abcdefghij klm\n  nop qrs tuv wxyz	0,4	das ?o<CR> '' `x A<F5><Tab><Tab>y<Esc> o<F5>q<Esc> <C-o>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>065<Esc>
+abc def\n  ghi jkl\nmn	0,0	a<F5><C-v>x41<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>X4a<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>o101<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>O77<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>u0041<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>U00000041<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>u41<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>65a<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>xg<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>o8<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>48<C-d><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+abc def\n  ghi jkl\nmn	0,0	3i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	0,0	3i<F5>a<C-v>x30b<Esc>
+abc def\n  ghi jkl\nmn	0,0	2o<F5><C-v>u004a<C-v>055<Esc>
+abc def\n  ghi jkl\nmn	0,0	R<F5><C-v>066<BS><Esc>
+abc def\n  ghi jkl\nmn	0,0	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>a<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>xx41<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>u7e<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>126<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>032<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>065<Esc> .
+abc def\n  ghi jkl\nmn	0,0	a<F5>q<C-v>048z<Esc> j .
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>65<Esc> 3.
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,0	a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+abc def\n  ghi jkl\nmn	0,0	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>a0<Esc> a<F5><C-a><Esc> .
+abc def\n  ghi jkl\nmn	0,0	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	cw<F5>new<Esc> w i<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	3i<F5>ab<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> ".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> ".P
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> ".gp
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> ".gP
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> 3".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> j ".p u
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> j ".P u
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> j ".gp u
+abc def\n  ghi jkl\nmn	0,0	i<F5>foo<Esc> j$ ".p u
+abc def\n  ghi jkl\nmn	0,0	".p
+abc def\n  ghi jkl\nmn	0,0	".P
+abc def\n  ghi jkl\nmn	0,0	".gp
+abc def\n  ghi jkl\nmn	0,0	".gP
+abc def\n  ghi jkl\nmn	0,0	".p u
+abc def\n  ghi jkl\nmn	0,0	".P u
+abc def\n  ghi jkl\nmn	0,0	x ".p u
+abc def\n  ghi jkl\nmn	0,0	x ".p u u
+abc def\n  ghi jkl\nmn	0,0	".gp u
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<CR>cd<Esc> ".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<CR>cd<Esc> ".gp
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<CR>cd<Esc> 2".P u
+abc def\n  ghi jkl\nmn	0,0	i<F5>x0<Esc> j ".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>z<Esc> ".p .
+abc def\n  ghi jkl\nmn	0,0	i<F5>z<Esc> ".p j .
+abc def\n  ghi jkl\nmn	0,0	i<F5>z<Esc> 2".p u <C-r>
+abc def\n  ghi jkl\nmn	0,0	i<F5>z<Esc> $".gp
+abc def\n  ghi jkl\nmn	0,0	i<F5>z<Esc> G".gp
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>048<Esc> ".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>z<Esc> ".p ".p
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-d>x0<Esc> 2".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>a<BS><Esc> ".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>x<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>xx<Esc> 0@.
+abc def\n  ghi jkl\nmn	0,0	i<F5>x<Esc> 3@.
+abc def\n  ghi jkl\nmn	0,0	i<F5>x<Esc> @. @@
+abc def\n  ghi jkl\nmn	0,0	i<F5>j<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>a<CR>b<Esc> gg@.
+abc def\n  ghi jkl\nmn	0,0	@.
+abc def\n  ghi jkl\nmn	0,0	i<F5>dd<Esc> u @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>ix<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>Ay<Esc> u @. u
+abc def\n  ghi jkl\nmn	0,0	i<F5>0D<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>w<Esc> 2@.
+abc def\n  ghi jkl\nmn	0,0	i<F5>x<BS><Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>$<Esc> 0@.
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>065<Esc>
+abc def\n  ghi jkl\nmn	0,2	a<F5><C-v>x41<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>X4a<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>o101<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>O77<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>u0041<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>U00000041<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>u41<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>65a<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>xg<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>o8<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>48<C-d><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+abc def\n  ghi jkl\nmn	0,2	3i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	0,2	3i<F5>a<C-v>x30b<Esc>
+abc def\n  ghi jkl\nmn	0,2	2o<F5><C-v>u004a<C-v>055<Esc>
+abc def\n  ghi jkl\nmn	0,2	R<F5><C-v>066<BS><Esc>
+abc def\n  ghi jkl\nmn	0,2	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>a<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>xx41<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>u7e<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>126<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>032<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>065<Esc> .
+abc def\n  ghi jkl\nmn	0,2	a<F5>q<C-v>048z<Esc> j .
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>65<Esc> 3.
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,2	a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+abc def\n  ghi jkl\nmn	0,2	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>a0<Esc> a<F5><C-a><Esc> .
+abc def\n  ghi jkl\nmn	0,2	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	cw<F5>new<Esc> w i<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	3i<F5>ab<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> ".p
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> ".P
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> ".gp
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> ".gP
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> 3".p
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> j ".p u
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> j ".P u
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> j ".gp u
+abc def\n  ghi jkl\nmn	0,2	i<F5>foo<Esc> j$ ".p u
+abc def\n  ghi jkl\nmn	0,2	".p
+abc def\n  ghi jkl\nmn	0,2	".P
+abc def\n  ghi jkl\nmn	0,2	".gp
+abc def\n  ghi jkl\nmn	0,2	".gP
+abc def\n  ghi jkl\nmn	0,2	".p u
+abc def\n  ghi jkl\nmn	0,2	".P u
+abc def\n  ghi jkl\nmn	0,2	x ".p u
+abc def\n  ghi jkl\nmn	0,2	x ".p u u
+abc def\n  ghi jkl\nmn	0,2	".gp u
+abc def\n  ghi jkl\nmn	0,2	i<F5>ab<CR>cd<Esc> ".p
+abc def\n  ghi jkl\nmn	0,2	i<F5>ab<CR>cd<Esc> ".gp
+abc def\n  ghi jkl\nmn	0,2	i<F5>ab<CR>cd<Esc> 2".P u
+abc def\n  ghi jkl\nmn	0,2	i<F5>x0<Esc> j ".p
+abc def\n  ghi jkl\nmn	0,2	i<F5>z<Esc> ".p .
+abc def\n  ghi jkl\nmn	0,2	i<F5>z<Esc> ".p j .
+abc def\n  ghi jkl\nmn	0,2	i<F5>z<Esc> 2".p u <C-r>
+abc def\n  ghi jkl\nmn	0,2	i<F5>z<Esc> $".gp
+abc def\n  ghi jkl\nmn	0,2	i<F5>z<Esc> G".gp
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-v>048<Esc> ".p
+abc def\n  ghi jkl\nmn	0,2	i<F5>z<Esc> ".p ".p
+abc def\n  ghi jkl\nmn	0,2	i<F5><C-d>x0<Esc> 2".p
+abc def\n  ghi jkl\nmn	0,2	i<F5>a<BS><Esc> ".p
+abc def\n  ghi jkl\nmn	0,2	i<F5>x<Esc> @.
+abc def\n  ghi jkl\nmn	0,2	i<F5>xx<Esc> 0@.
+abc def\n  ghi jkl\nmn	0,2	i<F5>x<Esc> 3@.
+abc def\n  ghi jkl\nmn	0,2	i<F5>x<Esc> @. @@
+abc def\n  ghi jkl\nmn	0,2	i<F5>j<Esc> @.
+abc def\n  ghi jkl\nmn	0,2	i<F5>a<CR>b<Esc> gg@.
+abc def\n  ghi jkl\nmn	0,2	@.
+abc def\n  ghi jkl\nmn	0,2	i<F5>dd<Esc> u @.
+abc def\n  ghi jkl\nmn	0,2	i<F5>ix<Esc> @.
+abc def\n  ghi jkl\nmn	0,2	i<F5>Ay<Esc> u @. u
+abc def\n  ghi jkl\nmn	0,2	i<F5>0D<Esc> @.
+abc def\n  ghi jkl\nmn	0,2	i<F5>w<Esc> 2@.
+abc def\n  ghi jkl\nmn	0,2	i<F5>x<BS><Esc> @.
+abc def\n  ghi jkl\nmn	0,2	i<F5>$<Esc> 0@.
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>065<Esc>
+abc def\n  ghi jkl\nmn	0,6	a<F5><C-v>x41<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>X4a<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>o101<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>O77<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>u0041<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>U00000041<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>u41<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>65a<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>xg<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>o8<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>48<C-d><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+abc def\n  ghi jkl\nmn	0,6	3i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	0,6	3i<F5>a<C-v>x30b<Esc>
+abc def\n  ghi jkl\nmn	0,6	2o<F5><C-v>u004a<C-v>055<Esc>
+abc def\n  ghi jkl\nmn	0,6	R<F5><C-v>066<BS><Esc>
+abc def\n  ghi jkl\nmn	0,6	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>a<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>xx41<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>u7e<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>126<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>032<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>065<Esc> .
+abc def\n  ghi jkl\nmn	0,6	a<F5>q<C-v>048z<Esc> j .
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>65<Esc> 3.
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	0,6	a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+abc def\n  ghi jkl\nmn	0,6	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>a0<Esc> a<F5><C-a><Esc> .
+abc def\n  ghi jkl\nmn	0,6	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	cw<F5>new<Esc> w i<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	3i<F5>ab<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> ".p
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> ".P
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> ".gp
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> ".gP
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> 3".p
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> j ".p u
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> j ".P u
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> j ".gp u
+abc def\n  ghi jkl\nmn	0,6	i<F5>foo<Esc> j$ ".p u
+abc def\n  ghi jkl\nmn	0,6	".p
+abc def\n  ghi jkl\nmn	0,6	".P
+abc def\n  ghi jkl\nmn	0,6	".gp
+abc def\n  ghi jkl\nmn	0,6	".gP
+abc def\n  ghi jkl\nmn	0,6	".p u
+abc def\n  ghi jkl\nmn	0,6	".P u
+abc def\n  ghi jkl\nmn	0,6	x ".p u
+abc def\n  ghi jkl\nmn	0,6	x ".p u u
+abc def\n  ghi jkl\nmn	0,6	".gp u
+abc def\n  ghi jkl\nmn	0,6	i<F5>ab<CR>cd<Esc> ".p
+abc def\n  ghi jkl\nmn	0,6	i<F5>ab<CR>cd<Esc> ".gp
+abc def\n  ghi jkl\nmn	0,6	i<F5>ab<CR>cd<Esc> 2".P u
+abc def\n  ghi jkl\nmn	0,6	i<F5>x0<Esc> j ".p
+abc def\n  ghi jkl\nmn	0,6	i<F5>z<Esc> ".p .
+abc def\n  ghi jkl\nmn	0,6	i<F5>z<Esc> ".p j .
+abc def\n  ghi jkl\nmn	0,6	i<F5>z<Esc> 2".p u <C-r>
+abc def\n  ghi jkl\nmn	0,6	i<F5>z<Esc> $".gp
+abc def\n  ghi jkl\nmn	0,6	i<F5>z<Esc> G".gp
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-v>048<Esc> ".p
+abc def\n  ghi jkl\nmn	0,6	i<F5>z<Esc> ".p ".p
+abc def\n  ghi jkl\nmn	0,6	i<F5><C-d>x0<Esc> 2".p
+abc def\n  ghi jkl\nmn	0,6	i<F5>a<BS><Esc> ".p
+abc def\n  ghi jkl\nmn	0,6	i<F5>x<Esc> @.
+abc def\n  ghi jkl\nmn	0,6	i<F5>xx<Esc> 0@.
+abc def\n  ghi jkl\nmn	0,6	i<F5>x<Esc> 3@.
+abc def\n  ghi jkl\nmn	0,6	i<F5>x<Esc> @. @@
+abc def\n  ghi jkl\nmn	0,6	i<F5>j<Esc> @.
+abc def\n  ghi jkl\nmn	0,6	i<F5>a<CR>b<Esc> gg@.
+abc def\n  ghi jkl\nmn	0,6	@.
+abc def\n  ghi jkl\nmn	0,6	i<F5>dd<Esc> u @.
+abc def\n  ghi jkl\nmn	0,6	i<F5>ix<Esc> @.
+abc def\n  ghi jkl\nmn	0,6	i<F5>Ay<Esc> u @. u
+abc def\n  ghi jkl\nmn	0,6	i<F5>0D<Esc> @.
+abc def\n  ghi jkl\nmn	0,6	i<F5>w<Esc> 2@.
+abc def\n  ghi jkl\nmn	0,6	i<F5>x<BS><Esc> @.
+abc def\n  ghi jkl\nmn	0,6	i<F5>$<Esc> 0@.
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>065<Esc>
+abc def\n  ghi jkl\nmn	1,4	a<F5><C-v>x41<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>X4a<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>o101<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>O77<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>u0041<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>U00000041<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>u41<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>65a<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>xg<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>o8<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>48<C-d><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+abc def\n  ghi jkl\nmn	1,4	3i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	1,4	3i<F5>a<C-v>x30b<Esc>
+abc def\n  ghi jkl\nmn	1,4	2o<F5><C-v>u004a<C-v>055<Esc>
+abc def\n  ghi jkl\nmn	1,4	R<F5><C-v>066<BS><Esc>
+abc def\n  ghi jkl\nmn	1,4	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>a<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>xx41<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>u7e<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>126<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>032<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>065<Esc> .
+abc def\n  ghi jkl\nmn	1,4	a<F5>q<C-v>048z<Esc> j .
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>65<Esc> 3.
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	1,4	a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+abc def\n  ghi jkl\nmn	1,4	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>a0<Esc> a<F5><C-a><Esc> .
+abc def\n  ghi jkl\nmn	1,4	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	cw<F5>new<Esc> w i<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	3i<F5>ab<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> ".p
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> ".P
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> ".gp
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> ".gP
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> 3".p
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> j ".p u
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> j ".P u
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> j ".gp u
+abc def\n  ghi jkl\nmn	1,4	i<F5>foo<Esc> j$ ".p u
+abc def\n  ghi jkl\nmn	1,4	".p
+abc def\n  ghi jkl\nmn	1,4	".P
+abc def\n  ghi jkl\nmn	1,4	".gp
+abc def\n  ghi jkl\nmn	1,4	".gP
+abc def\n  ghi jkl\nmn	1,4	".p u
+abc def\n  ghi jkl\nmn	1,4	".P u
+abc def\n  ghi jkl\nmn	1,4	x ".p u
+abc def\n  ghi jkl\nmn	1,4	x ".p u u
+abc def\n  ghi jkl\nmn	1,4	".gp u
+abc def\n  ghi jkl\nmn	1,4	i<F5>ab<CR>cd<Esc> ".p
+abc def\n  ghi jkl\nmn	1,4	i<F5>ab<CR>cd<Esc> ".gp
+abc def\n  ghi jkl\nmn	1,4	i<F5>ab<CR>cd<Esc> 2".P u
+abc def\n  ghi jkl\nmn	1,4	i<F5>x0<Esc> j ".p
+abc def\n  ghi jkl\nmn	1,4	i<F5>z<Esc> ".p .
+abc def\n  ghi jkl\nmn	1,4	i<F5>z<Esc> ".p j .
+abc def\n  ghi jkl\nmn	1,4	i<F5>z<Esc> 2".p u <C-r>
+abc def\n  ghi jkl\nmn	1,4	i<F5>z<Esc> $".gp
+abc def\n  ghi jkl\nmn	1,4	i<F5>z<Esc> G".gp
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-v>048<Esc> ".p
+abc def\n  ghi jkl\nmn	1,4	i<F5>z<Esc> ".p ".p
+abc def\n  ghi jkl\nmn	1,4	i<F5><C-d>x0<Esc> 2".p
+abc def\n  ghi jkl\nmn	1,4	i<F5>a<BS><Esc> ".p
+abc def\n  ghi jkl\nmn	1,4	i<F5>x<Esc> @.
+abc def\n  ghi jkl\nmn	1,4	i<F5>xx<Esc> 0@.
+abc def\n  ghi jkl\nmn	1,4	i<F5>x<Esc> 3@.
+abc def\n  ghi jkl\nmn	1,4	i<F5>x<Esc> @. @@
+abc def\n  ghi jkl\nmn	1,4	i<F5>j<Esc> @.
+abc def\n  ghi jkl\nmn	1,4	i<F5>a<CR>b<Esc> gg@.
+abc def\n  ghi jkl\nmn	1,4	@.
+abc def\n  ghi jkl\nmn	1,4	i<F5>dd<Esc> u @.
+abc def\n  ghi jkl\nmn	1,4	i<F5>ix<Esc> @.
+abc def\n  ghi jkl\nmn	1,4	i<F5>Ay<Esc> u @. u
+abc def\n  ghi jkl\nmn	1,4	i<F5>0D<Esc> @.
+abc def\n  ghi jkl\nmn	1,4	i<F5>w<Esc> 2@.
+abc def\n  ghi jkl\nmn	1,4	i<F5>x<BS><Esc> @.
+abc def\n  ghi jkl\nmn	1,4	i<F5>$<Esc> 0@.
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>065<Esc>
+abc def\n  ghi jkl\nmn	2,1	a<F5><C-v>x41<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>X4a<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>o101<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>O77<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>u0041<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>U00000041<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>u41<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>65a<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>xg<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>o8<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>48<C-d><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+abc def\n  ghi jkl\nmn	2,1	3i<F5><C-v>048<Esc>
+abc def\n  ghi jkl\nmn	2,1	3i<F5>a<C-v>x30b<Esc>
+abc def\n  ghi jkl\nmn	2,1	2o<F5><C-v>u004a<C-v>055<Esc>
+abc def\n  ghi jkl\nmn	2,1	R<F5><C-v>066<BS><Esc>
+abc def\n  ghi jkl\nmn	2,1	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>a<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>xx41<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>u7e<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>126<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>032<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>065<Esc> .
+abc def\n  ghi jkl\nmn	2,1	a<F5>q<C-v>048z<Esc> j .
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>65<Esc> 3.
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+abc def\n  ghi jkl\nmn	2,1	a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+abc def\n  ghi jkl\nmn	2,1	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>a0<Esc> a<F5><C-a><Esc> .
+abc def\n  ghi jkl\nmn	2,1	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	cw<F5>new<Esc> w i<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	3i<F5>ab<Esc> o<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> ".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> ".P
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> ".gp
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> ".gP
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> 3".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> j ".p u
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> j ".P u
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> j ".gp u
+abc def\n  ghi jkl\nmn	2,1	i<F5>foo<Esc> j$ ".p u
+abc def\n  ghi jkl\nmn	2,1	".p
+abc def\n  ghi jkl\nmn	2,1	".P
+abc def\n  ghi jkl\nmn	2,1	".gp
+abc def\n  ghi jkl\nmn	2,1	".gP
+abc def\n  ghi jkl\nmn	2,1	".p u
+abc def\n  ghi jkl\nmn	2,1	".P u
+abc def\n  ghi jkl\nmn	2,1	x ".p u
+abc def\n  ghi jkl\nmn	2,1	x ".p u u
+abc def\n  ghi jkl\nmn	2,1	".gp u
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<CR>cd<Esc> ".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<CR>cd<Esc> ".gp
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<CR>cd<Esc> 2".P u
+abc def\n  ghi jkl\nmn	2,1	i<F5>x0<Esc> j ".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>z<Esc> ".p .
+abc def\n  ghi jkl\nmn	2,1	i<F5>z<Esc> ".p j .
+abc def\n  ghi jkl\nmn	2,1	i<F5>z<Esc> 2".p u <C-r>
+abc def\n  ghi jkl\nmn	2,1	i<F5>z<Esc> $".gp
+abc def\n  ghi jkl\nmn	2,1	i<F5>z<Esc> G".gp
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>048<Esc> ".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>z<Esc> ".p ".p
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-d>x0<Esc> 2".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>a<BS><Esc> ".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>x<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>xx<Esc> 0@.
+abc def\n  ghi jkl\nmn	2,1	i<F5>x<Esc> 3@.
+abc def\n  ghi jkl\nmn	2,1	i<F5>x<Esc> @. @@
+abc def\n  ghi jkl\nmn	2,1	i<F5>j<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>a<CR>b<Esc> gg@.
+abc def\n  ghi jkl\nmn	2,1	@.
+abc def\n  ghi jkl\nmn	2,1	i<F5>dd<Esc> u @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>ix<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>Ay<Esc> u @. u
+abc def\n  ghi jkl\nmn	2,1	i<F5>0D<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>w<Esc> 2@.
+abc def\n  ghi jkl\nmn	2,1	i<F5>x<BS><Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>$<Esc> 0@.
+x\n\nyz 0	0,0	i<F5><C-v>065<Esc>
+x\n\nyz 0	0,0	a<F5><C-v>x41<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>X4a<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>o101<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>O77<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>u0041<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>U00000041<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>u41<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>65a<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>xg<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>o8<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>048<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>48<C-d><Esc>
+x\n\nyz 0	0,0	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+x\n\nyz 0	0,0	3i<F5><C-v>048<Esc>
+x\n\nyz 0	0,0	3i<F5>a<C-v>x30b<Esc>
+x\n\nyz 0	0,0	2o<F5><C-v>u004a<C-v>055<Esc>
+x\n\nyz 0	0,0	R<F5><C-v>066<BS><Esc>
+x\n\nyz 0	0,0	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+x\n\nyz 0	0,0	i<F5><C-v>a<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>xx41<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>u7e<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>126<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>032<Esc>
+x\n\nyz 0	0,0	i<F5><C-v>065<Esc> .
+x\n\nyz 0	0,0	a<F5>q<C-v>048z<Esc> j .
+x\n\nyz 0	0,0	i<F5><C-v>65<Esc> 3.
+x\n\nyz 0	0,0	i<F5>foo<Esc> a<F5><C-a><Esc>
+x\n\nyz 0	0,0	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+x\n\nyz 0	0,0	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+x\n\nyz 0	0,0	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+x\n\nyz 0	0,0	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+x\n\nyz 0	0,0	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+x\n\nyz 0	0,0	a<F5><C-a><Esc>
+x\n\nyz 0	0,0	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+x\n\nyz 0	0,0	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+x\n\nyz 0	0,0	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+x\n\nyz 0	0,0	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+x\n\nyz 0	0,0	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+x\n\nyz 0	0,0	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+x\n\nyz 0	0,0	i<F5>a0<Esc> a<F5><C-a><Esc> .
+x\n\nyz 0	0,0	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+x\n\nyz 0	0,0	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+x\n\nyz 0	0,0	cw<F5>new<Esc> w i<F5><C-a><Esc>
+x\n\nyz 0	0,0	3i<F5>ab<Esc> o<F5><C-a><Esc>
+x\n\nyz 0	0,0	i<F5>foo<Esc> ".p
+x\n\nyz 0	0,0	i<F5>foo<Esc> ".P
+x\n\nyz 0	0,0	i<F5>foo<Esc> ".gp
+x\n\nyz 0	0,0	i<F5>foo<Esc> ".gP
+x\n\nyz 0	0,0	i<F5>foo<Esc> 3".p
+x\n\nyz 0	0,0	i<F5>foo<Esc> j ".p u
+x\n\nyz 0	0,0	i<F5>foo<Esc> j ".P u
+x\n\nyz 0	0,0	i<F5>foo<Esc> j ".gp u
+x\n\nyz 0	0,0	i<F5>foo<Esc> j$ ".p u
+x\n\nyz 0	0,0	".p
+x\n\nyz 0	0,0	".P
+x\n\nyz 0	0,0	".gp
+x\n\nyz 0	0,0	".gP
+x\n\nyz 0	0,0	".p u
+x\n\nyz 0	0,0	".P u
+x\n\nyz 0	0,0	x ".p u
+x\n\nyz 0	0,0	x ".p u u
+x\n\nyz 0	0,0	".gp u
+x\n\nyz 0	0,0	i<F5>ab<CR>cd<Esc> ".p
+x\n\nyz 0	0,0	i<F5>ab<CR>cd<Esc> ".gp
+x\n\nyz 0	0,0	i<F5>ab<CR>cd<Esc> 2".P u
+x\n\nyz 0	0,0	i<F5>x0<Esc> j ".p
+x\n\nyz 0	0,0	i<F5>z<Esc> ".p .
+x\n\nyz 0	0,0	i<F5>z<Esc> ".p j .
+x\n\nyz 0	0,0	i<F5>z<Esc> 2".p u <C-r>
+x\n\nyz 0	0,0	i<F5>z<Esc> $".gp
+x\n\nyz 0	0,0	i<F5>z<Esc> G".gp
+x\n\nyz 0	0,0	i<F5><C-v>048<Esc> ".p
+x\n\nyz 0	0,0	i<F5>z<Esc> ".p ".p
+x\n\nyz 0	0,0	i<F5><C-d>x0<Esc> 2".p
+x\n\nyz 0	0,0	i<F5>a<BS><Esc> ".p
+x\n\nyz 0	0,0	i<F5>x<Esc> @.
+x\n\nyz 0	0,0	i<F5>xx<Esc> 0@.
+x\n\nyz 0	0,0	i<F5>x<Esc> 3@.
+x\n\nyz 0	0,0	i<F5>x<Esc> @. @@
+x\n\nyz 0	0,0	i<F5>j<Esc> @.
+x\n\nyz 0	0,0	i<F5>a<CR>b<Esc> gg@.
+x\n\nyz 0	0,0	@.
+x\n\nyz 0	0,0	i<F5>dd<Esc> u @.
+x\n\nyz 0	0,0	i<F5>ix<Esc> @.
+x\n\nyz 0	0,0	i<F5>Ay<Esc> u @. u
+x\n\nyz 0	0,0	i<F5>0D<Esc> @.
+x\n\nyz 0	0,0	i<F5>w<Esc> 2@.
+x\n\nyz 0	0,0	i<F5>x<BS><Esc> @.
+x\n\nyz 0	0,0	i<F5>$<Esc> 0@.
+x\n\nyz 0	1,0	i<F5><C-v>065<Esc>
+x\n\nyz 0	1,0	a<F5><C-v>x41<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>X4a<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>o101<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>O77<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>u0041<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>U00000041<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>u41<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>65a<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>xg<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>o8<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>048<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>48<C-d><Esc>
+x\n\nyz 0	1,0	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+x\n\nyz 0	1,0	3i<F5><C-v>048<Esc>
+x\n\nyz 0	1,0	3i<F5>a<C-v>x30b<Esc>
+x\n\nyz 0	1,0	2o<F5><C-v>u004a<C-v>055<Esc>
+x\n\nyz 0	1,0	R<F5><C-v>066<BS><Esc>
+x\n\nyz 0	1,0	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+x\n\nyz 0	1,0	i<F5><C-v>a<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>xx41<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>u7e<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>126<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>032<Esc>
+x\n\nyz 0	1,0	i<F5><C-v>065<Esc> .
+x\n\nyz 0	1,0	a<F5>q<C-v>048z<Esc> j .
+x\n\nyz 0	1,0	i<F5><C-v>65<Esc> 3.
+x\n\nyz 0	1,0	i<F5>foo<Esc> a<F5><C-a><Esc>
+x\n\nyz 0	1,0	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+x\n\nyz 0	1,0	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+x\n\nyz 0	1,0	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+x\n\nyz 0	1,0	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+x\n\nyz 0	1,0	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+x\n\nyz 0	1,0	a<F5><C-a><Esc>
+x\n\nyz 0	1,0	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+x\n\nyz 0	1,0	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+x\n\nyz 0	1,0	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+x\n\nyz 0	1,0	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+x\n\nyz 0	1,0	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+x\n\nyz 0	1,0	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+x\n\nyz 0	1,0	i<F5>a0<Esc> a<F5><C-a><Esc> .
+x\n\nyz 0	1,0	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+x\n\nyz 0	1,0	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+x\n\nyz 0	1,0	cw<F5>new<Esc> w i<F5><C-a><Esc>
+x\n\nyz 0	1,0	3i<F5>ab<Esc> o<F5><C-a><Esc>
+x\n\nyz 0	1,0	i<F5>foo<Esc> ".p
+x\n\nyz 0	1,0	i<F5>foo<Esc> ".P
+x\n\nyz 0	1,0	i<F5>foo<Esc> ".gp
+x\n\nyz 0	1,0	i<F5>foo<Esc> ".gP
+x\n\nyz 0	1,0	i<F5>foo<Esc> 3".p
+x\n\nyz 0	1,0	i<F5>foo<Esc> j ".p u
+x\n\nyz 0	1,0	i<F5>foo<Esc> j ".P u
+x\n\nyz 0	1,0	i<F5>foo<Esc> j ".gp u
+x\n\nyz 0	1,0	i<F5>foo<Esc> j$ ".p u
+x\n\nyz 0	1,0	".p
+x\n\nyz 0	1,0	".P
+x\n\nyz 0	1,0	".gp
+x\n\nyz 0	1,0	".gP
+x\n\nyz 0	1,0	".p u
+x\n\nyz 0	1,0	".P u
+x\n\nyz 0	1,0	x ".p u
+x\n\nyz 0	1,0	x ".p u u
+x\n\nyz 0	1,0	".gp u
+x\n\nyz 0	1,0	i<F5>ab<CR>cd<Esc> ".p
+x\n\nyz 0	1,0	i<F5>ab<CR>cd<Esc> ".gp
+x\n\nyz 0	1,0	i<F5>ab<CR>cd<Esc> 2".P u
+x\n\nyz 0	1,0	i<F5>x0<Esc> j ".p
+x\n\nyz 0	1,0	i<F5>z<Esc> ".p .
+x\n\nyz 0	1,0	i<F5>z<Esc> ".p j .
+x\n\nyz 0	1,0	i<F5>z<Esc> 2".p u <C-r>
+x\n\nyz 0	1,0	i<F5>z<Esc> $".gp
+x\n\nyz 0	1,0	i<F5>z<Esc> G".gp
+x\n\nyz 0	1,0	i<F5><C-v>048<Esc> ".p
+x\n\nyz 0	1,0	i<F5>z<Esc> ".p ".p
+x\n\nyz 0	1,0	i<F5><C-d>x0<Esc> 2".p
+x\n\nyz 0	1,0	i<F5>a<BS><Esc> ".p
+x\n\nyz 0	1,0	i<F5>x<Esc> @.
+x\n\nyz 0	1,0	i<F5>xx<Esc> 0@.
+x\n\nyz 0	1,0	i<F5>x<Esc> 3@.
+x\n\nyz 0	1,0	i<F5>x<Esc> @. @@
+x\n\nyz 0	1,0	i<F5>j<Esc> @.
+x\n\nyz 0	1,0	i<F5>a<CR>b<Esc> gg@.
+x\n\nyz 0	1,0	@.
+x\n\nyz 0	1,0	i<F5>dd<Esc> u @.
+x\n\nyz 0	1,0	i<F5>ix<Esc> @.
+x\n\nyz 0	1,0	i<F5>Ay<Esc> u @. u
+x\n\nyz 0	1,0	i<F5>0D<Esc> @.
+x\n\nyz 0	1,0	i<F5>w<Esc> 2@.
+x\n\nyz 0	1,0	i<F5>x<BS><Esc> @.
+x\n\nyz 0	1,0	i<F5>$<Esc> 0@.
+x\n\nyz 0	2,3	i<F5><C-v>065<Esc>
+x\n\nyz 0	2,3	a<F5><C-v>x41<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>X4a<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>o101<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>O77<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>u0041<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>U00000041<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>u41<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>65a<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>xg<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>o8<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>048<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>48<C-d><Esc>
+x\n\nyz 0	2,3	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+x\n\nyz 0	2,3	3i<F5><C-v>048<Esc>
+x\n\nyz 0	2,3	3i<F5>a<C-v>x30b<Esc>
+x\n\nyz 0	2,3	2o<F5><C-v>u004a<C-v>055<Esc>
+x\n\nyz 0	2,3	R<F5><C-v>066<BS><Esc>
+x\n\nyz 0	2,3	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+x\n\nyz 0	2,3	i<F5><C-v>a<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>xx41<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>u7e<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>126<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>032<Esc>
+x\n\nyz 0	2,3	i<F5><C-v>065<Esc> .
+x\n\nyz 0	2,3	a<F5>q<C-v>048z<Esc> j .
+x\n\nyz 0	2,3	i<F5><C-v>65<Esc> 3.
+x\n\nyz 0	2,3	i<F5>foo<Esc> a<F5><C-a><Esc>
+x\n\nyz 0	2,3	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+x\n\nyz 0	2,3	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+x\n\nyz 0	2,3	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+x\n\nyz 0	2,3	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+x\n\nyz 0	2,3	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+x\n\nyz 0	2,3	a<F5><C-a><Esc>
+x\n\nyz 0	2,3	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+x\n\nyz 0	2,3	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+x\n\nyz 0	2,3	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+x\n\nyz 0	2,3	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+x\n\nyz 0	2,3	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+x\n\nyz 0	2,3	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+x\n\nyz 0	2,3	i<F5>a0<Esc> a<F5><C-a><Esc> .
+x\n\nyz 0	2,3	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+x\n\nyz 0	2,3	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+x\n\nyz 0	2,3	cw<F5>new<Esc> w i<F5><C-a><Esc>
+x\n\nyz 0	2,3	3i<F5>ab<Esc> o<F5><C-a><Esc>
+x\n\nyz 0	2,3	i<F5>foo<Esc> ".p
+x\n\nyz 0	2,3	i<F5>foo<Esc> ".P
+x\n\nyz 0	2,3	i<F5>foo<Esc> ".gp
+x\n\nyz 0	2,3	i<F5>foo<Esc> ".gP
+x\n\nyz 0	2,3	i<F5>foo<Esc> 3".p
+x\n\nyz 0	2,3	i<F5>foo<Esc> j ".p u
+x\n\nyz 0	2,3	i<F5>foo<Esc> j ".P u
+x\n\nyz 0	2,3	i<F5>foo<Esc> j ".gp u
+x\n\nyz 0	2,3	i<F5>foo<Esc> j$ ".p u
+x\n\nyz 0	2,3	".p
+x\n\nyz 0	2,3	".P
+x\n\nyz 0	2,3	".gp
+x\n\nyz 0	2,3	".gP
+x\n\nyz 0	2,3	".p u
+x\n\nyz 0	2,3	".P u
+x\n\nyz 0	2,3	x ".p u
+x\n\nyz 0	2,3	x ".p u u
+x\n\nyz 0	2,3	".gp u
+x\n\nyz 0	2,3	i<F5>ab<CR>cd<Esc> ".p
+x\n\nyz 0	2,3	i<F5>ab<CR>cd<Esc> ".gp
+x\n\nyz 0	2,3	i<F5>ab<CR>cd<Esc> 2".P u
+x\n\nyz 0	2,3	i<F5>x0<Esc> j ".p
+x\n\nyz 0	2,3	i<F5>z<Esc> ".p .
+x\n\nyz 0	2,3	i<F5>z<Esc> ".p j .
+x\n\nyz 0	2,3	i<F5>z<Esc> 2".p u <C-r>
+x\n\nyz 0	2,3	i<F5>z<Esc> $".gp
+x\n\nyz 0	2,3	i<F5>z<Esc> G".gp
+x\n\nyz 0	2,3	i<F5><C-v>048<Esc> ".p
+x\n\nyz 0	2,3	i<F5>z<Esc> ".p ".p
+x\n\nyz 0	2,3	i<F5><C-d>x0<Esc> 2".p
+x\n\nyz 0	2,3	i<F5>a<BS><Esc> ".p
+x\n\nyz 0	2,3	i<F5>x<Esc> @.
+x\n\nyz 0	2,3	i<F5>xx<Esc> 0@.
+x\n\nyz 0	2,3	i<F5>x<Esc> 3@.
+x\n\nyz 0	2,3	i<F5>x<Esc> @. @@
+x\n\nyz 0	2,3	i<F5>j<Esc> @.
+x\n\nyz 0	2,3	i<F5>a<CR>b<Esc> gg@.
+x\n\nyz 0	2,3	@.
+x\n\nyz 0	2,3	i<F5>dd<Esc> u @.
+x\n\nyz 0	2,3	i<F5>ix<Esc> @.
+x\n\nyz 0	2,3	i<F5>Ay<Esc> u @. u
+x\n\nyz 0	2,3	i<F5>0D<Esc> @.
+x\n\nyz 0	2,3	i<F5>w<Esc> 2@.
+x\n\nyz 0	2,3	i<F5>x<BS><Esc> @.
+x\n\nyz 0	2,3	i<F5>$<Esc> 0@.
+	0,0	i<F5><C-v>065<Esc>
+	0,0	a<F5><C-v>x41<Esc>
+	0,0	i<F5><C-v>X4a<Esc>
+	0,0	i<F5><C-v>o101<Esc>
+	0,0	i<F5><C-v>O77<Esc>
+	0,0	i<F5><C-v>u0041<Esc>
+	0,0	i<F5><C-v>U00000041<Esc>
+	0,0	i<F5><C-v>u41<Esc>
+	0,0	i<F5><C-v>65a<Esc>
+	0,0	i<F5><C-v>xg<Esc>
+	0,0	i<F5><C-v>o8<Esc>
+	0,0	i<F5><C-v>048<Esc>
+	0,0	i<F5><C-v>48<C-d><Esc>
+	0,0	i<F5><Space><Space><Space>0<C-v>048<C-d><Esc>
+	0,0	3i<F5><C-v>048<Esc>
+	0,0	3i<F5>a<C-v>x30b<Esc>
+	0,0	2o<F5><C-v>u004a<C-v>055<Esc>
+	0,0	R<F5><C-v>066<BS><Esc>
+	0,0	R<F5><C-v>x5a<C-v>120<BS><BS><Esc>
+	0,0	i<F5><C-v>a<Esc>
+	0,0	i<F5><C-v>xx41<Esc>
+	0,0	i<F5><C-v>u7e<Esc>
+	0,0	i<F5><C-v>126<Esc>
+	0,0	i<F5><C-v>032<Esc>
+	0,0	i<F5><C-v>065<Esc> .
+	0,0	a<F5>q<C-v>048z<Esc> j .
+	0,0	i<F5><C-v>65<Esc> 3.
+	0,0	i<F5>foo<Esc> a<F5><C-a><Esc>
+	0,0	i<F5>foo<Esc> a<F5><C-a><C-a>!<Esc>
+	0,0	i<F5>ab<CR>c<Esc> A<F5><C-a><Esc>
+	0,0	i<F5>x0<Esc> a<F5><C-a><C-d><Esc>
+	0,0	i<F5>x^<Esc> a<F5><C-a><C-d><Esc>
+	0,0	i<F5><Space><Space>0<Esc> o<F5><C-a><C-d><Esc>
+	0,0	a<F5><C-a><Esc>
+	0,0	i<F5>ab<BS>c<Esc> o<F5><C-a><Esc>
+	0,0	i<F5>foo<Esc> a<F5><C-r>.<Esc>
+	0,0	i<F5>foo<Esc> a<F5><C-r><C-r>.<Esc>
+	0,0	i<F5>xy<Esc> A<F5><C-a><Esc> j .
+	0,0	i<F5>xy<Esc> A<F5>-<C-a>-<Esc> u
+	0,0	i<F5><C-v>065<Esc> a<F5><C-a><Esc>
+	0,0	i<F5>a0<Esc> a<F5><C-a><Esc> .
+	0,0	R<F5>zz<Esc> 0R<F5><C-a><C-a><Esc>
+	0,0	i<F5>w<C-t><Esc> o<F5><C-a><Esc>
+	0,0	cw<F5>new<Esc> w i<F5><C-a><Esc>
+	0,0	3i<F5>ab<Esc> o<F5><C-a><Esc>
+	0,0	i<F5>foo<Esc> ".p
+	0,0	i<F5>foo<Esc> ".P
+	0,0	i<F5>foo<Esc> ".gp
+	0,0	i<F5>foo<Esc> ".gP
+	0,0	i<F5>foo<Esc> 3".p
+	0,0	i<F5>foo<Esc> j ".p u
+	0,0	i<F5>foo<Esc> j ".P u
+	0,0	i<F5>foo<Esc> j ".gp u
+	0,0	i<F5>foo<Esc> j$ ".p u
+	0,0	".p
+	0,0	".P
+	0,0	".gp
+	0,0	".gP
+	0,0	".p u
+	0,0	".P u
+	0,0	x ".p u
+	0,0	x ".p u u
+	0,0	".gp u
+	0,0	i<F5>ab<CR>cd<Esc> ".p
+	0,0	i<F5>ab<CR>cd<Esc> ".gp
+	0,0	i<F5>ab<CR>cd<Esc> 2".P u
+	0,0	i<F5>x0<Esc> j ".p
+	0,0	i<F5>z<Esc> ".p .
+	0,0	i<F5>z<Esc> ".p j .
+	0,0	i<F5>z<Esc> 2".p u <C-r>
+	0,0	i<F5>z<Esc> $".gp
+	0,0	i<F5>z<Esc> G".gp
+	0,0	i<F5><C-v>048<Esc> ".p
+	0,0	i<F5>z<Esc> ".p ".p
+	0,0	i<F5><C-d>x0<Esc> 2".p
+	0,0	i<F5>a<BS><Esc> ".p
+	0,0	i<F5>x<Esc> @.
+	0,0	i<F5>xx<Esc> 0@.
+	0,0	i<F5>x<Esc> 3@.
+	0,0	i<F5>x<Esc> @. @@
+	0,0	i<F5>j<Esc> @.
+	0,0	i<F5>a<CR>b<Esc> gg@.
+	0,0	@.
+	0,0	i<F5>dd<Esc> u @.
+	0,0	i<F5>ix<Esc> @.
+	0,0	i<F5>Ay<Esc> u @. u
+	0,0	i<F5>0D<Esc> @.
+	0,0	i<F5>w<Esc> 2@.
+	0,0	i<F5>x<BS><Esc> @.
+	0,0	i<F5>$<Esc> 0@.
+abc def\n  ghi jkl\nmn	0,0	i<F5>x<BS>y<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<C-w>c<Esc> $@.
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<C-u>j<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-t>x<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	yiw i<F5><C-r>0<Esc> ".p
+abc def\n  ghi jkl\nmn	0,0	qq a<F5><C-a><Esc> q j @q
+abc def\n  ghi jkl\nmn	0,0	i<F5>Z<Esc> qq ".p q j @q u
+abc def\n  ghi jkl\nmn	0,0	i<F5>Z<Esc> :norm<Space>".p<CR>
+abc def\n  ghi jkl\nmn	0,0	i<F5>Z<Esc> :g/./norm<Space>".P<CR>
+abc def\n  ghi jkl\nmn	0,0	i<F5>Z<Esc> :g/./norm<Space>".p<CR> u
+abc def\n  ghi jkl\nmn	0,0	<C-v>jI<F5>ab<Esc> G".p
+abc def\n  ghi jkl\nmn	0,0	<C-v>jA<F5>q<Esc> ".gP
+abc def\n  ghi jkl\nmn	0,0	3i<F5>fo<Esc> j".p
+abc def\n  ghi jkl\nmn	0,0	3o<F5>k<Esc> ".P u
+abc def\n  ghi jkl\nmn	0,0	R<F5>xy<Esc> j0R<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,0	R<F5>x<Esc> j0R<F5><C-r>.<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	0,0	i<F5>x<C-a><Esc> ".p
+abc def\n  ghi jkl\nmn	0,0	a<F5>q<Esc> a<F5><C-a><C-a><Esc> .
+abc def\n  ghi jkl\nmn	0,0	i<F5>x0<Esc> 3".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>x^<Esc> 2".gp
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-d>a^<Esc> 2".p
+abc def\n  ghi jkl\nmn	0,0	i<F5>u<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<Esc> ".p 2u
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<Esc> ".p u <C-r>
+abc def\n  ghi jkl\nmn	0,0	i<F5>ab<Esc> j".gp u <C-r>
+abc def\n  ghi jkl\nmn	0,0	i<F5>a<CR>b<Esc> ".p u
+abc def\n  ghi jkl\nmn	0,0	i<F5>a<CR>b<Esc> 2".gp
+abc def\n  ghi jkl\nmn	0,0	i<F5>a<CR><CR>b<Esc> G".gP
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>065<C-v>x30<Esc> ".p
+abc def\n  ghi jkl\nmn	0,0	i<F5><C-v>065<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>3<Esc> j@.
+abc def\n  ghi jkl\nmn	0,0	i<F5>3x<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	A<F5><Space>w<Esc> 0".P
+abc def\n  ghi jkl\nmn	0,0	".p .
+abc def\n  ghi jkl\nmn	0,0	i<F5>v<Esc> @.
+abc def\n  ghi jkl\nmn	0,0	i<F5>ix<Esc> 2@.
+abc def\n  ghi jkl\nmn	0,0	i<F5>Ox<Esc> @. u
+abc def\n  ghi jkl\nmn	0,0	cc<F5>new<Esc> ".p
+abc def\n  ghi jkl\nmn	0,0	S<F5><Space><Space>x<Esc> ".gp
+abc def\n  ghi jkl\nmn	0,0	i<F5>p<Esc> x ".p ""p
+abc def\n  ghi jkl\nmn	0,0	ma i<F5>z<Esc> ".p `[
+abc def\n  ghi jkl\nmn	0,0	i<F5>z<Esc> ".p `]
+abc def\n  ghi jkl\nmn	0,0	i<F5>z<Esc> ".p '[
+abc def\n  ghi jkl\nmn	0,0	i<F5>zy<Esc> 0".gp `[
+abc def\n  ghi jkl\nmn	0,5	i<F5>x<BS>y<Esc> @.
+abc def\n  ghi jkl\nmn	0,5	i<F5>ab<C-w>c<Esc> $@.
+abc def\n  ghi jkl\nmn	0,5	i<F5>ab<C-u>j<Esc> @.
+abc def\n  ghi jkl\nmn	0,5	i<F5><C-t>x<Esc> @.
+abc def\n  ghi jkl\nmn	0,5	yiw i<F5><C-r>0<Esc> ".p
+abc def\n  ghi jkl\nmn	0,5	qq a<F5><C-a><Esc> q j @q
+abc def\n  ghi jkl\nmn	0,5	i<F5>Z<Esc> qq ".p q j @q u
+abc def\n  ghi jkl\nmn	0,5	i<F5>Z<Esc> :norm<Space>".p<CR>
+abc def\n  ghi jkl\nmn	0,5	i<F5>Z<Esc> :g/./norm<Space>".P<CR>
+abc def\n  ghi jkl\nmn	0,5	i<F5>Z<Esc> :g/./norm<Space>".p<CR> u
+abc def\n  ghi jkl\nmn	0,5	<C-v>jI<F5>ab<Esc> G".p
+abc def\n  ghi jkl\nmn	0,5	<C-v>jA<F5>q<Esc> ".gP
+abc def\n  ghi jkl\nmn	0,5	3i<F5>fo<Esc> j".p
+abc def\n  ghi jkl\nmn	0,5	3o<F5>k<Esc> ".P u
+abc def\n  ghi jkl\nmn	0,5	R<F5>xy<Esc> j0R<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	0,5	R<F5>x<Esc> j0R<F5><C-r>.<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	0,5	i<F5>x<C-a><Esc> ".p
+abc def\n  ghi jkl\nmn	0,5	a<F5>q<Esc> a<F5><C-a><C-a><Esc> .
+abc def\n  ghi jkl\nmn	0,5	i<F5>x0<Esc> 3".p
+abc def\n  ghi jkl\nmn	0,5	i<F5>x^<Esc> 2".gp
+abc def\n  ghi jkl\nmn	0,5	i<F5><C-d>a^<Esc> 2".p
+abc def\n  ghi jkl\nmn	0,5	i<F5>u<Esc> @.
+abc def\n  ghi jkl\nmn	0,5	i<F5>ab<Esc> ".p 2u
+abc def\n  ghi jkl\nmn	0,5	i<F5>ab<Esc> ".p u <C-r>
+abc def\n  ghi jkl\nmn	0,5	i<F5>ab<Esc> j".gp u <C-r>
+abc def\n  ghi jkl\nmn	0,5	i<F5>a<CR>b<Esc> ".p u
+abc def\n  ghi jkl\nmn	0,5	i<F5>a<CR>b<Esc> 2".gp
+abc def\n  ghi jkl\nmn	0,5	i<F5>a<CR><CR>b<Esc> G".gP
+abc def\n  ghi jkl\nmn	0,5	i<F5><C-v>065<C-v>x30<Esc> ".p
+abc def\n  ghi jkl\nmn	0,5	i<F5><C-v>065<Esc> @.
+abc def\n  ghi jkl\nmn	0,5	i<F5>3<Esc> j@.
+abc def\n  ghi jkl\nmn	0,5	i<F5>3x<Esc> @.
+abc def\n  ghi jkl\nmn	0,5	A<F5><Space>w<Esc> 0".P
+abc def\n  ghi jkl\nmn	0,5	".p .
+abc def\n  ghi jkl\nmn	0,5	i<F5>v<Esc> @.
+abc def\n  ghi jkl\nmn	0,5	i<F5>ix<Esc> 2@.
+abc def\n  ghi jkl\nmn	0,5	i<F5>Ox<Esc> @. u
+abc def\n  ghi jkl\nmn	0,5	cc<F5>new<Esc> ".p
+abc def\n  ghi jkl\nmn	0,5	S<F5><Space><Space>x<Esc> ".gp
+abc def\n  ghi jkl\nmn	0,5	i<F5>p<Esc> x ".p ""p
+abc def\n  ghi jkl\nmn	0,5	ma i<F5>z<Esc> ".p `[
+abc def\n  ghi jkl\nmn	0,5	i<F5>z<Esc> ".p `]
+abc def\n  ghi jkl\nmn	0,5	i<F5>z<Esc> ".p '[
+abc def\n  ghi jkl\nmn	0,5	i<F5>zy<Esc> 0".gp `[
+abc def\n  ghi jkl\nmn	1,3	i<F5>x<BS>y<Esc> @.
+abc def\n  ghi jkl\nmn	1,3	i<F5>ab<C-w>c<Esc> $@.
+abc def\n  ghi jkl\nmn	1,3	i<F5>ab<C-u>j<Esc> @.
+abc def\n  ghi jkl\nmn	1,3	i<F5><C-t>x<Esc> @.
+abc def\n  ghi jkl\nmn	1,3	yiw i<F5><C-r>0<Esc> ".p
+abc def\n  ghi jkl\nmn	1,3	qq a<F5><C-a><Esc> q j @q
+abc def\n  ghi jkl\nmn	1,3	i<F5>Z<Esc> qq ".p q j @q u
+abc def\n  ghi jkl\nmn	1,3	i<F5>Z<Esc> :norm<Space>".p<CR>
+abc def\n  ghi jkl\nmn	1,3	i<F5>Z<Esc> :g/./norm<Space>".P<CR>
+abc def\n  ghi jkl\nmn	1,3	i<F5>Z<Esc> :g/./norm<Space>".p<CR> u
+abc def\n  ghi jkl\nmn	1,3	<C-v>jI<F5>ab<Esc> G".p
+abc def\n  ghi jkl\nmn	1,3	<C-v>jA<F5>q<Esc> ".gP
+abc def\n  ghi jkl\nmn	1,3	3i<F5>fo<Esc> j".p
+abc def\n  ghi jkl\nmn	1,3	3o<F5>k<Esc> ".P u
+abc def\n  ghi jkl\nmn	1,3	R<F5>xy<Esc> j0R<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	1,3	R<F5>x<Esc> j0R<F5><C-r>.<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	1,3	i<F5>x<C-a><Esc> ".p
+abc def\n  ghi jkl\nmn	1,3	a<F5>q<Esc> a<F5><C-a><C-a><Esc> .
+abc def\n  ghi jkl\nmn	1,3	i<F5>x0<Esc> 3".p
+abc def\n  ghi jkl\nmn	1,3	i<F5>x^<Esc> 2".gp
+abc def\n  ghi jkl\nmn	1,3	i<F5><C-d>a^<Esc> 2".p
+abc def\n  ghi jkl\nmn	1,3	i<F5>u<Esc> @.
+abc def\n  ghi jkl\nmn	1,3	i<F5>ab<Esc> ".p 2u
+abc def\n  ghi jkl\nmn	1,3	i<F5>ab<Esc> ".p u <C-r>
+abc def\n  ghi jkl\nmn	1,3	i<F5>ab<Esc> j".gp u <C-r>
+abc def\n  ghi jkl\nmn	1,3	i<F5>a<CR>b<Esc> ".p u
+abc def\n  ghi jkl\nmn	1,3	i<F5>a<CR>b<Esc> 2".gp
+abc def\n  ghi jkl\nmn	1,3	i<F5>a<CR><CR>b<Esc> G".gP
+abc def\n  ghi jkl\nmn	1,3	i<F5><C-v>065<C-v>x30<Esc> ".p
+abc def\n  ghi jkl\nmn	1,3	i<F5><C-v>065<Esc> @.
+abc def\n  ghi jkl\nmn	1,3	i<F5>3<Esc> j@.
+abc def\n  ghi jkl\nmn	1,3	i<F5>3x<Esc> @.
+abc def\n  ghi jkl\nmn	1,3	A<F5><Space>w<Esc> 0".P
+abc def\n  ghi jkl\nmn	1,3	".p .
+abc def\n  ghi jkl\nmn	1,3	i<F5>v<Esc> @.
+abc def\n  ghi jkl\nmn	1,3	i<F5>ix<Esc> 2@.
+abc def\n  ghi jkl\nmn	1,3	i<F5>Ox<Esc> @. u
+abc def\n  ghi jkl\nmn	1,3	cc<F5>new<Esc> ".p
+abc def\n  ghi jkl\nmn	1,3	S<F5><Space><Space>x<Esc> ".gp
+abc def\n  ghi jkl\nmn	1,3	i<F5>p<Esc> x ".p ""p
+abc def\n  ghi jkl\nmn	1,3	ma i<F5>z<Esc> ".p `[
+abc def\n  ghi jkl\nmn	1,3	i<F5>z<Esc> ".p `]
+abc def\n  ghi jkl\nmn	1,3	i<F5>z<Esc> ".p '[
+abc def\n  ghi jkl\nmn	1,3	i<F5>zy<Esc> 0".gp `[
+abc def\n  ghi jkl\nmn	2,1	i<F5>x<BS>y<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<C-w>c<Esc> $@.
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<C-u>j<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-t>x<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	yiw i<F5><C-r>0<Esc> ".p
+abc def\n  ghi jkl\nmn	2,1	qq a<F5><C-a><Esc> q j @q
+abc def\n  ghi jkl\nmn	2,1	i<F5>Z<Esc> qq ".p q j @q u
+abc def\n  ghi jkl\nmn	2,1	i<F5>Z<Esc> :norm<Space>".p<CR>
+abc def\n  ghi jkl\nmn	2,1	i<F5>Z<Esc> :g/./norm<Space>".P<CR>
+abc def\n  ghi jkl\nmn	2,1	i<F5>Z<Esc> :g/./norm<Space>".p<CR> u
+abc def\n  ghi jkl\nmn	2,1	<C-v>jI<F5>ab<Esc> G".p
+abc def\n  ghi jkl\nmn	2,1	<C-v>jA<F5>q<Esc> ".gP
+abc def\n  ghi jkl\nmn	2,1	3i<F5>fo<Esc> j".p
+abc def\n  ghi jkl\nmn	2,1	3o<F5>k<Esc> ".P u
+abc def\n  ghi jkl\nmn	2,1	R<F5>xy<Esc> j0R<F5><C-a><Esc>
+abc def\n  ghi jkl\nmn	2,1	R<F5>x<Esc> j0R<F5><C-r>.<BS><BS><Esc>
+abc def\n  ghi jkl\nmn	2,1	i<F5>x<C-a><Esc> ".p
+abc def\n  ghi jkl\nmn	2,1	a<F5>q<Esc> a<F5><C-a><C-a><Esc> .
+abc def\n  ghi jkl\nmn	2,1	i<F5>x0<Esc> 3".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>x^<Esc> 2".gp
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-d>a^<Esc> 2".p
+abc def\n  ghi jkl\nmn	2,1	i<F5>u<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<Esc> ".p 2u
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<Esc> ".p u <C-r>
+abc def\n  ghi jkl\nmn	2,1	i<F5>ab<Esc> j".gp u <C-r>
+abc def\n  ghi jkl\nmn	2,1	i<F5>a<CR>b<Esc> ".p u
+abc def\n  ghi jkl\nmn	2,1	i<F5>a<CR>b<Esc> 2".gp
+abc def\n  ghi jkl\nmn	2,1	i<F5>a<CR><CR>b<Esc> G".gP
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>065<C-v>x30<Esc> ".p
+abc def\n  ghi jkl\nmn	2,1	i<F5><C-v>065<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>3<Esc> j@.
+abc def\n  ghi jkl\nmn	2,1	i<F5>3x<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	A<F5><Space>w<Esc> 0".P
+abc def\n  ghi jkl\nmn	2,1	".p .
+abc def\n  ghi jkl\nmn	2,1	i<F5>v<Esc> @.
+abc def\n  ghi jkl\nmn	2,1	i<F5>ix<Esc> 2@.
+abc def\n  ghi jkl\nmn	2,1	i<F5>Ox<Esc> @. u
+abc def\n  ghi jkl\nmn	2,1	cc<F5>new<Esc> ".p
+abc def\n  ghi jkl\nmn	2,1	S<F5><Space><Space>x<Esc> ".gp
+abc def\n  ghi jkl\nmn	2,1	i<F5>p<Esc> x ".p ""p
+abc def\n  ghi jkl\nmn	2,1	ma i<F5>z<Esc> ".p `[
+abc def\n  ghi jkl\nmn	2,1	i<F5>z<Esc> ".p `]
+abc def\n  ghi jkl\nmn	2,1	i<F5>z<Esc> ".p '[
+abc def\n  ghi jkl\nmn	2,1	i<F5>zy<Esc> 0".gp `[
+one\ntwo\nthree\nfour	0,1	i<F5>x<BS>y<Esc> @.
+one\ntwo\nthree\nfour	0,1	i<F5>ab<C-w>c<Esc> $@.
+one\ntwo\nthree\nfour	0,1	i<F5>ab<C-u>j<Esc> @.
+one\ntwo\nthree\nfour	0,1	i<F5><C-t>x<Esc> @.
+one\ntwo\nthree\nfour	0,1	yiw i<F5><C-r>0<Esc> ".p
+one\ntwo\nthree\nfour	0,1	qq a<F5><C-a><Esc> q j @q
+one\ntwo\nthree\nfour	0,1	i<F5>Z<Esc> qq ".p q j @q u
+one\ntwo\nthree\nfour	0,1	i<F5>Z<Esc> :norm<Space>".p<CR>
+one\ntwo\nthree\nfour	0,1	i<F5>Z<Esc> :g/./norm<Space>".P<CR>
+one\ntwo\nthree\nfour	0,1	i<F5>Z<Esc> :g/./norm<Space>".p<CR> u
+one\ntwo\nthree\nfour	0,1	<C-v>jI<F5>ab<Esc> G".p
+one\ntwo\nthree\nfour	0,1	<C-v>jA<F5>q<Esc> ".gP
+one\ntwo\nthree\nfour	0,1	3i<F5>fo<Esc> j".p
+one\ntwo\nthree\nfour	0,1	3o<F5>k<Esc> ".P u
+one\ntwo\nthree\nfour	0,1	R<F5>xy<Esc> j0R<F5><C-a><Esc>
+one\ntwo\nthree\nfour	0,1	R<F5>x<Esc> j0R<F5><C-r>.<BS><BS><Esc>
+one\ntwo\nthree\nfour	0,1	i<F5>x<C-a><Esc> ".p
+one\ntwo\nthree\nfour	0,1	a<F5>q<Esc> a<F5><C-a><C-a><Esc> .
+one\ntwo\nthree\nfour	0,1	i<F5>x0<Esc> 3".p
+one\ntwo\nthree\nfour	0,1	i<F5>x^<Esc> 2".gp
+one\ntwo\nthree\nfour	0,1	i<F5><C-d>a^<Esc> 2".p
+one\ntwo\nthree\nfour	0,1	i<F5>u<Esc> @.
+one\ntwo\nthree\nfour	0,1	i<F5>ab<Esc> ".p 2u
+one\ntwo\nthree\nfour	0,1	i<F5>ab<Esc> ".p u <C-r>
+one\ntwo\nthree\nfour	0,1	i<F5>ab<Esc> j".gp u <C-r>
+one\ntwo\nthree\nfour	0,1	i<F5>a<CR>b<Esc> ".p u
+one\ntwo\nthree\nfour	0,1	i<F5>a<CR>b<Esc> 2".gp
+one\ntwo\nthree\nfour	0,1	i<F5>a<CR><CR>b<Esc> G".gP
+one\ntwo\nthree\nfour	0,1	i<F5><C-v>065<C-v>x30<Esc> ".p
+one\ntwo\nthree\nfour	0,1	i<F5><C-v>065<Esc> @.
+one\ntwo\nthree\nfour	0,1	i<F5>3<Esc> j@.
+one\ntwo\nthree\nfour	0,1	i<F5>3x<Esc> @.
+one\ntwo\nthree\nfour	0,1	A<F5><Space>w<Esc> 0".P
+one\ntwo\nthree\nfour	0,1	".p .
+one\ntwo\nthree\nfour	0,1	i<F5>v<Esc> @.
+one\ntwo\nthree\nfour	0,1	i<F5>ix<Esc> 2@.
+one\ntwo\nthree\nfour	0,1	i<F5>Ox<Esc> @. u
+one\ntwo\nthree\nfour	0,1	cc<F5>new<Esc> ".p
+one\ntwo\nthree\nfour	0,1	S<F5><Space><Space>x<Esc> ".gp
+one\ntwo\nthree\nfour	0,1	i<F5>p<Esc> x ".p ""p
+one\ntwo\nthree\nfour	0,1	ma i<F5>z<Esc> ".p `[
+one\ntwo\nthree\nfour	0,1	i<F5>z<Esc> ".p `]
+one\ntwo\nthree\nfour	0,1	i<F5>z<Esc> ".p '[
+one\ntwo\nthree\nfour	0,1	i<F5>zy<Esc> 0".gp `[
+one\ntwo\nthree\nfour	2,0	i<F5>x<BS>y<Esc> @.
+one\ntwo\nthree\nfour	2,0	i<F5>ab<C-w>c<Esc> $@.
+one\ntwo\nthree\nfour	2,0	i<F5>ab<C-u>j<Esc> @.
+one\ntwo\nthree\nfour	2,0	i<F5><C-t>x<Esc> @.
+one\ntwo\nthree\nfour	2,0	yiw i<F5><C-r>0<Esc> ".p
+one\ntwo\nthree\nfour	2,0	qq a<F5><C-a><Esc> q j @q
+one\ntwo\nthree\nfour	2,0	i<F5>Z<Esc> qq ".p q j @q u
+one\ntwo\nthree\nfour	2,0	i<F5>Z<Esc> :norm<Space>".p<CR>
+one\ntwo\nthree\nfour	2,0	i<F5>Z<Esc> :g/./norm<Space>".P<CR>
+one\ntwo\nthree\nfour	2,0	i<F5>Z<Esc> :g/./norm<Space>".p<CR> u
+one\ntwo\nthree\nfour	2,0	<C-v>jI<F5>ab<Esc> G".p
+one\ntwo\nthree\nfour	2,0	<C-v>jA<F5>q<Esc> ".gP
+one\ntwo\nthree\nfour	2,0	3i<F5>fo<Esc> j".p
+one\ntwo\nthree\nfour	2,0	3o<F5>k<Esc> ".P u
+one\ntwo\nthree\nfour	2,0	R<F5>xy<Esc> j0R<F5><C-a><Esc>
+one\ntwo\nthree\nfour	2,0	R<F5>x<Esc> j0R<F5><C-r>.<BS><BS><Esc>
+one\ntwo\nthree\nfour	2,0	i<F5>x<C-a><Esc> ".p
+one\ntwo\nthree\nfour	2,0	a<F5>q<Esc> a<F5><C-a><C-a><Esc> .
+one\ntwo\nthree\nfour	2,0	i<F5>x0<Esc> 3".p
+one\ntwo\nthree\nfour	2,0	i<F5>x^<Esc> 2".gp
+one\ntwo\nthree\nfour	2,0	i<F5><C-d>a^<Esc> 2".p
+one\ntwo\nthree\nfour	2,0	i<F5>u<Esc> @.
+one\ntwo\nthree\nfour	2,0	i<F5>ab<Esc> ".p 2u
+one\ntwo\nthree\nfour	2,0	i<F5>ab<Esc> ".p u <C-r>
+one\ntwo\nthree\nfour	2,0	i<F5>ab<Esc> j".gp u <C-r>
+one\ntwo\nthree\nfour	2,0	i<F5>a<CR>b<Esc> ".p u
+one\ntwo\nthree\nfour	2,0	i<F5>a<CR>b<Esc> 2".gp
+one\ntwo\nthree\nfour	2,0	i<F5>a<CR><CR>b<Esc> G".gP
+one\ntwo\nthree\nfour	2,0	i<F5><C-v>065<C-v>x30<Esc> ".p
+one\ntwo\nthree\nfour	2,0	i<F5><C-v>065<Esc> @.
+one\ntwo\nthree\nfour	2,0	i<F5>3<Esc> j@.
+one\ntwo\nthree\nfour	2,0	i<F5>3x<Esc> @.
+one\ntwo\nthree\nfour	2,0	A<F5><Space>w<Esc> 0".P
+one\ntwo\nthree\nfour	2,0	".p .
+one\ntwo\nthree\nfour	2,0	i<F5>v<Esc> @.
+one\ntwo\nthree\nfour	2,0	i<F5>ix<Esc> 2@.
+one\ntwo\nthree\nfour	2,0	i<F5>Ox<Esc> @. u
+one\ntwo\nthree\nfour	2,0	cc<F5>new<Esc> ".p
+one\ntwo\nthree\nfour	2,0	S<F5><Space><Space>x<Esc> ".gp
+one\ntwo\nthree\nfour	2,0	i<F5>p<Esc> x ".p ""p
+one\ntwo\nthree\nfour	2,0	ma i<F5>z<Esc> ".p `[
+one\ntwo\nthree\nfour	2,0	i<F5>z<Esc> ".p `]
+one\ntwo\nthree\nfour	2,0	i<F5>z<Esc> ".p '[
+one\ntwo\nthree\nfour	2,0	i<F5>zy<Esc> 0".gp `[
