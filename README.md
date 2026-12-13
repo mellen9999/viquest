@@ -13,8 +13,8 @@ working title. the whole road: the surface (three dungeons, four finds along the
 | hook | `f t F T ; ,` |
 | ladder | `gg G` `H M L` |
 | blade | `d` + any move, `dd`, `D` |
-| stride | `{ }` paragraphs, `( )` sentences |
-| twin | `%` |
+| stride | `{ }` paragraphs, `( )` sentences, `[[ ]] [] ][` sections |
+| twin | `%`, `[( [{ ]) ]}` out to the bracket you are in |
 | quill | `i a I A` `o O` `c C s S` `R` `r ~ J gJ`, `g~ gu gU g?` + any move. while writing, `ctrl-w` cuts back a word and `ctrl-u` the row |
 | lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` `is as` |
 | bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1`, and while writing `ctrl-r a` pours `a` in |

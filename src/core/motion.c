@@ -206,38 +206,52 @@ static bool macro(const char *set, const char *s) {
   return false;
 }
 
-// a row that begins a paragraph or a section (vim startPS): an empty one, a form feed first, or an nroff macro
-// such as .PP or .SH from 'paragraphs' and 'sections' as vim ships them
-bool mot_parabreak(const Buf *b, int r) {
+// a row that begins a section (vim startPS): one that opens with `what` or a form feed, or with } too when both,
+// or an nroff macro such as .SH from 'sections' as vim ships it. what 0 asks for a paragraph: an empty row,
+// or a macro such as .PP from 'paragraphs' too
+static bool startps(const Buf *b, int r, int what, bool both) {
   const Line *l = &b->row[r];
-  if (!l->len || l->c[0].ch == '\f') return true;
-  if (l->c[0].ch != '.') return false;
+  int first = l->len ? l->c[0].ch : 0;
+  if (first == what || first == '\f' || (both && first == '}')) return true;
+  if (first != '.') return false;
   char s[2] = {(char)(l->len > 1 ? l->c[1].ch : 0), (char)(l->len > 2 ? l->c[2].ch : 0)};
-  return macro("SHNHH HUnhsh", s) || macro("IPLPPPQPP TPHPLIPpLpItpplpipbp", s);
+  return macro("SHNHH HUnhsh", s) || (!what && macro("IPLPPPQPP TPHPLIPpLpItpplpipbp", s));
 }
 
-// { and } (vim findpar). a paragraph ends where another begins. incl: the move takes the last character too
-bool mot_para(const Buf *b, Pos *p, int n, bool fwd, bool *incl) {
-  int cur = p->r, dir = fwd ? 1 : -1;
+bool mot_parabreak(const Buf *b, int r) { return startps(b, r, 0, false); }
+
+// { } with what 0, and [[ ]] [] ][ with what { or } (vim findpar): a paragraph or section ends where another
+// begins. both: ]] after an operator stops at a } row too, and takes it. incl: the move takes the last character too.
+// 0: there are not that many. -1: it began on the last row, which opens with the } it took, and vim's answer is
+// no rule anyone could keep to (its cursor runs off the end, and it cuts by chance or fails inside): this takes
+// the rest of the row
+int mot_para(const Buf *b, Pos *p, int n, bool fwd, int what, bool both, bool *incl) {
+  int cur = p->r, start = p->r, dir = fwd ? 1 : -1;
   while (n-- > 0) {
     bool text = false;
     for (bool first = true;; first = false) {
       if (len_of(b, cur) != 0) text = true;
-      if (!first && text && mot_parabreak(b, cur)) break;
+      if (!first && text && startps(b, cur, what, both)) break;
       if (cur + dir < 0 || cur + dir >= b->n) {
-        if (n) return false;
+        if (n) return 0;
         break;
       }
       cur += dir;
     }
   }
+  int got = 1;
+  if (both && len_of(b, cur) && b->row[cur].c[0].ch == '}' && ++cur == b->n) { // the } was the last row
+    *p = (Pos){--cur, 0}; // vim's cursor runs off the end, and comes back to the last row's start
+    if (start < cur) return 1;
+    got = -1;
+  }
   p->r = cur;
   p->c = 0;
-  if (cur == b->n - 1 && fwd && len_of(b, cur) != 0) { // the last row: go to its end
+  if (cur == b->n - 1 && fwd && what != '}' && len_of(b, cur) != 0) { // the last row: go to its end
     p->c = len_of(b, cur) - 1;
     *incl = true;
   }
-  return true;
+  return got;
 }
 
 static int ch_at(const Line *l, int c) { return c >= 0 && c < l->len ? l->c[c].ch : 0; }

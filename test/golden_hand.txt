@@ -9630,3 +9630,1289 @@ aaa ab aab\nba  b_a a1a\nAa aA b\n\nab ab	0,0	/\(a\|\<\)\+<CR>
 aaa ab aab\nba  b_a a1a\nAa aA b\n\nab ab	0,0	/\(a\|\<\)\+<CR>n
 aaa ab aab\nba  b_a a1a\nAa aA b\n\nab ab	0,0	:%s/\(a\|\<\)\+/[\1]/g<CR>
 aaa ab aab\nba  b_a a1a\nAa aA b\n\nab ab	0,0	:s/\(a\|\<\)\+/<\0>/<CR>
+# [( [{ ]) ]}: out to the bracket left open, quotes and backslashes passed over as % passes them. [[ ]] [] ][: to a row that opens with { or }, .SH, and ]] after an operator that takes the } row
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	0,0	[[j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	1,0	[[j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	2,0	[[j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	3,0	[[j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	4,0	[[j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	5,0	[[j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	6,0	[[j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	7,0	[[j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	2[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	3])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	2]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	9[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	2[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d]}
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	c[(X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	y[{
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d[[
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d[]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d][
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	y]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	c]]X<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	v[(d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	v])y
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	v]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	V[[d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	<C-v>]]d
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[(``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	]]``
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d2]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	](
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[)
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d[x
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	dv])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	dV]]
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[(.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	d])j.
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	2d[(
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	gU])
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[<Esc>
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[(j
+if (a) {\n  f(x, (y), "(" z);\n  g[1] = {2, 3};\n}\n\nint h() {\n  return (1 + (2 * 3));\n}\n}	8,0	[[j
+a b\n}	0,0	[(
+a b\n}	0,0	[{
+a b\n}	0,0	])
+a b\n}	0,0	]}
+a b\n}	0,0	[[
+a b\n}	0,0	]]
+a b\n}	0,0	[]
+a b\n}	0,0	][
+a b\n}	0,0	2[(
+a b\n}	0,0	3])
+a b\n}	0,0	2]}
+a b\n}	0,0	9[{
+a b\n}	0,0	2[[
+a b\n}	0,0	2]]
+a b\n}	0,0	d[(
+a b\n}	0,0	d])
+a b\n}	0,0	d]}
+a b\n}	0,0	d[{
+a b\n}	0,0	c[(X<Esc>
+a b\n}	0,0	y[{
+a b\n}	0,0	d[[
+a b\n}	0,0	d]]
+a b\n}	0,0	d[]
+a b\n}	0,0	d][
+a b\n}	0,0	y]]
+a b\n}	0,0	c]]X<Esc>
+a b\n}	0,0	v[(d
+a b\n}	0,0	v])y
+a b\n}	0,0	v]]d
+a b\n}	0,0	V[[d
+a b\n}	0,0	<C-v>]]d
+a b\n}	0,0	[(``
+a b\n}	0,0	]]``
+a b\n}	0,0	d2]]
+a b\n}	0,0	](
+a b\n}	0,0	[)
+a b\n}	0,0	[x
+a b\n}	0,0	d[x
+a b\n}	0,0	dv])
+a b\n}	0,0	dV]]
+a b\n}	0,0	[(.
+a b\n}	0,0	d])j.
+a b\n}	0,0	2d[(
+a b\n}	0,0	gU])
+a b\n}	0,0	[<Esc>
+a b\n}	0,0	[(j
+a b\n}	0,0	[[j
+a b\n}	1,0	[(
+a b\n}	1,0	[{
+a b\n}	1,0	])
+a b\n}	1,0	]}
+a b\n}	1,0	[[
+a b\n}	1,0	]]
+a b\n}	1,0	[]
+a b\n}	1,0	][
+a b\n}	1,0	2[(
+a b\n}	1,0	3])
+a b\n}	1,0	2]}
+a b\n}	1,0	9[{
+a b\n}	1,0	2[[
+a b\n}	1,0	2]]
+a b\n}	1,0	d[(
+a b\n}	1,0	d])
+a b\n}	1,0	d]}
+a b\n}	1,0	d[{
+a b\n}	1,0	c[(X<Esc>
+a b\n}	1,0	y[{
+a b\n}	1,0	d[[
+a b\n}	1,0	d]]
+a b\n}	1,0	d[]
+a b\n}	1,0	d][
+a b\n}	1,0	y]]
+a b\n}	1,0	c]]X<Esc>
+a b\n}	1,0	v[(d
+a b\n}	1,0	v])y
+a b\n}	1,0	v]]d
+a b\n}	1,0	V[[d
+a b\n}	1,0	<C-v>]]d
+a b\n}	1,0	[(``
+a b\n}	1,0	]]``
+a b\n}	1,0	d2]]
+a b\n}	1,0	](
+a b\n}	1,0	[)
+a b\n}	1,0	[x
+a b\n}	1,0	d[x
+a b\n}	1,0	dv])
+a b\n}	1,0	dV]]
+a b\n}	1,0	[(.
+a b\n}	1,0	d])j.
+a b\n}	1,0	2d[(
+a b\n}	1,0	gU])
+a b\n}	1,0	[<Esc>
+a b\n}	1,0	[(j
+a b\n}	1,0	[[j
+a\n{\nb\n{	0,0	[(
+a\n{\nb\n{	0,0	[{
+a\n{\nb\n{	0,0	])
+a\n{\nb\n{	0,0	]}
+a\n{\nb\n{	0,0	[[
+a\n{\nb\n{	0,0	]]
+a\n{\nb\n{	0,0	[]
+a\n{\nb\n{	0,0	][
+a\n{\nb\n{	0,0	2[(
+a\n{\nb\n{	0,0	3])
+a\n{\nb\n{	0,0	2]}
+a\n{\nb\n{	0,0	9[{
+a\n{\nb\n{	0,0	2[[
+a\n{\nb\n{	0,0	2]]
+a\n{\nb\n{	0,0	d[(
+a\n{\nb\n{	0,0	d])
+a\n{\nb\n{	0,0	d]}
+a\n{\nb\n{	0,0	d[{
+a\n{\nb\n{	0,0	c[(X<Esc>
+a\n{\nb\n{	0,0	y[{
+a\n{\nb\n{	0,0	d[[
+a\n{\nb\n{	0,0	d]]
+a\n{\nb\n{	0,0	d[]
+a\n{\nb\n{	0,0	d][
+a\n{\nb\n{	0,0	y]]
+a\n{\nb\n{	0,0	c]]X<Esc>
+a\n{\nb\n{	0,0	v[(d
+a\n{\nb\n{	0,0	v])y
+a\n{\nb\n{	0,0	v]]d
+a\n{\nb\n{	0,0	V[[d
+a\n{\nb\n{	0,0	<C-v>]]d
+a\n{\nb\n{	0,0	[(``
+a\n{\nb\n{	0,0	]]``
+a\n{\nb\n{	0,0	d2]]
+a\n{\nb\n{	0,0	](
+a\n{\nb\n{	0,0	[)
+a\n{\nb\n{	0,0	[x
+a\n{\nb\n{	0,0	d[x
+a\n{\nb\n{	0,0	dv])
+a\n{\nb\n{	0,0	dV]]
+a\n{\nb\n{	0,0	[(.
+a\n{\nb\n{	0,0	d])j.
+a\n{\nb\n{	0,0	2d[(
+a\n{\nb\n{	0,0	gU])
+a\n{\nb\n{	0,0	[<Esc>
+a\n{\nb\n{	0,0	[(j
+a\n{\nb\n{	0,0	[[j
+a\n{\nb\n{	1,0	[(
+a\n{\nb\n{	1,0	[{
+a\n{\nb\n{	1,0	])
+a\n{\nb\n{	1,0	]}
+a\n{\nb\n{	1,0	[[
+a\n{\nb\n{	1,0	]]
+a\n{\nb\n{	1,0	[]
+a\n{\nb\n{	1,0	][
+a\n{\nb\n{	1,0	2[(
+a\n{\nb\n{	1,0	3])
+a\n{\nb\n{	1,0	2]}
+a\n{\nb\n{	1,0	9[{
+a\n{\nb\n{	1,0	2[[
+a\n{\nb\n{	1,0	2]]
+a\n{\nb\n{	1,0	d[(
+a\n{\nb\n{	1,0	d])
+a\n{\nb\n{	1,0	d]}
+a\n{\nb\n{	1,0	d[{
+a\n{\nb\n{	1,0	c[(X<Esc>
+a\n{\nb\n{	1,0	y[{
+a\n{\nb\n{	1,0	d[[
+a\n{\nb\n{	1,0	d]]
+a\n{\nb\n{	1,0	d[]
+a\n{\nb\n{	1,0	d][
+a\n{\nb\n{	1,0	y]]
+a\n{\nb\n{	1,0	c]]X<Esc>
+a\n{\nb\n{	1,0	v[(d
+a\n{\nb\n{	1,0	v])y
+a\n{\nb\n{	1,0	v]]d
+a\n{\nb\n{	1,0	V[[d
+a\n{\nb\n{	1,0	<C-v>]]d
+a\n{\nb\n{	1,0	[(``
+a\n{\nb\n{	1,0	]]``
+a\n{\nb\n{	1,0	d2]]
+a\n{\nb\n{	1,0	](
+a\n{\nb\n{	1,0	[)
+a\n{\nb\n{	1,0	[x
+a\n{\nb\n{	1,0	d[x
+a\n{\nb\n{	1,0	dv])
+a\n{\nb\n{	1,0	dV]]
+a\n{\nb\n{	1,0	[(.
+a\n{\nb\n{	1,0	d])j.
+a\n{\nb\n{	1,0	2d[(
+a\n{\nb\n{	1,0	gU])
+a\n{\nb\n{	1,0	[<Esc>
+a\n{\nb\n{	1,0	[(j
+a\n{\nb\n{	1,0	[[j
+a\n{\nb\n{	2,0	[(
+a\n{\nb\n{	2,0	[{
+a\n{\nb\n{	2,0	])
+a\n{\nb\n{	2,0	]}
+a\n{\nb\n{	2,0	[[
+a\n{\nb\n{	2,0	]]
+a\n{\nb\n{	2,0	[]
+a\n{\nb\n{	2,0	][
+a\n{\nb\n{	2,0	2[(
+a\n{\nb\n{	2,0	3])
+a\n{\nb\n{	2,0	2]}
+a\n{\nb\n{	2,0	9[{
+a\n{\nb\n{	2,0	2[[
+a\n{\nb\n{	2,0	2]]
+a\n{\nb\n{	2,0	d[(
+a\n{\nb\n{	2,0	d])
+a\n{\nb\n{	2,0	d]}
+a\n{\nb\n{	2,0	d[{
+a\n{\nb\n{	2,0	c[(X<Esc>
+a\n{\nb\n{	2,0	y[{
+a\n{\nb\n{	2,0	d[[
+a\n{\nb\n{	2,0	d]]
+a\n{\nb\n{	2,0	d[]
+a\n{\nb\n{	2,0	d][
+a\n{\nb\n{	2,0	y]]
+a\n{\nb\n{	2,0	c]]X<Esc>
+a\n{\nb\n{	2,0	v[(d
+a\n{\nb\n{	2,0	v])y
+a\n{\nb\n{	2,0	v]]d
+a\n{\nb\n{	2,0	V[[d
+a\n{\nb\n{	2,0	<C-v>]]d
+a\n{\nb\n{	2,0	[(``
+a\n{\nb\n{	2,0	]]``
+a\n{\nb\n{	2,0	d2]]
+a\n{\nb\n{	2,0	](
+a\n{\nb\n{	2,0	[)
+a\n{\nb\n{	2,0	[x
+a\n{\nb\n{	2,0	d[x
+a\n{\nb\n{	2,0	dv])
+a\n{\nb\n{	2,0	dV]]
+a\n{\nb\n{	2,0	[(.
+a\n{\nb\n{	2,0	d])j.
+a\n{\nb\n{	2,0	2d[(
+a\n{\nb\n{	2,0	gU])
+a\n{\nb\n{	2,0	[<Esc>
+a\n{\nb\n{	2,0	[(j
+a\n{\nb\n{	2,0	[[j
+a\n{\nb\n{	3,0	[(
+a\n{\nb\n{	3,0	[{
+a\n{\nb\n{	3,0	])
+a\n{\nb\n{	3,0	]}
+a\n{\nb\n{	3,0	[[
+a\n{\nb\n{	3,0	]]
+a\n{\nb\n{	3,0	[]
+a\n{\nb\n{	3,0	][
+a\n{\nb\n{	3,0	2[(
+a\n{\nb\n{	3,0	3])
+a\n{\nb\n{	3,0	2]}
+a\n{\nb\n{	3,0	9[{
+a\n{\nb\n{	3,0	2[[
+a\n{\nb\n{	3,0	2]]
+a\n{\nb\n{	3,0	d[(
+a\n{\nb\n{	3,0	d])
+a\n{\nb\n{	3,0	d]}
+a\n{\nb\n{	3,0	d[{
+a\n{\nb\n{	3,0	c[(X<Esc>
+a\n{\nb\n{	3,0	y[{
+a\n{\nb\n{	3,0	d[[
+a\n{\nb\n{	3,0	d]]
+a\n{\nb\n{	3,0	d[]
+a\n{\nb\n{	3,0	d][
+a\n{\nb\n{	3,0	y]]
+a\n{\nb\n{	3,0	c]]X<Esc>
+a\n{\nb\n{	3,0	v[(d
+a\n{\nb\n{	3,0	v])y
+a\n{\nb\n{	3,0	v]]d
+a\n{\nb\n{	3,0	V[[d
+a\n{\nb\n{	3,0	<C-v>]]d
+a\n{\nb\n{	3,0	[(``
+a\n{\nb\n{	3,0	]]``
+a\n{\nb\n{	3,0	d2]]
+a\n{\nb\n{	3,0	](
+a\n{\nb\n{	3,0	[)
+a\n{\nb\n{	3,0	[x
+a\n{\nb\n{	3,0	d[x
+a\n{\nb\n{	3,0	dv])
+a\n{\nb\n{	3,0	dV]]
+a\n{\nb\n{	3,0	[(.
+a\n{\nb\n{	3,0	d])j.
+a\n{\nb\n{	3,0	2d[(
+a\n{\nb\n{	3,0	gU])
+a\n{\nb\n{	3,0	[<Esc>
+a\n{\nb\n{	3,0	[(j
+a\n{\nb\n{	3,0	[[j
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[(
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[{
+.SH x\na\n.PP\n  b c\n}\ne	0,0	])
+.SH x\na\n.PP\n  b c\n}\ne	0,0	]}
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[[
+.SH x\na\n.PP\n  b c\n}\ne	0,0	]]
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[]
+.SH x\na\n.PP\n  b c\n}\ne	0,0	][
+.SH x\na\n.PP\n  b c\n}\ne	0,0	2[(
+.SH x\na\n.PP\n  b c\n}\ne	0,0	3])
+.SH x\na\n.PP\n  b c\n}\ne	0,0	2]}
+.SH x\na\n.PP\n  b c\n}\ne	0,0	9[{
+.SH x\na\n.PP\n  b c\n}\ne	0,0	2[[
+.SH x\na\n.PP\n  b c\n}\ne	0,0	2]]
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d[(
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d])
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d]}
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d[{
+.SH x\na\n.PP\n  b c\n}\ne	0,0	c[(X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	0,0	y[{
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d[[
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d]]
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d[]
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d][
+.SH x\na\n.PP\n  b c\n}\ne	0,0	y]]
+.SH x\na\n.PP\n  b c\n}\ne	0,0	c]]X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	0,0	v[(d
+.SH x\na\n.PP\n  b c\n}\ne	0,0	v])y
+.SH x\na\n.PP\n  b c\n}\ne	0,0	v]]d
+.SH x\na\n.PP\n  b c\n}\ne	0,0	V[[d
+.SH x\na\n.PP\n  b c\n}\ne	0,0	<C-v>]]d
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[(``
+.SH x\na\n.PP\n  b c\n}\ne	0,0	]]``
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d2]]
+.SH x\na\n.PP\n  b c\n}\ne	0,0	](
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[)
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[x
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d[x
+.SH x\na\n.PP\n  b c\n}\ne	0,0	dv])
+.SH x\na\n.PP\n  b c\n}\ne	0,0	dV]]
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[(.
+.SH x\na\n.PP\n  b c\n}\ne	0,0	d])j.
+.SH x\na\n.PP\n  b c\n}\ne	0,0	2d[(
+.SH x\na\n.PP\n  b c\n}\ne	0,0	gU])
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[(j
+.SH x\na\n.PP\n  b c\n}\ne	0,0	[[j
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[(
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[{
+.SH x\na\n.PP\n  b c\n}\ne	1,0	])
+.SH x\na\n.PP\n  b c\n}\ne	1,0	]}
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[[
+.SH x\na\n.PP\n  b c\n}\ne	1,0	]]
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[]
+.SH x\na\n.PP\n  b c\n}\ne	1,0	][
+.SH x\na\n.PP\n  b c\n}\ne	1,0	2[(
+.SH x\na\n.PP\n  b c\n}\ne	1,0	3])
+.SH x\na\n.PP\n  b c\n}\ne	1,0	2]}
+.SH x\na\n.PP\n  b c\n}\ne	1,0	9[{
+.SH x\na\n.PP\n  b c\n}\ne	1,0	2[[
+.SH x\na\n.PP\n  b c\n}\ne	1,0	2]]
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d[(
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d])
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d]}
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d[{
+.SH x\na\n.PP\n  b c\n}\ne	1,0	c[(X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	1,0	y[{
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d[[
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d]]
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d[]
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d][
+.SH x\na\n.PP\n  b c\n}\ne	1,0	y]]
+.SH x\na\n.PP\n  b c\n}\ne	1,0	c]]X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	1,0	v[(d
+.SH x\na\n.PP\n  b c\n}\ne	1,0	v])y
+.SH x\na\n.PP\n  b c\n}\ne	1,0	v]]d
+.SH x\na\n.PP\n  b c\n}\ne	1,0	V[[d
+.SH x\na\n.PP\n  b c\n}\ne	1,0	<C-v>]]d
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[(``
+.SH x\na\n.PP\n  b c\n}\ne	1,0	]]``
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d2]]
+.SH x\na\n.PP\n  b c\n}\ne	1,0	](
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[)
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[x
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d[x
+.SH x\na\n.PP\n  b c\n}\ne	1,0	dv])
+.SH x\na\n.PP\n  b c\n}\ne	1,0	dV]]
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[(.
+.SH x\na\n.PP\n  b c\n}\ne	1,0	d])j.
+.SH x\na\n.PP\n  b c\n}\ne	1,0	2d[(
+.SH x\na\n.PP\n  b c\n}\ne	1,0	gU])
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[(j
+.SH x\na\n.PP\n  b c\n}\ne	1,0	[[j
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[(
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[{
+.SH x\na\n.PP\n  b c\n}\ne	2,0	])
+.SH x\na\n.PP\n  b c\n}\ne	2,0	]}
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[[
+.SH x\na\n.PP\n  b c\n}\ne	2,0	]]
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[]
+.SH x\na\n.PP\n  b c\n}\ne	2,0	][
+.SH x\na\n.PP\n  b c\n}\ne	2,0	2[(
+.SH x\na\n.PP\n  b c\n}\ne	2,0	3])
+.SH x\na\n.PP\n  b c\n}\ne	2,0	2]}
+.SH x\na\n.PP\n  b c\n}\ne	2,0	9[{
+.SH x\na\n.PP\n  b c\n}\ne	2,0	2[[
+.SH x\na\n.PP\n  b c\n}\ne	2,0	2]]
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d[(
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d])
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d]}
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d[{
+.SH x\na\n.PP\n  b c\n}\ne	2,0	c[(X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	2,0	y[{
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d[[
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d]]
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d[]
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d][
+.SH x\na\n.PP\n  b c\n}\ne	2,0	y]]
+.SH x\na\n.PP\n  b c\n}\ne	2,0	c]]X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	2,0	v[(d
+.SH x\na\n.PP\n  b c\n}\ne	2,0	v])y
+.SH x\na\n.PP\n  b c\n}\ne	2,0	v]]d
+.SH x\na\n.PP\n  b c\n}\ne	2,0	V[[d
+.SH x\na\n.PP\n  b c\n}\ne	2,0	<C-v>]]d
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[(``
+.SH x\na\n.PP\n  b c\n}\ne	2,0	]]``
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d2]]
+.SH x\na\n.PP\n  b c\n}\ne	2,0	](
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[)
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[x
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d[x
+.SH x\na\n.PP\n  b c\n}\ne	2,0	dv])
+.SH x\na\n.PP\n  b c\n}\ne	2,0	dV]]
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[(.
+.SH x\na\n.PP\n  b c\n}\ne	2,0	d])j.
+.SH x\na\n.PP\n  b c\n}\ne	2,0	2d[(
+.SH x\na\n.PP\n  b c\n}\ne	2,0	gU])
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[(j
+.SH x\na\n.PP\n  b c\n}\ne	2,0	[[j
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[(
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[{
+.SH x\na\n.PP\n  b c\n}\ne	3,0	])
+.SH x\na\n.PP\n  b c\n}\ne	3,0	]}
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[[
+.SH x\na\n.PP\n  b c\n}\ne	3,0	]]
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[]
+.SH x\na\n.PP\n  b c\n}\ne	3,0	][
+.SH x\na\n.PP\n  b c\n}\ne	3,0	2[(
+.SH x\na\n.PP\n  b c\n}\ne	3,0	3])
+.SH x\na\n.PP\n  b c\n}\ne	3,0	2]}
+.SH x\na\n.PP\n  b c\n}\ne	3,0	9[{
+.SH x\na\n.PP\n  b c\n}\ne	3,0	2[[
+.SH x\na\n.PP\n  b c\n}\ne	3,0	2]]
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d[(
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d])
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d]}
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d[{
+.SH x\na\n.PP\n  b c\n}\ne	3,0	c[(X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	3,0	y[{
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d[[
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d]]
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d[]
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d][
+.SH x\na\n.PP\n  b c\n}\ne	3,0	y]]
+.SH x\na\n.PP\n  b c\n}\ne	3,0	c]]X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	3,0	v[(d
+.SH x\na\n.PP\n  b c\n}\ne	3,0	v])y
+.SH x\na\n.PP\n  b c\n}\ne	3,0	v]]d
+.SH x\na\n.PP\n  b c\n}\ne	3,0	V[[d
+.SH x\na\n.PP\n  b c\n}\ne	3,0	<C-v>]]d
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[(``
+.SH x\na\n.PP\n  b c\n}\ne	3,0	]]``
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d2]]
+.SH x\na\n.PP\n  b c\n}\ne	3,0	](
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[)
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[x
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d[x
+.SH x\na\n.PP\n  b c\n}\ne	3,0	dv])
+.SH x\na\n.PP\n  b c\n}\ne	3,0	dV]]
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[(.
+.SH x\na\n.PP\n  b c\n}\ne	3,0	d])j.
+.SH x\na\n.PP\n  b c\n}\ne	3,0	2d[(
+.SH x\na\n.PP\n  b c\n}\ne	3,0	gU])
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[(j
+.SH x\na\n.PP\n  b c\n}\ne	3,0	[[j
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[(
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[{
+.SH x\na\n.PP\n  b c\n}\ne	4,0	])
+.SH x\na\n.PP\n  b c\n}\ne	4,0	]}
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[[
+.SH x\na\n.PP\n  b c\n}\ne	4,0	]]
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[]
+.SH x\na\n.PP\n  b c\n}\ne	4,0	][
+.SH x\na\n.PP\n  b c\n}\ne	4,0	2[(
+.SH x\na\n.PP\n  b c\n}\ne	4,0	3])
+.SH x\na\n.PP\n  b c\n}\ne	4,0	2]}
+.SH x\na\n.PP\n  b c\n}\ne	4,0	9[{
+.SH x\na\n.PP\n  b c\n}\ne	4,0	2[[
+.SH x\na\n.PP\n  b c\n}\ne	4,0	2]]
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d[(
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d])
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d]}
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d[{
+.SH x\na\n.PP\n  b c\n}\ne	4,0	c[(X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	4,0	y[{
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d[[
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d]]
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d[]
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d][
+.SH x\na\n.PP\n  b c\n}\ne	4,0	y]]
+.SH x\na\n.PP\n  b c\n}\ne	4,0	c]]X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	4,0	v[(d
+.SH x\na\n.PP\n  b c\n}\ne	4,0	v])y
+.SH x\na\n.PP\n  b c\n}\ne	4,0	v]]d
+.SH x\na\n.PP\n  b c\n}\ne	4,0	V[[d
+.SH x\na\n.PP\n  b c\n}\ne	4,0	<C-v>]]d
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[(``
+.SH x\na\n.PP\n  b c\n}\ne	4,0	]]``
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d2]]
+.SH x\na\n.PP\n  b c\n}\ne	4,0	](
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[)
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[x
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d[x
+.SH x\na\n.PP\n  b c\n}\ne	4,0	dv])
+.SH x\na\n.PP\n  b c\n}\ne	4,0	dV]]
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[(.
+.SH x\na\n.PP\n  b c\n}\ne	4,0	d])j.
+.SH x\na\n.PP\n  b c\n}\ne	4,0	2d[(
+.SH x\na\n.PP\n  b c\n}\ne	4,0	gU])
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[(j
+.SH x\na\n.PP\n  b c\n}\ne	4,0	[[j
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[(
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[{
+.SH x\na\n.PP\n  b c\n}\ne	5,0	])
+.SH x\na\n.PP\n  b c\n}\ne	5,0	]}
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[[
+.SH x\na\n.PP\n  b c\n}\ne	5,0	]]
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[]
+.SH x\na\n.PP\n  b c\n}\ne	5,0	][
+.SH x\na\n.PP\n  b c\n}\ne	5,0	2[(
+.SH x\na\n.PP\n  b c\n}\ne	5,0	3])
+.SH x\na\n.PP\n  b c\n}\ne	5,0	2]}
+.SH x\na\n.PP\n  b c\n}\ne	5,0	9[{
+.SH x\na\n.PP\n  b c\n}\ne	5,0	2[[
+.SH x\na\n.PP\n  b c\n}\ne	5,0	2]]
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d[(
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d])
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d]}
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d[{
+.SH x\na\n.PP\n  b c\n}\ne	5,0	c[(X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	5,0	y[{
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d[[
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d]]
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d[]
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d][
+.SH x\na\n.PP\n  b c\n}\ne	5,0	y]]
+.SH x\na\n.PP\n  b c\n}\ne	5,0	c]]X<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	5,0	v[(d
+.SH x\na\n.PP\n  b c\n}\ne	5,0	v])y
+.SH x\na\n.PP\n  b c\n}\ne	5,0	v]]d
+.SH x\na\n.PP\n  b c\n}\ne	5,0	V[[d
+.SH x\na\n.PP\n  b c\n}\ne	5,0	<C-v>]]d
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[(``
+.SH x\na\n.PP\n  b c\n}\ne	5,0	]]``
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d2]]
+.SH x\na\n.PP\n  b c\n}\ne	5,0	](
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[)
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[x
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d[x
+.SH x\na\n.PP\n  b c\n}\ne	5,0	dv])
+.SH x\na\n.PP\n  b c\n}\ne	5,0	dV]]
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[(.
+.SH x\na\n.PP\n  b c\n}\ne	5,0	d])j.
+.SH x\na\n.PP\n  b c\n}\ne	5,0	2d[(
+.SH x\na\n.PP\n  b c\n}\ne	5,0	gU])
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[<Esc>
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[(j
+.SH x\na\n.PP\n  b c\n}\ne	5,0	[[j
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[(
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[{
+x (a\n  {b) c}\n} (d\n{ e)	0,0	])
+x (a\n  {b) c}\n} (d\n{ e)	0,0	]}
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[[
+x (a\n  {b) c}\n} (d\n{ e)	0,0	]]
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[]
+x (a\n  {b) c}\n} (d\n{ e)	0,0	][
+x (a\n  {b) c}\n} (d\n{ e)	0,0	2[(
+x (a\n  {b) c}\n} (d\n{ e)	0,0	3])
+x (a\n  {b) c}\n} (d\n{ e)	0,0	2]}
+x (a\n  {b) c}\n} (d\n{ e)	0,0	9[{
+x (a\n  {b) c}\n} (d\n{ e)	0,0	2[[
+x (a\n  {b) c}\n} (d\n{ e)	0,0	2]]
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d[(
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d])
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d]}
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d[{
+x (a\n  {b) c}\n} (d\n{ e)	0,0	c[(X<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	0,0	y[{
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d[[
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d]]
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d[]
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d][
+x (a\n  {b) c}\n} (d\n{ e)	0,0	y]]
+x (a\n  {b) c}\n} (d\n{ e)	0,0	c]]X<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	0,0	v[(d
+x (a\n  {b) c}\n} (d\n{ e)	0,0	v])y
+x (a\n  {b) c}\n} (d\n{ e)	0,0	v]]d
+x (a\n  {b) c}\n} (d\n{ e)	0,0	V[[d
+x (a\n  {b) c}\n} (d\n{ e)	0,0	<C-v>]]d
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[(``
+x (a\n  {b) c}\n} (d\n{ e)	0,0	]]``
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d2]]
+x (a\n  {b) c}\n} (d\n{ e)	0,0	](
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[)
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[x
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d[x
+x (a\n  {b) c}\n} (d\n{ e)	0,0	dv])
+x (a\n  {b) c}\n} (d\n{ e)	0,0	dV]]
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[(.
+x (a\n  {b) c}\n} (d\n{ e)	0,0	d])j.
+x (a\n  {b) c}\n} (d\n{ e)	0,0	2d[(
+x (a\n  {b) c}\n} (d\n{ e)	0,0	gU])
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[(j
+x (a\n  {b) c}\n} (d\n{ e)	0,0	[[j
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[(
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[{
+x (a\n  {b) c}\n} (d\n{ e)	1,0	])
+x (a\n  {b) c}\n} (d\n{ e)	1,0	]}
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[[
+x (a\n  {b) c}\n} (d\n{ e)	1,0	]]
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[]
+x (a\n  {b) c}\n} (d\n{ e)	1,0	][
+x (a\n  {b) c}\n} (d\n{ e)	1,0	2[(
+x (a\n  {b) c}\n} (d\n{ e)	1,0	3])
+x (a\n  {b) c}\n} (d\n{ e)	1,0	2]}
+x (a\n  {b) c}\n} (d\n{ e)	1,0	9[{
+x (a\n  {b) c}\n} (d\n{ e)	1,0	2[[
+x (a\n  {b) c}\n} (d\n{ e)	1,0	2]]
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d[(
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d])
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d]}
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d[{
+x (a\n  {b) c}\n} (d\n{ e)	1,0	c[(X<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	1,0	y[{
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d[[
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d]]
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d[]
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d][
+x (a\n  {b) c}\n} (d\n{ e)	1,0	y]]
+x (a\n  {b) c}\n} (d\n{ e)	1,0	c]]X<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	1,0	v[(d
+x (a\n  {b) c}\n} (d\n{ e)	1,0	v])y
+x (a\n  {b) c}\n} (d\n{ e)	1,0	v]]d
+x (a\n  {b) c}\n} (d\n{ e)	1,0	V[[d
+x (a\n  {b) c}\n} (d\n{ e)	1,0	<C-v>]]d
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[(``
+x (a\n  {b) c}\n} (d\n{ e)	1,0	]]``
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d2]]
+x (a\n  {b) c}\n} (d\n{ e)	1,0	](
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[)
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[x
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d[x
+x (a\n  {b) c}\n} (d\n{ e)	1,0	dv])
+x (a\n  {b) c}\n} (d\n{ e)	1,0	dV]]
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[(.
+x (a\n  {b) c}\n} (d\n{ e)	1,0	d])j.
+x (a\n  {b) c}\n} (d\n{ e)	1,0	2d[(
+x (a\n  {b) c}\n} (d\n{ e)	1,0	gU])
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[(j
+x (a\n  {b) c}\n} (d\n{ e)	1,0	[[j
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[(
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[{
+x (a\n  {b) c}\n} (d\n{ e)	2,0	])
+x (a\n  {b) c}\n} (d\n{ e)	2,0	]}
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[[
+x (a\n  {b) c}\n} (d\n{ e)	2,0	]]
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[]
+x (a\n  {b) c}\n} (d\n{ e)	2,0	][
+x (a\n  {b) c}\n} (d\n{ e)	2,0	2[(
+x (a\n  {b) c}\n} (d\n{ e)	2,0	3])
+x (a\n  {b) c}\n} (d\n{ e)	2,0	2]}
+x (a\n  {b) c}\n} (d\n{ e)	2,0	9[{
+x (a\n  {b) c}\n} (d\n{ e)	2,0	2[[
+x (a\n  {b) c}\n} (d\n{ e)	2,0	2]]
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d[(
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d])
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d]}
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d[{
+x (a\n  {b) c}\n} (d\n{ e)	2,0	c[(X<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	2,0	y[{
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d[[
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d]]
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d[]
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d][
+x (a\n  {b) c}\n} (d\n{ e)	2,0	y]]
+x (a\n  {b) c}\n} (d\n{ e)	2,0	c]]X<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	2,0	v[(d
+x (a\n  {b) c}\n} (d\n{ e)	2,0	v])y
+x (a\n  {b) c}\n} (d\n{ e)	2,0	v]]d
+x (a\n  {b) c}\n} (d\n{ e)	2,0	V[[d
+x (a\n  {b) c}\n} (d\n{ e)	2,0	<C-v>]]d
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[(``
+x (a\n  {b) c}\n} (d\n{ e)	2,0	]]``
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d2]]
+x (a\n  {b) c}\n} (d\n{ e)	2,0	](
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[)
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[x
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d[x
+x (a\n  {b) c}\n} (d\n{ e)	2,0	dv])
+x (a\n  {b) c}\n} (d\n{ e)	2,0	dV]]
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[(.
+x (a\n  {b) c}\n} (d\n{ e)	2,0	d])j.
+x (a\n  {b) c}\n} (d\n{ e)	2,0	2d[(
+x (a\n  {b) c}\n} (d\n{ e)	2,0	gU])
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[(j
+x (a\n  {b) c}\n} (d\n{ e)	2,0	[[j
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[(
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[{
+x (a\n  {b) c}\n} (d\n{ e)	3,0	])
+x (a\n  {b) c}\n} (d\n{ e)	3,0	]}
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[[
+x (a\n  {b) c}\n} (d\n{ e)	3,0	]]
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[]
+x (a\n  {b) c}\n} (d\n{ e)	3,0	][
+x (a\n  {b) c}\n} (d\n{ e)	3,0	2[(
+x (a\n  {b) c}\n} (d\n{ e)	3,0	3])
+x (a\n  {b) c}\n} (d\n{ e)	3,0	2]}
+x (a\n  {b) c}\n} (d\n{ e)	3,0	9[{
+x (a\n  {b) c}\n} (d\n{ e)	3,0	2[[
+x (a\n  {b) c}\n} (d\n{ e)	3,0	2]]
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d[(
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d])
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d]}
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d[{
+x (a\n  {b) c}\n} (d\n{ e)	3,0	c[(X<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	3,0	y[{
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d[[
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d]]
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d[]
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d][
+x (a\n  {b) c}\n} (d\n{ e)	3,0	y]]
+x (a\n  {b) c}\n} (d\n{ e)	3,0	c]]X<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	3,0	v[(d
+x (a\n  {b) c}\n} (d\n{ e)	3,0	v])y
+x (a\n  {b) c}\n} (d\n{ e)	3,0	v]]d
+x (a\n  {b) c}\n} (d\n{ e)	3,0	V[[d
+x (a\n  {b) c}\n} (d\n{ e)	3,0	<C-v>]]d
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[(``
+x (a\n  {b) c}\n} (d\n{ e)	3,0	]]``
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d2]]
+x (a\n  {b) c}\n} (d\n{ e)	3,0	](
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[)
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[x
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d[x
+x (a\n  {b) c}\n} (d\n{ e)	3,0	dv])
+x (a\n  {b) c}\n} (d\n{ e)	3,0	dV]]
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[(.
+x (a\n  {b) c}\n} (d\n{ e)	3,0	d])j.
+x (a\n  {b) c}\n} (d\n{ e)	3,0	2d[(
+x (a\n  {b) c}\n} (d\n{ e)	3,0	gU])
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[<Esc>
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[(j
+x (a\n  {b) c}\n} (d\n{ e)	3,0	[[j
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[(
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[{
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	])
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	]}
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[[
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	]]
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[]
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	][
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	2[(
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	3])
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	2]}
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	9[{
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	2[[
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	2]]
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d[(
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d])
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d]}
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d[{
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	c[(X<Esc>
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	y[{
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d[[
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d]]
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d[]
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d][
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	y]]
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	c]]X<Esc>
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	v[(d
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	v])y
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	v]]d
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	V[[d
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	<C-v>]]d
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[(``
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	]]``
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d2]]
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	](
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[)
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[x
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d[x
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	dv])
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	dV]]
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[(.
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	d])j.
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	2d[(
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	gU])
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[<Esc>
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[(j
+p("a(", '(', q) )\n  r\\( s ( t )	0,0	[[j
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[(
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[{
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	])
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	]}
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[[
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	]]
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[]
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	][
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	2[(
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	3])
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	2]}
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	9[{
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	2[[
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	2]]
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d[(
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d])
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d]}
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d[{
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	c[(X<Esc>
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	y[{
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d[[
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d]]
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d[]
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d][
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	y]]
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	c]]X<Esc>
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	v[(d
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	v])y
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	v]]d
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	V[[d
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	<C-v>]]d
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[(``
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	]]``
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d2]]
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	](
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[)
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[x
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d[x
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	dv])
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	dV]]
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[(.
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	d])j.
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	2d[(
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	gU])
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[<Esc>
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[(j
+p("a(", '(', q) )\n  r\\( s ( t )	1,0	[[j
+a b\n}	0,1	d]]
+a b\nx }\n}	0,1	d]]
+a b\n  }  x\nc	0,1	d]]
+a\n  }	0,0	d]]
+a\n}\nb	0,0	d]]
+a\n\n}\n\nc	0,0	d][
+a\n}\n}	0,0	2]]
+a\n{\nb\n{	0,0	3]]
+a b\n}((	1,2	d]]
+a b\n}((	0,2	d]]
+a b\n}((	0,2	dv]]
+a b\n}((	0,2	dV]]
+x\na b\n}((	1,1	d]]
+x\na b\n}((	0,0	d]]
+  a b\n}((	0,2	d]]
+x\n  a b	1,3	d[[

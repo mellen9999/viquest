@@ -217,7 +217,7 @@ int mot_first(const Buf *b, int r); // the column of a row's first non-blank
 bool mot_parabreak(const Buf *b, int r); // the row begins a paragraph: empty, or an nroff macro
 bool mot_sent(const Buf *b, Pos *p, int n, bool fwd); // ( ). *p may be left on a row's end
 bool mot_find(const Buf *b, Pos *p, int n, int ch, bool fwd, bool till, bool again);
-bool mot_para(const Buf *b, Pos *p, int n, bool fwd, bool *incl);
+int mot_para(const Buf *b, Pos *p, int n, bool fwd, int what, bool both, bool *incl); // { } with what 0, [[ ]] [] ][ with { or }. 0: no
 bool mot_match(const Buf *b, Pos *p);
 bool mot_pair(const Buf *b, Pos *p, int init, int find, bool back, bool smart, bool esc);
 

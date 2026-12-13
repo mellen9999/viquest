@@ -16,7 +16,7 @@ typedef struct {
   int col;
   bool keep; // see Range
   Jumps j;   // the jumps an object made on its way (is as)
-  bool odd;  // a search failed on a pattern this engine does not read
+  bool odd;  // vim's answer proves nothing: a search failed on a pattern this engine does not read, or ]] ran off the end
 } Mo;
 
 static const char gkeys[] = "gvieEJpP~uU?&\x01\x18"; // the keys that may follow g. the last two are ^A ^X
@@ -179,7 +179,7 @@ static int pending(Vi *v, int k) {
 // the skill a command asks for. -1: no such command
 static int skill(int cmd) {
   char tok[4] = {(char)cmd, 0, 0, 0};
-  if (cmd >> 8 == 'g') tok[0] = 'g', tok[1] = (char)cmd;
+  if (cmd >> 8 == 'g' || cmd >> 8 == '[' || cmd >> 8 == ']') tok[0] = (char)(cmd >> 8), tok[1] = (char)cmd;
   if (cmd == K_ENTER) tok[0] = '+'; // enter is +
   if (cmd == ' ') tok[0] = 'l';     // space is l, and backspace h, that run on over a row's end
   if (cmd == K_BS) tok[0] = 'h';
@@ -340,8 +340,27 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
     break;
   case '{': case '}': // the held column is let go even when the move fails (nv_findpar)
     m.one = true;
-    if (!mot_para(b, p, n, cmd == '}', &m.incl)) m.res = MO_FAIL;
+    if (!mot_para(b, p, n, cmd == '}', 0, false, &m.incl)) m.res = MO_FAIL;
     break;
+  case '[' << 8 | '[': case '[' << 8 | ']': case ']' << 8 | ']': case ']' << 8 | '[': { // sections: [[ ]] to a row that opens with {, [] ][ with } (nv_brackets)
+    bool fwd = cmd >> 8 == ']';
+    int what = cmd >> 8 == (cmd & 0xff) ? '{' : '}';
+    int got = mot_para(b, p, n, fwd, what, op && fwd && what == '{', &m.incl); // vi's way: ]] after an operator stops at a } too
+    if (!got) m.res = MO_FAIL;
+    else if (!op) p->c = mot_first(b, p->r);
+    m.odd = got < 0;
+    break;
+  }
+  case '[' << 8 | '(': case '[' << 8 | '{': case ']' << 8 | ')': case ']' << 8 | '}': { // out to the bracket not yet closed (nv_bracket_block)
+    m.want = W_OK;
+    int find = cmd & 0xff, init = find == '(' ? ')' : find == '{' ? '}' : find == ')' ? '(' : '{';
+    Pos at = *p;
+    int k = 0;
+    while (k < n && mot_pair(b, &at, init, find, cmd >> 8 == '[', true, false)) k++;
+    if (!k) m.res = MO_FAIL;
+    else *p = at; // a count past the last one there is stops at that one
+    break;
+  }
   case '(': case ')': // a cut of any size goes to "1 (nv_brace). left on a row's end, the move takes its last letter
     m.one = true;
     if (!mot_sent(b, p, n, cmd == ')')) m.res = MO_FAIL;
@@ -614,7 +633,7 @@ static int run(Vi *v, int k, int cmd) {
   }
 
   lock = vi_gate(v, cmd);
-  if (lock < 0 && in("!<=>KQUZ[]z", cmd)) v->gap = true; // vim's, left out: shifts, filters, ex mode, folds
+  if (lock < 0 && in("!<=>KQUZz", cmd)) v->gap = true; // vim's, left out: shifts, filters, ex mode, folds
   // a count or an operator followed by something that is not a move is thrown away, like vim
   if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
@@ -623,6 +642,7 @@ static int run(Vi *v, int k, int cmd) {
   if (in("nN", cmd) && find_pat(v)[0]) find_last(v); // n takes up :s's pattern when that was used last, for good
   Mo m = motion(v, cmd, n, counted, op);
   if (m.res == MO_FAIL && in("/?nN*#", cmd)) v->miss = !find_pat(v)[0] ? MISS_OLD : m.odd ? MISS_ODD : MISS_PAT;
+  if (m.res != MO_FAIL && m.odd) v->wart = true;
   if (m.res == MO_FAIL && in("'`", cmd)) {
     Spot why;
     mark_get(v, v->mark_ch, &why);
@@ -630,7 +650,7 @@ static int run(Vi *v, int k, int cmd) {
     v->miss_mark = v->mark_ch;
     v->miss_by = op ? 0 : cmd;
   }
-  if (m.res != MO_FAIL && (in("G{}()%/?nN*#'`HML", cmd) || cmd == CMD_GG)) mark_jump(v); // these are jumps: '' leads back
+  if (m.res != MO_FAIL && (in("G{}()%/?nN*#'`HML", cmd) || cmd == CMD_GG || cmd >> 8 == '[' || cmd >> 8 == ']')) mark_jump(v); // these are jumps: '' leads back
   if ((cmd & CMD_OBJ) && in("()b[]{}B<>", cmd & 0xff)) mark_jump(v); // and so is looking for a block, found or not (current_block)
   mark_jumps(v, &m.j); // and each step of looking for a sentence
   if (!op || m.res == MO_FAIL) return go(v, cmd, m); // an operator whose move fails is dropped: only the move's own effect stays
@@ -680,7 +700,7 @@ static int normal(Vi *v, int k) {
     return vi_finish(v, had || v->vis ? 0 : EV_NOKEY);
   }
 
-  if (v->wait) { // the second key of f t F T g r " and of an object
+  if (v->wait) { // the second key of f t F T g r " [ ] and of an object
     int first = v->wait;
     v->wait = 0;
     if (first == 'r' && k == K_NL) k = K_ENTER; // r and a line feed breaks the row, as r and enter
@@ -725,6 +745,12 @@ static int normal(Vi *v, int k) {
       return vi_finish(v, ev);
     } else if (first == 'i' || first == 'a') {
       cmd = CMD_OBJ | first << 8 | k;
+    } else if (first == '[' || first == ']') {
+      if (!in(first == '[' ? "({[]" : ")}[]", k)) { // vim's other [ and ] commands, and nvim's own ([q [<space>): left out
+        if (in("*/#mM'`fiIdDpPzcrsSqQlLtTaAbB \t\x04\x0c\x11\x14", k)) v->gap = true;
+        return vi_finish(v, EV_BELL);
+      }
+      cmd = first << 8 | k;
     } else if (first == 'm') {
       if (!vi_setmark(v, k)) return v->miss = MISS_MARK_ODD, vi_finish(v, EV_BELL);
       return vi_finish(v, EV_MARKED);
@@ -759,6 +785,11 @@ static int normal(Vi *v, int k) {
       if (k == 'q' && v->playing) return vi_finish(v, 0); // a register playing cannot start or stop a recording
       if (k == 'q' && v->taping >= 0) return tape_stop(v);
       v->wait = k;
+      return pending(v, k);
+    }
+    if (k == '[' || k == ']') { // [( [[ and the rest: the second key says which (nv_brackets)
+      v->wait = k;
+      vi_rec(v, k);
       return pending(v, k);
     }
     bool obj = (v->op || v->vis) && (k == 'i' || k == 'a'); // an object's first key
