@@ -45,6 +45,21 @@ int room_foes(const Game *g) {
   return n;
 }
 
+// the first foe with fewer letters in the text now than it had in `was`, 0 none
+int room_cut_foe(const Game *g, const Buf *was) {
+  int left[MAX_THING] = {0};
+  for (int r = 0; r < was->n; r++)
+    for (int c = 0; c < was->row[r].len; c++)
+      if (is_foe(was->row[r].c[c].kind)) left[was->row[r].c[c].id % MAX_THING]++;
+  const Buf *b = &g->vi.buf;
+  for (int r = 0; r < b->n; r++)
+    for (int c = 0; c < b->row[r].len; c++)
+      if (is_foe(b->row[r].c[c].kind)) left[b->row[r].c[c].id % MAX_THING]--;
+  for (int i = 1; i <= g->nth; i++)
+    if (is_foe(g->th[i].kind) && left[i] > 0) return i;
+  return 0;
+}
+
 // a lamp cut away is no lamp. a beacon cut away is a dark one: no cut lights a room
 int room_lamps(const Game *g, bool lit) {
   int n = 0;
@@ -320,9 +335,9 @@ static void reshape(Game *g) {
     int k = order[i];
     if (d->door[k].used) buf_ins(b, wall_at[k].r, wall_at[k].c, (Cell){door_face(g, k), KD_DOOR, (uint8_t)k});
   }
-  // the cursor stays inside too. writing may rest past the end of a row, but never past a door
+  // the cursor stays inside too. writing may rest past the end of a row, and so may a light, but never past a door
   if (cur->r >= ROOM_H) cur->r = ROOM_H - 1;
-  bool past = g->vi.mode == MODE_INSERT && !(d->door[DR_E].used && cur->r == DOOR_ROW);
+  bool past = (g->vi.mode == MODE_INSERT || g->vi.vis) && !(d->door[DR_E].used && cur->r == DOOR_ROW);
   if (cur->c > ROOM_W - !past) cur->c = ROOM_W - !past;
 }
 
@@ -335,7 +350,8 @@ static void mend(Game *g) {
   if (!d->arena) return;
   Buf *b = &g->vi.buf;
   Pos *cur = &g->vi.cur;
-  bool whole = b->n == ROOM_H && cur->r < ROOM_H && cur->c <= ROOM_W - (g->vi.mode != MODE_INSERT);
+  bool ends = g->vi.mode == MODE_INSERT || g->vi.vis; // writing, or lighting, the hero may stand on a row's end
+  bool whole = b->n == ROOM_H && cur->r < ROOM_H && cur->c <= ROOM_W - !ends;
   int doors = 0;
   for (int r = 0; whole && r < ROOM_H; r++) {
     whole = b->row[r].len == ROOM_W;
@@ -471,6 +487,7 @@ static void climb_out(Game *g) {
 static void fall(Game *g, const char *why) {
   hurt(g, why, "");
   climb_out(g);
+  g->vi.vis = 0; // and the light goes out
   g->shade.over = true;
 }
 
@@ -720,7 +737,7 @@ static void gutter(Game *g) {
 // that takes what lies there. what was cut before stays cut: there is no undoing back across a wave
 static void rise(Game *g) {
   const ScrDef *d = &g->w.scr[g->scr];
-  if (!waves_left(g) || room_foes(g) || g->vi.mode != MODE_NORMAL || !vi_idle(&g->vi)) return; // not into a half-made stroke
+  if (!waves_left(g) || room_foes(g) || g->vi.mode != MODE_NORMAL || !vi_idle(&g->vi) || g->vi.vis) return; // not into a half-made stroke
   if ((d->chest >= 0 && !g->chest_taken[g->scr]) || (d->pick && !g->picked[g->scr])) return;
   const Wave *v = &g->w.wave[d->wave + g->wave++];
   Buf *b = &g->vi.buf;
@@ -787,7 +804,7 @@ void room_tick(Game *g) {
   bool fresh = !same(g->feet, g->vi.cur) || (now && (now->kind != g->ground.kind || now->id != g->ground.id));
   if (now && now->kind == KD_DOOR && g->w.scr[g->scr].door[now->id].call && vi_called(&g->vi)) fresh = true; // called by name from its own step
   if (now && now->kind == KD_BEACON && vi_marked(&g->vi)) fresh = true; // and a beacon flown to from where it stands
-  if (g->vi.mode == MODE_INSERT) fresh = false; // writing, not walking: the landing comes at esc
+  if (g->vi.mode == MODE_INSERT || g->vi.vis) fresh = false; // writing or lighting, not walking: the landing comes when it ends
   if (fresh && land(g)) return;
   int in = g->vi.mode == MODE_INSERT ? g->in_lock : room_lock_at(g, g->vi.cur);
   if (in && in != g->in_lock && !g->th[in].wound) room_tell(g, in); // stepping into a lock: it says what it wants

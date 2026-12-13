@@ -245,6 +245,7 @@ bool world_parse(World *w, const char *src) {
       if (!d->pick) return fail(w, d, "pick wants sigil or chart");
     }
     else if (!strcmp(key, "dark")) d->dark = number(&s);
+    else if (!strcmp(key, "night")) d->night = true;
     else if (!strcmp(key, "pair")) word(s, d->pair_name, sizeof d->pair_name); // pair SCREEN: its beacons and this one's must burn at once
     else if (!strcmp(key, "lock")) { // lock TEXT: what the next lock must read. " / " stands for a row end
       if (d->nlock >= MAX_LOCK || strlen(s) >= WANT_MAX) return fail(w, d, "too many locks, or one wants too much");

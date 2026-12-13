@@ -1,0 +1,200 @@
+# dungeon 10: the gloam. its item is the lantern: v lights from where you stand and a move spreads the light,
+# V lights whole rows, o and gv. any stroke over the light works on all of it.
+# night: no light here but the hero's own. a foe is cut only by a stroke made over a selection
+
+screen gloam1
+title the last light
+zone gloam
+at 1 4
+ragged
+say a chest. and past it something in the dusk that no blade finds, for no light falls on it.
+hint w is the chest. 3G is the murk: v lights it, e spreads the light to its end, d cuts what is lit. gg is the way on.
+map
+|  ^
+|
+|  murk  the sun is down behind the hill.
+|        no light reaches here but your own.
+|
+|  #    [lantern]
+tag
+|  1
+|
+|  FFFF
+|
+|
+|  5    CCCCCCCCC
+door 5 pass10 5
+door 1 slay
+chest lantern
+night
+proof 5 1 9 w<CR>3Gvedgg
+
+screen gloam2
+title the one shadow
+zone gloam
+at 1 3
+ragged
+say the dark here has a shape, and it is all one thing: cut one row of it and the rest strike. V lights whole rows.
+hint 4k, then V: the row is lit. 2j: three rows are. d. gg is the way on.
+map
+|  ^
+|
+|  the shadow lies in rows, and all of it is awake.
+|
+|  gloomgloomgloom
+|  gloomgloomgloom
+|  gloomgloomgloom
+|
+|  v
+tag
+|  1
+|
+|
+|
+|  BBBBBBBBBBBBBBB
+|  BBBBBBBBBBBBBBB
+|  BBBBBBBBBBBBBBB
+|
+|  3
+door 1 slay
+night
+proof 3 1 8 4kV2jdgg
+
+screen gloam3
+title the crossroads
+zone gloam
+at 1 2
+ragged
+say three ways from here. the one north is sealed, and wants a sigil. west and east lie open.
+hint the sigil lies east: 2k and $. a chart of the dusk lies west: 2k and 0. gg is the sealed way up.
+map
+|            ^
+|
+|<   a post stands where the roads meet, its sign gone.   >
+|
+|            v
+tag
+|            1
+|
+|4                                                        2
+|
+|            3
+door 1 sigil
+proof 3 2 3 2k$
+
+screen gloam4
+title the ring of stones
+zone gloam
+at 0 2
+ragged
+say wisps in a ring of stones, and a chart in the grass. i( after v lights all that the brackets hold.
+hint b, then vi( and d: every wisp at once. 2j is the chart. 2k and $ is the way back.
+map
+|  the wisps have gathered where the old stones stand.
+|  (wisp wisp wisp wisp)                                  >
+|
+|  [chart]
+tag
+|
+|   FFFF fFFF FFFF ffff                                   2
+|
+|  KKKKKKK
+door 2 slay
+pick chart
+night
+proof 2 2 10 bvi(d2j2k$
+
+screen gloam5
+title the far hollow
+zone gloam
+at 2 2
+ragged
+say something hangs off the end of one row and holds on to the start of the next. a light runs on from row to row.
+hint j$b is its head. v, then e and e: the light runs over the break. d. G is the sigil, gg the way back.
+map
+|<   the far hollow, where the road gives out.
+|  a thing hangs off the end of this row      shadow
+|shadow  and holds on to the start of this one.
+|
+|      [sigil]
+tag
+|4
+|                                             BBBBBB
+|bbbbbb
+|
+|      KKKKKKK
+door 4 slay
+pick sigil
+night
+proof 4 4 10 j$bveedGgg
+
+screen gloam6
+title the moth field
+zone gloam
+at 1 1
+ragged
+say three moths, each on its own row. do it once with the light. the echo does it again, as much again.
+hint 4k^ is the first: ved. then j and a dot. and again. gg is the way on.
+map
+|  ^
+|
+|  moths, drawn to the lantern.
+|
+|  moth  over the grass
+|  moth  over the stones
+|  moth  over the water
+|
+|  v
+tag
+|  1
+|
+|
+|
+|  FFFF
+|  FFFF
+|  FFFF
+|
+|  3
+door 1 slay
+night
+proof 3 1 12 4k^vedj.j.gg
+
+screen gloam7
+title the dusk king
+zone gloam
+at 1 0
+ragged
+say the dusk king sleeps in coils over three rows, a pilgrim at either end. light it from head to tail, and cut once.
+hint 4kfd is its head: v. 3e runs the light on to its tail. d. $ on the top row is the way on.
+map
+|                                    >
+|  a pilgrim sleeps.  duskduskdusk
+|  duskduskduskduskduskdusk
+|  dusk  a pilgrim sleeps.
+|
+|  v
+tag
+|                                    2
+|    PPPPPPP          BBBBBBBBBBBB
+|  bbbbbbbbbbbbbbbbbbbbbbbb
+|  BBBB    PPPPPPP
+|
+|  3
+door 2 slay
+regrow 2
+night
+proof 3 2 10 4kfdv3edk$
+
+screen gloam8
+title the end of the dusk
+zone gloam
+at 2 0
+ragged
+say a heart. the lantern burns low, and morning is a long way off.
+hint $ is the heart.
+map
+|<       the road runs on into the night.     heart
+tag
+|4                                            HHHHH
+end
+proof 4 0 1 $

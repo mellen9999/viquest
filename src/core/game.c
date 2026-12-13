@@ -38,7 +38,9 @@ static void look(Game *g) {
   int id = room_lock_at(g, g->vi.cur);
   const Cell *x = buf_at(&g->vi.buf, g->vi.cur);
   int dark = g->w.scr[g->scr].dark;
+  bool foe = x && (x->kind == KD_FOE || x->kind == KD_WALKER || x->kind == KD_BOSS || x->kind == KD_SPIT || x->kind == KD_GROW);
   if (id) room_tell(g, id);
+  else if (foe && g->w.scr[g->scr].night) game_say(g, "it hides in the dark, and no stroke cuts what it cannot see. v lights from where you stand, a move spreads the light, then d.");
   else if (x && x->kind == KD_BEACON && dark) game_say(g, "%s here it burns %d keys, until all burn at once.", what[KD_BEACON], dark);
   else if (x && x->kind < sizeof what / sizeof *what && what[x->kind]) game_say(g, "%s", what[x->kind]);
   else hint(g);
@@ -62,6 +64,25 @@ static void marks(Game *g) {
   }
   if (big) game_say(g, "%s", line);
   else if (!small) game_say(g, "nothing is chalked yet. ma marks the spot you stand on.");
+}
+
+// working room for one key, too big for the stack. filled anew before every use, so nothing of one
+// game or one key lives on in it
+static Vi kept;
+
+// vi takes the key. in a room with no light but the hero's own, a key that would take a letter from a
+// foe is turned away whole unless the stroke was made over a selection: the text, the cursor and the
+// bottles are as they were, and a stroke half typed is dropped
+static int stroke(Game *g, int k) {
+  bool night = g->w.scr[g->scr].night && room_foes(g) > 0;
+  if (night) kept = g->vi;
+  int ev = vi_key(&g->vi, k);
+  int foe = night && !g->vi.lit && !g->vi.rewound ? room_cut_foe(g, &kept.buf) : 0;
+  if (!foe) return ev;
+  g->vi = kept;
+  if (g->vi.mode == MODE_NORMAL && !vi_idle(&g->vi)) vi_key(&g->vi, K_ESC);
+  game_say(g, "your blade finds no %s in the dark. light it first: v, then a move, then the stroke.", g->th[foe].name);
+  return EV_BELL;
 }
 
 static void run_cmd(Game *g) {
@@ -126,12 +147,12 @@ static void play_key(Game *g, int k) {
     game_say(g, "arrows are dead here. walk with h j k l.");
     return;
   }
-  if (g->vi.mode != MODE_INSERT) {
+  if (g->vi.mode != MODE_INSERT && !g->vi.vis) { // where a writing or a light began is where the hero stood
     const Cell *at = buf_at(&g->vi.buf, g->vi.cur);
     g->feet = g->vi.cur;
     g->ground = at ? *at : (Cell){0};
   }
-  int ev = vi_key(&g->vi, k);
+  int ev = stroke(g, k);
   for (int i = 0; i < 26; i++) { // a capital chalked or moved in this room is remembered for every room
     Spot at = g->vi.mark[MARK_LOW + i];
     if (at.r >= 0) g->warp[i] = (Warp){(int16_t)g->scr, at.r, at.c};
@@ -142,6 +163,7 @@ static void play_key(Game *g, int k) {
     else game_say(g, "this spot is where `` leads back to now.");
   }
   if (g->vi.full) game_say(g, "the page is full. nothing more fits here.");
+  if (g->vi.gap) game_say(g, "that stroke is vim's, and this land has not learned it yet.");
   switch (g->vi.miss) {
   case MISS_PAT: game_say(g, "nothing here is named %s.", g->vi.pat); break;
   case MISS_OLD: game_say(g, "no name to look for yet. type / and a name, then enter."); break;
@@ -165,7 +187,7 @@ static void play_key(Game *g, int k) {
   }
   g->rewound = g->vi.rewound;
   g->wrote = (ev & EV_CHANGED) != 0;
-  g->vi.full = g->vi.wart = g->vi.rewound = false;
+  g->vi.full = g->vi.wart = g->vi.rewound = g->vi.gap = false;
   g->vi.miss = 0;
   if (ev & EV_LOCKED) {
     game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);

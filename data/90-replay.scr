@@ -143,3 +143,17 @@ replay $
 replay GmB`B`Agg
 replay 2k2wma3Gd`agg
 replay G<CR>
+# down the far side into the gloam: the lantern, the one shadow
+replay $
+replay w<CR>3Gvedgg
+replay 4kV2jdgg
+# east of the crossroads for the sigil, west for the chart, then north through the sigil door
+replay 2k$
+replay j$bveedGgg
+replay 0
+replay bvi(d2j2k$
+replay gg
+# the moth field, the dusk king, the end of the dusk
+replay 4k^vedj.j.gg
+replay 4kfdv3edk$
+replay $<CR>

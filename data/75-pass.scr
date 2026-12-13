@@ -241,21 +241,21 @@ title the top of the pass
 zone pass
 at 1 0
 ragged
-say a heart. every letter you chalked is still down there in the fog, and each one is a way back.
-hint G, or walk.
+say a heart, and a way down the far side, into the dusk. every letter you chalked is still a way back.
+hint G is the heart. $ from there is the way down.
 map
 |  <
 |
 |  the far side of the hill is all new country.
 |  the marks you leave are the road home.
 |
-|  heart
+|  heart        #
 tag
 |  4
 |
 |
 |
 |
-|  HHHHH
-end
-proof 4 0 1 G
+|  HHHHH        5
+door 5 gloam1 5
+proof 4 5 3 G<CR>$

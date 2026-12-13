@@ -36,6 +36,7 @@ void shade_begin(Game *g) {
   s->pat_dir = g->vi.pat_dir;
   s->keys = s->rest_keys = 0;
   s->cut = s->cut_now = s->over = s->live = s->lined = false;
+  s->dim = g->vi.vis != 0;
   for (int i = 1; i <= g->nth; i++) // what moves, spits or grows by itself makes every later tick a guess
     if (g->th[i].hp && (g->th[i].kind == KD_WALKER || g->th[i].kind == KD_SPIT || g->th[i].kind == KD_BOSS || g->th[i].kind == KD_GROW)) s->live = true;
 }
@@ -238,6 +239,7 @@ static void tell(Game *g, int kind, const char *raw, const char *show, int len, 
 static void walk_tip(Game *g, int kind, Pos to, int n, int by) {
   char raw[SHADE_TIP], show[2 * SHADE_TIP];
   const Cell *x = buf_at(&g->shade.buf, to);
+  if (g->shade.dim) return;
   if (kind == TIP_CUT && !(x && plain(x->kind))) return; // where the cutting began was not ground to stand on then
   if (!by && g->shade.lined) by = '/';
   int len = n > WASTE ? walk(g, &to, kind == TIP_WALK, n - WASTE, by, g->shade.live, raw, show) : 0;
@@ -249,7 +251,7 @@ void shade_landed(Game *g, int by) {
   Shade *s = &g->shade;
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur), *was = buf_at(&s->buf, g->vi.cur);
   bool stood = now && was && now->kind == was->kind && now->id == was->id; // it was here all along
-  if (!s->cut && !s->over && stood) walk_tip(g, TIP_WALK, g->vi.cur, s->keys, by);
+  if (!s->cut && !s->over && stood && !g->vi.vis) walk_tip(g, TIP_WALK, g->vi.cur, s->keys, by); // lighting is no walk
   s->over = true;
 }
 
@@ -274,7 +276,7 @@ void shade_killed(Game *g, int id) {
   int n = s->keys, kind = g->th[id].kind;
   bool was_over = s->over;
   s->over = true;
-  if (was_over || g->rewound || n <= WASTE) return; // a kill made by turning time back is no kill to better
+  if (was_over || g->rewound || n <= WASTE || s->dim) return; // a kill made by turning time back is no kill to better
   static Tally had, has, now;
   tally(&s->buf, &had);
   tally(&g->vi.buf, &now);
@@ -293,11 +295,15 @@ void shade_killed(Game *g, int id) {
     if (walk(g, &first, false, n - WASTE - 1, false, false, pre[pres], pre_show[pres])) pres++;
     if (!same(rest, first) && walk(g, &rest, false, n - WASTE - 1, false, false, pre[pres], pre_show[pres])) pres++;
   }
-  // the strokes that might take it whole. the hero's own last one is tried too
+  // the strokes that might take it whole. the hero's own last one is tried too. where there is no light
+  // but the hero's own, only a stroke over a selection cuts a foe: those are the ones tried
+  bool night = g->w.scr[g->scr].night;
   char cmd[14][SHADE_TIP] = {"x", "", "dw", "de", "dW", "dE", "D", "dd", "diw", "daw", "diW", "daW", ""};
-  if (hp > 1) snprintf(cmd[1], SHADE_TIP, "%dx", hp);
+  static const char *const lit[13] = {"vd", "", "ved", "vEd", "v$d", "Vd", "viwd", "vawd", "viWd", "vaWd", "vipd", "vapd", ""};
+  for (int i = 0; night && i < 13; i++) snprintf(cmd[i], SHADE_TIP, "%s", lit[i]);
+  if (hp > 1) snprintf(cmd[1], SHADE_TIP, night ? "v%dld" : "%dx", night ? hp - 1 : hp);
   const Rec *dot = &g->vi.dot;
-  bool typed = dot->n > 0 && dot->n < 8 && dot->reg == REG_NONE;
+  bool typed = dot->n > 0 && dot->n < 8 && dot->reg == REG_NONE && !dot->vis; // a stroke over a selection is not its last key alone
   for (int i = 0; typed && i < dot->n; i++) typed = dot->key[i] > ' ' && dot->key[i] < 127;
   if (typed) {
     int o = dot->count ? snprintf(cmd[12], SHADE_TIP, "%d", dot->count) : 0;
@@ -315,7 +321,7 @@ void shade_killed(Game *g, int id) {
       scratch(g, v);
       bool ok = true;
       for (const char *k = keys; *k && ok; k++) ok = !(vi_key(v, (unsigned char)*k) & (EV_BELL | EV_LOCKED | EV_NOKEY));
-      if (!ok || !vi_idle(v) || v->mode != MODE_NORMAL) continue;
+      if (!ok || !vi_idle(v) || v->mode != MODE_NORMAL || v->vis || (night && !v->lit)) continue;
       tally(&v->buf, &has);
       for (int k = 0; k <= KD_PICK && ok; k++) // every foe the hero's stroke felled must fall: a beast of three rows is not one row
         for (int i = 0; foe(k) && i < MAX_THING && ok; i++)
@@ -355,7 +361,7 @@ void shade_settle(Game *g) {
   if (s->over && !rests) return; // ended in the middle of writing: the next begins when the hand is free
   if (s->over || (s->cut && rests && !wounded(g))) { // a change that is done, and no half-made kill
     shade_begin(g);
-  } else if (!s->cut && rests) {
+  } else if (!s->cut && rests && !g->vi.vis) { // where a light was struck is where the walk ended
     s->rest = g->vi.cur;
     s->rest_keys = s->keys;
   }

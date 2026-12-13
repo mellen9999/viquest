@@ -26,6 +26,8 @@
 #                          a tag row may run past its map row: _ there lays bare ground to walk on
 # regrow N   dark N        a boss regrows every N ticks / a lit lamp or beacon goes out after N ticks
 # pair SCREEN              this room's beacons and that room's must burn at once. both rooms say it
+# night                    no light here but the hero's own: a foe is cut only by a stroke made over a
+#                          selection (v or V, moves, then the stroke). any other cut of one is turned away
 # then TEXT                an arena's next wave: the map and tag that follow are laid over the room, and TEXT
 #                          said, once nothing is left there to kill or to take. foes, friends, scenery, void.
 #                          a slay door stays sealed until the last wave is beaten. that is a boss in parts,

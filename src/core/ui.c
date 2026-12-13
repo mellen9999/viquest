@@ -84,7 +84,7 @@ static void walls(const Game *g, Screen *s, Lay l) {
 
 // one cell of the room: the glyph is always the text itself, only blank ground is drawn as a dot.
 // lock: the lock this cell lies in, 0 none. its text is yellow until it reads true, then green
-static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock) {
+static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock, bool lit) {
   int ch = x->ch, fg = C_WHITE, attr = 0;
   const Thing *t = &g->th[x->id < MAX_THING ? x->id : 0];
   switch (x->kind) {
@@ -109,7 +109,9 @@ static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock
   case KD_FRIEND: fg = C_CYAN; attr = A_BOLD; break;
   case KD_RING: case KD_BEACON: fg = C_YELLOW; attr = t->wound ? A_BOLD : 0; break;
   }
-  put(s, r, c, ch, fg, attr);
+  bool foe = x->kind == KD_FOE || x->kind == KD_WALKER || x->kind == KD_BOSS || x->kind == KD_SPIT || x->kind == KD_GROW;
+  if (foe && g->w.scr[g->scr].night && !lit) fg = C_BLUE, attr &= A_BLINK; // in the dark a foe is only a shape, until the light finds it
+  put(s, r, c, ch, fg, attr | (lit ? A_REV : 0));
 }
 
 static void map(const Game *g, Screen *s, Lay l) {
@@ -124,12 +126,17 @@ static void map(const Game *g, Screen *s, Lay l) {
   if (p.c >= MAP_C + MAP_W - ox) ox = MAP_C, left = p.c >= MAP_W ? p.c - MAP_W + 1 : 0;
   if (p.r >= MAP_R + l.pane_h - oy) oy = MAP_R, top = p.r >= l.pane_h ? p.r - l.pane_h + 1 : 0;
   int lock = 0; // rows above the pane still count: a lock may open up there
-  for (int r = 0; r < b->n && oy + r - top < MAP_R + l.pane_h; r++)
+  for (int r = 0; r < b->n && oy + r - top < MAP_R + l.pane_h; r++) {
+    int la = 0, lz = 0; // the light: cells la to lz-1 of this row. one past the end is the row's break
+    bool lit = vi_lit(&g->vi, r, &la, &lz);
     for (int c = 0; c < b->row[r].len; c++) {
       const Cell *x = &b->row[r].c[c];
       if (x->kind == KD_LOCK) lock = lock == x->id ? 0 : lock ? lock : x->id;
-      if (r >= top && c >= left && ox + c - left < MAP_C + MAP_W) cell(g, s, oy + r - top, ox + c - left, x, x->kind == KD_LOCK ? 0 : lock);
+      if (r >= top && c >= left && ox + c - left < MAP_C + MAP_W) cell(g, s, oy + r - top, ox + c - left, x, x->kind == KD_LOCK ? 0 : lock, lit && c >= la && c < lz);
     }
+    int end = b->row[r].len; // a lit break, or an empty row lit whole, shows as one lit cell
+    if (lit && lz > end && la <= end && r >= top && end >= left && ox + end - left < MAP_C + MAP_W) put(s, oy + r - top, ox + end - left, ' ', C_WHITE, A_REV);
+  }
   int ch = buf_ch(b, p);
   bool writing = g->vi.mode == MODE_INSERT; // the hero is where the next letter goes
   put(s, oy + p.r - top, ox + p.c - left, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD);
@@ -296,7 +303,8 @@ static void hud(const Game *g, Screen *s) {
     return;
   } else {
     bool writing = g->vi.mode == MODE_INSERT;
-    c = text(s, LAST, 1, writing ? " INSERT " : " NORMAL ", writing ? C_GREEN : C_WHITE, A_BOLD);
+    const char *mode = writing ? " INSERT " : g->vi.vis == 'V' ? " VISUAL LINE " : g->vi.vis ? " VISUAL " : " NORMAL ";
+    c = text(s, LAST, 1, mode, writing ? C_GREEN : C_WHITE, A_BOLD | (g->vi.vis ? A_REV : 0));
     if (g->vi.show[0]) {
       c = text(s, LAST, c, g->vi.show, C_YELLOW, A_BOLD);
       put(s, LAST, c, ' ', C_WHITE, 0);

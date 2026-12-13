@@ -3,7 +3,7 @@
 #pragma once
 #include <stdbool.h>
 
-enum { RM_ROWS = 12, RM_COLS = 58, MAX_SCR = 96, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64, MAX_ZONE = 16, MAX_WAVE = 24 };
+enum { RM_ROWS = 12, RM_COLS = 58, MAX_SCR = 128, MAX_DOOR = 6, TEXT_MAX = 170, MAX_LOCK = 8, WANT_MAX = 64, MAX_ZONE = 16, MAX_WAVE = 24 };
 
 // an arena is a room of the one size, with its doors in the middle of its walls. doors 1-4 face
 // north, east, south, west and lead to the room next door on the zone's grid. 5 and 6 are stairs
@@ -68,6 +68,7 @@ typedef struct {
   bool ragged;                // rows keep their own lengths (an empty row is a real empty row)
   int regrow;                 // a boss here grows a letter back every this many ticks
   int dark;                   // a lit lamp or beacon here goes out after this many ticks, 0 never
+  bool night;                 // no light here but the hero's own: a foe is cut only by a stroke made over a selection
   int pair;                   // the screen whose beacons answer this one's: both rooms must burn at once. -1 none
   char pair_name[16];
   int wave, nwave;            // its waves, in order, in World.wave: a `then` line each

@@ -46,6 +46,7 @@ typedef struct {
   bool cut_now;  // for the first time, on this key
   bool live;     // something here moved, spat or grew by itself when it began: only a single key is sure
   bool over;     // the stretch ended on this key. the next begins when the key is done
+  bool dim;      // a selection stood open when it began: the keys of this stretch read otherwise, and the shade keeps quiet
   // the last thing said, for the tests: which kind, the keys named, where or whom they were for
   int told, tip_kind, tip_id;
   Pos tip_at;
@@ -107,6 +108,7 @@ void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)
 void game_whisper(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3))); // the shade's voice
 bool game_said(const Game *g, const char *part);  // one of the messages from the last key holds this text
 int room_foes(const Game *g);
+int room_cut_foe(const Game *g, const Buf *was); // the first foe with fewer letters now than in that text, 0 none
 int room_lamps(const Game *g, bool lit);         // lamps and beacons
 bool room_beacons(const Game *g);                // this room has beacons
 int room_locks(const Game *g, bool done);

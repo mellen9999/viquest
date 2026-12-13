@@ -761,6 +761,69 @@ static void test_lode(void) {
   CHECK(g.hearts == 0 && g.state == ST_CARD, "lode: ten veins left standing took %d hearts of three", START_HEARTS - g.hearts);
 }
 
+// how a letter of the room is drawn: the first cell that shows it, from the map pane down
+static const Px *drawn(const Screen *s, int ch) {
+  for (int r = 3; r < SCR_H - 1; r++)
+    for (int c = 1; c < SCR_W - 1; c++)
+      if (s->px[r][c].ch == ch) return &s->px[r][c];
+  return NULL;
+}
+
+static bool on_bar(const Screen *s, const char *t) {
+  char row[SCR_W + 1];
+  for (int c = 0; c < SCR_W; c++) row[c] = s->px[SCR_H - 1][c].ch < 128 ? (char)s->px[SCR_H - 1][c].ch : '?';
+  row[SCR_W] = 0;
+  return strstr(row, t) != NULL;
+}
+
+// the gloam: night rooms, where only a stroke made over a selection cuts a foe
+static void test_gloam(void) {
+  static Screen scr;
+  int gloam1 = world_find(&g.w, "gloam1");
+  static const char *const dark[] = {"3Gx", "3GD", "3Gdw", "3Gdd", "3G3x", "3Gde", "3Gdiw"};
+  for (unsigned i = 0; i < sizeof dark / sizeof *dark; i++) { // every unlit cut is turned away whole
+    in_room("gloam1", dark[i]);
+    CHECK(room_foes(&g) == 1 && g.th[1].hp == 4 && game_said(&g, "finds no murk") && vi_idle(&g.vi) && g.vi.dot.n == 0 && g.vi.buf.row[2].len == 40,
+          "gloam: %s cut the murk in the dark (%d left)", dark[i], g.th[1].hp);
+  }
+  in_room("gloam1", "3Gved");
+  CHECK(room_foes(&g) == 0 && game_said(&g, "a door grinds open") && g.hearts == START_HEARTS, "gloam: ved did not cut the murk");
+  feed("u");
+  CHECK(room_foes(&g) == 1, "gloam: u did not bring the murk back");
+  feed("<C-r>");
+  CHECK(room_foes(&g) == 0, "gloam: ^R did not cut it again");
+  in_room("gloam1", "3GVd");
+  CHECK(room_foes(&g) == 0, "gloam: Vd did not cut the murk");
+  in_room("gloam6", "4k^vedj.");
+  CHECK(room_foes(&g) == 1, "gloam: a dot after a lit stroke is lit too (%d moths left)", room_foes(&g));
+  in_room("gloam6", "4k^vedjx");
+  CHECK(room_foes(&g) == 2 && game_said(&g, "finds no moth"), "gloam: x after a lit stroke is not lit");
+
+  // nothing is landed on while the light is out: the chest waits until it closes
+  in_room("gloam1", "vw");
+  CHECK(g.vi.vis == 'v' && !g.chest_taken[gloam1] && g.state == ST_PLAY, "gloam: a light walked onto the chest and took it");
+  feed("<Esc>");
+  CHECK(g.chest_taken[gloam1] && g.state == ST_CARD, "gloam: esc on the chest did not take it");
+
+  // the picture: a foe in the dark is a blue shape, lit it is reversed. the bar says the mode
+  in_room("gloam1", "3G");
+  game_draw(&g, &scr);
+  const Px *m = drawn(&scr, 'u');
+  CHECK(m && m->fg == C_BLUE && !(m->attr & A_REV) && on_bar(&scr, " NORMAL "), "gloam: the murk in the dark is not drawn dark");
+  feed("ve");
+  game_draw(&g, &scr);
+  m = drawn(&scr, 'u');
+  CHECK(m && (m->attr & A_REV) && on_bar(&scr, " VISUAL "), "gloam: the lit murk is not drawn lit");
+  feed("<Esc>V");
+  game_draw(&g, &scr);
+  CHECK(on_bar(&scr, " VISUAL LINE "), "gloam: V does not say so on the bar");
+  feed("I");
+  CHECK(game_said(&g, "has not learned it yet") && g.vi.mode == MODE_NORMAL, "gloam: I over a selection did not say it is not here yet");
+  in_room("gloam1", "3Gx");
+  feed("K");
+  CHECK(game_said(&g, "v lights from where you stand"), "gloam: K on a foe in the dark does not say how to light it");
+}
+
 static void test_pass(void) {
   static Screen scr;
   static Game woke;
@@ -883,7 +946,7 @@ static void test_pass(void) {
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
-                             "//??nnNN**##\\+=\r\r" "mmmm''``";
+                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -1497,6 +1560,7 @@ int main(int argc, char **argv) {
     test_search();
     test_lode();
     test_pass();
+    test_gloam();
     test_replay();
     test_save();
     test_save_old();
