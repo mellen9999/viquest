@@ -3021,3 +3021,55 @@ ab cd\nef	1,1	v $ o $ p gv
  (c(b ))\n\n)a\n\n)\n	4,0	cj<F5><BS><BS><Esc> u <C-r>
  (c(b ))\n\n)a\n\n)\n	4,0	cj<F5><BS><BS><Esc> u <C-r> u
 (<)( "  \n             \n ")((	2,1	d4k "a1ye 3d$ dgg 1d1E v "aP V 1p "11P
+# block mode (^V), I and A over a selection, a count before v: checked against vim
+abc def\n  ghi jkl\nmn	0,2	v I<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	v A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	v l A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	v j A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	1,4	v k A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	1,4	v k I<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	V A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	V j A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	V j I<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	v $ A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	v j $ A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	v j 2A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	v j A<F5>X<Esc> j .
+abc def\n  ghi jkl\nmn	0,2	3v
+abc def\n  ghi jkl\nmn	0,2	3V
+abc def\n  ghi jkl\nmn	0,2	v l y 2v
+abc def\n  ghi jkl\nmn	0,2	v j y 2v
+abc def\n  ghi jkl\nmn	0,2	V y 2V
+abc def\n  ghi jkl\nmn	0,2	v l y 1V
+abc def\n  ghi jkl\nmn	0,2	9v
+abc def\n  ghi jkl\nmn	0,2	9V
+abc def\n  ghi jkl\nmn	0,2	<C-v> j l
+abc def\n  ghi jkl\nmn	0,2	<C-v> j l d
+abc def\n  ghi jkl\nmn	0,2	<C-v> j l y P
+abc def\n  ghi jkl\nmn	0,2	<C-v> j l y j p
+abc def\n  ghi jkl\nmn	0,2	<C-v> j I<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	<C-v> j A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	<C-v> j $ A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,5	<C-v> 2j A<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,5	<C-v> 2j I<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	<C-v> j c<F5>X<Esc>
+abc def\n  ghi jkl\nmn	0,2	<C-v> j O
+abc def\n  ghi jkl\nmn	0,2	<C-v> j l O
+abc def\n  ghi jkl\nmn	0,6	<C-v> 2j r_
+abc def\n  ghi jkl\nmn	0,6	<C-v> 2j y
+abc def\n  ghi jkl\nmn	0,6	<C-v> 2j y G p
+abcdefgh\nabcdefgh	0,4	<C-v> j I<F5><BS>a<Space><Esc>
+abcdefgh\nabcdefgh	0,4	<C-v> I<F5><BS>a<Space><Esc>
+abcdefgh\nabcdefgh	0,4	<C-v> j I<F5><BS>a<Esc>
+abcdefgh\nabcdefgh	0,4	<C-v> j I<F5><BS><BS>abc<Esc>
+abcdefgh\nabcdefgh	0,4	<C-v> j A<F5><BS><BS>abc<Esc>
+abcdefgh\nabcdefgh	0,4	<C-v> j l A<F5><BS><BS><BS>abcd<Esc>
+abcdefgh\nabcdefgh	0,4	<C-v> j A<F5><BS>ab<Esc>
+ab	0,0	dd <C-v> A<F5><Esc>
+ab	0,0	dd <C-v> A<F5>x<Esc>
+ab\n	0,0	dd <C-v> A<F5><Esc>
+ab\nc	0,0	dd <C-v> A<F5><Esc>
+ab\nc	0,0	dd A<F5><Esc>
+ab	0,0	dd <C-v> A<F5><Esc> u
+ab	0,0	dd <C-v> A<F5><Esc> x
+ab	0,0	dd <C-v> I<F5><Esc>

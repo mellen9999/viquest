@@ -90,7 +90,7 @@ int op_run(Vi *v, int op, Range g) {
   if (!(empty && op != 'y')) { // a cut of nothing leaves the registers alone
     uint8_t text[PACK_MAX];
     int len = pack_range(b, a, rows, end, line, text);
-    reg_set(v, op != 'y', line || rows > 1 || g.one, text, len, rows, line);
+    reg_set(v, op != 'y', line || rows > 1 || g.one, text, len, rows, line, -1);
   }
   if (op == 'y') {
     v->cur = a;
@@ -174,6 +174,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
   *first = *last = v->cur;
   v->uforce = true; // vim saves for undo before it looks in the register
   if (!g) return EV_BELL;
+  if (g->block && how != PUT_ROWS) return blk_put(v, g, text, above, n, first, last);
   int rows = g->rows, split = 0;
 
   if (g->line || how == PUT_ROWS) {

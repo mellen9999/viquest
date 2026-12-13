@@ -4,8 +4,8 @@
 // . after a change whose command now fails types nothing (vim would run the typed text as commands),
 // a search pattern is read for the common part of vim's regex and refused for the rest (search.c),
 // and the marks are a-z, A-Z and the jump-back mark (' or `): the others vim keeps are refused (mark.c).
-// visual mode is v and V, not the block. refused in it: a count before v or V, I and A, r and enter,
-// and . and ^R typed while a selection is open. dv and dV are refused too.
+// visual mode is v, V and the block (^V). refused in it: r and enter, and . and ^R typed while a selection
+// is open. dv, dV and d^V are refused too. a block reads every cell as one column wide: no tab gets into the text.
 #pragma once
 #include "buf.h"
 
@@ -33,7 +33,9 @@ enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG
 enum { REG_POOL = 12288, UNDO_N = 64, UNDO_POOL = 16384, REC_MAX = 128 };
 enum { PACK_ROW = 1 + BUF_COLS * 3, PACK_MAX = BUF_ROWS * PACK_ROW }; // rows packed as: length byte, then the cells
 
-typedef struct { uint16_t off, len; uint8_t rows; bool line; } Reg;      // rows 0: empty. line: whole rows
+typedef struct { uint16_t off, len; uint8_t rows; bool line, block; uint8_t width; } Reg; // rows 0: empty. line: whole rows. block: a column of text, width + 1 wide
+// a block: rows top to bot, columns sc to ec. max: each row to its end ($), ec is then the longest row's length
+typedef struct { int top, bot, sc, ec; bool max; } Blk;
 // a named place. r < 0: not set. a mark may stand past the end of its row, or of the text: a jump to it
 // then lands on the last character, or fails
 typedef struct { int16_t r, c; } Spot;
@@ -52,8 +54,8 @@ typedef struct {
   int was_want;
 } Undo;
 // one command as typed, less its count and register. ins: where its typed text starts, 0 none.
-// vis: it was typed over a selection, v or V, and . runs it over one as big: rows of them, and cols along
-// (on one row: that many cells. on more: up to that column. WANT_END: up to the row's end)
+// vis: it was typed over a selection, v V or ^V, and . runs it over one as big: rows of them, and cols along
+// (on one row, or in a block: that many cells. on more: up to that column. WANT_END: up to the row's end)
 typedef struct { uint8_t key[REC_MAX]; int n, count, reg, ins; bool up, ok; int vis, rows, cols; } Rec;
 
 typedef struct {
@@ -76,12 +78,21 @@ typedef struct {
   Spot pc, pc_was;     // where the last jump began, for '' and ``. and what that was before, should the jump go nowhere
   int mark_ch;         // the letter typed after ' or `
   int via;             // the move that carried the cursor in the last command, 0 if it was not a plain move
-  int vis;             // a selection is open: v by the letter, V by the row. 0: none
+  int vis;             // a selection is open: v by the letter, V by the row, K_CTRL_V a block. 0: none
   Pos vis_at;          // its other end, where it began. o swaps the two
   bool vis_redo;       // . is running a command over a selection it has just laid out
   Spot was[2];         // the last selection, for gv: where it began and where the cursor stood. was[0].r < 0: none yet
   int was_mode, was_want; // and its kind, and the column it aimed for
+  int vis_orig;         // vim's VIsual_mode_orig: a kind . left behind when it took rows whole. the next gv opens that kind. 0: none
   int lit;             // the kind of selection the last command worked on, 0 if it worked on none
+  int vis_w;           // . is laying out a block: how many columns wide
+  int sel_mode, sel_rows, sel_cols; // the last selection an operator worked on, for a count before v V ^V (resel_VIsual). mode 0: none
+  int svcol, evcol;    // the columns vim's operator last measured, start and end. it keeps them from one command to the next
+  // I A c over a block: at esc, what was written on its top row goes on every row (op_insert, op_change).
+  // op 0: none. col len: the top row's part of the block. pre: the length of the row past it (c: of the row).
+  // at: where the block's top row begins, where the cursor goes back to. from: where the writing began.
+  // ind: how many blanks led the top row then: vim reads more leading blanks after as indent that kicked in
+  struct { int op, col, len, pre, at, from, ind; Blk k; } bins;
   uint32_t keys;       // bit per SK_* the hero owns
   int locked;          // SK_* the last key needed and did not have
   char show[12];       // pending keys, for the status line
@@ -196,7 +207,7 @@ int ins_begin(Vi *v, int cmd, int n);         // i a I A o O, or c once its cut 
 int ins_key(Vi *v, int key);
 
 // registers (reg.c)
-void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line);
+void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line, int width); // width >= 0: a block that wide less one
 const Reg *reg_get(const Vi *v);              // what p would put, NULL when nothing
 bool reg_read(const Vi *v, Reg *g, uint8_t *text); // the same, copied out into text (REG_POOL bytes), for whoever changes the registers before putting. false: nothing
 int reg_name(int key);                        // the register a key names after ", less than REG_QUOTE when none
@@ -219,6 +230,14 @@ enum { VIS_MOVE = -1 };
 // returns EV_* bits, or VIS_MOVE: it is a move like any other, for normal.c to make
 int vis_key(Vi *v, int cmd, int key, int n, bool counted);
 void vis_redo(Vi *v, const Rec *d);           // . lays out a selection as big as the one the command was typed over
+Blk blk_of(const Vi *v);                      // the block the open selection covers
+
+// block mode (block.c). op: d c y r ~ u U I A over block k, the cursor on its top row. ch: the letter for r. n: the count for I A
+int blk_run(Vi *v, int op, int ch, int n, Blk k);
+int blk_put(Vi *v, const Reg *g, const uint8_t *text, bool before, int n, Pos *first, Pos *last); // a block register put at the cursor
+// a plain run of text p P put over a block goes on its other rows too, rows top+1 to bot, at column col
+bool blk_spread(Vi *v, const uint8_t *text, int n, int col, int top, int bot);
+void blk_esc(Vi *v, bool cut);                // insert mode is over: I A c spread what was written to every row. cut: ^C, they do not
 
 // normal.c, for the other modes
 int vi_gate(Vi *v, int cmd);                  // 0 when the hero may use the command, else the event to return. -1: no such command

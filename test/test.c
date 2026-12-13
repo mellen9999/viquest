@@ -97,9 +97,11 @@ static void test_golden(const char *path) {
     v.cur = (Pos){r, c};
     v.want = c;
     mark_reset(&v); // as the answer key does it: no marks, and '' leads to where the case begins
+    v.sel_mode = 'v', v.sel_rows = v.sel_cols = 1, v.svcol = v.evcol = 0; // and the last selection one cell, by the letter
     for (const char *s = fld[2]; *s;) { // commands are split by spaces. a real space key is <Space>
       if (*s == ' ') { // a command vim is left waiting in gets an esc when the typed keys run out
         s++;
+        v.svcol = v.evcol = 0; // each command is its own :normal, and vim's operator forgets the columns it measured
         if (v.mode != MODE_NORMAL || !vi_idle(&v)) vi_key(&v, K_ESC);
       } else if (!strncmp(s, "<F5>", 4)) { // typed text follows: skip it when the command did not start insert mode
         s += 4;
@@ -115,6 +117,7 @@ static void test_golden(const char *path) {
       continue;
     }
     dump_text(&v, got, sizeof got);
+    if (mode == 'b') mode = K_CTRL_V;
     bool lit = v.vis == mode && (!mode || (v.vis_at.r == ar && v.vis_at.c == ac));
     CHECK(!strcmp(got, fld[3]) && v.cur.r == er && v.cur.c == ec && lit,
           "golden: [%s] at %d,%d keys [%s]: vim [%s] %s  ours [%s] %d,%d,%c,%d,%d", fld[0], r, c, fld[2], fld[3], fld[4], got, v.cur.r, v.cur.c, v.vis ? v.vis : '-',
@@ -817,8 +820,12 @@ static void test_gloam(void) {
   feed("<Esc>V");
   game_draw(&g, &scr);
   CHECK(on_bar(&scr, " VISUAL LINE "), "gloam: V does not say so on the bar");
-  feed("I");
-  CHECK(game_said(&g, "has not learned it yet") && g.vi.mode == MODE_NORMAL, "gloam: I over a selection did not say it is not here yet");
+  feed("<Esc><C-v>");
+  game_draw(&g, &scr);
+  CHECK(on_bar(&scr, " VISUAL BLOCK ") && g.vi.vis == K_CTRL_V, "gloam: ^V does not say so on the bar");
+  feed(".");
+  CHECK(game_said(&g, "has not learned it yet") && g.vi.vis == K_CTRL_V, "gloam: . over a selection did not say it is not here yet");
+  feed("<Esc>");
   in_room("gloam1", "3Gx");
   feed("K");
   CHECK(game_said(&g, "v lights from where you stand"), "gloam: K on a foe in the dark does not say how to light it");
@@ -946,7 +953,7 @@ static void test_pass(void) {
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
-                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv";
+                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -1501,11 +1508,65 @@ static void gen_visual(int *lit, bool *was, bool *sure) {
   }
 }
 
+// block mode, and the rest that came with it: a count before v V ^V, I and A over any selection, O.
+// lit, was and sure as for gen_visual. lit 'b': a block
+static void gen_block(int *lit, bool *was, bool *sure) {
+  static const char *const open[] = {"<C-v>", "<C-v>", "<C-v>", "v", "V"};
+  uint32_t kind = rng() % 32;
+  if (!*lit) {
+    if (kind < 12) {
+      const char *o = open[rng() % 5];
+      if (rng() % 4 == 0) printf("%d", 1 + (int)(rng() % 3)), *lit = '?'; // a count: of the last kind, whatever was typed
+      else *lit = *o == '<' ? 'b' : *o;
+      fputs(o, stdout);
+      *sure = true;
+    } else if (kind < 14 && *was) {
+      *lit = '?', *sure = false, fputs("gv", stdout);
+    } else if (kind < 17) {
+      gen_mark();
+    } else {
+      gen_cmd(2);
+    }
+  } else if (kind < 9) {
+    gen_move();
+  } else if (kind < 10) {
+    gen_search();
+  } else if (kind < 11 && rng() % 2) {
+    gen_object();
+    *lit = '?';
+  } else if (kind < 13) {
+    putchar("oOO"[rng() % 3]);
+  } else if (kind < 15 && *lit != '?') { // the same kind closes it, another changes it
+    const char *o = open[rng() % 5];
+    int c = *o == '<' ? 'b' : *o;
+    fputs(o, stdout);
+    if (*lit == c) *lit = 0, *was = true;
+    else *lit = c;
+  } else if (kind < 16) {
+    fputs("<Esc>", stdout);
+    *lit = 0, *was = true;
+  } else if (kind < 17) {
+    fputs("gv", stdout);
+    *lit = '?';
+  } else { // an operator closes it
+    static const char *const ops[] = {"d", "x", "X", "D", "y", "Y", "c", "s", "C", "S", "r", "~", "u", "U", "J", "p", "P", "I", "I", "A", "A", "A"};
+    const char *op = ops[rng() % (sizeof ops / sizeof *ops)];
+    if (strchr("pPIA", *op)) gen_count(3);
+    if (!*sure && strchr("cU", *op)) op = "~";
+    gen_reg();
+    fputs(op, stdout);
+    if (strchr("csCSIA", *op)) gen_text();
+    if (*op == 'r') gen_char(gen_alpha[rng() % (sizeof gen_alpha - 1)]);
+    *lit = 0, *was = true;
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
-// `top` search too, then up to `far` longer ones full of marks, and the rest are longer still and full of selections.
+// `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
+// and the rest full of blocks.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1529,7 +1590,8 @@ static int cases(int n) {
     for (int k = i < top ? 1 + (int)(rng() % 4) : i < far ? 3 + (int)(rng() % 6) : 4 + (int)(rng() % 8); k > 0; k--) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
-      else gen_visual(&lit, &was, &sure);
+      else if (i < vis) gen_visual(&lit, &was, &sure);
+      else gen_block(&lit, &was, &sure);
       if (k > 1) putchar(' ');
     }
     putchar('\n');

@@ -20,6 +20,8 @@ for line in cases:gmatch('[^\n]+') do
     vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'a' })
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
     feed('x')
+    -- and a known last selection for a count before v to take again: one cell, by the letter, on an empty row
+    feed('vy')
     -- an emptied register still knows whether it last held rows, and a selection replaced from it (vp) breaks
     -- the row in two if it did. so each is first made to hold plain text: empty the way a new vim's are
     for reg in ('"0123456789abcdefghijklmnopqrstuvwxyz-'):gmatch('.') do
@@ -42,9 +44,9 @@ for line in cases:gmatch('[^\n]+') do
     io.write(line, '\t', out, '\t', cur[1] - 1, ',', cur[2])
     -- a selection left open is part of the answer: its kind and where it began. then it is closed, for the next case
     local mode = vim.fn.mode()
-    if mode == 'v' or mode == 'V' then
+    if mode == 'v' or mode == 'V' or mode == '\22' then
       local at = vim.fn.getpos('v')
-      io.write(',', mode, ',', at[2] - 1, ',', at[3] - 1)
+      io.write(',', mode == '\22' and 'b' or mode, ',', at[2] - 1, ',', at[3] - 1)
       vim.cmd('silent! execute "normal! \\<Esc>"')
     end
     io.write('\n')

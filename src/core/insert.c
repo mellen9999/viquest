@@ -67,6 +67,7 @@ int ins_begin(Vi *v, int cmd, int n) {
     break;
   }
   if (cmd != 'o' && cmd != 'O' && cmd != 'c') v->ucur = v->cur;
+  v->bins.op = 0; // a block's I A c sets its own, once this is done
   v->mode = MODE_INSERT;
   v->ins_row = v->cur.r;
   v->ins_save = true;
@@ -102,7 +103,9 @@ int ins_key(Vi *v, int k) {
   vi_commit(v);
   bool back = v->cur.c > 0;
   if (back) v->cur.c--;
-  v->want = v->cur.c;
   v->mode = MODE_NORMAL;
-  return vi_finish(v, back ? EV_MOVED : 0);
+  Pos at = v->cur;
+  blk_esc(v, k == K_CTRL_C);
+  v->want = v->cur.c;
+  return vi_finish(v, back || at.c != v->cur.c ? EV_MOVED : 0);
 }

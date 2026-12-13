@@ -21,7 +21,7 @@ working title. written so far: the surface (three dungeons, four finds along the
 | echo | `.` `u` `^R` |
 | lodestone | `/` `?` + a name and enter, `n N`, `* #` |
 | chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts |
-| lantern | `v` lights from where you stand, `V` whole rows, then any move, object or stroke: `d c y p P x r ~ J`, `o` swaps the ends, `gv` lights the last one again |
+| lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J`, `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |
 
 ## play
 
@@ -50,7 +50,7 @@ from a phone: ssh to the machine, then `viquest`.
 - a yellow `Y` is a beacon. it lights only for one who flies to it by a mark, and some burn only a few keys: light them all before the first dies. what lies in a beacon's room is held fast until they all burn. twin beacons stand in two rooms, and only a big letter is fast enough to light both
 - `v` lights the cell you stand on, and every move spreads the light from there. `V` lights whole rows. the next stroke works on all that is lit, and `.` does it again over as much. nothing you pass while the light is out is landed on, until it closes
 - in the gloam there is no light but yours: a foe there is a blue shape, and only a stroke over a selection cuts it. any other cut finds nothing
-- block selection (`ctrl-v`) is not here yet, and neither are `I` and `A` over a selection. ask for one and the game says so
+- `.` and `ctrl-r` typed while a selection is lit, `r` then enter over one, and `dv` `dV` `d ctrl-v` are not here. ask for one and the game says so
 - each dungeon holds one item, and an item is a set of vi keys. gaps you cannot cross yet open up when you come back with it
 - rooms sit on a grid: a door in the east wall leads to the room to the east. the corner of the screen maps the rooms you have seen, and `:map` shows it whole. a chart, once found, draws in the rest: every room, and the chest and the heart still waiting. `>` is a room with a way out: a stair, or a door into another place
 - a yellow door wants a sigil. one lies somewhere in the same dungeon. it opens one door, and that door stays open

@@ -132,7 +132,7 @@ static bool word(const Buf *b, Pos cur, bool around, bool big, int n, Pos *a, Po
       }
     }
   }
-  if (s) s->mode = 'v';
+  if (s && s->mode == 'V') s->mode = 'v'; // a block stays a block
   *incl_out = inclusive;
   return true;
 }
@@ -298,7 +298,7 @@ static bool quote(const Buf *b, Pos cur, bool around, int q, int n, Pos *a, Pos 
       if (inside || (!has && AT(at) != q && (AT(at) == 0 || AT(at + 1) != q))) s->at = (Pos){cur.r, z->c - 1};
       z->c = cs;
     }
-    s->mode = 'v';
+    if (s->mode == 'V') s->mode = 'v'; // a block stays a block
   }
 #undef AT
   return true;

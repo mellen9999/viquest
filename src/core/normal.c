@@ -29,6 +29,7 @@ void vi_fresh(Vi *v) {
   v->uopen = false;
   v->mode = MODE_NORMAL;
   v->vis = 0;
+  v->bins.op = 0;
   vi_reset(v);
 }
 
@@ -91,6 +92,7 @@ static int skill(int cmd) {
   if (cmd == CMD_GG || cmd == CMD_GV) tok[0] = 'g', tok[1] = (char)cmd;
   if (cmd & CMD_OBJ) tok[0] = (char)(cmd >> 8), tok[1] = (char)cmd;
   if (cmd == K_CTRL_R) tok[0] = '^', tok[1] = 'R';
+  if (cmd == K_CTRL_V) tok[0] = '^', tok[1] = 'V';
   return key_skill(tok);
 }
 
@@ -283,7 +285,7 @@ static int operate(Vi *v, int op, Mo m) {
 static int again(Vi *v, int n, bool counted) {
   if (!v->dot.n) return vi_finish(v, EV_BELL);
   Rec was = v->dot, d = was;
-  if (counted) d.count = n;
+  if (counted && !d.vis) d.count = n; // over a selection, vim keeps the count it was first given
   if (d.reg >= 1 && d.reg < 9) d.reg++; // "1p then . walks back through the cuts
   vi_reset(v);
   v->count = d.count;
@@ -323,7 +325,7 @@ static int run(Vi *v, int k, int cmd) {
   v->rec.reg = v->reg;
   v->rec.up = v->reg_up;
 
-  if (!v->op && (v->vis || cmd == 'v' || cmd == 'V' || cmd == CMD_GV)) { // a selection is open, or is asked for
+  if (!v->op && (v->vis || cmd == 'v' || cmd == 'V' || cmd == K_CTRL_V || cmd == CMD_GV)) { // a selection is open, or is asked for
     int ev = vis_key(v, cmd, k, n, counted);
     if (ev != VIS_MOVE) return ev;
   }
@@ -362,8 +364,8 @@ static int run(Vi *v, int k, int cmd) {
 
   lock = vi_gate(v, cmd);
   // a count or an operator followed by something that is not a move is thrown away, like vim
-  if (v->op && (cmd == 'v' || cmd == 'V')) v->gap = true; // dv and dV, left out: vim would make the coming move go by letters, or by rows
-  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rm\"vV", cmd) || cmd == K_CTRL_R || cmd == CMD_GV) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
+  if (v->op && (cmd == 'v' || cmd == 'V' || cmd == K_CTRL_V)) v->gap = true; // dv dV d^V, left out: vim would make the coming move go by letters, rows, or a block
+  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rm\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
 
   if (in("*#", cmd) && !find_star(v, cmd)) return vi_finish(v, EV_BELL);
