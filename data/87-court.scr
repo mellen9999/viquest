@@ -167,11 +167,13 @@ title the empty throne
 zone court
 at 2 0
 ragged
-say a heart. the throne stands empty.
-hint $ is the heart.
+say a heart. the throne stands empty, and behind it a stair climbs into a tower.
+hint $ is the heart. j from there is the stair up.
 map
 |<   the throne stands empty. the crown is yours.   heart
+|                                                   #
 tag
 |4                                                  HHHHH
-end
-proof 4 0 1 $
+|                                                   5
+door 5 tower1 5
+proof 4 5 3 $<CR>j

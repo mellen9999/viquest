@@ -178,4 +178,15 @@ replay gg
 # the great hall, the belfry, the empty throne
 replay :%s/lord//g<CR>gg
 replay :g/bell/norm<Space>A<Space>rung<CR>gg$
+replay $<CR>j
+# the tower: the word over its door, west of the guardroom for the chart, east for the sigil, then up through the sigil door
+replay /up<CR>
+replay 2k0
+replay 2jF(vi(djf(vi(dGgg
+replay $
+replay 2jw<C-v>2jI#<Space><Esc>Ggg
+replay gg
+# the wall walk, the blot in three shapes, the sky
+replay 4k$<C-v>2jbdgg
+replay :%s/blot//g<CR>n<C-v>3jed:g/blot/norm<Space>f(di(<CR>4G$
 replay $<CR>

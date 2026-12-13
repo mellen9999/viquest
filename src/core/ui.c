@@ -425,7 +425,7 @@ static void cards(const Game *g, Screen *s) {
     break;
   case CARD_END:
     snprintf(l[n++], 52, "the page goes still.");
-    snprintf(l[n++], 52, "this is as far as the world is written, for now.");
+    snprintf(l[n++], 52, "the blot is gone, and every word is back.");
     snprintf(l[n++], 52, "deaths %d   hearts %d", g->deaths, g->max_hearts);
     break;
   }

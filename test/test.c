@@ -815,6 +815,30 @@ static void test_court(void) {
   CHECK(g.scr == world_find(&g.w, "court3"), "court: :3 did not go through the door at the start of the third row");
 }
 
+// the tower: every floor wants keys from more than one item, and the blot comes back in three shapes
+static void test_tower(void) {
+  in_room("tower1", "3{");
+  CHECK(g.scr == world_find(&g.w, "tower1"), "tower: a walk onto the word opened the door");
+  feed("*");
+  CHECK(g.scr == world_find(&g.w, "tower2"), "tower: * on the word did not open the door");
+  in_room("tower3", "2jF(di(");
+  CHECK(room_foes(&g) == 4, "tower: a cut with no light found the moths in the library (%d left)", room_foes(&g));
+  feed("vi(d");
+  CHECK(room_foes(&g) == 2 && cells_of(KD_FRIEND) == 20, "tower: vi(d did not cut both moths in the bracket and only them (%d left)", room_foes(&g));
+  in_room("tower4", ":g/fire/norm<Space>I#<Space><CR>Ggg");
+  CHECK(g.scr == world_find(&g.w, "tower2"), "tower: the braziers did not open to :g/fire/norm I# ");
+  in_room("tower5", "4k$diw");
+  CHECK(g.hearts == START_HEARTS - 2 && game_said(&g, "lashes back"), "tower: one warden cut by hand did not make the others lash back");
+  in_room("tower6", ":%s/blot//g<CR>");
+  CHECK(room_foes(&g) == 4 && cells_of(KD_FRIEND) == 12 && game_said(&g, "a column"), "tower: the blot did not come back as a column (%d)", room_foes(&g));
+  feed("n<C-v>3jed");
+  CHECK(room_foes(&g) == 3 && game_said(&g, "inside what it ate"), "tower: the blot did not come back in brackets (%d)", room_foes(&g));
+  feed(":g/blot/norm<Space>f(di(<CR>4G$");
+  CHECK(g.scr == world_find(&g.w, "tower7") && g.hearts == START_HEARTS, "tower: the last of the blot did not open the way to the sky");
+  feed("$");
+  CHECK(g.ended && g.state == ST_CARD && g.card == CARD_END, "tower: the last heart did not end the game");
+}
+
 // the lode: a door spelled as a word answers only to a hero who came by its name
 static void test_lode(void) {
   static Screen scr;
@@ -2153,6 +2177,7 @@ int main(int argc, char **argv) {
     test_reel();
     test_mill();
     test_court();
+    test_tower();
     test_lode();
     test_pass();
     test_gloam();
