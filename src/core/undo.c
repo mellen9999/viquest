@@ -155,11 +155,24 @@ bool undo_step(Vi *v, bool redo) {
   Spot stood[MARK_LOW];
   memcpy(stood, v->mark, sizeof stood);
   Spot lit[2] = {v->was[0], v->was[1]};
+  // '[ and '] span the rows put back, counted from 1 as vim counts them, col 0
+  int lo = before.n, hi = 0;
   for (int k = 0; k < e->nsaved; k++) {
     const Saved *sv = &e->saved[redo ? k : e->nsaved - 1 - k];
-    int here = redo ? sv->nold : sv->nnew, then = redo ? sv->nnew : sv->nold;
-    if (here != then) mark_rows(v, sv->top, sv->top + here - 1, MARK_GONE, then - here);
+    int here = redo ? sv->nold : sv->nnew, then = redo ? sv->nnew : sv->nold, top = sv->top;
+    if (here != then) {
+      mark_rows(v, top, top + here - 1, MARK_GONE, then - here);
+      if (lo > top + here) lo += then - here;
+      if (hi > top + here) hi += then - here;
+    }
+    if (top + 1 < lo) lo = top + 1;
+    if (!then && top + 1 > hi) hi = top + 1;
+    else if (top + then > hi) hi = top + then;
   }
+  if (lo > b->n) lo = b->n;
+  if (hi > b->n) hi = b->n;
+  v->span[0] = (Spot){(int16_t)(lo - 1), 0};
+  v->span[1] = (Spot){(int16_t)(hi - 1), 0};
   for (int i = 0; i < MARK_LOW; i++) {
     if (e->mark[i].r >= 0) v->mark[i] = e->mark[i];
     e->mark[i] = stood[i];

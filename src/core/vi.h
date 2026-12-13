@@ -3,7 +3,7 @@
 // known gaps, on purpose: % does not pair /* */ or #if #else #endif, { } know nothing of nroff macros,
 // . after a change whose command now fails types nothing (vim would run the typed text as commands),
 // a search pattern is read for the common part of vim's regex and refused for the rest (search.c),
-// and the marks are a-z, A-Z and the jump-back mark (' or `): the others vim keeps are refused (mark.c).
+// and the marks are a-z, A-Z, the jump-back mark (' or `), [ ] < > and ^: the others vim keeps are refused (mark.c).
 // visual mode is v, V and the block (^V), and dv dV d^V take any move by the letter, by the row or as a block.
 // refused: r and enter over v or V (vim writes a ^M into every cell). a block reads every cell as one column
 // wide: no tab gets into the text.
@@ -40,7 +40,7 @@ typedef struct { int top, bot, sc, ec; bool max; } Blk;
 // a named place. r < 0: not set. a mark may stand past the end of its row, or of the text: a jump to it
 // then lands on the last character, or fails
 typedef struct { int16_t r, c; } Spot;
-enum { MARK_LOW = 26, MARK_N = 52, MARK_GONE = 1 << 20 }; // a-z, then A-Z
+enum { MARK_LOW = 26, MARK_N = 52, MARK_GONE = 1 << 20, MARK_EOL = 30000 }; // a-z, then A-Z. EOL: a row's end, whatever its length
 // what vim saves for undo, as it saves it (undo.c: u_save): nold rows from row top, which the command left as nnew rows.
 // the text is not put back from these (see Undo), but the marks are moved by them when u or ^R runs
 typedef struct { uint8_t top, nold, nnew; } Saved;
@@ -79,6 +79,9 @@ typedef struct {
   int miss_by;         // and the key that asked, ' or `, when it was a plain move. 0 when an operator was waiting on it
   Spot mark[MARK_N];   // a-z die with their row and come back with u. A-Z only move
   Spot pc, pc_was;     // where the last jump began, for '' and ``. and what that was before, should the jump go nowhere
+  Spot span[2];        // '[ and ']: where the text the last command changed or copied begins and ends. they stay put as the text moves
+  Spot stop;           // '^: where insert mode was last left. it moves with the rows, as a-z do
+  Pos ins_from;        // where the writing now going on began (Insstart): '[ once it is over
   int mark_ch;         // the letter typed after ' or `
   int via;             // the move that carried the cursor in the last command, 0 if it was not a plain move
   int vis;             // a selection is open: v by the letter, V by the row, K_CTRL_V a block. 0: none
@@ -196,6 +199,8 @@ void mark_check(Vi *v);                                   // a command is over. 
 bool mark_get(const Vi *v, int key, Spot *at);            // where ' or ` and this key lead. false: nowhere, and why is in *at.r (MISS_*)
 void mark_rows(Vi *v, int r1, int r2, int by, int after); // rows r1..r2 moved by `by` (MARK_GONE: cut), every row below by `after`
 void mark_cols(Vi *v, int r, int rows, int cols, int gone); // row r became part of the row `rows` away: its marks move that far and `cols` along. gone: the blanks it lost in front
+void mark_span(Vi *v, Pos a, Pos z);                      // '[ and '] are set: the last command's text ran from a to z
+Pos mark_dec(const Buf *b, Pos p);                        // one cell back, onto the end of the row above from a row's start (dec)
 
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
 typedef struct { Pos a, z; bool incl, line, one, vis; } Range; // one: a move whose cut always goes to register 1. vis: it was a selection
@@ -229,7 +234,7 @@ bool undo_step(Vi *v, bool redo);             // false: nothing to undo
 void undo_amend(Vi *v);                       // the world changed the text because of the command just over: its record takes that in
 
 // visual mode (visual.c)
-enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_OBJ = 1 << 16 }; // an object is CMD_OBJ | i or a << 8 | its key
+enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_GI = 'g' << 8 | 'i', CMD_OBJ = 1 << 16 }; // an object is CMD_OBJ | i or a << 8 | its key
 enum { VIS_MOVE = -1 };
 // a whole command typed while a selection is open, or v V gv typed when none is. key: its last key (the letter for r).
 // n: its count.

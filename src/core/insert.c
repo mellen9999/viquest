@@ -28,8 +28,11 @@ static int type(Vi *v, int k) {
     } else {
       if (p->r == 0) return EV_BELL;
       save(v);
-      if (p->r == v->ins_row) undo_save(v, --v->ins_row, 2, -1); // back over the row the writing began on
       int len = b->row[p->r - 1].len;
+      if (p->r == v->ins_row) { // back over the row the writing began on: it begins at the end of the row above now
+        undo_save(v, --v->ins_row, 2, -1);
+        v->ins_from = (Pos){p->r - 1, len};
+      }
       if (!buf_join(b, p->r - 1)) return v->full = true, EV_BELL;
       mark_cols(v, p->r, -1, len, 0);
       mark_rows(v, p->r, p->r, MARK_GONE, -1);
@@ -70,6 +73,7 @@ int ins_begin(Vi *v, int cmd, int n) {
   v->bins.op = 0; // a block's I A c sets its own, once this is done
   v->mode = MODE_INSERT;
   v->ins_row = v->cur.r;
+  v->ins_from = v->cur;
   v->ins_save = true;
   v->ins_cmd = cmd;
   v->ins_n = cmd == 'c' ? 1 : n;
@@ -101,6 +105,8 @@ int ins_key(Vi *v, int k) {
   }
   vi_rec(v, K_ESC);
   vi_commit(v);
+  mark_span(v, v->ins_from, v->cur); // '[ where the writing began, '] and '^ where it stopped (ins_esc)
+  v->stop = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
   bool back = v->cur.c > 0;
   if (back) v->cur.c--;
   v->mode = MODE_NORMAL;

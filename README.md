@@ -20,7 +20,7 @@ working title. written so far: the surface (three dungeons, four finds along the
 | bottle | `y` + any move, `yy Y`, `p P`, and the registers: `"a` `"0` `"1` |
 | echo | `.` `u` `^R` |
 | lodestone | `/` `?` + a name and enter, `n N`, `* #` |
-| chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts |
+| chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts, `'[ '] '< '> '^` and `gi` |
 | lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J`, `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |
 
 ## play
@@ -47,6 +47,7 @@ from a phone: ssh to the machine, then `viquest`.
 - `/` and a name, then enter, flies to the next place that name stands, and `?` looks back the other way. `n` flies on to the next, `N` to the one before, and `*` and `#` do it for the word you stand on. the name is a pattern as vi reads one: `.` `*` `^` `$` `[a-z]` `\<` and their kin. a sign the lodestone does not read, it says so
 - a green underlined word is a door that answers only to its name: fly to it with any of those keys and it opens. walk onto it and it does not stir
 - `ma` chalks the letter a on the spot you stand on. `` `a `` flies back to that spot, `'a` to the head of its row, and after any leap ` `` ` and `''` fly back to where it began. a small letter is rubbed out when you leave the room. a big one lasts: `` `A `` flies back to it from any room, and `:marks` lists them
+- some marks chalk themselves: `` `[ `` and `` `] `` fly to where your last change or copy began and ended, `` `< `` and `` `> `` to the ends of the last light, `` `^ `` to where you last stopped writing, and `gi` starts writing there again
 - a yellow `Y` is a beacon. it lights only for one who flies to it by a mark, and some burn only a few keys: light them all before the first dies. what lies in a beacon's room is held fast until they all burn. twin beacons stand in two rooms, and only a big letter is fast enough to light both
 - `v` lights the cell you stand on, and every move spreads the light from there. `V` lights whole rows. the next stroke works on all that is lit, and `.` does it again over as much. nothing you pass while the light is out is landed on, until it closes
 - in the gloam there is no light but yours: a foe there is a blue shape, and only a stroke over a selection cuts it. any other cut finds nothing

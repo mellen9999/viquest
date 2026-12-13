@@ -46,12 +46,16 @@ static void look(Game *g) {
   else hint(g);
 }
 
-// :marks, as vim has it: the letters chalked in this room, and the capitals with the room each one stands in
+// :marks, as vim has it: the letters chalked in this room, those that chalk themselves, and the capitals with
+// the room each one stands in
 static void marks(Game *g) {
   char line[TEXT_MAX];
   int n = 0;
+  Spot at;
   for (int i = 0; i < MARK_LOW; i++)
     if (g->vi.mark[i].r >= 0 && g->vi.mark[i].r < g->vi.buf.n) n += snprintf(line + n, sizeof line - (size_t)n, " %c", 'a' + i);
+  for (const char *s = "[]<>^"; *s; s++)
+    if (mark_get(&g->vi, *s, &at)) n += snprintf(line + n, sizeof line - (size_t)n, " %c", *s);
   bool small = n > 0;
   if (small) game_say(g, "chalked in this room:%s", line);
   int big = 0;
@@ -176,6 +180,12 @@ static void play_key(Game *g, int k) {
       else game_say(g, "a cut cannot reach into another room. `%c alone flies there.", ch);
     } else if (ch == '\'' || ch == '`') {
       game_say(g, "the place your last leap began is gone.");
+    } else if (ch == '[' || ch == ']') {
+      game_say(g, "nothing changed or copied here to fly back to.");
+    } else if (ch == '<' || ch == '>') {
+      game_say(g, "nothing lit here to fly back to.");
+    } else if (ch == '^') {
+      game_say(g, "nothing written here to fly back to.");
     } else if (big >= 0) {
       game_say(g, "no spot is marked %c yet. m%c marks the one you stand on, and a big letter lasts from room to room.", ch, ch);
     } else {
@@ -183,7 +193,7 @@ static void play_key(Game *g, int k) {
     }
     break;
   }
-  case MISS_MARK_ODD: game_say(g, "the chalk writes letters only: a to z, and A to Z."); break;
+  case MISS_MARK_ODD: game_say(g, "the chalk writes a to z and A to Z. [ ] < > ^ chalk themselves."); break;
   }
   g->rewound = g->vi.rewound;
   g->wrote = (ev & EV_CHANGED) != 0;

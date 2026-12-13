@@ -1,8 +1,10 @@
 // marks: named places that move with the text. the rules are vim's (mark.c: setmark, getmark,
 // mark_adjust, mark_col_adjust, setpcmark, checkpcmark). a-z are cut with their row. A-Z, which vim keeps
-// across files, stay on the row that takes its place. kept here: a-z, A-Z, and the place the last jump
-// began (' or `). the two ends of the last selection move as A-Z do, for gv, though no ' leads to them.
-// not kept: [ ] < > . ^ " 0-9 ( ) { }
+// across files, stay on the row that takes its place. kept here: a-z, A-Z, the place the last jump
+// began (' or `), the two ends of the last selection (< >, which move as A-Z do), the last change or copy
+// ([ ], which never move: the next command sets them again) and where writing last stopped (^, as a-z).
+// not kept: . (vim's answer hangs on how fast the keys came: typed in one go, a run of letters is one change),
+// " 0-9 (they belong to files) and ( ) { }
 #include "vi.h"
 
 int mark_index(int k) { return k >= 'a' && k <= 'z' ? k - 'a' : k >= 'A' && k <= 'Z' ? MARK_LOW + k - 'A' : -1; }
@@ -12,7 +14,21 @@ void mark_reset(Vi *v) {
   v->was[0].r = v->was[1].r = -1;
   v->pc = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
   v->pc_was.r = -1;
+  v->span[0].r = v->span[1].r = v->stop.r = -1;
 }
+
+void mark_span(Vi *v, Pos a, Pos z) {
+  v->span[0] = (Spot){(int16_t)a.r, (int16_t)a.c};
+  v->span[1] = (Spot){(int16_t)z.r, (int16_t)(z.c > MARK_EOL ? MARK_EOL : z.c)};
+}
+
+Pos mark_dec(const Buf *b, Pos p) {
+  if (p.c > 0) return (Pos){p.r, p.c - 1};
+  if (p.r > 0) return (Pos){p.r - 1, b->row[p.r - 1].len};
+  return p;
+}
+
+static bool earlier(Spot a, Spot b) { return a.r < b.r || (a.r == b.r && a.c < b.c); }
 
 void mark_jump(Vi *v) {
   v->pc_was = v->pc;
@@ -26,8 +42,16 @@ void mark_check(Vi *v) {
 
 bool mark_get(const Vi *v, int k, Spot *at) {
   int i = mark_index(k);
-  if (i < 0 && k != '\'' && k != '`') return at->r = MISS_MARK_ODD, false;
-  Spot s = i < 0 ? v->pc : v->mark[i];
+  Spot s = i >= 0 ? v->mark[i] : v->pc;
+  if (k == '[' || k == ']') s = v->span[k == ']'];
+  else if (k == '^') s = v->stop;
+  else if (k == '<' || k == '>') { // whichever end comes first, or last. of rows: the first column, or the row's end
+    const Spot *a = &v->was[0], *z = &v->was[1];
+    s = ((k == '<') == earlier(*a, *z) || z->r < 0) && a->r >= 0 ? *a : *z;
+    if (v->was_mode == 'V') s.c = k == '<' ? 0 : MARK_EOL;
+  } else if (i < 0 && k != '\'' && k != '`') {
+    return at->r = MISS_MARK_ODD, false;
+  }
   if (s.r < 0 || s.r >= v->buf.n) return at->r = MISS_MARK, false;
   *at = s;
   return true;
@@ -43,6 +67,7 @@ void mark_rows(Vi *v, int r1, int r2, int by, int after) {
   for (int i = 0; i < MARK_N; i++) rows(&v->mark[i], r1, r2, by, after, i >= MARK_LOW);
   rows(&v->pc, r1, r2, by, after, false);
   rows(&v->pc_was, r1, r2, by, after, false);
+  rows(&v->stop, r1, r2, by, after, false);
   for (int i = 0; i < 2; i++) rows(&v->was[i], r1, r2, by, after, true);
 }
 
@@ -57,5 +82,6 @@ void mark_cols(Vi *v, int r, int by, int along, int gone) {
   for (int i = 0; i < MARK_N; i++) cols(&v->mark[i], r, by, along, gone);
   cols(&v->pc, r, by, along, gone);
   cols(&v->pc_was, r, by, along, gone);
+  cols(&v->stop, r, by, along, gone);
   for (int i = 0; i < 2; i++) cols(&v->was[i], r, by, along, gone);
 }

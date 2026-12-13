@@ -91,11 +91,16 @@ static int pending(Vi *v, int k) {
 // the skill a command asks for. -1: no such command
 static int skill(int cmd) {
   char tok[3] = {(char)cmd, 0, 0};
-  if (cmd == CMD_GG || cmd == CMD_GV) tok[0] = 'g', tok[1] = (char)cmd;
+  if (cmd == CMD_GG || cmd == CMD_GV || cmd == CMD_GI) tok[0] = 'g', tok[1] = (char)cmd;
   if (cmd & CMD_OBJ) tok[0] = (char)(cmd >> 8), tok[1] = (char)cmd;
   if (cmd == K_CTRL_R) tok[0] = '^', tok[1] = 'R';
   if (cmd == K_CTRL_V) tok[0] = '^', tok[1] = 'V';
   return key_skill(tok);
+}
+
+static bool holds(const Vi *v, int cmd) {
+  int sk = skill(cmd);
+  return sk >= 0 && (v->keys & (1u << sk));
 }
 
 // 0 when the hero may use the command, else the event to return. -1: no such command
@@ -290,7 +295,14 @@ static int operate(Vi *v, int op, Mo m) {
     // empty: an exclusive move whose block's two corners meet. aimed at the rows' ends, the far corner is past the
     // row's last character, so they meet only on an empty row (get_op_vcol)
     bool meet = m.from.r == m.to.r && (want == WANT_END ? !row_len(v, m.to.r) : m.from.c == m.to.c);
-    return vis_forced(v, op, m.from, m.to, want, !m.incl && meet);
+    Spot *z = &v->span[1];
+    bool hole = v->reg == REG_HOLE;
+    int ev = vis_forced(v, op, m.from, m.to, want, !m.incl && meet);
+    if (op == 'y' && !hole && !m.incl && !(ev & EV_BELL)) { // an exclusive move, rows among them: '] one short of the far corner (op_yank)
+      Pos p = mark_dec(&v->buf, (Pos){z->r, z->c});
+      *z = (Spot){(int16_t)p.r, (int16_t)p.c};
+    }
+    return ev;
   }
   undo_open(v);
   int ev = op_run(v, op, (Range){m.from, m.to, m.incl, m.line, m.one, false});
@@ -366,9 +378,20 @@ static int run(Vi *v, int k, int cmd) {
     return operate(v, op, m);
   }
 
-  if (!op && (in("iaIAoOpPu.J~", cmd) || cmd == K_CTRL_R)) {
+  if (!op && (in("iaIAoOpPu.J~", cmd) || cmd == K_CTRL_R || cmd == CMD_GI)) {
     if ((lock = vi_gate(v, cmd)) > 0) return lock;
     if (cmd == '.') return again(v, n, counted);
+    if (cmd == CMD_GI) { // gi: i, from where writing last stopped. . repeats it as i
+      Pos was = v->cur;
+      if (v->stop.r >= 0) {
+        v->cur.r = v->stop.r < v->buf.n ? v->stop.r : v->buf.n - 1;
+        v->cur.c = v->stop.c < row_len(v, v->cur.r) ? v->stop.c : row_len(v, v->cur.r);
+      }
+      v->rec.n = 0;
+      vi_rec(v, 'i');
+      undo_open(v);
+      return ins_begin(v, 'i', n) | (was.r != v->cur.r || was.c != v->cur.c ? EV_MOVED : 0);
+    }
     if (cmd == 'u' || cmd == K_CTRL_R) {
       bool any = false;
       while (n-- > 0 && undo_step(v, cmd != 'u')) any = true;
@@ -425,8 +448,9 @@ static int normal(Vi *v, int k) {
     }
     vi_rec(v, k);
     if (first == 'g') {
-      if (k != 'g' && k != 'v') return vi_finish(v, EV_BELL);
-      cmd = k == 'g' ? CMD_GG : CMD_GV;
+      if (k == 'i' && (v->op || v->vis)) return v->gap = true, vi_finish(v, EV_BELL); // vim reads gi there as an object, from where writing stopped
+      if (k != 'g' && k != 'v' && k != 'i') return vi_finish(v, EV_BELL);
+      cmd = k == 'g' ? CMD_GG : k == 'v' ? CMD_GV : CMD_GI;
     } else if (first == 'r' && v->vis) {
       return vis_key(v, 'r', k, 1, false);
     } else if (first == 'r') {
@@ -440,8 +464,14 @@ static int normal(Vi *v, int k) {
     } else if (first == 'i' || first == 'a') {
       cmd = CMD_OBJ | first << 8 | k;
     } else if (first == 'm') {
+      Spot here = {(int16_t)v->cur.r, (int16_t)v->cur.c};
       if (mark_index(k) >= 0) {
-        v->mark[mark_index(k)] = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
+        v->mark[mark_index(k)] = here;
+      } else if (k == '[' || k == ']') {
+        v->span[k == ']'] = here;
+      } else if (k == '<' || k == '>') { // an end of the last selection. a kind it never had is by the letter
+        v->was[k == '>'] = here;
+        if (!v->was_mode) v->was_mode = 'v';
       } else if (k == '\'' || k == '`') {
         mark_jump(v);
         v->pc_was = v->pc; // it holds even though the cursor has not moved
@@ -476,8 +506,8 @@ static int normal(Vi *v, int k) {
     }
     bool obj = (v->op || v->vis) && (k == 'i' || k == 'a'); // an object's first key
     if (in("ftFTg'`", k) || (in("rm", k) && !v->op) || obj) {
-      bool gv = k == 'g' && !v->op && skill(CMD_GV) >= 0 && (v->keys & (1u << skill(CMD_GV))); // g may be the start of gv
-      if (!obj && !gv && (lock = vi_gate(v, k == 'g' ? CMD_GG : k)) > 0) return lock;
+      bool held = k == 'g' && (holds(v, CMD_GV) || holds(v, CMD_GI)); // g may be the start of gv or gi
+      if (!obj && !held && (lock = vi_gate(v, k == 'g' ? CMD_GG : k)) > 0) return lock;
       v->wait = k;
       vi_rec(v, k);
       return pending(v, k);

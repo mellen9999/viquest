@@ -87,12 +87,18 @@ int op_run(Vi *v, int op, Range g) {
   }
   v->uforce = op != 'y';
 
-  if (!(empty && op != 'y')) { // a cut of nothing leaves the registers alone
+  if (!(empty && op != 'y')) { // a cut of nothing leaves the registers alone, and '[ and ']
     uint8_t text[PACK_MAX];
     int len = pack_range(b, a, rows, end, line, text);
     reg_set(v, op != 'y', line || rows > 1 || g.one, text, len, rows, line, -1);
+    if (op != 'y') { // a cut marks where it began. j and k aim past a short row's end, but vim's cursor stood on it
+      int last = b->row[a.r].len - 1;
+      Pos at = {a.r, a.c <= last ? a.c : last > 0 ? last : 0};
+      mark_span(v, at, at);
+    }
   }
-  if (op == 'y') {
+  if (op == 'y') { // a copy marks what it took: rows whole, else up to the last letter. into the black hole it marks nothing
+    if (v->reg != REG_HOLE) mark_span(v, line ? (Pos){a.r, 0} : a, line ? (Pos){z.r, MARK_EOL} : incl ? z : mark_dec(b, z));
     v->cur = a;
     rest(v);
     return moved(v, from) | EV_YANKED;
@@ -172,7 +178,9 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
   Buf *b = &v->buf;
   Pos from = v->cur;
   *first = *last = v->cur;
-  v->uforce = true; // vim saves for undo before it looks in the register
+  mark_span(v, v->cur, v->cur); // do_put sets '[ and '] here before it looks in the register
+  v->uforce = true; // and saves for undo before it looks: nothing, below the cursor's row. u finds its '[ and '] by it
+  undo_save(v, v->cur.r + 1, 0, 0);
   if (!g) return EV_BELL;
   if (g->block && how != PUT_ROWS) return blk_put(v, g, text, above, n, first, last);
   int rows = g->rows, split = 0;
@@ -193,6 +201,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
     mark_rows(v, at, INT16_MAX, rows * n + split, 0);
     *first = (Pos){at, 0};
     *last = (Pos){at + rows * n - 1, end > 1 ? end - 1 : 0};
+    mark_span(v, *first, *last);
     v->cur = (Pos){at, mot_first(b, at)};
     v->want = v->cur.c;
     return EV_CHANGED | moved(v, from);
@@ -209,6 +218,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
     if (len) b->bare = false; // nothing put in leaves an empty buffer as empty as it was
     if (len) v->cur.c = col + len * n - 1;
     *last = v->cur;
+    if (len) mark_span(v, *first, *last);
     rest(v);
     return (len ? EV_CHANGED : 0) | moved(v, from);
   }
@@ -225,6 +235,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
     for (int i = 1; i < rows; i++) put_cells(&b->row[base + i], 0, row_at(text, i));
   }
   *last = (Pos){r + total, tail > 1 ? tail - 1 : 0};
+  mark_span(v, *first, *last);
   v->cur = (Pos){r, col};
   rest(v);
   return EV_CHANGED | moved(v, from);
@@ -268,6 +279,7 @@ int op_join(Vi *v, int n) {
   }
   v->uforce = true;
   undo_save(v, r, n, -1);
+  mark_span(v, (Pos){r, b->row[r].len}, (Pos){r, out.len}); // from where the first row ended to where the joined one does
   b->row[r] = out;
   b->bare = false; // a row written back, even as it was: the buffer no longer counts as empty (ml_replace)
   if (n > 1) buf_del_rows(b, r + 1, n - 1);
@@ -291,6 +303,7 @@ int op_tilde(Vi *v, int n) {
     else if (*c >= 'A' && *c <= 'Z') *c = (char)(*c + 32), changed = true;
   }
   rest(v);
+  if (changed) mark_span(v, from, (Pos){v->cur.r, v->cur.c > 0 ? v->cur.c - 1 : 0}); // vim marks one short of where it rests (n_swapchar)
   return (changed ? EV_CHANGED : 0) | moved(v, from);
 }
 
@@ -308,6 +321,8 @@ int op_replace(Vi *v, int ch, int n) {
     mark_rows(v, v->cur.r + 1, INT16_MAX, 1, 0);
     v->cur = (Pos){v->cur.r + 1, 0};
     v->want = 0;
+    mark_span(v, from, v->cur); // vim types the enter in insert mode: '^ too
+    v->stop = (Spot){(int16_t)v->cur.r, 0};
     return EV_CHANGED | EV_MOVED;
   }
   if (ch < 32 || ch > 126) return EV_BELL;
@@ -320,6 +335,7 @@ int op_replace(Vi *v, int ch, int n) {
   }
   v->cur.c += n - 1;
   v->want = v->cur.c;
+  mark_span(v, from, v->cur);
   return (changed ? EV_CHANGED : 0) | moved(v, from);
 }
 
@@ -346,6 +362,8 @@ int op_over(Vi *v, int op, int ch, Range g) {
     }
   }
   if (op == 'r' && g.line) v->cur.c = 0;
+  int zlen = b->row[z.r].len;
+  mark_span(v, g.line ? (Pos){a.r, 0} : a, g.line ? (Pos){z.r, zlen > 0 ? zlen - 1 : 0} : g.incl ? z : mark_dec(b, z));
   rest(v);
   return (changed ? EV_CHANGED : 0) | moved(v, from);
 }

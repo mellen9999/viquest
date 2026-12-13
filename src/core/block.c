@@ -70,6 +70,8 @@ static int cut(Vi *v, Blk k, bool change) {
   }
   if (!change && k.top == k.bot && !b->row[k.top].len) return 0; // one empty row: nothing happens, not even to the registers
   copy(v, k, true);
+  int sc = k.sc < b->row[k.top].len ? k.sc : b->row[k.top].len; // the block's corner on its top row
+  mark_span(v, (Pos){k.top, sc}, (Pos){k.bot, sc});
   v->uforce = true;
   undo_save(v, k.top, k.bot - k.top + 1, k.bot - k.top + 1);
   bool changed = false;
@@ -174,11 +176,21 @@ void blk_esc(Vi *v, bool stop) {
     // c, after a backspace pulled the rows up: vim saved the rows as they stood for u, and this one is past them
     else if (op == 'c' && r + v->bins.rows - b->n > k.bot) v->wart = true;
   }
-  if (op != 'c' && last > top) undo_save(v, top + 1, last - top, last - top); // c saved these rows when it cut
-  for (int r = top + 1; r <= last; r++)
-    if (at[r] >= 0) put_in(b, r, at[r], text, n, pad[r]);
+  if (op != 'c') undo_save(v, top + 1, last - top, last - top); // the rows below the first, none on a block one row high. c saved them when it cut
+  for (int r = top + 1; r <= last; r++) {
+    if (at[r] < 0) continue;
+    put_in(b, r, at[r], text, n, pad[r]);
+    if (op != 'c' && r == k.bot) v->span[1] = (Spot){(int16_t)r, (int16_t)(at[r] + pad[r] + n)}; // '] past the last row's copy (block_insert)
+  }
   if (op != 'c') v->cur.c = v->bins.at;
   rest(v);
+}
+
+// '[ and '] at the block's top left and bottom right, as far as each of those rows reaches. down: rows added below its top
+static void corners(Vi *v, Blk k, int down) {
+  const Buf *b = &v->buf;
+  int top = b->row[k.top].len, bot = b->row[k.bot + down].len;
+  mark_span(v, (Pos){k.top, k.sc < top ? k.sc : top}, (Pos){k.bot + down, k.ec < bot ? k.ec : bot});
 }
 
 // r and enter: each row that reaches the block loses its part of it and breaks there, the rest going on a new
@@ -198,6 +210,7 @@ static int split(Vi *v, Blk k) {
     mark_rows(v, r + 2, INT16_MAX, 1, 0);
     r++, bot++;
   }
+  corners(v, k, adds);
   rest(v);
   return adds ? EV_CHANGED : 0;
 }
@@ -222,6 +235,7 @@ static int over(Vi *v, int op, int ch, Blk k) {
       *p = now;
     }
   }
+  corners(v, k, 0);
   rest(v);
   return changed ? EV_CHANGED : 0;
 }
@@ -232,6 +246,7 @@ int blk_run(Vi *v, int op, int ch, int n, Blk k) {
   switch (op) {
   case 'y':
     copy(v, k, false);
+    if (v->reg != REG_HOLE) corners(v, k, 0);
     rest(v);
     return EV_YANKED | moved(v, from);
   case 'd':
@@ -306,6 +321,7 @@ int blk_put(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, Pos *fi
   }
   *first = (Pos){r0, v->cur.c};
   *last = (Pos){r0 + rows - 1, textcol + total - 1 > 0 ? textcol + total - 1 : 0};
+  mark_span(v, *first, *last);
   v->cur.r = r0;
   if (v->cur.c > b->row[r0].len) v->cur.c = b->row[r0].len;
   rest(v);

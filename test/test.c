@@ -1587,12 +1587,43 @@ static void gen_force(void) {
   if (op == 'c') gen_text();
 }
 
+// the marks the engine keeps for itself: '[ '] where the last change or copy began and ended, '< '> the ends of
+// the last selection, '^ where writing last stopped, and gi, back to it. set by hand now and then, flown to, read by
+// an operator, among selections, blocks and every change that moves them
+static void gen_auto(int *lit, bool *was, bool *sure) {
+  static const char *const names[] = {"[", "]", "[", "]", "<lt>", ">", "^", "^"};
+  uint32_t kind = rng() % 32;
+  if (*lit && kind < 3) { // a flight with a selection open: it stretches the selection
+    printf("%c%s", "'`"[rng() % 2], names[rng() % 8]);
+  } else if (*lit || kind >= 14) {
+    if (!*lit && kind < 17) gen_force();
+    else gen_block(lit, was, sure, true);
+  } else if (kind < 5) {
+    printf("%c%s", "'`"[rng() % 2], names[rng() % 8]);
+  } else if (kind < 8) {
+    int op = "dcy"[rng() % 3];
+    gen_reg();
+    gen_count(2);
+    printf("%c%c%s", op, "'`"[rng() % 2], names[rng() % 8]);
+    if (op == 'c') gen_text();
+  } else if (kind < 11) {
+    gen_count(2);
+    fputs("gi", stdout);
+    gen_text();
+  } else if (kind < 12) {
+    printf("m%s", names[rng() % 6]);
+  } else {
+    gen_cmd(2);
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
-// then up to `blk` full of blocks, and the rest full of moves taken another way (dv dV d^V) among the blocks.
+// then up to `blk` full of blocks, then up to `aut` full of moves taken another way (dv dV d^V) among the blocks,
+// and the rest full of the marks the engine keeps for itself.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1617,6 +1648,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= aut) gen_auto(&lit, &was, &sure);
       else if (i < blk || lit || rng() % 3) gen_block(&lit, &was, &sure, i >= blk);
       else gen_force();
       if (k > 1) putchar(' ');
