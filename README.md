@@ -2,7 +2,7 @@
 
 a dungeon made of text. you are the cursor, and you walk and fight with real vi keys. every key you press, the world moves once, so `3w` beats `www`.
 
-working title. written so far: the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens, the cellar and the hollow, where you write, take things whole, carry text, and take back what you did, under those the lode, where you fly to a thing by its name, then up and out over the pass, where you chalk a letter on a spot and fly back to it, down the far side into the gloam, where nothing is cut that you have not lit first, and under it the mill, where you keep what you type and play it back. every place is laid out on a grid, room beside room, with a map: the surface and all eleven dungeons, each with side rooms, a sigil to find and a door it opens.
+working title. written so far: the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens, the cellar and the hollow, where you write, take things whole, carry text, and take back what you did, under those the lode, where you fly to a thing by its name, then up and out over the pass, where you chalk a letter on a spot and fly back to it, down the far side into the gloam, where nothing is cut that you have not lit first, under it the mill, where you keep what you type and play it back, and under that the court, where one line commands whole rows. every place is laid out on a grid, room beside room, with a map: the surface and all twelve dungeons, each with side rooms, a sigil to find and a door it opens.
 
 | item | keys |
 |---|---|
@@ -23,6 +23,7 @@ working title. written so far: the surface (three dungeons, four finds along the
 | chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts, `'[ '] '< '> '^` and `gi` |
 | lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J`, `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |
 | reel | `qa` keeps every key you type in `a` until `q`, `@a` plays them back as one stroke, `3@a` three times, `@@` the last again. words yanked into a register play as keys too |
+| crown | `:` opens vim's line: `:s/a/b/` writes b for a on your row (`g` after: every a), `&` again, `g&` on every row, `:3` goes to row 3, a range like `:2,5` or `:%` reaches rows, `:g/a/d` cuts every row with a in it, `:g/a/norm keys` types keys on each, `:d :y :m :t :j :pu :k`, `:u :red`, `@:` the last line again |
 
 ## play
 
@@ -53,6 +54,7 @@ from a phone: ssh to the machine, then `viquest`.
 - `v` lights the cell you stand on, and every move spreads the light from there. `V` lights whole rows. the next stroke works on all that is lit, and `.` does it again over as much. nothing you pass while the light is out is landed on, until it closes
 - in the gloam there is no light but yours: a foe there is a blue shape, and only a stroke over a selection cuts it. any other cut finds nothing
 - `@a` is one stroke of the world, however many keys it plays: foes that lash back when cut one by one fall together
+- a line after `:` is one stroke of the world too, however many rows it reaches, and the world waits while you type it. it cuts only what it names: what stands between stays
 - `v`, `V` or `ctrl-v` between a stroke and its move makes the move go by the letter, by whole rows, or as a block: `dvj` cuts from here to the same spot a row down, and `d ctrl-v j` cuts this column off two rows
 - `r` then enter over a block breaks each of its rows there. over `v` or `V` it is not here: ask and the game says so
 - each dungeon holds one item, and an item is a set of vi keys. gaps you cannot cross yet open up when you come back with it

@@ -167,4 +167,15 @@ replay gg
 # the wheel, the mill king, the still wheel
 replay 5kqa$diwjq3@agg
 replay ggf$"ayiW2j3@agg$
+replay $<CR>j
+# the court and the crown. west of the bailey for the chart, east for the sigil, then north through the sigil door
+replay w<CR>2k:s/rat//g<CR>gg
+replay :3<CR>
+replay :g/rat/d<CR>Ggg
+replay $
+replay 2j:s/mite//g<CR>g&Ggg
+replay gg
+# the great hall, the belfry, the empty throne
+replay :%s/lord//g<CR>gg
+replay :g/bell/norm<Space>A<Space>rung<CR>gg$
 replay $<CR>

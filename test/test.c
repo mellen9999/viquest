@@ -789,6 +789,32 @@ static void test_mill(void) {
   CHECK(room_foes(&g) == 3 && g.hearts == START_HEARTS, "mill: an empty register played something");
 }
 
+// the court: the line after : wants the crown, but the game's own words do not. a line is one stroke of the world
+// however many rows it reaches, and it cuts only what it names
+static void test_court(void) {
+  in_room("court5", "");
+  g.items &= ~(1u << IT_CROWN);
+  g.vi.keys = item_keys(g.items);
+  feed(":%s/lord//g<CR>");
+  CHECK(room_foes(&g) == 3 && g.vi.mode == MODE_NORMAL && game_said(&g, "you need the crown"), "court: a line ran without the crown (%d left)", room_foes(&g));
+  feed(":map<CR>");
+  CHECK(g.state == ST_CARD && g.card == CARD_MAP, "court: :map wanted the crown");
+  in_room("court5", "4k^diw");
+  CHECK(g.hearts == START_HEARTS - 2 && game_said(&g, "lashes back"), "court: one lord cut by hand did not make the others lash back (%d hearts)", g.hearts);
+  in_room("court5", ":%s/lord//g<CR>");
+  CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS && game_said(&g, "3 fall to one stroke") && cells_of(KD_FRIEND) == 10, "court: :%%s did not cut every lord at once and only lords (%d left)", room_foes(&g));
+  feed("u");
+  CHECK(room_foes(&g) == 3, "court: u did not bring the lords back (%d)", room_foes(&g));
+  in_room("court3", ":g/rat/d<CR>");
+  CHECK(room_foes(&g) == 0 && cells_of(KD_FRIEND) == 10 && g.hearts == START_HEARTS, "court: :g/rat/d did not leave the guards be (%d rats)", room_foes(&g));
+  in_room("court1", "w<CR>2k:s/rat//g");
+  int steps = g.steps;
+  feed("<CR>");
+  CHECK(room_foes(&g) == 0 && cells_of(KD_FRIEND) == 9 && g.steps == steps + 1, "court: :s/rat//g was not one stroke that cut the rats and left the cats (%d left)", room_foes(&g));
+  in_room("court2", ":3<CR>");
+  CHECK(g.scr == world_find(&g.w, "court3"), "court: :3 did not go through the door at the start of the third row");
+}
+
 // the lode: a door spelled as a word answers only to a hero who came by its name
 static void test_lode(void) {
   static Screen scr;
@@ -2126,6 +2152,7 @@ int main(int argc, char **argv) {
     test_over();
     test_reel();
     test_mill();
+    test_court();
     test_lode();
     test_pass();
     test_gloam();

@@ -178,11 +178,13 @@ title the still wheel
 zone mill
 at 2 0
 ragged
-say a heart. the wheel stands still, and the water runs on without it.
-hint $ is the heart.
+say a heart. the wheel stands still, and the water runs on without it, down a stair cut in the rock.
+hint $ is the heart. j from there is the stair down.
 map
 |<       the race runs on into the dark.        heart
+|                                               #
 tag
 |4                                              HHHHH
-end
-proof 4 0 1 $
+|                                               5
+door 5 court1 5
+proof 4 5 3 $<CR>j
