@@ -769,6 +769,18 @@ static void test_reel(void) {
   CHECK(whole, "reel: the hut lost its shape to a reel of dd");
 }
 
+// the mill: spokes that lash back when cut one by one, and a reel that cuts them all in one stroke of the world
+static void test_mill(void) {
+  in_room("mill5", "4k$diw");
+  CHECK(g.hearts == START_HEARTS - 2 && game_said(&g, "lashes back"), "mill: one spoke cut by hand did not make the others lash back (%d hearts)", g.hearts);
+  in_room("mill5", "5kqa$diwjq3@a");
+  CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS && game_said(&g, "3 fall to one stroke"), "mill: the reel did not cut the spokes at once (%d left)", room_foes(&g));
+  in_room("mill5", "5kqa$diwjqu");
+  CHECK(room_foes(&g) == 4, "mill: u did not bring the straw back (%d)", room_foes(&g));
+  in_room("mill6", "2j3@a");
+  CHECK(room_foes(&g) == 3 && g.hearts == START_HEARTS, "mill: an empty register played something");
+}
+
 // the lode: a door spelled as a word answers only to a hero who came by its name
 static void test_lode(void) {
   static Screen scr;
@@ -1929,6 +1941,7 @@ int main(int argc, char **argv) {
     test_search();
     test_over();
     test_reel();
+    test_mill();
     test_lode();
     test_pass();
     test_gloam();

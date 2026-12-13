@@ -153,7 +153,18 @@ replay j$bveedGgg
 replay 0
 replay bvi(d2j2k$
 replay gg
-# the moth field, the dusk king, the end of the dusk
+# the moth field, the dusk king, the end of the dusk and the stair down
 replay 4k^vedj.j.gg
 replay 4kfdv3edk$
+replay $<CR>j
+# the mill and the reel. east of the threshing floor for the sigil, west for the chart, then north through the sigil door
+replay w<CR>5kqa$diwjq3@agg
+replay 2k$
+replay 2jqa^dw$diwjq3@aGgg
+replay 0
+replay 2jqa^dwA<Space>tied<Esc>jq2@aGgg
+replay gg
+# the wheel, the mill king, the still wheel
+replay 5kqa$diwjq3@agg
+replay ggf$"ayiW2j3@agg$
 replay $<CR>

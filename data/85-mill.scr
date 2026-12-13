@@ -1,0 +1,188 @@
+# dungeon 11: the mill. its item is the reel: qa keeps every key you type in a, until q. @a plays them back,
+# all of them as one stroke of the world. 3@a plays them three times, @@ plays the last reel again.
+# a register is only text: words yanked into one play as keys
+
+screen mill1
+title the millrace
+zone mill
+at 1 3
+ragged
+say a chest. a rat at the end of four rows, every one alike. cut one, and keep how you did it.
+hint 5k, then qa: all you type now is kept in a. $diwj cuts a rat and steps down. q stops. 3@a plays it three times over. gg is the way on.
+map
+|  ^
+|
+|  the race runs dark under the wheel.  rat
+|  sacks, and more sacks.  rat
+|  the sluice.  rat
+|  wet stones, and moss on them.  rat
+|
+|  #    [reel]
+tag
+|  1
+|
+|                                       FFF
+|                          FFF
+|               FFF
+|                                 FFF
+|
+|  5    CCCCCC
+door 5 gloam8 5
+door 1 slay
+chest reel
+proof 5 1 17 w<CR>5kqa$diwjq3@agg
+
+
+screen mill2
+title the threshing floor
+zone mill
+at 1 2
+ragged
+say three ways from here. the one north is sealed, and wants a sigil. west and east lie open.
+hint the sigil lies east: 2k and $. a chart of the mill lies west: 2k and 0. gg is the sealed way up.
+map
+|            ^
+|
+|<   flails hang on the wall, and the floor is swept.   >
+|
+|            v
+tag
+|            1
+|
+|4                                                      2
+|
+|            3
+door 1 sigil
+proof 3 2 3 2k$
+
+
+screen mill3
+title the sack loft
+zone mill
+at 0 2
+ragged
+say the door shuts behind you. a rat in every sack, and no knot on any. two strokes a row: a reel keeps them both.
+hint 2j. qa, then ^dw cuts the rat, A tied and esc knots the sack, j steps down. q. 2@a does the rest. G is the chart. gg is the door.
+map
+|                                    >
+|  {
+|  rat sack
+|  rat sack
+|  rat sack
+|  }
+|
+|  [chart]
+tag
+|                                    2
+|  L
+|  FFF
+|  FFF
+|  FFF
+|  L
+|
+|  KKKKKKK
+door 2 slay
+pick chart
+lock sack tied / sack tied / sack tied
+proof 2 2 22 2jqa^dwA<Space>tied<Esc>jq2@aGgg
+
+
+screen mill4
+title the grain bins
+zone mill
+at 2 2
+ragged
+say the door shuts behind you. a mite at both ends of every bin. a reel keeps as many strokes as you like.
+hint 2j. qa^dw$diwjq cuts both mites and steps down. then 3@a. G is the sigil. gg is the door.
+map
+|<
+|
+|  mite in the barley mite
+|  mite in the oats mite
+|  mite in the rye mite
+|  mite in the wheat mite
+|
+|  [sigil]
+tag
+|4
+|
+|  FFFF               FFFF
+|  FFFF             FFFF
+|  FFFF            FFFF
+|  FFFF              FFFF
+|
+|  KKKKKKK
+door 4 slay
+pick sigil
+proof 4 4 19 2jqa^dw$diwjq3@aGgg
+
+
+screen mill5
+title the wheel
+zone mill
+at 1 1
+ragged
+say the spokes of the wheel are one thing: cut one and the rest lash back. practise on the straw, and keep the stroke.
+hint 5k is the straw: qa$diwjq. then 3@a cuts all three spokes in one stroke of the world. gg is the way on.
+map
+|  ^
+|
+|  a straw man, to practise on.  straw
+|  the miller's cat sleeps.  spoke
+|  spoke
+|  a boy, asleep in the hopper.  spoke
+|
+|  v
+tag
+|  1
+|
+|                                FFFFF
+|               ppp          BBBBB
+|  bbbbb
+|    PPP                         BBBBB
+|
+|  3
+door 1 slay
+proof 3 1 15 5kqa$diwjq3@agg
+
+
+screen mill6
+title the mill king
+zone mill
+at 1 0
+ragged
+say the miller cut his stroke into the stone. a register is only text: yank the words into one, and @ plays them.
+hint gg, then f$ stands on the stroke. "ayiW puts it in a. 2j, then 3@a: all three kings at once. gg$ is the way on.
+map
+|  the stone reads:  $diwj                    >
+|
+|  a miller, asleep at the stone.  king
+|  king
+|  the hopper, and a boy asleep in it.  king
+|
+|  v
+tag
+|                                             2
+|
+|    PPPPPP                        BBBB
+|  bbbb
+|                    PPP                BBBB
+|
+|  3
+door 2 slay
+proof 3 2 17 ggf$"ayiW2j3@agg$
+
+
+screen mill7
+title the still wheel
+zone mill
+at 2 0
+ragged
+say a heart. the wheel stands still, and the water runs on without it.
+hint $ is the heart.
+map
+|<       the race runs on into the dark.        heart
+tag
+|4                                              HHHHH
+end
+proof 4 0 1 $

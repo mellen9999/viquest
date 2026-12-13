@@ -190,11 +190,13 @@ title the end of the dusk
 zone gloam
 at 2 0
 ragged
-say a heart. the lantern burns low, and morning is a long way off.
-hint $ is the heart.
+say a heart. the lantern burns low, and below, in the dark, water turns a wheel.
+hint $ is the heart. j from there is the stair down.
 map
 |<       the road runs on into the night.     heart
+|                                             #
 tag
 |4                                            HHHHH
-end
-proof 4 0 1 $
+|                                             5
+door 5 mill1 5
+proof 4 5 3 $<CR>j
