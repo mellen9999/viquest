@@ -7,17 +7,17 @@ working title. written so far: the surface (three dungeons, four finds along the
 | item | keys |
 |---|---|
 | hands, knife | `h j k l` `x X` |
-| boots | `w b e` |
+| boots | `w b e` `ge gE` |
 | tally | a number first: `3w` `5j` `7x` |
-| rail | `0 ^ $` |
+| rail | `0 ^ $` `+ - _` enter, `5\|` |
 | hook | `f t F T ; ,` |
-| ladder | `gg G` |
+| ladder | `gg G` `H M L` |
 | blade | `d` + any move, `dd`, `D` |
 | stride | `{ }` |
 | twin | `%` |
-| quill | `i a I A` `o O` `c C s S` `r ~ J` |
+| quill | `i a I A` `o O` `c C s S` `r ~ J gJ`, `g~ gu gU` + any move |
 | lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` |
-| bottle | `y` + any move, `yy Y`, `p P`, and the registers: `"a` `"0` `"1` |
+| bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1` |
 | echo | `.` `u` `^R` |
 | lodestone | `/` `?` + a name and enter, `n N`, `* #` |
 | chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts, `'[ '] '< '> '^` and `gi` |

@@ -145,6 +145,18 @@ bool mot_end(const Buf *b, Pos *p, int n, bool big, bool stop, bool empty) {
   return true;
 }
 
+// ge and gE: back to the last character of the word before (bckend_word). an empty row is one
+bool mot_bend(const Buf *b, Pos *p, int n, bool big) {
+  while (--n >= 0) {
+    int start = cls(b, *p, big);
+    if (dec(b, p) == -1) return false;
+    if (start != 0 && skip(b, p, start, big, false)) return true;
+    while (cls(b, *p, big) == 0 && !empty_row(b, *p))
+      if (dec(b, p) == -1) return true;
+  }
+  return true;
+}
+
 int mot_inc(const Buf *b, Pos *p) { return inc(b, p); }
 int mot_dec(const Buf *b, Pos *p) { return dec(b, p); }
 

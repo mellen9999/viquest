@@ -955,7 +955,7 @@ static void test_pass(void) {
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
-                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA";
+                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -1617,13 +1617,81 @@ static void gen_auto(int *lit, bool *was, bool *sure) {
   }
 }
 
+// the moves by rows and columns: + - _ enter, |, the room's top middle and bottom (H M L), and back to a word's
+// end (ge gE). alone, after an operator, taken another way, with a selection open, among everything before
+static void gen_newmove(void) {
+  static const char *const moves[] = {"+", "-", "_", "<CR>", "|", "|", "H", "M", "L", "ge", "gE", "ge"};
+  const char *m = moves[rng() % (sizeof moves / sizeof *moves)];
+  if (*m == '|') printf("%d", rng() % 4 ? 1 + (int)(rng() % 14) : 0);
+  else gen_count(*m == 'g' ? 3 : 4);
+  if (*m == '|' && !strcmp(m, "|")) putchar('|');
+  else fputs(m, stdout);
+}
+
+static void gen_rows(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 16;
+  if (*lit) {
+    if (kind < 6) gen_newmove();
+    else if (kind < 7 && *sure) fputs("R", stdout), gen_text(), *lit = 0, *was = true; // over a selection, R is S
+    else gen_block(lit, was, sure, true);
+  } else if (kind < 5) {
+    gen_newmove();
+  } else if (kind < 10) {
+    int op = "dcy"[rng() % 3];
+    gen_reg();
+    gen_count(3);
+    putchar(op);
+    if (rng() % 5 == 0) fputs(rng() % 2 ? "v" : rng() % 2 ? "V" : "<C-v>", stdout);
+    gen_newmove();
+    if (op == 'c') gen_text();
+  } else {
+    gen_auto(lit, was, sure);
+  }
+}
+
+// the operators that change case (g~ gu gU, twice for rows), gJ, and gp gP, alone, over a selection, among the rest
+static void gen_gops(int *lit, bool *was, bool *sure) {
+  static const char *const ops[] = {"g~", "gu", "gU"};
+  static const char *const twice[] = {"g~~", "g~g~", "guu", "gugu", "gUU", "gUgU"};
+  uint32_t kind = rng() % 16;
+  if (*lit) {
+    if (kind < 3) fputs(ops[rng() % 3], stdout), *lit = 0, *was = true;
+    else if (kind < 4) gen_reg(), gen_count(2), fputs(rng() % 2 ? "gp" : "gP", stdout), *lit = 0, *was = true;
+    else if (kind < 5) fputs("gJ", stdout), *lit = 0, *was = true;
+    else gen_rows(lit, was, sure);
+  } else if (kind < 6) {
+    uint32_t over = rng() % 10;
+    gen_count(3);
+    if (over < 2) {
+      fputs(twice[rng() % 6], stdout);
+    } else {
+      fputs(ops[rng() % 3], stdout);
+      if (rng() % 6 == 0) fputs(rng() % 2 ? "v" : rng() % 2 ? "V" : "<C-v>", stdout);
+      if (over < 5) gen_move();
+      else if (over < 7) gen_newmove();
+      else if (over < 9) gen_object();
+      else gen_search();
+    }
+  } else if (kind < 8) {
+    gen_count(4);
+    fputs("gJ", stdout);
+  } else if (kind < 10) {
+    gen_reg();
+    gen_count(2);
+    fputs(rng() % 2 ? "gp" : "gP", stdout);
+  } else {
+    gen_rows(lit, was, sure);
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
 // then up to `blk` full of blocks, then up to `aut` full of moves taken another way (dv dV d^V) among the blocks,
-// and the rest full of the marks the engine keeps for itself.
+// then up to `mov` full of the marks the engine keeps for itself, then up to `gop` full of moves by rows and columns,
+// and the rest full of g~ gu gU gJ gp gP.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1648,6 +1716,8 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= gop) gen_gops(&lit, &was, &sure);
+      else if (i >= mov) gen_rows(&lit, &was, &sure);
       else if (i >= aut) gen_auto(&lit, &was, &sure);
       else if (i < blk || lit || rng() % 3) gen_block(&lit, &was, &sure, i >= blk);
       else gen_force();

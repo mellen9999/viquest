@@ -8,6 +8,21 @@ static bool before(Pos a, Pos b) { return a.r < b.r || (a.r == b.r && a.c < b.c)
 static bool blank(int c) { return c == ' ' || c == '\t'; }
 static int moved(const Vi *v, Pos from) { return from.r != v->cur.r || from.c != v->cur.c ? EV_MOVED : 0; }
 
+// cells c0 up to c1 of a row: r writes ch over them, ~ u U change their case. true if any changed
+static bool recase(Line *l, int c0, int c1, int op, int ch) {
+  bool changed = false;
+  for (int c = c0; c < c1 && c < l->len; c++) {
+    char was = l->c[c].ch, now = was;
+    bool low = was >= 'a' && was <= 'z', up = was >= 'A' && was <= 'Z';
+    if (op == 'r') now = (char)ch;
+    else if (low && op != 'u') now = (char)(was - 32);
+    else if (up && op != 'U') now = (char)(was + 32);
+    changed |= now != was;
+    l->c[c].ch = now;
+  }
+  return changed;
+}
+
 // vim inindent(): nothing but blanks stands before p
 static bool in_indent(const Buf *b, Pos p) {
   const Line *l = &b->row[p.r];
@@ -47,7 +62,8 @@ int op_run(Vi *v, int op, Range g) {
   }
   int rows = z.r - a.r + 1;
   bool empty = !line && !incl && rows == 1 && a.c == z.c;
-  if (b->bare && op != 'y') { // nothing is here to cut. c still counts as a change, one that u takes back
+  bool change_case = op != 'd' && op != 'c' && op != 'y'; // g~ gu gU
+  if (b->bare && !change_case && op != 'y') { // nothing is here to cut. c still counts as a change, one that u takes back
     if (op == 'c') v->uforce = true, undo_save(v, 0, 1, -1);
     rest(v);
     return 0;
@@ -76,6 +92,22 @@ int op_run(Vi *v, int op, Range g) {
     while (c < l->len && blank(l->c[c].ch)) c++;
     if (c >= l->len && in_indent(b, a)) line = true;
   }
+  if (change_case) { // the letters change case (op_tilde)
+    v->cur = v->ucur = a;
+    if (!empty) return op_over(v, op, 0, (Range){a, z, incl, line, false, false});
+    // a range of nothing still runs (cpo has no E): vim steps its end back one cell first. from a row's first
+    // column that lands on the row above, and vim then changes this whole row
+    if (a.c > 0) {
+      v->uforce = true;
+      undo_save(v, a.r, 1, 1);
+      mark_span(v, a, (Pos){a.r, a.c - 1});
+      return 0;
+    }
+    if (!a.r) return op_over(v, op, 0, (Range){a, a, true, false, false, false}); // the first cell: it cannot step back
+    int ev = op_over(v, op, 0, (Range){a, (Pos){a.r, b->row[a.r].len}, false, false, false, false});
+    mark_span(v, a, mark_dec(b, a));
+    return ev;
+  }
 
   int end = z.c + incl; // the first cell of the last row that stays
   if (end > b->row[z.r].len) end = b->row[z.r].len;
@@ -91,8 +123,8 @@ int op_run(Vi *v, int op, Range g) {
     uint8_t text[PACK_MAX];
     int len = pack_range(b, a, rows, end, line, text);
     reg_set(v, op != 'y', line || rows > 1 || g.one, text, len, rows, line, -1);
-    if (op != 'y') { // a cut marks where it began. j and k aim past a short row's end, but vim's cursor stood on it
-      int last = b->row[a.r].len - 1;
+    if (op != 'y') { // a cut marks where it began. j and k aim past a short row's end, but vim's cursor stood on it (a selection may stand one past it)
+      int last = b->row[a.r].len - !g.vis;
       Pos at = {a.r, a.c <= last ? a.c : last > 0 ? last : 0};
       mark_span(v, at, at);
     }
@@ -177,12 +209,18 @@ static void put_cells(Line *l, int c, const uint8_t *row) {
 int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how, Pos *first, Pos *last) {
   Buf *b = &v->buf;
   Pos from = v->cur;
+  bool past = how & PUT_END; // gp: the cursor goes just past what came in, onto the row after rows
+  how &= ~PUT_END;
   *first = *last = v->cur;
   mark_span(v, v->cur, v->cur); // do_put sets '[ and '] here before it looks in the register
   v->uforce = true; // and saves for undo before it looks: nothing, below the cursor's row. u finds its '[ and '] by it
   undo_save(v, v->cur.r + 1, 0, 0);
   if (!g) return EV_BELL;
-  if (g->block && how != PUT_ROWS) return blk_put(v, g, text, above, n, first, last);
+  if (g->block && how != PUT_ROWS) {
+    int ev = blk_put(v, g, text, above, n, first, last);
+    if (past && !(ev & EV_BELL)) v->cur = (Pos){last->r, last->c + 1}, rest(v);
+    return ev;
+  }
   int rows = g->rows, split = 0;
 
   if (g->line || how == PUT_ROWS) {
@@ -202,7 +240,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
     *first = (Pos){at, 0};
     *last = (Pos){at + rows * n - 1, end > 1 ? end - 1 : 0};
     mark_span(v, *first, *last);
-    v->cur = (Pos){at, mot_first(b, at)};
+    v->cur = past ? (Pos){at + rows * n < b->n ? at + rows * n : b->n - 1, 0} : (Pos){at, mot_first(b, at)};
     v->want = v->cur.c;
     return EV_CHANGED | moved(v, from);
   }
@@ -218,6 +256,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
     if (len) b->bare = false; // nothing put in leaves an empty buffer as empty as it was
     if (len) v->cur.c = col + len * n - 1;
     *last = v->cur;
+    if (len && past) v->cur.c++;
     if (len) mark_span(v, *first, *last);
     rest(v);
     return (len ? EV_CHANGED : 0) | moved(v, from);
@@ -235,20 +274,20 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
     for (int i = 1; i < rows; i++) put_cells(&b->row[base + i], 0, row_at(text, i));
   }
   *last = (Pos){r + total, tail > 1 ? tail - 1 : 0};
-  mark_span(v, *first, *last);
-  v->cur = (Pos){r, col};
+  mark_span(v, *first, past && tail == 1 ? (Pos){last->r, 1} : *last); // gp marks one cell further when one came in (do_put)
+  v->cur = past ? (Pos){r + total, tail} : (Pos){r, col};
   rest(v);
   return EV_CHANGED | moved(v, from);
 }
 
-int op_put(Vi *v, bool above, int n) {
+int op_put(Vi *v, bool above, int n, bool end) {
   Reg g;
   uint8_t text[REG_POOL];
   Pos first, last;
-  return op_pour(v, reg_read(v, &g, text) ? &g : NULL, text, above, n, PUT_PLAIN, &first, &last);
+  return op_pour(v, reg_read(v, &g, text) ? &g : NULL, text, above, n, PUT_PLAIN | (end ? PUT_END : 0), &first, &last);
 }
 
-int op_join(Vi *v, int n) {
+int op_join(Vi *v, int n, bool spaces) {
   Buf *b = &v->buf;
   Pos from = v->cur;
   int r = v->cur.r;
@@ -266,8 +305,8 @@ int op_join(Vi *v, int n) {
   for (int t = 1; t < n; t++) {
     const Line *l = &b->row[r + t];
     int s = 0, space = 0;
-    while (s < l->len && blank(l->c[s].ch)) s++;
-    if (s < l->len && l->c[s].ch != ')' && out.len != 0 && e1 != '\t' && e1 != ' ') space = 1;
+    while (spaces && s < l->len && blank(l->c[s].ch)) s++;
+    if (spaces && s < l->len && l->c[s].ch != ')' && out.len != 0 && e1 != '\t' && e1 != ' ') space = 1;
     if (out.len + space + l->len - s > BUF_COLS) return v->full = true, EV_BELL;
     col = out.len;
     lost[t] = s - space;
@@ -348,19 +387,8 @@ int op_over(Vi *v, int op, int ch, Range g) {
   v->uforce = true;
   undo_save(v, a.r, z.r - a.r + 1, z.r - a.r + 1);
   bool changed = false;
-  for (int r = a.r; r <= z.r; r++) {
-    Line *l = &b->row[r];
-    int c0 = g.line || r > a.r ? 0 : a.c, c1 = g.line || r < z.r ? l->len : z.c + g.incl;
-    for (int c = c0; c < c1 && c < l->len; c++) {
-      char was = l->c[c].ch, now = was;
-      bool low = was >= 'a' && was <= 'z', up = was >= 'A' && was <= 'Z';
-      if (op == 'r') now = (char)ch;
-      else if (low && op != 'u') now = (char)(was - 32);
-      else if (up && op != 'U') now = (char)(was + 32);
-      changed |= now != was;
-      l->c[c].ch = now;
-    }
-  }
+  for (int r = a.r; r <= z.r; r++)
+    changed |= recase(&b->row[r], g.line || r > a.r ? 0 : a.c, g.line || r < z.r ? b->row[r].len : z.c + g.incl, op, ch);
   if (op == 'r' && g.line) v->cur.c = 0;
   int zlen = b->row[z.r].len;
   mark_span(v, g.line ? (Pos){a.r, 0} : a, g.line ? (Pos){z.r, zlen > 0 ? zlen - 1 : 0} : g.incl ? z : mark_dec(b, z));

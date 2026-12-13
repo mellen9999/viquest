@@ -178,9 +178,9 @@ static int over(Vi *v, int cmd, int ch) {
     if (cmd == 'D' || cmd == 'C') v->want = WANT_END;
     Blk k = take_blk(v);
     undo_open(v);
-    if (op == 'J') {
+    if (op == 'J' || op == CMD_GJ) {
       int n = max(k.bot - k.top + 1, 2);
-      ev = k.top + n > b->n ? EV_BELL : op_join(v, n);
+      ev = k.top + n > b->n ? EV_BELL : op_join(v, n, op == 'J');
     } else {
       ev = blk_run(v, op, ch, 1, k);
       if (op == 'c' && !(ev & EV_BELL)) return (ev & ~EV_MOVED) | moved(v, from);
@@ -190,14 +190,14 @@ static int over(Vi *v, int cmd, int ch) {
   }
   // these take the rows whole. vim notes the kind they were typed over, for gv. . runs them as x c y over rows
   if (in("XDCSY", cmd) && !v->vis_redo) v->vis_orig = v->vis, v->vis_kind = 'V';
-  Range g = take(v, in("XDCSY", cmd) ? 'V' : v->vis, op == 'J');
+  Range g = take(v, in("XDCSY", cmd) ? 'V' : v->vis, op == 'J' || op == CMD_GJ);
   undo_open(v);
   if (in("dcy", op)) {
     ev = op_run(v, op, g);
     if (op == 'c' && !(ev & EV_BELL)) return (ev & ~EV_MOVED) | ins_begin(v, 'c', 1) | moved(v, from);
-  } else if (op == 'J') {
+  } else if (op == 'J' || op == CMD_GJ) {
     int n = g.z.r - g.a.r + 1 < 2 ? 2 : g.z.r - g.a.r + 1;
-    ev = g.a.r + n > b->n ? EV_BELL : op_join(v, n);
+    ev = g.a.r + n > b->n ? EV_BELL : op_join(v, n, op == 'J');
   } else {
     ev = op_over(v, op, ch, g);
   }
@@ -210,7 +210,7 @@ int vis_forced(Vi *v, int op, Pos from, Pos to, int want, bool empty) {
   v->vis_at = from;
   v->cur = to;
   v->want = want;
-  if (!empty || op == 'y') return over(v, op, 0);
+  if (!empty || !in("dc", op)) return over(v, op, 0); // a block one column wide is still there to copy or change case in
   take_blk(v); // remembered for gv all the same
   undo_open(v);
   int ev = op_run(v, op, (Range){v->cur, v->cur, false, false, false, false});
@@ -220,14 +220,17 @@ int vis_forced(Vi *v, int op, Pos from, Pos to, int want, bool empty) {
 }
 
 // p and P: the selection is cut and the register goes in where it was (nv_put). the register is read first,
-// for the cut may well land in it. P leaves every register as it is
+// for the cut may well land in it. P leaves every register as it is, gP does not
 static int pour(Vi *v, int cmd, int n) {
   Buf *b = &v->buf;
+  int past = cmd >> 8 == 'g' ? PUT_END : 0; // gp gP: the cursor goes just past what came in
+  bool keep = cmd == 'P'; // P leaves the registers be. gP does not: vim asks for P by the first key alone (nv_put)
+  cmd &= 0xff;
   Pos from = v->cur, first, last;
   Reg g;
   uint8_t text[REG_POOL];
   bool have = reg_read(v, &g, text);
-  int mode = v->vis, hole = cmd == 'P' ? REG_HOLE : REG_NONE, ev, top = 0, bot = 0;
+  int mode = v->vis, hole = keep ? REG_HOLE : REG_NONE, ev, top = 0, bot = 0;
   Pos end = v->cur; // where the selection's cursor stood: p of rows over a block puts them below its row
   bool after;
   if (mode == K_CTRL_V) {
@@ -254,7 +257,7 @@ static int pour(Vi *v, int cmd, int n) {
     after = mode == 'V' ? v->cur.r < r.a.r : v->cur.c < r.a.c;
   }
   bool bare = b->bare;
-  ev |= op_pour(v, have ? &g : NULL, text, !after, n, mode == 'V' ? PUT_ROWS : mode == 'v' ? PUT_SPLIT : PUT_PLAIN, &first, &last);
+  ev |= op_pour(v, have ? &g : NULL, text, !after, n, (mode == 'V' ? PUT_ROWS : mode == 'v' ? PUT_SPLIT : PUT_PLAIN) | past, &first, &last);
   // a plain run of text over a block goes on each of its rows (do_put)
   if (mode == K_CTRL_V && have && !g.line && !g.block && g.rows == 1 && text[0] && !(ev & EV_BELL) && !blk_spread(v, text, n, first.c, top, bot)) ev |= EV_BELL;
   v->was[0] = spot(first); // gv now lights what came in
@@ -398,13 +401,14 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
     int ev = blk_run(v, cmd, 0, n, k);
     return v->mode == MODE_INSERT ? ev | moved(v, was) : land(v, ev, was); // no room to make the top row up to the block's edge
   }
-  if (in("dxXDcsCSyYJ~uUr", cmd)) {
+  if (cmd == 'R') cmd = 'S'; // R over a selection writes over its rows, as S does (nv_Replace)
+  if (in("dxXDcsCSyYJ~uUr", cmd) || cmd == CMD_GJ) {
     if ((lock = vi_gate(v, cmd == 'u' || cmd == 'U' ? '~' : cmd)) > 0) return lock;
     // enter breaks the rows of a block. over v or V, vim would put a ^M in every cell: left out
     if (cmd == 'r' && (key < 32 || key > 126) && !(key == K_ENTER && v->vis == K_CTRL_V)) return v->gap = true, vi_finish(v, EV_BELL);
     return over(v, cmd, key);
   }
-  if (in("pP", cmd)) {
+  if (in("pP", cmd) || cmd == CMD_GP || cmd == CMD_GPP) {
     if ((lock = vi_gate(v, cmd)) > 0) return lock;
     return pour(v, cmd, n);
   }

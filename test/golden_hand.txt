@@ -3587,3 +3587,667 @@ b} ] a\na)  ]a bb(._-	1,2	"_p ']
 \nx  ]\n{b] ) 	1,3	d3k "ac`[<F5>a<Esc>
    ' a    \n'>(\n)xbb \n)()  \n)' 	0,9	<C-v> ""A<F5>)a<Esc> 1u `]
  .  ]]][\n   b\n_ .( 1b\n)a]1b]\n    	2,4	<C-v> A<F5>_"<Esc> 2u d`]
+# moves by rows and columns: + - _ enter | H M L ge gE. R over a selection. a selection's cut marks where it began
+abcdefgh\nab\nabcdefgh	0,6	5|
+abcdefgh\nab\nabcdefgh	0,6	|
+abcdefgh\nab\nabcdefgh	0,6	d5|
+abcdefgh\nab\nabcdefgh	0,6	y5|
+abcdefgh\nab\nabcdefgh	0,6	d|
+abcdefgh\nab\nabcdefgh	0,6	20|
+abcdefgh\nab\nabcdefgh	0,6	d20|
+abcdefgh\nab\nabcdefgh	0,6	y20|
+abcdefgh\nab\nabcdefgh	0,6	5|j
+abcdefgh\nab\nabcdefgh	0,6	5|jj
+abcdefgh\nab\nabcdefgh	0,6	20|jk
+abcdefgh\nab\nabcdefgh	0,6	v5|
+abcdefgh\nab\nabcdefgh	0,6	v20|
+abcdefgh\nab\nabcdefgh	0,6	v20|d
+abcdefgh\nab\nabcdefgh	0,6	5|d5|
+abcdefgh\nab\nabcdefgh	0,6	d3|
+abcdefgh\nab\nabcdefgh	0,6	7|d3|
+abcdefgh\nab\nabcdefgh	0,6	c5|<F5>x<Esc>
+abcdefgh\nab\nabcdefgh	0,6	<C-v>j5|d
+abcdefgh\nab\nabcdefgh	0,6	v|d
+abcdefgh\nab\nabcdefgh	0,6	dv5|
+abcdefgh\nab\nabcdefgh	0,6	d<C-v>j5|
+abcdefgh\nab\nabcdefgh	0,6	jd5|
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	2ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	2ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	2ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	2ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	gE
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	gE
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	gE
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	gE
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	5ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	5ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	5ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	5ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	dge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	dge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	dge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	dge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	cge<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	cge<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	cge<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	cge<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	yge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	yge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	yge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	yge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	vge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	vge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	vge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	vge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	M
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	M
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	M
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	M
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	2H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	2H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	2H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	2H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	9H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	9H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	9H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	9H
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	2L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	2L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	2L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	2L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	9L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	9L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	9L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	9L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	dL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	dL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	dL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	dL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	dH
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	dH
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	dH
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	dH
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	yL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	yL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	yL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	yL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	dM
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	dM
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	dM
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	dM
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	-
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	-
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	-
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	-
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	<CR>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	<CR>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	<CR>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	<CR>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	3+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	3+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	3+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	3+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	9+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	9+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	9+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	9+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	d+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	d+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	d+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	d+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	d-
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	d-
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	d-
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	d-
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	c+<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	c+<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	c+<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	c+<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	9_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	9_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	9_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	9_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	d_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	d_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	d_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	d_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	d2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	d2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	d2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	d2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	y2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	y2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	y2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	y2_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	c_<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	c_<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	c_<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	c_<F5>x<Esc>
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	v_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	v_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	v_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	v_
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	vL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	vL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	vL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	vL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	vgE
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	vgE
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	vgE
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	vgE
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	L``
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	L``
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	L``
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	L``
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	H''
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	H''
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	H''
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	H''
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	dvL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	dvL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	dvL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	dvL
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	d<C-v>L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	d<C-v>L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	d<C-v>L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	d<C-v>L
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	dv+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	dv+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	dv+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	dv+
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	jjjge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	jjjge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	jjjge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	jjjge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	Gge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	Gge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	Gge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	Gge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	G2ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	G2ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	G2ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	G2ge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	jlge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	jlge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	jlge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	jlge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	4|
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	4|
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	4|
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	4|
+abc def\n  ghi.jkl\n\n mno pqr\nstu	0,0	4|jge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	1,4	4|jge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	3,5	4|jge
+abc def\n  ghi.jkl\n\n mno pqr\nstu	4,2	4|jge
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vkD `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vkD `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vjD `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vD `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vjX `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vjY `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vjY `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vkY `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vkY `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vjR `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vjS<F5><Esc> `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	<C-v>jD `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	<C-v>jD `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	<C-v>jY `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	<C-v>jY `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	<C-v>jX `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	VkD `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	Vkd `]
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	2,4	vkd `[
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k D
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k D `]
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k D `[
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k D 1c`]<F5>Q<Esc>
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k D c`]<F5>Q<Esc>
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k D 1c`]<F5><Space><Esc>
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k D 1c`]<F5><Space><CR><Esc>
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k <Esc> `<
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k <Esc> `>
+abcdefgh\nabcdefgh\nabcdefgh	1,5	v k D `[
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vkD `]
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vjD `[
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vjD `]
+abcdefgh\nabcdefgh\nabcdefgh	1,5	Vk D `[
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vkd `[
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vkX `[
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vkx `[
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vk<Esc>`<
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vjD `<
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vjD `>
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vjY `<
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vjY `>
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vjY `]
+abcdefgh\nabcdefgh\nabcdefgh	1,5	vjY `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	1,4	vjR<F5>x<Esc>
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	1,4	VR<F5>x<Esc> j.
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	1,4	<C-v>jR<F5>x<Esc>
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	1,4	<C-v>jR<F5>x<Esc> j.
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	1,4	vR<F5><Esc> gv
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	1,4	vjR<F5>ab<Esc> u
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	1,4	vR<F5>x<Esc> `[
+abc def\n  ghi.jkl\nxyz uvw\n mno pqr\nstu	1,4	"avjR<F5><Esc> "ap
+     a )"	0,2	v $ - A<F5>"b<Esc>
+   \n     \nb' 'c a<\n ''b ba\n" <	3,6	dM <C-v> 3$ <CR> r1
+a\n1c a  _ [)1b\n  b])[ ,  bb\n.] \n)_)b {	2,1	3ge v k D 1c`]<F5><Space><CR>x<CR><Esc>
+# g~ gu gU (a range of nothing from a row's start changes that row), gJ, gp gP, and gP over a selection keeps no register
+abc def\n  ghi\nxyz	0,1	yw gp
+abc def\n  ghi\nxyz	0,1	yw gP
+abc def\n  ghi\nxyz	0,1	yw 2gp
+abc def\n  ghi\nxyz	0,1	yy gp
+abc def\n  ghi\nxyz	0,1	yy gP
+abc def\n  ghi\nxyz	0,1	yy 2gp
+abc def\n  ghi\nxyz	0,1	yy G gp
+abc def\n  ghi\nxyz	0,1	yy G gP
+abc def\n  ghi\nxyz	0,1	yj gp
+abc def\n  ghi\nxyz	0,1	yj G gp
+abc def\n  ghi\nxyz	0,1	y$ $ gp
+abc def\n  ghi\nxyz	0,1	y$ $gp
+abc def\n  ghi\nxyz	0,1	yw $ gp
+abc def\n  ghi\nxyz	0,1	y$ $ gP
+abc def\n  ghi\nxyz	0,1	yjl gp
+abc def\n  ghi\nxyz	0,1	yjl gP
+abc def\n  ghi\nxyz	0,1	yjl G$ gp
+abc def\n  ghi\nxyz	0,1	vjy gp
+abc def\n  ghi\nxyz	0,1	<C-v>jly gp
+abc def\n  ghi\nxyz	0,1	<C-v>jly gP
+abc def\n  ghi\nxyz	0,1	<C-v>jly G$ gp
+abc def\n  ghi\nxyz	0,1	yw gp .
+abc def\n  ghi\nxyz	0,1	yw gp u
+abc def\n  ghi\nxyz	0,1	yw vgp
+abc def\n  ghi\nxyz	0,1	yy vgp
+abc def\n  ghi\nxyz	0,1	yw Vgp
+abc def\n  ghi\nxyz	0,1	yy Vgp
+abc def\n  ghi\nxyz	0,1	yw gp `[
+abc def\n  ghi\nxyz	0,1	yw gp `]
+abc def\n  ghi\nxyz	0,1	yy gp `]
+abc def\n  ghi\nxyz	0,1	gJ
+abc def\n  ghi\nxyz	0,1	2gJ
+abc def\n  ghi\nxyz	0,1	3gJ
+abc def\n  ghi\nxyz	0,1	9gJ
+abc def\n  ghi\nxyz	0,1	jgJ
+abc def\n  ghi\nxyz	0,1	gJ `[
+abc def\n  ghi\nxyz	0,1	gJ `]
+abc def\n  ghi\nxyz	0,1	Vjj gJ
+abc def\n  ghi\nxyz	0,1	vgJ
+abc def\n  ghi\nxyz	0,1	gJ .
+abc def\n  ghi\nxyz	0,1	gJ u
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~w
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~w
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~w
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~~
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~~
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~~
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~g~
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~g~
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~g~
+aBc De1-f\n  GHi jK\n\nxYz	0,1	guu
+aBc De1-f\n  GHi jK\n\nxYz	1,3	guu
+aBc De1-f\n  GHi jK\n\nxYz	3,0	guu
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gugu
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gugu
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gugu
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUU
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUU
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUU
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUgU
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUgU
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUgU
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUw
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUw
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUw
+aBc De1-f\n  GHi jK\n\nxYz	0,1	guw
+aBc De1-f\n  GHi jK\n\nxYz	1,3	guw
+aBc De1-f\n  GHi jK\n\nxYz	3,0	guw
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~$
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~$
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~$
+aBc De1-f\n  GHi jK\n\nxYz	0,1	3g~~
+aBc De1-f\n  GHi jK\n\nxYz	1,3	3g~~
+aBc De1-f\n  GHi jK\n\nxYz	3,0	3g~~
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~j
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~j
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~j
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~k
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~k
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~k
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUj
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUj
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUj
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~3l
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~3l
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~3l
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~0
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~0
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~0
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~h
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~h
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~h
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~e
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~e
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~e
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~iw
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~iw
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~iw
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~aw
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~aw
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~aw
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~ip
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~ip
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~ip
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~2w
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~2w
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~2w
+aBc De1-f\n  GHi jK\n\nxYz	0,1	2g~w
+aBc De1-f\n  GHi jK\n\nxYz	1,3	2g~w
+aBc De1-f\n  GHi jK\n\nxYz	3,0	2g~w
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~w .
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~w .
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~w .
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~w j.
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~w j.
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~w j.
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUw `[
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUw `[
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUw `[
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUw `]
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUw `]
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUw `]
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~j `]
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~j `]
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~j `]
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~j `[
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~j `[
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~j `[
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~~ `]
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~~ `]
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~~ `]
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~w u
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~w u
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~w u
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUU u
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUU u
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUU u
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~v j
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~v j
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~v j
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUvj
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUvj
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUvj
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUVw
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUVw
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUVw
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gu<C-v>j
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gu<C-v>j
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gu<C-v>j
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~<C-v>jl
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~<C-v>jl
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~<C-v>jl
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~<C-v>j$
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~<C-v>j$
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~<C-v>j$
+aBc De1-f\n  GHi jK\n\nxYz	0,1	vjg~
+aBc De1-f\n  GHi jK\n\nxYz	1,3	vjg~
+aBc De1-f\n  GHi jK\n\nxYz	3,0	vjg~
+aBc De1-f\n  GHi jK\n\nxYz	0,1	vjgu
+aBc De1-f\n  GHi jK\n\nxYz	1,3	vjgu
+aBc De1-f\n  GHi jK\n\nxYz	3,0	vjgu
+aBc De1-f\n  GHi jK\n\nxYz	0,1	vjgU
+aBc De1-f\n  GHi jK\n\nxYz	1,3	vjgU
+aBc De1-f\n  GHi jK\n\nxYz	3,0	vjgU
+aBc De1-f\n  GHi jK\n\nxYz	0,1	Vgu
+aBc De1-f\n  GHi jK\n\nxYz	1,3	Vgu
+aBc De1-f\n  GHi jK\n\nxYz	3,0	Vgu
+aBc De1-f\n  GHi jK\n\nxYz	0,1	<C-v>jgU
+aBc De1-f\n  GHi jK\n\nxYz	1,3	<C-v>jgU
+aBc De1-f\n  GHi jK\n\nxYz	3,0	<C-v>jgU
+aBc De1-f\n  GHi jK\n\nxYz	0,1	dg~
+aBc De1-f\n  GHi jK\n\nxYz	1,3	dg~
+aBc De1-f\n  GHi jK\n\nxYz	3,0	dg~
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~d
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~d
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~d
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~u
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~u
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~u
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~gu
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~gu
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~gu
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~G
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~G
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~G
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUgg
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUgg
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUgg
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~}
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~}
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~}
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~fe
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~fe
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~fe
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~t1
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~t1
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~t1
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~/e<CR>
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~/e<CR>
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~/e<CR>
+aBc De1-f\n  GHi jK\n\nxYz	0,1	"ag~w
+aBc De1-f\n  GHi jK\n\nxYz	1,3	"ag~w
+aBc De1-f\n  GHi jK\n\nxYz	3,0	"ag~w
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~w "ap
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~w "ap
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~w "ap
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUl
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUl
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUl
+aBc De1-f\n  GHi jK\n\nxYz	0,1	gUll
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gUll
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gUll
+aBc De1-f\n  GHi jK\n\nxYz	0,1	5g~l
+aBc De1-f\n  GHi jK\n\nxYz	1,3	5g~l
+aBc De1-f\n  GHi jK\n\nxYz	3,0	5g~l
+aBc De1-f\n  GHi jK\n\nxYz	0,1	g~<Esc>
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~<Esc>
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~<Esc>
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~0
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~0
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~0
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~h
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~h
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~h
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~0 u
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~0 u
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~0 u
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~0 u
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~0 u
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~0 `[
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~0 `[
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~0 `[
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~0 `[
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~0 `[
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~0 .
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~0 .
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~0 .
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~0 .
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~0 .
+aBc De1-f\n  GHi jK\n\nxYz	0,0	gu0
+aBc De1-f\n  GHi jK\n\nxYz	0,2	gu0
+aBc De1-f\n  GHi jK\n\nxYz	1,0	gu0
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gu0
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gu0
+aBc De1-f\n  GHi jK\n\nxYz	0,0	gU0 j.
+aBc De1-f\n  GHi jK\n\nxYz	0,2	gU0 j.
+aBc De1-f\n  GHi jK\n\nxYz	1,0	gU0 j.
+aBc De1-f\n  GHi jK\n\nxYz	1,3	gU0 j.
+aBc De1-f\n  GHi jK\n\nxYz	3,0	gU0 j.
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~<C-v>0
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~<C-v>0
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~<C-v>0
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~<C-v>0
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~<C-v>0
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~v0
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~v0
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~v0
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~v0
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~v0
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~V0
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~V0
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~V0
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~V0
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~V0
+aBc De1-f\n  GHi jK\n\nxYz	0,0	l g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	0,2	l g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	1,0	l g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	1,3	l g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	3,0	l g~0 `]
+aBc De1-f\n  GHi jK\n\nxYz	0,0	ll g~h `[
+aBc De1-f\n  GHi jK\n\nxYz	0,2	ll g~h `[
+aBc De1-f\n  GHi jK\n\nxYz	1,0	ll g~h `[
+aBc De1-f\n  GHi jK\n\nxYz	1,3	ll g~h `[
+aBc De1-f\n  GHi jK\n\nxYz	3,0	ll g~h `[
+aBc De1-f\n  GHi jK\n\nxYz	0,0	g~0 u `]
+aBc De1-f\n  GHi jK\n\nxYz	0,2	g~0 u `]
+aBc De1-f\n  GHi jK\n\nxYz	1,0	g~0 u `]
+aBc De1-f\n  GHi jK\n\nxYz	1,3	g~0 u `]
+aBc De1-f\n  GHi jK\n\nxYz	3,0	g~0 u `]
+abc def\n  ghi\nxyz	1,2	yw vgp
+abc def\n  ghi\nxyz	1,2	yy vgp
+abc def\n  ghi\nxyz	1,2	yw Vgp
+abc def\n  ghi\nxyz	1,2	yy Vgp
+abc def\n  ghi\nxyz	0,1	yw vgP
+abc def\n  ghi\nxyz	1,2	yw vgP
+abc def\n  ghi\nxyz	0,1	yy VgP
+abc def\n  ghi\nxyz	1,2	yy VgP
+abc def\n  ghi\nxyz	0,1	<C-v>jly vgp
+abc def\n  ghi\nxyz	1,2	<C-v>jly vgp
+abc def\n  ghi\nxyz	0,1	<C-v>jly Vgp
+abc def\n  ghi\nxyz	1,2	<C-v>jly Vgp
+abc def\n  ghi\nxyz	0,1	yw <C-v>jgp
+abc def\n  ghi\nxyz	1,2	yw <C-v>jgp
+abc def\n  ghi\nxyz	0,1	yy <C-v>jgp
+abc def\n  ghi\nxyz	1,2	yy <C-v>jgp
+abc def\n  ghi\nxyz	0,1	<C-v>jly <C-v>jgp
+abc def\n  ghi\nxyz	1,2	<C-v>jly <C-v>jgp
+abc def\n  ghi\nxyz	0,1	yw vgp .
+abc def\n  ghi\nxyz	1,2	yw vgp .
+abc def\n  ghi\nxyz	0,1	yw vgp u
+abc def\n  ghi\nxyz	1,2	yw vgp u
+abc def\n  ghi\nxyz	0,1	yw vjgp `[
+abc def\n  ghi\nxyz	1,2	yw vjgp `[
+abc def\n  ghi\nxyz	0,1	yw vjgp `]
+abc def\n  ghi\nxyz	1,2	yw vjgp `]
+abc def\n  ghi\nxyz	0,1	yw vegp gv
+abc def\n  ghi\nxyz	1,2	yw vegp gv
+abc def\nghi jkl	0,1	vjy gp `]
+abc def\nghi jkl	0,1	vjy gP `]
+abc def\nghi jkl	0,1	vjhy gp `]
+abc def\nghi jkl	0,1	vjhhy gp `]
+abc def\nghi jkl	0,1	vjhhhy gp `]
+abc def\nghi jkl	0,1	vjhhhy gp
+abc def\nghi jkl	0,1	v$y gp `]
+abc def\nghi jkl	0,1	v$y gp
+abc def\nghi jkl	0,1	vj0y gp `]
+abc def\nghi jkl	0,1	vjy p `]
+abc def\nghi jkl	0,1	vjhhy p `]
+abc def	0,1	v gP
+abc def	0,1	vgP
+abc def	0,1	v gp
+abc def	0,1	yl v gP
+abc def	0,1	yl vgP
+abc def	0,1	yl vlgP
+abc def	0,1	yl vlgp
+abc def	0,1	v P
+abc def	0,1	v p
+abc def	0,1	yl vl gP
+abc def	0,1	<C-v> gP
+abc def	0,1	V gP
+abc def	0,1	yy V gP
+{ x \n\n b . baa]a{.	2,9	gU<C-v>2*
+ ac b\n[}b	1,0	3g~V1k '[ gu<C-v>2^
+  "	0,2	V "11gP gP
+ )b  (b 	0,0	1V "1gP 2gp
+)>x'b a  ( 	0,6	<C-v> 2gP gP
+       \n    \n b \n]. 	2,1	<C-v> "A1gP gp
+) 1 11b}	0,0	v 2gP gP
+        \n ))( <){[(<	1,5	<C-v> 1gP 1gp
+(  a1cb1. _}b\n  \n   {},\n ]\n[a,} 	1,1	<C-v> 1gP 1gP
+)\n()a(y)(	0,0	gJ gi<F5>y<Esc> 3g~<C-v>2*
+           \n y("\n( ( >"}\n {(() 	3,4	<C-v> "_gP gp
+   aa       (\n[ [c	0,2	<C-v> gP gp
+"{	0,1	v ""gP 2gp
+\n            \n  )((>)   	1,2	v gP gp
+ xc	0,0	<C-v> gP gp
+-\n_b -.x {,\n\n.b[x-[x1] x \n  	3,4	1<C-v> gP 1p
+ 	0,0	v gP gp
+]_b[(., a}a\n x_ }{_ax[\n           \n_    ]a)   }	1,5	V gP gp
+             \n\n\n )\n	1,0	V "_2gP gP
+ x>"(c ' b\n 'x'(c"b \n<"  >a   ('> \n\n'' "b >c '" 	1,7	<C-v> gP gp
+\n<"a\n  a c<\n  >()c	3,0	v "-1gP gp
+  _a(}. 1(_\n}.}	0,4	<C-v> 1gP gP
+( b())))b\n(() ])\n)} (a( ba(((\n )(ba<(\n> {" b(	4,6	<C-v> "AgP gp
+           \n{)\n  ba .{_ _x]}	2,6	gu<C-v>0 2y2ge ""gP d`]
+( b\n            	0,1	<C-v> gP 1gp
+\n   (>  \n{[<  }) <bc\n   ( " ( (> \n x (	1,2	1<C-v> gP gP
+  }ab ({b \nb(]]b(\n	1,0	V 1gP "1gP
+   [b{a	0,0	3v 1gP gp
+( \n {._(c(a	0,1	<C-v> gP gp
+ \n ( )>(  >	0,0	v 2gP gp
+"a] } \n 	1,0	<C-v> gP ""1gP
+ \n   b) \n            \nc((y) [\n	2,11	gJ g~<C-v>*
+  \nb {. b.b,\n\n   ,[  a_\n [	1,1	V "-2gP gP
+   "\n'"   '\n  < c\n	2,4	2<C-v> gP gP
+x x  . ]  b{\n\n      	2,5	<C-v> 2gP gP
+a "} \n (x)))aaa\n}(bb	1,2	<C-v> gP 2gP
+   ({ ,\n\n  -c  \n )]-){(a	0,6	<C-v> "-gP gp
+ ax"<)" )   \n<< (  {a  a\n({c())	1,8	<C-v> gP gP
+ xb 	0,1	2<C-v> 2gP gp
+	0,0	3cM<F5>,y<Esc> <C-v> 1gP 1gp
+yy xbc())))\n((( ""(\n(" y(\n    <	3,0	<C-v> gP 2gp
+     \n  "	0,4	<C-v> gP 2gp
+ a (a) > a\n \n  	0,1	g~<C-v>gg
+x(_ [( )(,.\nbb  b a{	1,6	<C-v> gP gP
+] a">c\nay(()b)a\n  < ()x)"((	2,9	1<C-v> gP gP
+(\n x{ >  )) (	0,0	3V 2gP gp
+]c[\n{ c, 1 	1,3	V 2gP 2gP
+<a))(	0,1	V 2gP 2gP
+[> )	0,1	<C-v> gP ""2gp
+1\n ]c  b ])a 	0,0	<C-v> gP gp
+[.  (xb-b1, \nx  cbc} \n  )-	0,10	V 1gP gP
+x\n aab"(ac\na  " ' x'a ' \n<a    bb \nb " c" 	0,0	V 2gP 2gP
+c">a"a)a	0,4	v gP p
+b'   ' b)	0,4	<C-v> gP 1gp

@@ -164,6 +164,7 @@ bool mot_up(const Buf *b, Pos *p, int n);
 bool mot_word(const Buf *b, Pos *p, int n, bool big, bool eol);
 bool mot_back(const Buf *b, Pos *p, int n, bool big);
 bool mot_end(const Buf *b, Pos *p, int n, bool big, bool stop, bool empty);
+bool mot_bend(const Buf *b, Pos *p, int n, bool big);
 int mot_inc(const Buf *b, Pos *p); // one cell on, over row ends: 0 moved, 2 onto a row's end, 1 onto the next row, -1 no more
 int mot_dec(const Buf *b, Pos *p); // one cell back: 0 moved, 1 onto the end of the row above, -1 no more
 int mot_first(const Buf *b, int r); // the column of a row's first non-blank
@@ -205,10 +206,10 @@ Pos mark_dec(const Buf *b, Pos p);                        // one cell back, onto
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
 typedef struct { Pos a, z; bool incl, line, one, vis; } Range; // one: a move whose cut always goes to register 1. vis: it was a selection
 int op_run(Vi *v, int op, Range g);           // d c y
-int op_put(Vi *v, bool before, int n);        // p P
-enum { PUT_PLAIN, PUT_ROWS, PUT_SPLIT };
+int op_put(Vi *v, bool before, int n, bool end); // p P, and gp gP: end
+enum { PUT_PLAIN, PUT_ROWS, PUT_SPLIT, PUT_END = 8 }; // PUT_END, with any of them: the cursor goes just past what came in (gp)
 int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool before, int n, int how, Pos *first, Pos *last); // p P with a register read earlier
-int op_join(Vi *v, int n);                    // J
+int op_join(Vi *v, int n, bool spaces);       // J, and gJ: no spaces
 int op_tilde(Vi *v, int n);                   // ~
 int op_replace(Vi *v, int ch, int n);         // r
 int op_over(Vi *v, int op, int ch, Range g);  // r ~ u U over a selection. ch: the letter for r
@@ -234,7 +235,7 @@ bool undo_step(Vi *v, bool redo);             // false: nothing to undo
 void undo_amend(Vi *v);                       // the world changed the text because of the command just over: its record takes that in
 
 // visual mode (visual.c)
-enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_GI = 'g' << 8 | 'i', CMD_OBJ = 1 << 16 }; // an object is CMD_OBJ | i or a << 8 | its key
+enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_GI = 'g' << 8 | 'i', CMD_GE = 'g' << 8 | 'e', CMD_GEE = 'g' << 8 | 'E', CMD_GJ = 'g' << 8 | 'J', CMD_GP = 'g' << 8 | 'p', CMD_GPP = 'g' << 8 | 'P', CMD_OBJ = 1 << 16 }; // an object is CMD_OBJ | i or a << 8 | its key
 enum { VIS_MOVE = -1 };
 // a whole command typed while a selection is open, or v V gv typed when none is. key: its last key (the letter for r).
 // n: its count.
