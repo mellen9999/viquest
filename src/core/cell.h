@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 enum { C_BLACK, C_RED, C_GREEN, C_YELLOW, C_BLUE, C_MAGENTA, C_CYAN, C_WHITE };
-enum { A_BOLD = 1, A_UNDER = 2, A_REV = 4, A_BLINK = 8 };
+enum { A_BOLD = 1, A_UNDER = 2, A_REV = 4, A_BLINK = 8, A_DIM = 16 }; // dim: half-bright, the one shade below plain
 enum { SCR_W = 60, SCR_H = 20 };
 
 typedef struct { uint16_t ch; uint8_t fg, bg, attr; } Px;

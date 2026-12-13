@@ -25,7 +25,7 @@ typedef struct { int16_t scr, r, c; } Warp;
 
 typedef struct {
   char text[TEXT_MAX];
-  long seq;     // the key it was said on. the ones from the last key are drawn bold
+  long seq;     // the key it was said on: the log draws the last key's bold, the key before's plain, older dim
   uint8_t kind; // MSG_*
 } Msg;
 

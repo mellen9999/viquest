@@ -53,6 +53,7 @@ static void style(Px p) {
   char s[40];
   int n = snprintf(s, sizeof s, "\x1b[0");
   if (p.attr & A_BOLD) n += snprintf(s + n, sizeof s - (size_t)n, ";1");
+  if (p.attr & A_DIM) n += snprintf(s + n, sizeof s - (size_t)n, ";2");
   if (p.attr & A_UNDER) n += snprintf(s + n, sizeof s - (size_t)n, ";4");
   if (p.attr & A_BLINK) n += snprintf(s + n, sizeof s - (size_t)n, ";5");
   if (p.attr & A_REV) n += snprintf(s + n, sizeof s - (size_t)n, ";7");

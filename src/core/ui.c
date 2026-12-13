@@ -209,16 +209,23 @@ static int wrap(const char *t, int w, char out[][SCR_W], int max) {
   return n;
 }
 
-// the log fills from the bottom: the newest message last, what the last key said in bold
+// the log fills from the bottom: the newest message last. it fades with age: what the last key said is bold,
+// what the key before that said is plain, and all older is dim
 static void logpane(const Game *g, Screen *s, Lay l) {
   int row = LAST - 1;
+  long prev = -1; // the newest key before this one that said anything
+  for (int i = MSG_N - 1; i >= 0; i--)
+    if (g->msg[i].text[0] && g->msg[i].seq != g->seq) {
+      prev = g->msg[i].seq;
+      break;
+    }
   for (int i = MSG_N - 1; i >= 0 && row > l.rule_lo; i--) {
     const Msg *m = &g->msg[i];
     char lines[8][SCR_W];
     int n = wrap(m->text, l.log_w, lines, 8);
     if (n > row - l.rule_lo && i < MSG_N - 1) break; // an older message shows whole or not at all
     for (int k = n - 1; k >= 0 && row > l.rule_lo; k--)
-      text(s, row--, 2, lines[k], m->kind == MSG_SHADE ? C_CYAN : C_WHITE, m->seq == g->seq ? A_BOLD : 0);
+      text(s, row--, 2, lines[k], m->kind == MSG_SHADE ? C_CYAN : C_WHITE, m->seq == g->seq ? A_BOLD : m->seq == prev ? 0 : A_DIM);
   }
 }
 

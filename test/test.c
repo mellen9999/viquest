@@ -601,7 +601,7 @@ static void check_screen(const Screen *s) {
       bool glyph = (p.ch >= 32 && p.ch < 127) || p.ch == G_H || p.ch == G_V || p.ch == G_TL || p.ch == G_TR || p.ch == G_BL ||
                    p.ch == G_BR || p.ch == G_LT || p.ch == G_RT || p.ch == G_TT || p.ch == G_BT || p.ch == G_HEART || p.ch == G_DOT ||
                    p.ch == G_ROOM;
-      if (!glyph || p.fg > 7 || p.bg > 7 || p.attr > 15) {
+      if (!glyph || p.fg > 7 || p.bg > 7 || p.attr > 31) {
         CHECK(false, "draw: bad cell %d,%d ch %x fg %d bg %d attr %d", r, c, p.ch, p.fg, p.bg, p.attr);
         return;
       }
@@ -820,6 +820,25 @@ static void test_over(void) {
   for (int c = 0; c < SCR_W; c++) bar[c] = scr.px[SCR_H - 1][c].ch < 127 ? (char)scr.px[SCR_H - 1][c].ch : '#';
   bar[SCR_W] = 0;
   CHECK(strstr(bar, " REPLACE "), "over: the bottom bar in R: %s", bar);
+}
+
+// the log fades with age: the last key's words bold, the key before's plain, older dim
+static void test_log(void) {
+  static Screen scr;
+  in_room("hut", "");
+  const char *said[] = {"old words", "words before", "new words"};
+  for (int i = 0; i < 3; i++) g.seq = 100 + i, game_say(&g, "%s", said[i]);
+  game_draw(&g, &scr);
+  int want[] = {A_DIM, 0, A_BOLD}, found = 0;
+  for (int r = 0; r < SCR_H; r++)
+    for (int i = 0; i < 3; i++) {
+      bool hit = true;
+      for (int c = 0; said[i][c]; c++) hit = hit && scr.px[r][2 + c].ch == (uint16_t)said[i][c];
+      if (!hit) continue;
+      found++;
+      CHECK((scr.px[r][2].attr & (A_DIM | A_BOLD)) == want[i], "log: \"%s\" drawn with %d, not %d", said[i], scr.px[r][2].attr, want[i]);
+    }
+  CHECK(found == 3, "log: %d of the 3 messages drawn", found);
 }
 
 // the reel: q keeps strokes, @ plays them as one stroke of the world. a key not yet held stops it, and what it
@@ -2808,6 +2827,7 @@ int main(int argc, char **argv) {
     test_search();
     test_over();
     test_reel();
+    test_log();
     test_mill();
     test_court();
     test_tower();
