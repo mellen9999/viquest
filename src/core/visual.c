@@ -111,10 +111,12 @@ static Range take(Vi *v, int mode, bool whole) {
     if (mode == 'V') s.c = 0;
   }
   Pos a = before(s, v->cur) ? s : v->cur, z = before(s, v->cur) ? v->cur : s;
-  v->rec.vis = mode;
-  v->rec.rows = z.r - a.r + 1;
-  v->rec.cols = v->want == WANT_END ? WANT_END : z.r == a.r ? z.c - a.c + 1 : z.c;
-  v->rec.count = 0;
+  if (!v->vis_gn) {
+    v->rec.vis = mode;
+    v->rec.rows = z.r - a.r + 1;
+    v->rec.cols = v->want == WANT_END ? WANT_END : z.r == a.r ? z.c - a.c + 1 : z.c;
+    v->rec.count = 0;
+  }
   if (!v->vis_redo) { // what a count before v will take again, and the columns vim's operator keeps measuring
     v->sel_mode = mode;
     v->sel_rows = v->rec.rows;
@@ -218,6 +220,15 @@ static int over(Vi *v, int cmd, int ch) {
   }
   if (op != 'y') vi_commit(v);
   return land(v, ev, from);
+}
+
+// dgn cgn ygn g~gn and the rest (do_pending_operator): as the operator would take the selection gn lit, but .
+// does it again by its keys, so it finds the next match for itself
+int vis_gn(Vi *v, int op, Pos from) {
+  v->vis_gn = true;
+  int ev = over(v, op, 0);
+  v->vis_gn = false;
+  return ev | moved(v, from);
 }
 
 // ^A ^X over the selection: the first number on each of its rows (op_addsub). the cursor goes to its start

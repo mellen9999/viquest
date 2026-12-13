@@ -624,8 +624,9 @@ static int after(const Hits *h, int r, int m, int len) {
 // cursor (before it, going back). then row by row, round the end of the buffer, and the second time
 // round anything on the starting row will do. *p may stand on the row before the first or after the last.
 // tail: it lands on the match's last letter, and tells one past the cursor by that letter too (going forward,
-// only on the first of a count: searchit's first_match)
-static bool seek(const Buf *b, const Hits *h, Pos *p, bool back, bool tail, bool once, bool *wrapped) {
+// only on the first of a count: searchit's first_match). wrap: round the end at all ('wrapscan'). *start: where
+// the match begins
+static bool seek(const Buf *b, const Hits *h, Pos *p, bool back, bool tail, bool once, bool wrap, bool *wrapped, int *start) {
   Pos from = *p;
   int r = from.r;
   bool home = true;
@@ -642,10 +643,12 @@ static bool seek(const Buf *b, const Hits *h, Pos *p, bool back, bool tail, bool
       if (at >= 0) {
         int e = h->end[r][at] - 1;
         *p = (Pos){r, tail && e > at ? e - 1 : at}; // an empty match: its end is its start
+        if (start) *start = at;
         return true;
       }
       if (lap && r == from.r) break;
     }
+    if (!wrap) break;
     r = back ? b->n - 1 : 0;
     home = false;
     if (!lap) *wrapped = true;
@@ -684,22 +687,26 @@ int find_next(const char *pat, bool ic, const Line *l, int c, Groups *at) {
   return 1;
 }
 
-bool find_map(const Vi *v, Hits *h) {
-  const Buf *b = &v->buf;
-  const char *pat = find_pat(v);
-  if (!pat[0] || !load(pat, false)) return false;
+// every row's matches of pat. -1: too much to try
+static int map_rows(const Buf *b, const char *pat, Hits *h) {
+  if (!load(pat, false)) return -1;
   for (int r = 0; r < b->n; r++) {
     int got = row_map(&prog, &b->row[r], h->end[r]);
-    if (got < 0) return false;
+    if (got < 0) return -1;
     h->any[r] = got;
   }
-  return true;
+  return 1;
+}
+
+bool find_map(const Vi *v, Hits *h) {
+  const char *pat = find_pat(v);
+  return pat[0] && map_rows(&v->buf, pat, h) > 0;
 }
 
 static bool step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past, bool tail, bool *wrapped) {
   Pos to = *p;
   for (int k = 0; k < n; k++)
-    if (!seek(b, h, &to, back, tail, k == 0, wrapped)) return false;
+    if (!seek(b, h, &to, back, tail, k == 0, true, wrapped, NULL)) return false;
   int last = b->row[to.r].len - 1; // a match on a row's end: normal mode rests on the last character
   if (!past && to.c > last) to.c = last < 0 ? 0 : last;
   *p = to;
@@ -709,6 +716,57 @@ static bool step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool pas
 bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past, bool tail) {
   bool wrapped = false;
   return step(b, h, p, n, back, past, tail, &wrapped);
+}
+
+static bool earlier(Pos a, Pos z) { return a.r < z.r || (a.r == z.r && a.c < z.c); }
+
+// searchit for gn: n matches on from *p, landing on a match's start (with tail: its last letter), and *end
+// on its far end (with tail: its start)
+static bool gn_seek(const Buf *b, const Hits *h, Pos *p, Pos *end, bool back, bool tail, int n, bool wrap) {
+  bool wrapped = false;
+  for (int k = 0; k < n; k++) {
+    int at;
+    if (!seek(b, h, p, back, tail, k == 0, wrap, &wrapped, &at)) return false;
+    int e = h->end[p->r][at] - 1;
+    *end = tail && e > at ? (Pos){p->r, at} : (Pos){p->r, e};
+  }
+  return true;
+}
+
+int find_gn(const Vi *v, int n, bool fwd, Pos *cur, Pos *at) {
+  const Buf *b = &v->buf;
+  const char *pat = find_used(v);
+  static Hits h;
+  if (!pat[0]) return 0;
+  if (map_rows(b, pat, &h) < 0) return -1;
+  int zr = 0; // the first match in the text: whether it takes nothing says how to look (is_zero_width)
+  while (zr < b->n && !h.any[zr]) zr++;
+  if (zr == b->n) return 0;
+  int zm = first(&h, zr, 0, b->row[zr].len);
+  bool zw = h.end[zr][zm] - 1 == zm, vis = v->vis != 0, skip = fwd && vis && earlier(*cur, *at);
+  Pos pos = *cur, end = pos;
+  if (vis) fwd ? mot_incl(b, &pos) : mot_decl(b, &pos); // looking on from there makes the selection longer
+  // back first, then on, so a match the cursor stands in is found: gN the other way round. the first look
+  // does not go round the end, and when it finds nothing the second begins at the text's end
+  for (int i = 0; i < 2; i++) {
+    if (fwd && i == 0 && skip) continue; // from the selection's front, the look back would find the same one
+    bool on = fwd ? i : !i;
+    end = pos;
+    if (gn_seek(b, &h, &pos, &end, !on, !on && !zw, i ? n : 1, i)) continue;
+    if (i) return 0;
+    pos = fwd ? (Pos){-1, 0} : (Pos){b->n - 1, b->row[b->n - 1].len};
+  }
+  Pos from = vis ? *at : pos, c = end;
+  if (fwd && earlier(from, end)) {
+    if (skip) c = pos;
+    else if (c.c > 0) c.c--; // onto the match's last letter
+    else if (c.r > 0) c.r--, c.c = b->row[c.r].len;
+  } else if (fwd && vis && earlier(c, from)) {
+    c = pos;
+  }
+  *cur = c;
+  *at = from;
+  return 1;
 }
 
 const char *find_off(Vi *v, const char *p, bool opt) {
@@ -820,18 +878,18 @@ bool find_ident(const Buf *b, Pos p, int *at, int *n) {
   return false;
 }
 
-bool find_star(Vi *v, int cmd) {
+bool find_star(Vi *v, int cmd, bool whole) {
   char pat[PAT_MAX + 1];
   int at, n, o = 0;
   if (!find_ident(&v->buf, v->cur, &at, &n)) return v->miss = MISS_WORD, false;
   if (n * 2 + 4 > PAT_MAX) return v->miss = MISS_ODD, false;
   const Cell *w = &v->buf.row[v->cur.r].c[at];
-  if (kw(w[0].ch)) pat[o++] = '\\', pat[o++] = '<';
+  if (whole && kw(w[0].ch)) pat[o++] = '\\', pat[o++] = '<';
   for (int i = 0; i < n; i++) {
     if (strchr(cmd == '#' ? "/?.*~[^$\\" : "/.*~[^$\\", w[i].ch)) pat[o++] = '\\';
     pat[o++] = w[i].ch;
   }
-  if (kw(w[n - 1].ch)) pat[o++] = '\\', pat[o++] = '>';
+  if (whole && kw(w[n - 1].ch)) pat[o++] = '\\', pat[o++] = '>';
   pat[o] = 0;
   return find_set(v, cmd == '*' ? '/' : '?', pat);
 }

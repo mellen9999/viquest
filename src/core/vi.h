@@ -113,6 +113,7 @@ typedef struct {
   int vis;             // a selection is open: v by the letter, V by the row, K_CTRL_V a block. 0: none
   Pos vis_at;          // its other end, where it began. o swaps the two
   bool vis_redo;       // . is running a command over a selection it has just laid out
+  bool vis_gn;         // an operator takes what gn lit: . does it again by its keys, not by the selection's size
   Spot was[2];         // the last selection, for gv: where it began and where the cursor stood. was[0].r < 0: none yet
   int was_mode, was_want; // and its kind, and the column it aimed for
   bool hexup;             // ^A writes hex letters in capitals: the last letter of a number it cut was one (a static in vim)
@@ -239,7 +240,7 @@ bool obj_sent(const Buf *b, Pos cur, bool around, int n, Pos *a, Pos *z, bool *i
 
 // search (search.c). the pattern is the one last set
 bool find_set(Vi *v, int dir, const char *typed);        // the line typed after / or ? becomes the pattern. false: nothing to look for
-bool find_star(Vi *v, int cmd);                           // * and #: the word under or after the cursor becomes the pattern. false: no word
+bool find_star(Vi *v, int cmd, bool whole);               // * and #: the word under or after the cursor becomes the pattern, whole: in \< \>. false: no word
 bool find_ident(const Buf *b, Pos p, int *at, int *n);    // that word: its first column and its length
 // the nth match from p, moved by the offset. rev: against the pattern's own way. again: n or N. *line: the offset
 // was rows. 0: none, p stays. -1: not read here
@@ -252,6 +253,8 @@ bool find_map(const Vi *v, Hits *h);                                   // false:
 // the nth match from p. past: the cursor may rest on a row's end, as it may with a selection open. tail: on the last
 // letter of the match (the e offset). false: none, p stays
 bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past, bool tail);
+// gn gN: *cur and *at become the ends of the match to light (*at kept when a selection is open). 0: none, -1: too much to try
+int find_gn(const Vi *v, int n, bool fwd, Pos *cur, Pos *at);
 // the offset after a closing / or ? (do_search): +N -N N rows, and with opt (a search typed in normal mode) eN sN bN
 // letters from the end or the start. it is kept in v for n. returns what follows it
 const char *find_off(Vi *v, const char *p, bool opt);
@@ -322,12 +325,13 @@ bool undo_step(Vi *v, bool redo);             // false: nothing to undo
 void undo_amend(Vi *v);                       // the world changed the text because of the command just over: its record takes that in
 
 // visual mode (visual.c)
-enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_GI = 'g' << 8 | 'i', CMD_GE = 'g' << 8 | 'e', CMD_GEE = 'g' << 8 | 'E', CMD_GJ = 'g' << 8 | 'J', CMD_GP = 'g' << 8 | 'p', CMD_GPP = 'g' << 8 | 'P', CMD_GROT = 'g' << 8 | '?', CMD_GCA = 'g' << 8 | 1, CMD_GCX = 'g' << 8 | 24, CMD_OBJ = 1 << 16 }; // g^A g^X: ^A is 1, ^X 24. an object is CMD_OBJ | i or a << 8 | its key
+enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_GI = 'g' << 8 | 'i', CMD_GE = 'g' << 8 | 'e', CMD_GEE = 'g' << 8 | 'E', CMD_GJ = 'g' << 8 | 'J', CMD_GP = 'g' << 8 | 'p', CMD_GPP = 'g' << 8 | 'P', CMD_GROT = 'g' << 8 | '?', CMD_GII = 'g' << 8 | 'I', CMD_GUND = 'g' << 8 | '_', CMD_GSTAR = 'g' << 8 | '*', CMD_GHASH = 'g' << 8 | '#', CMD_GN = 'g' << 8 | 'n', CMD_GNN = 'g' << 8 | 'N', CMD_GCA = 'g' << 8 | 1, CMD_GCX = 'g' << 8 | 24, CMD_OBJ = 1 << 16 }; // g^A g^X: ^A is 1, ^X 24. an object is CMD_OBJ | i or a << 8 | its key
 enum { VIS_MOVE = -1 };
 // a whole command typed while a selection is open, or v V gv typed when none is. key: its last key (the letter for r).
 // n: its count.
 // returns EV_* bits, or VIS_MOVE: it is a move like any other, for normal.c to make
 int vis_key(Vi *v, int cmd, int key, int n, bool counted);
+int vis_gn(Vi *v, int op, Pos from);          // the operator waiting takes the match gn has lit
 // d^V: the two ends of a move become a block's corners and op works on it as if it had been drawn. want: the column aimed for.
 // empty: an exclusive move that went nowhere, which d cuts nothing of and c only writes at
 int vis_forced(Vi *v, int op, Pos from, Pos to, int want, bool empty);

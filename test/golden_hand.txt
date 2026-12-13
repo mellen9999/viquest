@@ -20076,3 +20076,3347 @@ x	0,0	:s/a/b/<CR> :sort<Space>r<Space>//<CR>
 x	0,0	Vj<Esc> G:*sort!<CR> '<lt>
 x	0,0	:sor<CR>
 x	0,0	:so<CR>
+# g_ to the last thing, gI at the first cell, g* g# without word edges, gn gN lighting the next match, an operator before them and . on the next
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	3g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	9g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	dg_
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	d2g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	cg_X<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	yg_ P
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	vjg_y P
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	<C-v>jg_d
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	Vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g_x
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	gIZ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	3gIab<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	gIa<Esc> j.
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	dgI
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	vgI
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	vgId
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	gI<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	gIx<CR>y<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g*
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g#
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g* n
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g# N
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	2g*
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	dg*
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	vg*d
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g*x
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	*
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g* :s//Z/g<CR>
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	cg*Q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g_ma gg'a
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	gI<C-w>q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g_ g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	ag_
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	5|g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g_ j
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g_ jk
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g_ $ j
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	"ayg_ "ap
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g* gg n
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	yg* P
+  ab cd  \nx.y x_y x\n\n   \nab	0,0	g#ccQ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	3g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	9g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	dg_
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	d2g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	cg_X<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	yg_ P
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	vjg_y P
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	<C-v>jg_d
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	Vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g_x
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	gIZ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	3gIab<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	gIa<Esc> j.
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	dgI
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	vgI
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	vgId
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	gI<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	gIx<CR>y<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g*
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g#
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g* n
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g# N
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	2g*
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	dg*
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	vg*d
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g*x
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	*
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g* :s//Z/g<CR>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	cg*Q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g_ma gg'a
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	gI<C-w>q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g_ g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	ag_
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	5|g_
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g_ j
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g_ jk
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g_ $ j
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	"ayg_ "ap
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g* gg n
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	yg* P
+  ab cd  \nx.y x_y x\n\n   \nab	0,3	g#ccQ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	3g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	9g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	dg_
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	d2g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	cg_X<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	yg_ P
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	vjg_y P
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	<C-v>jg_d
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	Vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g_x
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	gIZ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	3gIab<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	gIa<Esc> j.
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	dgI
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	vgI
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	vgId
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	gI<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	gIx<CR>y<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g*
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g#
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g* n
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g# N
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	2g*
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	dg*
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	vg*d
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g*x
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	*
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g* :s//Z/g<CR>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	cg*Q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g_ma gg'a
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	gI<C-w>q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g_ g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	ag_
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	5|g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g_ j
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g_ jk
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g_ $ j
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	"ayg_ "ap
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g* gg n
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	yg* P
+  ab cd  \nx.y x_y x\n\n   \nab	1,2	g#ccQ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g_
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	3g_
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	9g_
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	dg_
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	d2g_
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	cg_X<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	yg_ P
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	vjg_y P
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	<C-v>jg_d
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	Vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g_x
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	gIZ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	3gIab<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	gIa<Esc> j.
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	dgI
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	vgI
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	vgId
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	gI<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	gIx<CR>y<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g*
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g#
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g* n
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g# N
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	2g*
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	dg*
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	vg*d
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g*x
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	*
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g* :s//Z/g<CR>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	cg*Q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g_ma gg'a
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	gI<C-w>q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g_ g_
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	ag_
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	5|g_
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g_ j
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g_ jk
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g_ $ j
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	"ayg_ "ap
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g* gg n
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	yg* P
+  ab cd  \nx.y x_y x\n\n   \nab	2,0	g#ccQ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	3g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	9g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	dg_
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	d2g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	cg_X<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	yg_ P
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	vjg_y P
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	<C-v>jg_d
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	Vg_d
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g_x
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	gIZ<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	3gIab<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	gIa<Esc> j.
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	dgI
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	vgI
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	vgId
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	gI<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	gIx<CR>y<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g*
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g#
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g* n
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g# N
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	2g*
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	dg*
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	vg*d
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g*x
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	*
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g* :s//Z/g<CR>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	cg*Q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g_ma gg'a
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	gI<C-w>q<Esc>
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g_ g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	ag_
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	5|g_
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g_ j
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g_ jk
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g_ $ j
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	"ayg_ "ap
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g* gg n
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	yg* P
+  ab cd  \nx.y x_y x\n\n   \nab	1,6	g#ccQ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	3g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	9g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	dg_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	d2g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	cg_X<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	yg_ P
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	vjg_y P
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	<C-v>jg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	Vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g_x
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	gIZ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	3gIab<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	gIa<Esc> j.
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	dgI
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	vgI
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	vgId
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	gI<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	gIx<CR>y<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g*
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g#
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g* n
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g# N
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	2g*
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	dg*
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	vg*d
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g*x
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	*
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g* :s//Z/g<CR>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	cg*Q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g_ma gg'a
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	gI<C-w>q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g_ g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	ag_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	5|g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g_ j
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g_ jk
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g_ $ j
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	"ayg_ "ap
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g* gg n
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	yg* P
+foo(bar) foobar\nbar foo.bar\n  foo  	0,0	g#ccQ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	3g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	9g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	dg_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	d2g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	cg_X<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	yg_ P
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	vjg_y P
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	<C-v>jg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	Vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g_x
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	gIZ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	3gIab<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	gIa<Esc> j.
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	dgI
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	vgI
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	vgId
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	gI<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	gIx<CR>y<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g*
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g#
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g* n
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g# N
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	2g*
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	dg*
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	vg*d
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g*x
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	*
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g* :s//Z/g<CR>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	cg*Q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g_ma gg'a
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	gI<C-w>q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g_ g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	ag_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	5|g_
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g_ j
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g_ jk
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g_ $ j
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	"ayg_ "ap
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g* gg n
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	yg* P
+foo(bar) foobar\nbar foo.bar\n  foo  	0,3	g#ccQ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	3g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	9g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	dg_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	d2g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	cg_X<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	yg_ P
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	vjg_y P
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	<C-v>jg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	Vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g_x
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	gIZ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	3gIab<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	gIa<Esc> j.
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	dgI
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	vgI
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	vgId
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	gI<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	gIx<CR>y<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g*
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g#
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g* n
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g# N
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	2g*
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	dg*
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	vg*d
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g*x
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	*
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g* :s//Z/g<CR>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	cg*Q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g_ma gg'a
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	gI<C-w>q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g_ g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	ag_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	5|g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g_ j
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g_ jk
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g_ $ j
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	"ayg_ "ap
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g* gg n
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	yg* P
+foo(bar) foobar\nbar foo.bar\n  foo  	1,2	g#ccQ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g_
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	3g_
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	9g_
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	dg_
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	d2g_
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	cg_X<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	yg_ P
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	vjg_y P
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	<C-v>jg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	Vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g_x
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	gIZ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	3gIab<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	gIa<Esc> j.
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	dgI
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	vgI
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	vgId
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	gI<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	gIx<CR>y<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g*
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g#
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g* n
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g# N
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	2g*
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	dg*
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	vg*d
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g*x
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	*
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g* :s//Z/g<CR>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	cg*Q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g_ma gg'a
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	gI<C-w>q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g_ g_
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	ag_
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	5|g_
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g_ j
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g_ jk
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g_ $ j
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	"ayg_ "ap
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g* gg n
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	yg* P
+foo(bar) foobar\nbar foo.bar\n  foo  	2,0	g#ccQ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	3g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	9g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	dg_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	d2g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	cg_X<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	yg_ P
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	vjg_y P
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	<C-v>jg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	Vg_d
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g_x
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	gIZ<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	3gIab<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	gIa<Esc> j.
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	dgI
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	vgI
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	vgId
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	gI<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	gIx<CR>y<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g*
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g#
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g* n
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g# N
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	2g*
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	dg*
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	vg*d
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g*x
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	*
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g* :s//Z/g<CR>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	cg*Q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g_ma gg'a
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	gI<C-w>q<Esc>
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g_ g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	ag_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	5|g_
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g_ j
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g_ jk
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g_ $ j
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	"ayg_ "ap
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g* gg n
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	yg* P
+foo(bar) foobar\nbar foo.bar\n  foo  	1,6	g#ccQ<Esc>
+x	0,0	g_
+x	0,0	3g_
+x	0,0	9g_
+x	0,0	dg_
+x	0,0	d2g_
+x	0,0	cg_X<Esc>
+x	0,0	yg_ P
+x	0,0	vg_d
+x	0,0	vjg_y P
+x	0,0	<C-v>jg_d
+x	0,0	Vg_d
+x	0,0	g_x
+x	0,0	gIZ<Esc>
+x	0,0	3gIab<Esc>
+x	0,0	gIa<Esc> j.
+x	0,0	dgI
+x	0,0	vgI
+x	0,0	vgId
+x	0,0	gI<Esc>
+x	0,0	gIx<CR>y<Esc>
+x	0,0	g*
+x	0,0	g#
+x	0,0	g* n
+x	0,0	g# N
+x	0,0	2g*
+x	0,0	dg*
+x	0,0	vg*d
+x	0,0	g*x
+x	0,0	*
+x	0,0	g* :s//Z/g<CR>
+x	0,0	cg*Q<Esc>
+x	0,0	g_ma gg'a
+x	0,0	gI<C-w>q<Esc>
+x	0,0	g_ g_
+x	0,0	ag_
+x	0,0	5|g_
+x	0,0	g_ j
+x	0,0	g_ jk
+x	0,0	g_ $ j
+x	0,0	"ayg_ "ap
+x	0,0	g* gg n
+x	0,0	yg* P
+x	0,0	g#ccQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/^<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/$<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	?foo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	:s/a/A/<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/\<lt>a\>\|b<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/x\|<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	<C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/b<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/oo<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/foo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/a<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/o*<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/^<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/$<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	?foo<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	:s/a/A/<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/\<lt>a\>\|b<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/x\|<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/b<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,4	/oo<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/foo<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/a<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/o*<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/^<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/$<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	?foo<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	:s/a/A/<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/\<lt>a\>\|b<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/x\|<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	vgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	dgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	dgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/b<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	0,8	/oo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/foo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/a<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/o*<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/^<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/$<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	?foo<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	:s/a/A/<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/\<lt>a\>\|b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/x\|<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	gn y
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	"adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/b<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,4	/oo<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/foo<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/a<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/o*<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/^<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/$<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	?foo<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	:s/a/A/<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/\<lt>a\>\|b<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/x\|<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	dgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	gnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	gn y
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/b<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	1,0	/oo<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/foo<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/a<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/o*<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/^<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/$<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	?foo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	:s/a/A/<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/\<lt>a\>\|b<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/x\|<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	<C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	2gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	"adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	gnd
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/b<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	2,0	/oo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/foo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/a<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> dgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/o*<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/^<CR> vgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/$<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	?foo<CR> 2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> Vgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	:s/a/A/<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> g~gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> <C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> vgnd
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/\<lt>a\>\|b<CR> gn y
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> gUgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> vgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/x\|<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	gn :s/a/X/<CR>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	2gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	<C-v>gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	2dgn .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	d2gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	vgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> dgn u .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> gnd
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> dgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> gn gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> 3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> dgn ..
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> gNgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> 2gN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> vlgN
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/b<CR> gnggn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> dgN .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> cgnQ<Esc>
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> "adgn "ap
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> v3gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> gn o gn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> cgnQ<Esc> .
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> ggVGgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> gn<Esc> gv
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> vjgn
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> ygn P
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> cgN<Esc> u
+foo bar foo\nbaz foo\n\nfoofoo x	3,3	/oo<CR> vgN
+a a a\nb a	0,0	/foo<CR> d2gn
+a a a\nb a	0,0	/foo<CR> gn o gn
+a a a\nb a	0,0	/foo<CR> gn gn
+a a a\nb a	0,0	/foo<CR> cgN<Esc> u
+a a a\nb a	0,0	/foo<CR> ggVGgn
+a a a\nb a	0,0	/foo<CR> dgn
+a a a\nb a	0,0	/foo<CR> v3gn
+a a a\nb a	0,0	/foo<CR> gn y
+a a a\nb a	0,0	/foo<CR> Vgn
+a a a\nb a	0,0	/foo<CR> dgn u .
+a a a\nb a	0,0	/foo<CR> gNgN
+a a a\nb a	0,0	/foo<CR> 3gn
+a a a\nb a	0,0	/a<CR> 3gn
+a a a\nb a	0,0	/a<CR> 2dgn .
+a a a\nb a	0,0	/a<CR> gn o gn
+a a a\nb a	0,0	/a<CR> gn
+a a a\nb a	0,0	/a<CR> d2gn
+a a a\nb a	0,0	/a<CR> g~gN
+a a a\nb a	0,0	/a<CR> gn :s/a/X/<CR>
+a a a\nb a	0,0	/a<CR> dgn u .
+a a a\nb a	0,0	/a<CR> vgN
+a a a\nb a	0,0	/a<CR> Vgn
+a a a\nb a	0,0	/a<CR> gnggn
+a a a\nb a	0,0	/a<CR> ggVGgn
+a a a\nb a	0,0	/o*<CR> gn :s/a/X/<CR>
+a a a\nb a	0,0	/o*<CR> gNgN
+a a a\nb a	0,0	/o*<CR> gn
+a a a\nb a	0,0	/o*<CR> cgnQ<Esc> .
+a a a\nb a	0,0	/o*<CR> vgn
+a a a\nb a	0,0	/o*<CR> vgnd
+a a a\nb a	0,0	/o*<CR> vlgN
+a a a\nb a	0,0	/o*<CR> dgn
+a a a\nb a	0,0	/o*<CR> ggVGgn
+a a a\nb a	0,0	/o*<CR> dgn u .
+a a a\nb a	0,0	/o*<CR> dgN
+a a a\nb a	0,0	/o*<CR> gnggn
+a a a\nb a	0,0	/^<CR> gn<Esc> gv
+a a a\nb a	0,0	/^<CR> ygn P
+a a a\nb a	0,0	/^<CR> gnggn
+a a a\nb a	0,0	/^<CR> vgn
+a a a\nb a	0,0	/^<CR> g~gN
+a a a\nb a	0,0	/^<CR> ggVGgn
+a a a\nb a	0,0	/^<CR> vjgn
+a a a\nb a	0,0	/^<CR> dgN .
+a a a\nb a	0,0	/^<CR> dgn ..
+a a a\nb a	0,0	/^<CR> gN
+a a a\nb a	0,0	/^<CR> v3gn
+a a a\nb a	0,0	/^<CR> "adgn "ap
+a a a\nb a	0,0	/$<CR> cgnQ<Esc> .
+a a a\nb a	0,0	/$<CR> gnd
+a a a\nb a	0,0	/$<CR> dgN .
+a a a\nb a	0,0	/$<CR> gUgn
+a a a\nb a	0,0	/$<CR> vgnd
+a a a\nb a	0,0	/$<CR> gN
+a a a\nb a	0,0	/$<CR> gn<Esc> gv
+a a a\nb a	0,0	/$<CR> vgN
+a a a\nb a	0,0	/$<CR> gn
+a a a\nb a	0,0	/$<CR> <C-v>gn
+a a a\nb a	0,0	/$<CR> v3gn
+a a a\nb a	0,0	/$<CR> vlgN
+a a a\nb a	0,0	?foo<CR> gnggn
+a a a\nb a	0,0	?foo<CR> cgnQ<Esc>
+a a a\nb a	0,0	?foo<CR> g~gN
+a a a\nb a	0,0	?foo<CR> gUgn
+a a a\nb a	0,0	?foo<CR> ggVGgn
+a a a\nb a	0,0	?foo<CR> gn :s/a/X/<CR>
+a a a\nb a	0,0	?foo<CR> <C-v>gn
+a a a\nb a	0,0	?foo<CR> cgnQ<Esc> .
+a a a\nb a	0,0	?foo<CR> gnd
+a a a\nb a	0,0	?foo<CR> gn o gn
+a a a\nb a	0,0	?foo<CR> v3gn
+a a a\nb a	0,0	?foo<CR> 2dgn .
+a a a\nb a	0,0	:s/a/A/<CR> cgN<Esc> u
+a a a\nb a	0,0	:s/a/A/<CR> vgN
+a a a\nb a	0,0	:s/a/A/<CR> gn y
+a a a\nb a	0,0	:s/a/A/<CR> gUgn
+a a a\nb a	0,0	:s/a/A/<CR> dgn u .
+a a a\nb a	0,0	:s/a/A/<CR> dgn ..
+a a a\nb a	0,0	:s/a/A/<CR> g~gN
+a a a\nb a	0,0	:s/a/A/<CR> dgN
+a a a\nb a	0,0	:s/a/A/<CR> gn<Esc> gv
+a a a\nb a	0,0	:s/a/A/<CR> dgN .
+a a a\nb a	0,0	:s/a/A/<CR> gnggn
+a a a\nb a	0,0	:s/a/A/<CR> Vgn
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> vlgN
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> vjgn
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> ggVGgn
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> d2gn
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> vgnd
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> ygn P
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> gn gn
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> Vgn
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> gn<Esc> gv
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> 3gn
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> v3gn
+a a a\nb a	0,0	/\<lt>a\>\|b<CR> cgnQ<Esc> .
+a a a\nb a	0,0	/x\|<CR> d2gn
+a a a\nb a	0,0	/x\|<CR> 2gN
+a a a\nb a	0,0	/x\|<CR> vgn
+a a a\nb a	0,0	/x\|<CR> dgn ..
+a a a\nb a	0,0	/x\|<CR> dgn u .
+a a a\nb a	0,0	/x\|<CR> vlgN
+a a a\nb a	0,0	/x\|<CR> g~gN
+a a a\nb a	0,0	/x\|<CR> vjgn
+a a a\nb a	0,0	/x\|<CR> vgnd
+a a a\nb a	0,0	/x\|<CR> "adgn "ap
+a a a\nb a	0,0	/x\|<CR> gn<Esc> gv
+a a a\nb a	0,0	/x\|<CR> ggVGgn
+a a a\nb a	0,0	2gN
+a a a\nb a	0,0	v3gn
+a a a\nb a	0,0	gn
+a a a\nb a	0,0	vlgN
+a a a\nb a	0,0	gn y
+a a a\nb a	0,0	gUgn
+a a a\nb a	0,0	vgN
+a a a\nb a	0,0	d2gn
+a a a\nb a	0,0	cgnQ<Esc> .
+a a a\nb a	0,0	gn o gn
+a a a\nb a	0,0	vgn
+a a a\nb a	0,0	gnd
+a a a\nb a	0,0	/b<CR> ygn P
+a a a\nb a	0,0	/b<CR> 2dgn .
+a a a\nb a	0,0	/b<CR> dgn u .
+a a a\nb a	0,0	/b<CR> gnggn
+a a a\nb a	0,0	/b<CR> dgn
+a a a\nb a	0,0	/b<CR> dgn ..
+a a a\nb a	0,0	/b<CR> "adgn "ap
+a a a\nb a	0,0	/b<CR> d2gn
+a a a\nb a	0,0	/b<CR> vjgn
+a a a\nb a	0,0	/b<CR> vlgN
+a a a\nb a	0,0	/b<CR> ggVGgn
+a a a\nb a	0,0	/b<CR> gNgN
+a a a\nb a	0,0	/oo<CR> Vgn
+a a a\nb a	0,0	/oo<CR> gn :s/a/X/<CR>
+a a a\nb a	0,0	/oo<CR> 2gN
+a a a\nb a	0,0	/oo<CR> dgN .
+a a a\nb a	0,0	/oo<CR> <C-v>gn
+a a a\nb a	0,0	/oo<CR> gn<Esc> gv
+a a a\nb a	0,0	/oo<CR> dgN
+a a a\nb a	0,0	/oo<CR> gn
+a a a\nb a	0,0	/oo<CR> cgnQ<Esc>
+a a a\nb a	0,0	/oo<CR> dgn
+a a a\nb a	0,0	/oo<CR> d2gn
+a a a\nb a	0,0	/oo<CR> 3gn
+a a a\nb a	0,4	/foo<CR> gn o gn
+a a a\nb a	0,4	/foo<CR> Vgn
+a a a\nb a	0,4	/foo<CR> cgnQ<Esc>
+a a a\nb a	0,4	/foo<CR> vlgN
+a a a\nb a	0,4	/foo<CR> dgn u .
+a a a\nb a	0,4	/foo<CR> vgN
+a a a\nb a	0,4	/foo<CR> 3gn
+a a a\nb a	0,4	/foo<CR> gNgN
+a a a\nb a	0,4	/foo<CR> <C-v>gn
+a a a\nb a	0,4	/foo<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	/foo<CR> vjgn
+a a a\nb a	0,4	/foo<CR> dgN .
+a a a\nb a	0,4	/a<CR> gN
+a a a\nb a	0,4	/a<CR> g~gN
+a a a\nb a	0,4	/a<CR> 2dgn .
+a a a\nb a	0,4	/a<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	/a<CR> vgnd
+a a a\nb a	0,4	/a<CR> gn gn
+a a a\nb a	0,4	/a<CR> 3gn
+a a a\nb a	0,4	/a<CR> d2gn
+a a a\nb a	0,4	/a<CR> cgN<Esc> u
+a a a\nb a	0,4	/a<CR> vgN
+a a a\nb a	0,4	/a<CR> cgnQ<Esc>
+a a a\nb a	0,4	/a<CR> dgn u .
+a a a\nb a	0,4	/o*<CR> dgn u .
+a a a\nb a	0,4	/o*<CR> 2dgn .
+a a a\nb a	0,4	/o*<CR> ggVGgn
+a a a\nb a	0,4	/o*<CR> ygn P
+a a a\nb a	0,4	/o*<CR> vlgN
+a a a\nb a	0,4	/o*<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	/o*<CR> dgN .
+a a a\nb a	0,4	/o*<CR> cgN<Esc> u
+a a a\nb a	0,4	/o*<CR> gn y
+a a a\nb a	0,4	/o*<CR> g~gN
+a a a\nb a	0,4	/o*<CR> 3gn
+a a a\nb a	0,4	/o*<CR> Vgn
+a a a\nb a	0,4	/^<CR> gnd
+a a a\nb a	0,4	/^<CR> vgnd
+a a a\nb a	0,4	/^<CR> dgn
+a a a\nb a	0,4	/^<CR> gNgN
+a a a\nb a	0,4	/^<CR> 3gn
+a a a\nb a	0,4	/^<CR> gn gn
+a a a\nb a	0,4	/^<CR> cgN<Esc> u
+a a a\nb a	0,4	/^<CR> 2gN
+a a a\nb a	0,4	/^<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	/^<CR> g~gN
+a a a\nb a	0,4	/^<CR> 2dgn .
+a a a\nb a	0,4	/^<CR> vgN
+a a a\nb a	0,4	/$<CR> cgnQ<Esc> .
+a a a\nb a	0,4	/$<CR> gn y
+a a a\nb a	0,4	/$<CR> gn
+a a a\nb a	0,4	/$<CR> gn<Esc> gv
+a a a\nb a	0,4	/$<CR> gn o gn
+a a a\nb a	0,4	/$<CR> vlgN
+a a a\nb a	0,4	/$<CR> v3gn
+a a a\nb a	0,4	/$<CR> dgn u .
+a a a\nb a	0,4	/$<CR> dgN .
+a a a\nb a	0,4	/$<CR> <C-v>gn
+a a a\nb a	0,4	/$<CR> 2gN
+a a a\nb a	0,4	/$<CR> vgN
+a a a\nb a	0,4	?foo<CR> gn
+a a a\nb a	0,4	?foo<CR> vgn
+a a a\nb a	0,4	?foo<CR> dgN .
+a a a\nb a	0,4	?foo<CR> <C-v>gn
+a a a\nb a	0,4	?foo<CR> gnggn
+a a a\nb a	0,4	?foo<CR> g~gN
+a a a\nb a	0,4	?foo<CR> Vgn
+a a a\nb a	0,4	?foo<CR> gNgN
+a a a\nb a	0,4	?foo<CR> cgN<Esc> u
+a a a\nb a	0,4	?foo<CR> ygn P
+a a a\nb a	0,4	?foo<CR> gn<Esc> gv
+a a a\nb a	0,4	?foo<CR> vgnd
+a a a\nb a	0,4	:s/a/A/<CR> dgN
+a a a\nb a	0,4	:s/a/A/<CR> vjgn
+a a a\nb a	0,4	:s/a/A/<CR> g~gN
+a a a\nb a	0,4	:s/a/A/<CR> cgN<Esc> u
+a a a\nb a	0,4	:s/a/A/<CR> ggVGgn
+a a a\nb a	0,4	:s/a/A/<CR> gNgN
+a a a\nb a	0,4	:s/a/A/<CR> 2gN
+a a a\nb a	0,4	:s/a/A/<CR> ygn P
+a a a\nb a	0,4	:s/a/A/<CR> dgN .
+a a a\nb a	0,4	:s/a/A/<CR> dgn ..
+a a a\nb a	0,4	:s/a/A/<CR> <C-v>gn
+a a a\nb a	0,4	:s/a/A/<CR> v3gn
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> gn gn
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> gn y
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> gn<Esc> gv
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> dgN
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> 2gN
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> dgn
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> gnd
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> vlgN
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> vgnd
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> dgn u .
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> gnggn
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> gn o gn
+a a a\nb a	0,4	/x\|<CR> gUgn
+a a a\nb a	0,4	/x\|<CR> dgn u .
+a a a\nb a	0,4	/x\|<CR> g~gN
+a a a\nb a	0,4	/x\|<CR> d2gn
+a a a\nb a	0,4	/x\|<CR> gN
+a a a\nb a	0,4	/x\|<CR> 2dgn .
+a a a\nb a	0,4	/x\|<CR> vgN
+a a a\nb a	0,4	/x\|<CR> <C-v>gn
+a a a\nb a	0,4	/x\|<CR> gn o gn
+a a a\nb a	0,4	/x\|<CR> 3gn
+a a a\nb a	0,4	/x\|<CR> 2gN
+a a a\nb a	0,4	/x\|<CR> cgnQ<Esc> .
+a a a\nb a	0,4	3gn
+a a a\nb a	0,4	ygn P
+a a a\nb a	0,4	cgnQ<Esc> .
+a a a\nb a	0,4	"adgn "ap
+a a a\nb a	0,4	vgn
+a a a\nb a	0,4	gn<Esc> gv
+a a a\nb a	0,4	dgn u .
+a a a\nb a	0,4	gn :s/a/X/<CR>
+a a a\nb a	0,4	2dgn .
+a a a\nb a	0,4	vlgN
+a a a\nb a	0,4	vjgn
+a a a\nb a	0,4	dgn
+a a a\nb a	0,4	/b<CR> vgn
+a a a\nb a	0,4	/b<CR> dgN .
+a a a\nb a	0,4	/b<CR> gn<Esc> gv
+a a a\nb a	0,4	/b<CR> vlgN
+a a a\nb a	0,4	/b<CR> ygn P
+a a a\nb a	0,4	/b<CR> vgnd
+a a a\nb a	0,4	/b<CR> dgn u .
+a a a\nb a	0,4	/b<CR> gnd
+a a a\nb a	0,4	/b<CR> gn
+a a a\nb a	0,4	/b<CR> gNgN
+a a a\nb a	0,4	/b<CR> g~gN
+a a a\nb a	0,4	/b<CR> "adgn "ap
+a a a\nb a	0,4	/oo<CR> gnggn
+a a a\nb a	0,4	/oo<CR> v3gn
+a a a\nb a	0,4	/oo<CR> gN
+a a a\nb a	0,4	/oo<CR> vjgn
+a a a\nb a	0,4	/oo<CR> ygn P
+a a a\nb a	0,4	/oo<CR> cgnQ<Esc>
+a a a\nb a	0,4	/oo<CR> vlgN
+a a a\nb a	0,4	/oo<CR> dgN .
+a a a\nb a	0,4	/oo<CR> dgn u .
+a a a\nb a	0,4	/oo<CR> vgN
+a a a\nb a	0,4	/oo<CR> 2gN
+a a a\nb a	0,4	/oo<CR> Vgn
+a a a\nb a	0,4	/foo<CR> gn<Esc> gv
+a a a\nb a	0,4	/foo<CR> vgn
+a a a\nb a	0,4	/foo<CR> cgN<Esc> u
+a a a\nb a	0,4	/foo<CR> gn gn
+a a a\nb a	0,4	/foo<CR> d2gn
+a a a\nb a	0,4	/foo<CR> 2dgn .
+a a a\nb a	0,4	/foo<CR> 2gN
+a a a\nb a	0,4	/foo<CR> gnd
+a a a\nb a	0,4	/foo<CR> dgN
+a a a\nb a	0,4	/foo<CR> dgn ..
+a a a\nb a	0,4	/a<CR> gnd
+a a a\nb a	0,4	/a<CR> gn o gn
+a a a\nb a	0,4	/a<CR> vjgn
+a a a\nb a	0,4	/a<CR> dgn
+a a a\nb a	0,4	/a<CR> <C-v>gn
+a a a\nb a	0,4	/a<CR> ggVGgn
+a a a\nb a	0,4	/a<CR> gn y
+a a a\nb a	0,4	/o*<CR> gN
+a a a\nb a	0,4	/o*<CR> dgN
+a a a\nb a	0,4	/o*<CR> dgn
+a a a\nb a	0,4	/o*<CR> cgnQ<Esc> .
+a a a\nb a	0,4	/o*<CR> v3gn
+a a a\nb a	0,4	/o*<CR> <C-v>gn
+a a a\nb a	0,4	/o*<CR> vgn
+a a a\nb a	0,4	/o*<CR> gn o gn
+a a a\nb a	0,4	/o*<CR> gn<Esc> gv
+a a a\nb a	0,4	/^<CR> dgN
+a a a\nb a	0,4	/^<CR> Vgn
+a a a\nb a	0,4	/^<CR> gn y
+a a a\nb a	0,4	/^<CR> cgnQ<Esc> .
+a a a\nb a	0,4	/^<CR> <C-v>gn
+a a a\nb a	0,4	/$<CR> dgn
+a a a\nb a	0,4	/$<CR> vjgn
+a a a\nb a	0,4	/$<CR> ygn P
+a a a\nb a	0,4	/$<CR> vgnd
+a a a\nb a	0,4	/$<CR> gNgN
+a a a\nb a	0,4	/$<CR> 2dgn .
+a a a\nb a	0,4	/$<CR> ggVGgn
+a a a\nb a	0,4	/$<CR> gnd
+a a a\nb a	0,4	/$<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	?foo<CR> v3gn
+a a a\nb a	0,4	?foo<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	?foo<CR> gUgn
+a a a\nb a	0,4	?foo<CR> 2dgn .
+a a a\nb a	0,4	?foo<CR> dgN
+a a a\nb a	0,4	?foo<CR> "adgn "ap
+a a a\nb a	0,4	?foo<CR> gnd
+a a a\nb a	0,4	:s/a/A/<CR> dgn
+a a a\nb a	0,4	:s/a/A/<CR> vgnd
+a a a\nb a	0,4	:s/a/A/<CR> 3gn
+a a a\nb a	0,4	:s/a/A/<CR> d2gn
+a a a\nb a	0,4	:s/a/A/<CR> gn gn
+a a a\nb a	0,4	:s/a/A/<CR> dgn u .
+a a a\nb a	0,4	:s/a/A/<CR> gn<Esc> gv
+a a a\nb a	0,4	:s/a/A/<CR> gn y
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> gN
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> ygn P
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> g~gN
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> vgn
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> vgN
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> vjgn
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> ggVGgn
+a a a\nb a	0,4	/\<lt>a\>\|b<CR> <C-v>gn
+a a a\nb a	0,4	/x\|<CR> gn gn
+a a a\nb a	0,4	/x\|<CR> dgn ..
+a a a\nb a	0,4	/x\|<CR> ggVGgn
+a a a\nb a	0,4	/x\|<CR> ygn P
+a a a\nb a	0,4	/x\|<CR> gnggn
+a a a\nb a	0,4	/x\|<CR> gNgN
+a a a\nb a	0,4	dgN .
+a a a\nb a	0,4	d2gn
+a a a\nb a	0,4	ggVGgn
+a a a\nb a	0,4	cgnQ<Esc>
+a a a\nb a	0,4	v3gn
+a a a\nb a	0,4	gUgn
+a a a\nb a	0,4	gnd
+a a a\nb a	0,4	gn o gn
+a a a\nb a	0,4	<C-v>gn
+a a a\nb a	0,4	gn y
+a a a\nb a	0,4	/b<CR> <C-v>gn
+a a a\nb a	0,4	/b<CR> ggVGgn
+a a a\nb a	0,4	/b<CR> 2dgn .
+a a a\nb a	0,4	/b<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	/b<CR> 2gN
+a a a\nb a	0,4	/b<CR> gn y
+a a a\nb a	0,4	/b<CR> vjgn
+a a a\nb a	0,4	/b<CR> d2gn
+a a a\nb a	0,4	/oo<CR> gn :s/a/X/<CR>
+a a a\nb a	0,4	/oo<CR> "adgn "ap
+a a a\nb a	0,4	/oo<CR> 2dgn .
+a a a\nb a	0,4	/oo<CR> vgnd
+a a a\nb a	0,4	/oo<CR> ggVGgn
+a a a\nb a	0,4	/oo<CR> gNgN
+a a a\nb a	0,4	/oo<CR> gnd
+a a a\nb a	0,4	/oo<CR> vgn
+a a a\nb a	0,4	/oo<CR> cgN<Esc> u
+a a a\nb a	1,2	/foo<CR> gn<Esc> gv
+a a a\nb a	1,2	/foo<CR> gnggn
+a a a\nb a	1,2	/foo<CR> gnd
+a a a\nb a	1,2	/foo<CR> dgn
+a a a\nb a	1,2	/foo<CR> cgnQ<Esc> .
+a a a\nb a	1,2	/foo<CR> 2gN
+a a a\nb a	1,2	/foo<CR> "adgn "ap
+a a a\nb a	1,2	/foo<CR> vgN
+a a a\nb a	1,2	/foo<CR> vlgN
+a a a\nb a	1,2	/foo<CR> vjgn
+a a a\nb a	1,2	/foo<CR> g~gN
+a a a\nb a	1,2	/foo<CR> gN
+a a a\nb a	1,2	/a<CR> vlgN
+a a a\nb a	1,2	/a<CR> cgnQ<Esc>
+a a a\nb a	1,2	/a<CR> v3gn
+a a a\nb a	1,2	/a<CR> gnd
+a a a\nb a	1,2	/a<CR> gn gn
+a a a\nb a	1,2	/a<CR> g~gN
+a a a\nb a	1,2	/a<CR> cgnQ<Esc> .
+a a a\nb a	1,2	/a<CR> 3gn
+a a a\nb a	1,2	/a<CR> gNgN
+a a a\nb a	1,2	/a<CR> dgn u .
+a a a\nb a	1,2	/a<CR> gUgn
+a a a\nb a	1,2	/a<CR> Vgn
+a a a\nb a	1,2	/o*<CR> 2dgn .
+a a a\nb a	1,2	/o*<CR> ygn P
+a a a\nb a	1,2	/o*<CR> vgN
+a a a\nb a	1,2	/o*<CR> dgn u .
+a a a\nb a	1,2	/o*<CR> <C-v>gn
+a a a\nb a	1,2	/o*<CR> 2gN
+a a a\nb a	1,2	/o*<CR> gn y
+a a a\nb a	1,2	/o*<CR> 3gn
+a a a\nb a	1,2	/o*<CR> vgnd
+a a a\nb a	1,2	/o*<CR> vjgn
+a a a\nb a	1,2	/o*<CR> dgn
+a a a\nb a	1,2	/o*<CR> ggVGgn
+a a a\nb a	1,2	/^<CR> dgn u .
+a a a\nb a	1,2	/^<CR> vgnd
+a a a\nb a	1,2	/^<CR> gn
+a a a\nb a	1,2	/^<CR> <C-v>gn
+a a a\nb a	1,2	/^<CR> cgnQ<Esc> .
+a a a\nb a	1,2	/^<CR> gNgN
+a a a\nb a	1,2	/^<CR> dgN .
+a a a\nb a	1,2	/^<CR> cgN<Esc> u
+a a a\nb a	1,2	/^<CR> ygn P
+a a a\nb a	1,2	/^<CR> dgN
+a a a\nb a	1,2	/^<CR> 3gn
+a a a\nb a	1,2	/^<CR> vgN
+a a a\nb a	1,2	/$<CR> gn y
+a a a\nb a	1,2	/$<CR> gn :s/a/X/<CR>
+a a a\nb a	1,2	/$<CR> d2gn
+a a a\nb a	1,2	/$<CR> dgN .
+a a a\nb a	1,2	/$<CR> gUgn
+a a a\nb a	1,2	/$<CR> gn o gn
+a a a\nb a	1,2	/$<CR> <C-v>gn
+a a a\nb a	1,2	/$<CR> cgnQ<Esc> .
+a a a\nb a	1,2	/$<CR> gN
+a a a\nb a	1,2	/$<CR> ggVGgn
+a a a\nb a	1,2	/$<CR> gn
+a a a\nb a	1,2	/$<CR> vgN
+a a a\nb a	1,2	?foo<CR> gnggn
+a a a\nb a	1,2	?foo<CR> gnd
+a a a\nb a	1,2	?foo<CR> dgn u .
+a a a\nb a	1,2	?foo<CR> ggVGgn
+a a a\nb a	1,2	?foo<CR> dgn
+a a a\nb a	1,2	?foo<CR> vgnd
+a a a\nb a	1,2	?foo<CR> gn<Esc> gv
+a a a\nb a	1,2	?foo<CR> gn y
+a a a\nb a	1,2	?foo<CR> v3gn
+a a a\nb a	1,2	?foo<CR> cgnQ<Esc>
+a a a\nb a	1,2	?foo<CR> d2gn
+a a a\nb a	1,2	?foo<CR> dgN .
+a a a\nb a	1,2	:s/a/A/<CR> 2gN
+a a a\nb a	1,2	:s/a/A/<CR> g~gN
+a a a\nb a	1,2	:s/a/A/<CR> gnggn
+a a a\nb a	1,2	:s/a/A/<CR> gn o gn
+a a a\nb a	1,2	:s/a/A/<CR> gn y
+a a a\nb a	1,2	:s/a/A/<CR> v3gn
+a a a\nb a	1,2	:s/a/A/<CR> gn
+a a a\nb a	1,2	:s/a/A/<CR> dgN
+a a a\nb a	1,2	:s/a/A/<CR> cgN<Esc> u
+a a a\nb a	1,2	:s/a/A/<CR> ggVGgn
+a a a\nb a	1,2	:s/a/A/<CR> Vgn
+a a a\nb a	1,2	:s/a/A/<CR> cgnQ<Esc>
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> dgn u .
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> v3gn
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> g~gN
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> 2gN
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> gnggn
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> ggVGgn
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> dgN .
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> gNgN
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> 2dgn .
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> ygn P
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> dgn ..
+a a a\nb a	1,2	/\<lt>a\>\|b<CR> vgn
+a a a\nb a	1,2	/x\|<CR> dgn ..
+a a a\nb a	1,2	/x\|<CR> gn gn
+a a a\nb a	1,2	/x\|<CR> gn y
+a a a\nb a	1,2	/x\|<CR> 2dgn .
+a a a\nb a	1,2	/x\|<CR> 3gn
+a a a\nb a	1,2	/x\|<CR> dgN
+a a a\nb a	1,2	/x\|<CR> cgnQ<Esc> .
+a a a\nb a	1,2	/x\|<CR> "adgn "ap
+a a a\nb a	1,2	/x\|<CR> dgN .
+a a a\nb a	1,2	/x\|<CR> 2gN
+a a a\nb a	1,2	/x\|<CR> gn o gn
+a a a\nb a	1,2	/x\|<CR> gn<Esc> gv
+a a a\nb a	1,2	g~gN
+a a a\nb a	1,2	Vgn
+a a a\nb a	1,2	gUgn
+a a a\nb a	1,2	v3gn
+a a a\nb a	1,2	vjgn
+a a a\nb a	1,2	gn gn
+a a a\nb a	1,2	dgN .
+a a a\nb a	1,2	d2gn
+a a a\nb a	1,2	dgn ..
+a a a\nb a	1,2	cgN<Esc> u
+a a a\nb a	1,2	vgnd
+a a a\nb a	1,2	vlgN
+a a a\nb a	1,2	/b<CR> cgnQ<Esc> .
+a a a\nb a	1,2	/b<CR> gn :s/a/X/<CR>
+a a a\nb a	1,2	/b<CR> vgN
+a a a\nb a	1,2	/b<CR> gnd
+a a a\nb a	1,2	/b<CR> gn y
+a a a\nb a	1,2	/b<CR> vgnd
+a a a\nb a	1,2	/b<CR> dgN
+a a a\nb a	1,2	/b<CR> gn gn
+a a a\nb a	1,2	/b<CR> dgn u .
+a a a\nb a	1,2	/b<CR> dgn ..
+a a a\nb a	1,2	/b<CR> dgn
+a a a\nb a	1,2	/b<CR> gnggn
+a a a\nb a	1,2	/oo<CR> dgN
+a a a\nb a	1,2	/oo<CR> vgnd
+a a a\nb a	1,2	/oo<CR> dgn
+a a a\nb a	1,2	/oo<CR> gn y
+a a a\nb a	1,2	/oo<CR> gn :s/a/X/<CR>
+a a a\nb a	1,2	/oo<CR> vjgn
+a a a\nb a	1,2	/oo<CR> 3gn
+a a a\nb a	1,2	/oo<CR> vlgN
+a a a\nb a	1,2	/oo<CR> gN
+a a a\nb a	1,2	/oo<CR> gn
+a a a\nb a	1,2	/oo<CR> gnd
+a a a\nb a	1,2	/oo<CR> <C-v>gn
+a a a\nb a	1,0	/foo<CR> <C-v>gn
+a a a\nb a	1,0	/foo<CR> vjgn
+a a a\nb a	1,0	/foo<CR> "adgn "ap
+a a a\nb a	1,0	/foo<CR> dgN
+a a a\nb a	1,0	/foo<CR> ggVGgn
+a a a\nb a	1,0	/foo<CR> dgN .
+a a a\nb a	1,0	/foo<CR> gn<Esc> gv
+a a a\nb a	1,0	/foo<CR> cgnQ<Esc>
+a a a\nb a	1,0	/foo<CR> cgnQ<Esc> .
+a a a\nb a	1,0	/foo<CR> vlgN
+a a a\nb a	1,0	/foo<CR> dgn ..
+a a a\nb a	1,0	/foo<CR> gNgN
+a a a\nb a	1,0	/a<CR> gN
+a a a\nb a	1,0	/a<CR> gUgn
+a a a\nb a	1,0	/a<CR> dgN .
+a a a\nb a	1,0	/a<CR> 3gn
+a a a\nb a	1,0	/a<CR> gnd
+a a a\nb a	1,0	/a<CR> vgN
+a a a\nb a	1,0	/a<CR> gn<Esc> gv
+a a a\nb a	1,0	/a<CR> <C-v>gn
+a a a\nb a	1,0	/a<CR> g~gN
+a a a\nb a	1,0	/a<CR> gn
+a a a\nb a	1,0	/a<CR> v3gn
+a a a\nb a	1,0	/a<CR> dgn u .
+a a a\nb a	1,0	/o*<CR> gUgn
+a a a\nb a	1,0	/o*<CR> dgn
+a a a\nb a	1,0	/o*<CR> gNgN
+a a a\nb a	1,0	/o*<CR> gnggn
+a a a\nb a	1,0	/o*<CR> gn gn
+a a a\nb a	1,0	/o*<CR> v3gn
+a a a\nb a	1,0	/o*<CR> d2gn
+a a a\nb a	1,0	/o*<CR> gN
+a a a\nb a	1,0	/o*<CR> vjgn
+a a a\nb a	1,0	/o*<CR> dgN .
+a a a\nb a	1,0	/o*<CR> 2dgn .
+a a a\nb a	1,0	/o*<CR> ggVGgn
+a a a\nb a	1,0	/^<CR> gn :s/a/X/<CR>
+a a a\nb a	1,0	/^<CR> gUgn
+a a a\nb a	1,0	/^<CR> ygn P
+a a a\nb a	1,0	/^<CR> cgnQ<Esc> .
+a a a\nb a	1,0	/^<CR> gnd
+a a a\nb a	1,0	/^<CR> vgn
+a a a\nb a	1,0	/^<CR> ggVGgn
+a a a\nb a	1,0	/^<CR> gn gn
+a a a\nb a	1,0	/^<CR> vgN
+a a a\nb a	1,0	/^<CR> Vgn
+a a a\nb a	1,0	/^<CR> gn<Esc> gv
+a a a\nb a	1,0	/^<CR> dgn ..
+a a a\nb a	1,0	/$<CR> v3gn
+a a a\nb a	1,0	/$<CR> vjgn
+a a a\nb a	1,0	/$<CR> ggVGgn
+a a a\nb a	1,0	/$<CR> vgN
+a a a\nb a	1,0	/$<CR> "adgn "ap
+a a a\nb a	1,0	/$<CR> <C-v>gn
+a a a\nb a	1,0	/$<CR> gnd
+a a a\nb a	1,0	/$<CR> dgn u .
+a a a\nb a	1,0	/$<CR> dgn ..
+a a a\nb a	1,0	/$<CR> gN
+a a a\nb a	1,0	/$<CR> cgnQ<Esc>
+a a a\nb a	1,0	/$<CR> gn y
+a a a\nb a	1,0	?foo<CR> 2gN
+a a a\nb a	1,0	?foo<CR> gn y
+a a a\nb a	1,0	?foo<CR> gUgn
+a a a\nb a	1,0	?foo<CR> gnggn
+a a a\nb a	1,0	?foo<CR> dgn
+a a a\nb a	1,0	?foo<CR> gnd
+a a a\nb a	1,0	?foo<CR> gn
+a a a\nb a	1,0	?foo<CR> vgnd
+a a a\nb a	1,0	?foo<CR> v3gn
+a a a\nb a	1,0	?foo<CR> d2gn
+a a a\nb a	1,0	?foo<CR> vgn
+a a a\nb a	1,0	?foo<CR> vjgn
+a a a\nb a	1,0	:s/a/A/<CR> gn y
+a a a\nb a	1,0	:s/a/A/<CR> vjgn
+a a a\nb a	1,0	:s/a/A/<CR> gN
+a a a\nb a	1,0	:s/a/A/<CR> dgn
+a a a\nb a	1,0	:s/a/A/<CR> 2gN
+a a a\nb a	1,0	:s/a/A/<CR> vgnd
+a a a\nb a	1,0	:s/a/A/<CR> dgN
+a a a\nb a	1,0	:s/a/A/<CR> <C-v>gn
+a a a\nb a	1,0	:s/a/A/<CR> gnggn
+a a a\nb a	1,0	:s/a/A/<CR> Vgn
+a a a\nb a	1,0	:s/a/A/<CR> "adgn "ap
+a a a\nb a	1,0	:s/a/A/<CR> gNgN
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> v3gn
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> dgN .
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> 2gN
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> gnd
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> vgn
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> gN
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> gn o gn
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> ygn P
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> 2dgn .
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> ggVGgn
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> gNgN
+a a a\nb a	1,0	/\<lt>a\>\|b<CR> vjgn
+a a a\nb a	1,0	/x\|<CR> vjgn
+a a a\nb a	1,0	/x\|<CR> ggVGgn
+a a a\nb a	1,0	/x\|<CR> dgN
+a a a\nb a	1,0	/x\|<CR> ygn P
+a a a\nb a	1,0	/x\|<CR> g~gN
+a a a\nb a	1,0	/x\|<CR> dgn ..
+a a a\nb a	1,0	/x\|<CR> cgnQ<Esc> .
+a a a\nb a	1,0	/x\|<CR> cgN<Esc> u
+a a a\nb a	1,0	/x\|<CR> v3gn
+a a a\nb a	1,0	/x\|<CR> gn o gn
+a a a\nb a	1,0	/x\|<CR> gn gn
+a a a\nb a	1,0	/x\|<CR> gnd
+a a a\nb a	1,0	vgnd
+a a a\nb a	1,0	2gN
+a a a\nb a	1,0	gnggn
+a a a\nb a	1,0	2dgn .
+a a a\nb a	1,0	vgN
+a a a\nb a	1,0	gUgn
+a a a\nb a	1,0	gn o gn
+a a a\nb a	1,0	cgnQ<Esc>
+a a a\nb a	1,0	gn y
+a a a\nb a	1,0	gN
+a a a\nb a	1,0	dgn
+a a a\nb a	1,0	v3gn
+a a a\nb a	1,0	/b<CR> dgn ..
+a a a\nb a	1,0	/b<CR> dgN .
+a a a\nb a	1,0	/b<CR> vgnd
+a a a\nb a	1,0	/b<CR> 3gn
+a a a\nb a	1,0	/b<CR> gn
+a a a\nb a	1,0	/b<CR> cgnQ<Esc> .
+a a a\nb a	1,0	/b<CR> vgn
+a a a\nb a	1,0	/b<CR> vjgn
+a a a\nb a	1,0	/b<CR> dgn
+a a a\nb a	1,0	/b<CR> ggVGgn
+a a a\nb a	1,0	/b<CR> g~gN
+a a a\nb a	1,0	/b<CR> Vgn
+a a a\nb a	1,0	/oo<CR> gnd
+a a a\nb a	1,0	/oo<CR> vlgN
+a a a\nb a	1,0	/oo<CR> "adgn "ap
+a a a\nb a	1,0	/oo<CR> dgn
+a a a\nb a	1,0	/oo<CR> gN
+a a a\nb a	1,0	/oo<CR> gn gn
+a a a\nb a	1,0	/oo<CR> gn o gn
+a a a\nb a	1,0	/oo<CR> gn<Esc> gv
+a a a\nb a	1,0	/oo<CR> gNgN
+a a a\nb a	1,0	/oo<CR> dgn u .
+a a a\nb a	1,0	/oo<CR> cgnQ<Esc> .
+a a a\nb a	1,0	/oo<CR> dgN .
+xyz	0,0	/foo<CR> vjgn
+xyz	0,0	/foo<CR> cgnQ<Esc> .
+xyz	0,0	/foo<CR> v3gn
+xyz	0,0	/foo<CR> 2dgn .
+xyz	0,0	/foo<CR> vgN
+xyz	0,0	/foo<CR> 3gn
+xyz	0,0	/foo<CR> gn :s/a/X/<CR>
+xyz	0,0	/foo<CR> gUgn
+xyz	0,0	/foo<CR> dgN .
+xyz	0,0	/foo<CR> ygn P
+xyz	0,0	/foo<CR> gnd
+xyz	0,0	/foo<CR> cgnQ<Esc>
+xyz	0,0	/a<CR> 3gn
+xyz	0,0	/a<CR> ygn P
+xyz	0,0	/a<CR> d2gn
+xyz	0,0	/a<CR> 2gN
+xyz	0,0	/a<CR> gNgN
+xyz	0,0	/a<CR> gn :s/a/X/<CR>
+xyz	0,0	/a<CR> <C-v>gn
+xyz	0,0	/a<CR> gn o gn
+xyz	0,0	/a<CR> gn y
+xyz	0,0	/a<CR> dgN
+xyz	0,0	/a<CR> vgN
+xyz	0,0	/a<CR> g~gN
+xyz	0,0	/o*<CR> vgn
+xyz	0,0	/o*<CR> gn<Esc> gv
+xyz	0,0	/o*<CR> gn :s/a/X/<CR>
+xyz	0,0	/o*<CR> 2gN
+xyz	0,0	/o*<CR> cgnQ<Esc>
+xyz	0,0	/o*<CR> dgn u .
+xyz	0,0	/o*<CR> gUgn
+xyz	0,0	/o*<CR> cgnQ<Esc> .
+xyz	0,0	/o*<CR> dgN
+xyz	0,0	/o*<CR> d2gn
+xyz	0,0	/o*<CR> Vgn
+xyz	0,0	/o*<CR> 2dgn .
+xyz	0,0	/^<CR> vlgN
+xyz	0,0	/^<CR> vgn
+xyz	0,0	/^<CR> d2gn
+xyz	0,0	/^<CR> gn :s/a/X/<CR>
+xyz	0,0	/^<CR> gnd
+xyz	0,0	/^<CR> vgN
+xyz	0,0	/^<CR> gn<Esc> gv
+xyz	0,0	/^<CR> dgN .
+xyz	0,0	/^<CR> v3gn
+xyz	0,0	/^<CR> vgnd
+xyz	0,0	/^<CR> 2dgn .
+xyz	0,0	/^<CR> gnggn
+xyz	0,0	/$<CR> gUgn
+xyz	0,0	/$<CR> ggVGgn
+xyz	0,0	/$<CR> vgn
+xyz	0,0	/$<CR> gn<Esc> gv
+xyz	0,0	/$<CR> cgN<Esc> u
+xyz	0,0	/$<CR> 3gn
+xyz	0,0	/$<CR> gN
+xyz	0,0	/$<CR> gn o gn
+xyz	0,0	/$<CR> dgn ..
+xyz	0,0	/$<CR> dgn u .
+xyz	0,0	/$<CR> 2dgn .
+xyz	0,0	/$<CR> gnd
+xyz	0,0	?foo<CR> gN
+xyz	0,0	?foo<CR> gn :s/a/X/<CR>
+xyz	0,0	?foo<CR> gUgn
+xyz	0,0	?foo<CR> vjgn
+xyz	0,0	?foo<CR> ggVGgn
+xyz	0,0	?foo<CR> g~gN
+xyz	0,0	?foo<CR> <C-v>gn
+xyz	0,0	?foo<CR> gnggn
+xyz	0,0	?foo<CR> gn o gn
+xyz	0,0	?foo<CR> cgnQ<Esc>
+xyz	0,0	?foo<CR> dgn ..
+xyz	0,0	?foo<CR> 2gN
+xyz	0,0	:s/a/A/<CR> gNgN
+xyz	0,0	:s/a/A/<CR> 2gN
+xyz	0,0	:s/a/A/<CR> dgN .
+xyz	0,0	:s/a/A/<CR> dgn u .
+xyz	0,0	:s/a/A/<CR> dgn
+xyz	0,0	:s/a/A/<CR> gn<Esc> gv
+xyz	0,0	:s/a/A/<CR> cgnQ<Esc> .
+xyz	0,0	:s/a/A/<CR> ggVGgn
+xyz	0,0	:s/a/A/<CR> 2dgn .
+xyz	0,0	:s/a/A/<CR> gn :s/a/X/<CR>
+xyz	0,0	:s/a/A/<CR> gn
+xyz	0,0	:s/a/A/<CR> ygn P
+xyz	0,0	/\<lt>a\>\|b<CR> gn<Esc> gv
+xyz	0,0	/\<lt>a\>\|b<CR> gn y
+xyz	0,0	/\<lt>a\>\|b<CR> dgN
+xyz	0,0	/\<lt>a\>\|b<CR> dgn u .
+xyz	0,0	/\<lt>a\>\|b<CR> ygn P
+xyz	0,0	/\<lt>a\>\|b<CR> dgn ..
+xyz	0,0	/\<lt>a\>\|b<CR> ggVGgn
+xyz	0,0	/\<lt>a\>\|b<CR> vjgn
+xyz	0,0	/\<lt>a\>\|b<CR> gn gn
+xyz	0,0	/\<lt>a\>\|b<CR> gN
+xyz	0,0	/\<lt>a\>\|b<CR> dgN .
+xyz	0,0	/\<lt>a\>\|b<CR> g~gN
+xyz	0,0	/x\|<CR> v3gn
+xyz	0,0	/x\|<CR> ggVGgn
+xyz	0,0	/x\|<CR> 3gn
+xyz	0,0	/x\|<CR> g~gN
+xyz	0,0	/x\|<CR> dgn
+xyz	0,0	/x\|<CR> vjgn
+xyz	0,0	/x\|<CR> gnd
+xyz	0,0	/x\|<CR> vlgN
+xyz	0,0	/x\|<CR> gN
+xyz	0,0	/x\|<CR> cgnQ<Esc>
+xyz	0,0	/x\|<CR> dgN .
+xyz	0,0	/x\|<CR> vgn
+xyz	0,0	"adgn "ap
+xyz	0,0	vlgN
+xyz	0,0	dgn ..
+xyz	0,0	vjgn
+xyz	0,0	ygn P
+xyz	0,0	gNgN
+xyz	0,0	vgN
+xyz	0,0	gn gn
+xyz	0,0	g~gN
+xyz	0,0	dgn
+xyz	0,0	cgnQ<Esc>
+xyz	0,0	cgN<Esc> u
+xyz	0,0	/b<CR> dgn u .
+xyz	0,0	/b<CR> gn y
+xyz	0,0	/b<CR> d2gn
+xyz	0,0	/b<CR> dgn ..
+xyz	0,0	/b<CR> g~gN
+xyz	0,0	/b<CR> vjgn
+xyz	0,0	/b<CR> "adgn "ap
+xyz	0,0	/b<CR> gUgn
+xyz	0,0	/b<CR> cgnQ<Esc> .
+xyz	0,0	/b<CR> 2gN
+xyz	0,0	/b<CR> dgN .
+xyz	0,0	/b<CR> gn :s/a/X/<CR>
+xyz	0,0	/oo<CR> gn o gn
+xyz	0,0	/oo<CR> vgn
+xyz	0,0	/oo<CR> dgn ..
+xyz	0,0	/oo<CR> 3gn
+xyz	0,0	/oo<CR> "adgn "ap
+xyz	0,0	/oo<CR> gn
+xyz	0,0	/oo<CR> gNgN
+xyz	0,0	/oo<CR> gnggn
+xyz	0,0	/oo<CR> v3gn
+xyz	0,0	/oo<CR> <C-v>gn
+xyz	0,0	/oo<CR> vgnd
+xyz	0,0	/oo<CR> gn y
+xyz	0,2	/foo<CR> gnd
+xyz	0,2	/foo<CR> dgn
+xyz	0,2	/foo<CR> vgn
+xyz	0,2	/foo<CR> gn o gn
+xyz	0,2	/foo<CR> gn gn
+xyz	0,2	/foo<CR> 2gN
+xyz	0,2	/foo<CR> gn<Esc> gv
+xyz	0,2	/foo<CR> "adgn "ap
+xyz	0,2	/foo<CR> gUgn
+xyz	0,2	/foo<CR> cgnQ<Esc> .
+xyz	0,2	/foo<CR> gnggn
+xyz	0,2	/foo<CR> dgn ..
+xyz	0,2	/a<CR> dgN
+xyz	0,2	/a<CR> "adgn "ap
+xyz	0,2	/a<CR> cgnQ<Esc> .
+xyz	0,2	/a<CR> d2gn
+xyz	0,2	/a<CR> v3gn
+xyz	0,2	/a<CR> gN
+xyz	0,2	/a<CR> vlgN
+xyz	0,2	/a<CR> g~gN
+xyz	0,2	/a<CR> ygn P
+xyz	0,2	/a<CR> dgN .
+xyz	0,2	/a<CR> gn y
+xyz	0,2	/a<CR> gn o gn
+xyz	0,2	/o*<CR> Vgn
+xyz	0,2	/o*<CR> vgN
+xyz	0,2	/o*<CR> ygn P
+xyz	0,2	/o*<CR> d2gn
+xyz	0,2	/o*<CR> cgnQ<Esc>
+xyz	0,2	/o*<CR> v3gn
+xyz	0,2	/o*<CR> gn<Esc> gv
+xyz	0,2	/o*<CR> dgN
+xyz	0,2	/o*<CR> gUgn
+xyz	0,2	/o*<CR> gn gn
+xyz	0,2	/o*<CR> gn o gn
+xyz	0,2	/o*<CR> cgnQ<Esc> .
+xyz	0,2	/^<CR> gn :s/a/X/<CR>
+xyz	0,2	/^<CR> dgN
+xyz	0,2	/^<CR> gn gn
+xyz	0,2	/^<CR> "adgn "ap
+xyz	0,2	/^<CR> d2gn
+xyz	0,2	/^<CR> dgn
+xyz	0,2	/^<CR> v3gn
+xyz	0,2	/^<CR> <C-v>gn
+xyz	0,2	/^<CR> dgn ..
+xyz	0,2	/^<CR> gn o gn
+xyz	0,2	/^<CR> Vgn
+xyz	0,2	/^<CR> dgN .
+xyz	0,2	/$<CR> gN
+xyz	0,2	/$<CR> d2gn
+xyz	0,2	/$<CR> cgnQ<Esc> .
+xyz	0,2	/$<CR> gNgN
+xyz	0,2	/$<CR> vgnd
+xyz	0,2	/$<CR> 3gn
+xyz	0,2	/$<CR> g~gN
+xyz	0,2	/$<CR> dgn ..
+xyz	0,2	/$<CR> dgn u .
+xyz	0,2	/$<CR> gn y
+xyz	0,2	/$<CR> v3gn
+xyz	0,2	/$<CR> <C-v>gn
+xyz	0,2	?foo<CR> gnd
+xyz	0,2	?foo<CR> vlgN
+xyz	0,2	?foo<CR> gnggn
+xyz	0,2	?foo<CR> vjgn
+xyz	0,2	?foo<CR> 3gn
+xyz	0,2	?foo<CR> gn
+xyz	0,2	?foo<CR> gN
+xyz	0,2	?foo<CR> gUgn
+xyz	0,2	?foo<CR> ygn P
+xyz	0,2	?foo<CR> "adgn "ap
+xyz	0,2	?foo<CR> <C-v>gn
+xyz	0,2	?foo<CR> dgN .
+xyz	0,2	:s/a/A/<CR> vjgn
+xyz	0,2	:s/a/A/<CR> gUgn
+xyz	0,2	:s/a/A/<CR> vlgN
+xyz	0,2	:s/a/A/<CR> gn<Esc> gv
+xyz	0,2	:s/a/A/<CR> gnd
+xyz	0,2	:s/a/A/<CR> ygn P
+xyz	0,2	:s/a/A/<CR> gn y
+xyz	0,2	:s/a/A/<CR> gn :s/a/X/<CR>
+xyz	0,2	:s/a/A/<CR> gn
+xyz	0,2	:s/a/A/<CR> <C-v>gn
+xyz	0,2	:s/a/A/<CR> gn o gn
+xyz	0,2	:s/a/A/<CR> cgnQ<Esc>
+xyz	0,2	/\<lt>a\>\|b<CR> dgn
+xyz	0,2	/\<lt>a\>\|b<CR> 2gN
+xyz	0,2	/\<lt>a\>\|b<CR> 2dgn .
+xyz	0,2	/\<lt>a\>\|b<CR> cgN<Esc> u
+xyz	0,2	/\<lt>a\>\|b<CR> 3gn
+xyz	0,2	/\<lt>a\>\|b<CR> dgn ..
+xyz	0,2	/\<lt>a\>\|b<CR> vlgN
+xyz	0,2	/\<lt>a\>\|b<CR> ggVGgn
+xyz	0,2	/\<lt>a\>\|b<CR> vgN
+xyz	0,2	/\<lt>a\>\|b<CR> "adgn "ap
+xyz	0,2	/\<lt>a\>\|b<CR> g~gN
+xyz	0,2	/\<lt>a\>\|b<CR> gn<Esc> gv
+xyz	0,2	/x\|<CR> 3gn
+xyz	0,2	/x\|<CR> dgn ..
+xyz	0,2	/x\|<CR> cgN<Esc> u
+xyz	0,2	/x\|<CR> Vgn
+xyz	0,2	/x\|<CR> dgN .
+xyz	0,2	/x\|<CR> v3gn
+xyz	0,2	/x\|<CR> gUgn
+xyz	0,2	/x\|<CR> vgnd
+xyz	0,2	/x\|<CR> gn
+xyz	0,2	/x\|<CR> dgn
+xyz	0,2	/x\|<CR> gnd
+xyz	0,2	/x\|<CR> cgnQ<Esc>
+xyz	0,2	Vgn
+xyz	0,2	vgN
+xyz	0,2	vjgn
+xyz	0,2	gn :s/a/X/<CR>
+xyz	0,2	cgnQ<Esc> .
+xyz	0,2	cgN<Esc> u
+xyz	0,2	gn
+xyz	0,2	dgn u .
+xyz	0,2	g~gN
+xyz	0,2	gn y
+xyz	0,2	vlgN
+xyz	0,2	"adgn "ap
+xyz	0,2	/b<CR> ggVGgn
+xyz	0,2	/b<CR> dgN
+xyz	0,2	/b<CR> gn gn
+xyz	0,2	/b<CR> vjgn
+xyz	0,2	/b<CR> gUgn
+xyz	0,2	/b<CR> 2gN
+xyz	0,2	/b<CR> gn y
+xyz	0,2	/b<CR> gn
+xyz	0,2	/b<CR> ygn P
+xyz	0,2	/b<CR> d2gn
+xyz	0,2	/b<CR> gn o gn
+xyz	0,2	/b<CR> cgnQ<Esc>
+xyz	0,2	/oo<CR> d2gn
+xyz	0,2	/oo<CR> ygn P
+xyz	0,2	/oo<CR> g~gN
+xyz	0,2	/oo<CR> gn :s/a/X/<CR>
+xyz	0,2	/oo<CR> dgN
+xyz	0,2	/oo<CR> ggVGgn
+xyz	0,2	/oo<CR> gnd
+xyz	0,2	/oo<CR> gn o gn
+xyz	0,2	/oo<CR> v3gn
+xyz	0,2	/oo<CR> dgn u .
+xyz	0,2	/oo<CR> <C-v>gn
+xyz	0,2	/oo<CR> dgN .
+xyz	0,2	/foo<CR> gNgN
+xyz	0,2	/foo<CR> 2dgn .
+xyz	0,2	/foo<CR> <C-v>gn
+xyz	0,2	/foo<CR> dgn u .
+xyz	0,2	/foo<CR> ggVGgn
+xyz	0,2	/foo<CR> Vgn
+xyz	0,2	/foo<CR> v3gn
+xyz	0,2	/foo<CR> gn :s/a/X/<CR>
+xyz	0,2	/a<CR> gnggn
+xyz	0,2	/a<CR> gUgn
+xyz	0,2	/a<CR> cgN<Esc> u
+xyz	0,2	/a<CR> dgn ..
+xyz	0,2	/a<CR> 3gn
+xyz	0,2	/a<CR> vgnd
+xyz	0,2	/a<CR> 2dgn .
+xyz	0,2	/a<CR> 2gN
+xyz	0,2	/o*<CR> gn y
+xyz	0,2	/o*<CR> cgN<Esc> u
+xyz	0,2	/o*<CR> vlgN
+xyz	0,2	/o*<CR> 3gn
+xyz	0,2	/o*<CR> gnd
+xyz	0,2	/o*<CR> "adgn "ap
+xyz	0,2	/o*<CR> vgn
+xyz	0,2	/o*<CR> gN
+xyz	0,2	/o*<CR> dgn ..
+xyz	0,2	/^<CR> cgN<Esc> u
+xyz	0,2	/^<CR> dgn u .
+xyz	0,2	/^<CR> vjgn
+xyz	0,2	/^<CR> gnggn
+xyz	0,2	/^<CR> gUgn
+xyz	0,2	/^<CR> vlgN
+xyz	0,2	/^<CR> ygn P
+xyz	0,2	/$<CR> gn gn
+xyz	0,2	/$<CR> vgn
+xyz	0,2	/$<CR> 2dgn .
+xyz	0,2	/$<CR> gnggn
+xyz	0,2	/$<CR> gn o gn
+xyz	0,2	/$<CR> dgn
+xyz	0,2	/$<CR> gnd
+xyz	0,2	/$<CR> cgN<Esc> u
+xyz	0,2	/$<CR> dgN
+xyz	0,2	?foo<CR> g~gN
+xyz	0,2	?foo<CR> gn<Esc> gv
+xyz	0,2	?foo<CR> vgN
+xyz	0,2	?foo<CR> dgN
+xyz	0,2	?foo<CR> v3gn
+xyz	0,2	?foo<CR> cgN<Esc> u
+xyz	0,2	?foo<CR> gn o gn
+xyz	0,2	?foo<CR> dgn
+xyz	0,2	?foo<CR> dgn ..
+xyz	0,2	:s/a/A/<CR> Vgn
+xyz	0,2	:s/a/A/<CR> 2dgn .
+xyz	0,2	:s/a/A/<CR> d2gn
+xyz	0,2	:s/a/A/<CR> g~gN
+xyz	0,2	:s/a/A/<CR> vgnd
+xyz	0,2	:s/a/A/<CR> gn gn
+xyz	0,2	:s/a/A/<CR> dgn
+xyz	0,2	:s/a/A/<CR> gN
+xyz	0,2	:s/a/A/<CR> dgN
+xyz	0,2	:s/a/A/<CR> 2gN
+xyz	0,2	/\<lt>a\>\|b<CR> <C-v>gn
+xyz	0,2	/\<lt>a\>\|b<CR> gn o gn
+xyz	0,2	/\<lt>a\>\|b<CR> gNgN
+xyz	0,2	/\<lt>a\>\|b<CR> Vgn
+xyz	0,2	/\<lt>a\>\|b<CR> d2gn
+xyz	0,2	/\<lt>a\>\|b<CR> gn :s/a/X/<CR>
+xyz	0,2	/\<lt>a\>\|b<CR> ygn P
+xyz	0,2	/\<lt>a\>\|b<CR> gn
+xyz	0,2	/\<lt>a\>\|b<CR> vgnd
+xyz	0,2	/x\|<CR> vlgN
+xyz	0,2	/x\|<CR> ygn P
+xyz	0,2	/x\|<CR> gNgN
+xyz	0,2	/x\|<CR> vgN
+xyz	0,2	/x\|<CR> d2gn
+xyz	0,2	/x\|<CR> "adgn "ap
+xyz	0,2	/x\|<CR> 2dgn .
+xyz	0,2	/x\|<CR> gnggn
+xyz	0,2	/x\|<CR> dgn u .
+xyz	0,2	/x\|<CR> cgnQ<Esc> .
+xyz	0,2	d2gn
+xyz	0,2	2dgn .
+xyz	0,2	dgN .
+xyz	0,2	gn<Esc> gv
+xyz	0,2	gn gn
+xyz	0,2	gn o gn
+xyz	0,2	cgnQ<Esc>
+xyz	0,2	dgn
+xyz	0,2	/b<CR> vgn
+xyz	0,2	/b<CR> dgn
+xyz	0,2	/b<CR> dgn ..
+xyz	0,2	/b<CR> <C-v>gn
+xyz	0,2	/b<CR> gn<Esc> gv
+xyz	0,2	/oo<CR> Vgn
+xyz	0,2	/oo<CR> cgnQ<Esc> .
+xyz	0,2	/oo<CR> 3gn
+xyz	0,2	/oo<CR> cgnQ<Esc>
+xyz	0,2	/oo<CR> gUgn
+xyz	0,2	/oo<CR> dgn ..
+ab\n\nab ab	0,0	/foo<CR> 2gN
+ab\n\nab ab	0,0	/foo<CR> dgN .
+ab\n\nab ab	0,0	/foo<CR> dgn
+ab\n\nab ab	0,0	/foo<CR> gn
+ab\n\nab ab	0,0	/foo<CR> gn y
+ab\n\nab ab	0,0	/foo<CR> gn<Esc> gv
+ab\n\nab ab	0,0	/foo<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,0	/foo<CR> gn gn
+ab\n\nab ab	0,0	/foo<CR> 3gn
+ab\n\nab ab	0,0	/foo<CR> ggVGgn
+ab\n\nab ab	0,0	/foo<CR> dgN
+ab\n\nab ab	0,0	/foo<CR> ygn P
+ab\n\nab ab	0,0	/a<CR> vlgN
+ab\n\nab ab	0,0	/a<CR> dgn ..
+ab\n\nab ab	0,0	/a<CR> g~gN
+ab\n\nab ab	0,0	/a<CR> 2dgn .
+ab\n\nab ab	0,0	/a<CR> v3gn
+ab\n\nab ab	0,0	/a<CR> gN
+ab\n\nab ab	0,0	/a<CR> vgn
+ab\n\nab ab	0,0	/a<CR> gUgn
+ab\n\nab ab	0,0	/a<CR> d2gn
+ab\n\nab ab	0,0	/a<CR> Vgn
+ab\n\nab ab	0,0	/a<CR> cgN<Esc> u
+ab\n\nab ab	0,0	/a<CR> ggVGgn
+ab\n\nab ab	0,0	/o*<CR> 2gN
+ab\n\nab ab	0,0	/o*<CR> vgn
+ab\n\nab ab	0,0	/o*<CR> vjgn
+ab\n\nab ab	0,0	/o*<CR> Vgn
+ab\n\nab ab	0,0	/o*<CR> cgnQ<Esc>
+ab\n\nab ab	0,0	/o*<CR> dgN .
+ab\n\nab ab	0,0	/o*<CR> "adgn "ap
+ab\n\nab ab	0,0	/o*<CR> cgnQ<Esc> .
+ab\n\nab ab	0,0	/o*<CR> d2gn
+ab\n\nab ab	0,0	/o*<CR> vgN
+ab\n\nab ab	0,0	/o*<CR> <C-v>gn
+ab\n\nab ab	0,0	/o*<CR> gNgN
+ab\n\nab ab	0,0	/^<CR> 2gN
+ab\n\nab ab	0,0	/^<CR> gUgn
+ab\n\nab ab	0,0	/^<CR> gN
+ab\n\nab ab	0,0	/^<CR> ygn P
+ab\n\nab ab	0,0	/^<CR> Vgn
+ab\n\nab ab	0,0	/^<CR> dgn u .
+ab\n\nab ab	0,0	/^<CR> gn gn
+ab\n\nab ab	0,0	/^<CR> 3gn
+ab\n\nab ab	0,0	/^<CR> dgn ..
+ab\n\nab ab	0,0	/^<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,0	/^<CR> gn
+ab\n\nab ab	0,0	/^<CR> vlgN
+ab\n\nab ab	0,0	/$<CR> gnd
+ab\n\nab ab	0,0	/$<CR> dgn
+ab\n\nab ab	0,0	/$<CR> cgN<Esc> u
+ab\n\nab ab	0,0	/$<CR> vgnd
+ab\n\nab ab	0,0	/$<CR> gn
+ab\n\nab ab	0,0	/$<CR> gn y
+ab\n\nab ab	0,0	/$<CR> cgnQ<Esc>
+ab\n\nab ab	0,0	/$<CR> 3gn
+ab\n\nab ab	0,0	/$<CR> gUgn
+ab\n\nab ab	0,0	/$<CR> vlgN
+ab\n\nab ab	0,0	/$<CR> gn<Esc> gv
+ab\n\nab ab	0,0	/$<CR> vjgn
+ab\n\nab ab	0,0	?foo<CR> vjgn
+ab\n\nab ab	0,0	?foo<CR> v3gn
+ab\n\nab ab	0,0	?foo<CR> ggVGgn
+ab\n\nab ab	0,0	?foo<CR> d2gn
+ab\n\nab ab	0,0	?foo<CR> dgN .
+ab\n\nab ab	0,0	?foo<CR> cgN<Esc> u
+ab\n\nab ab	0,0	?foo<CR> Vgn
+ab\n\nab ab	0,0	?foo<CR> 2dgn .
+ab\n\nab ab	0,0	?foo<CR> gn gn
+ab\n\nab ab	0,0	?foo<CR> gn<Esc> gv
+ab\n\nab ab	0,0	?foo<CR> vgnd
+ab\n\nab ab	0,0	?foo<CR> 2gN
+ab\n\nab ab	0,0	:s/a/A/<CR> vlgN
+ab\n\nab ab	0,0	:s/a/A/<CR> d2gn
+ab\n\nab ab	0,0	:s/a/A/<CR> 2dgn .
+ab\n\nab ab	0,0	:s/a/A/<CR> vjgn
+ab\n\nab ab	0,0	:s/a/A/<CR> gn y
+ab\n\nab ab	0,0	:s/a/A/<CR> vgnd
+ab\n\nab ab	0,0	:s/a/A/<CR> gnd
+ab\n\nab ab	0,0	:s/a/A/<CR> gn
+ab\n\nab ab	0,0	:s/a/A/<CR> "adgn "ap
+ab\n\nab ab	0,0	:s/a/A/<CR> <C-v>gn
+ab\n\nab ab	0,0	:s/a/A/<CR> dgn
+ab\n\nab ab	0,0	:s/a/A/<CR> cgnQ<Esc> .
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> gnggn
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> gn<Esc> gv
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> gNgN
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> Vgn
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> d2gn
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> gUgn
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> dgn u .
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> gn y
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> vgN
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> vgnd
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> dgN .
+ab\n\nab ab	0,0	/\<lt>a\>\|b<CR> dgn ..
+ab\n\nab ab	0,0	/x\|<CR> dgn
+ab\n\nab ab	0,0	/x\|<CR> gnggn
+ab\n\nab ab	0,0	/x\|<CR> cgnQ<Esc>
+ab\n\nab ab	0,0	/x\|<CR> vjgn
+ab\n\nab ab	0,0	/x\|<CR> ygn P
+ab\n\nab ab	0,0	/x\|<CR> cgN<Esc> u
+ab\n\nab ab	0,0	/x\|<CR> gNgN
+ab\n\nab ab	0,0	/x\|<CR> dgN
+ab\n\nab ab	0,0	/x\|<CR> vgnd
+ab\n\nab ab	0,0	/x\|<CR> gN
+ab\n\nab ab	0,0	/x\|<CR> gn y
+ab\n\nab ab	0,0	/x\|<CR> dgn u .
+ab\n\nab ab	0,0	dgn u .
+ab\n\nab ab	0,0	gnd
+ab\n\nab ab	0,0	vgn
+ab\n\nab ab	0,0	gUgn
+ab\n\nab ab	0,0	ggVGgn
+ab\n\nab ab	0,0	2gN
+ab\n\nab ab	0,0	dgn
+ab\n\nab ab	0,0	gn y
+ab\n\nab ab	0,0	vlgN
+ab\n\nab ab	0,0	2dgn .
+ab\n\nab ab	0,0	dgN
+ab\n\nab ab	0,0	cgN<Esc> u
+ab\n\nab ab	0,0	/b<CR> gN
+ab\n\nab ab	0,0	/b<CR> gn
+ab\n\nab ab	0,0	/b<CR> d2gn
+ab\n\nab ab	0,0	/b<CR> 2gN
+ab\n\nab ab	0,0	/b<CR> g~gN
+ab\n\nab ab	0,0	/b<CR> ggVGgn
+ab\n\nab ab	0,0	/b<CR> ygn P
+ab\n\nab ab	0,0	/b<CR> Vgn
+ab\n\nab ab	0,0	/b<CR> 2dgn .
+ab\n\nab ab	0,0	/b<CR> gn<Esc> gv
+ab\n\nab ab	0,0	/b<CR> cgnQ<Esc>
+ab\n\nab ab	0,0	/b<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,0	/oo<CR> gUgn
+ab\n\nab ab	0,0	/oo<CR> gnggn
+ab\n\nab ab	0,0	/oo<CR> dgn
+ab\n\nab ab	0,0	/oo<CR> cgnQ<Esc>
+ab\n\nab ab	0,0	/oo<CR> <C-v>gn
+ab\n\nab ab	0,0	/oo<CR> ygn P
+ab\n\nab ab	0,0	/oo<CR> vgn
+ab\n\nab ab	0,0	/oo<CR> v3gn
+ab\n\nab ab	0,0	/oo<CR> cgnQ<Esc> .
+ab\n\nab ab	0,0	/oo<CR> "adgn "ap
+ab\n\nab ab	0,0	/oo<CR> gn y
+ab\n\nab ab	0,0	/oo<CR> gn o gn
+ab\n\nab ab	0,1	/foo<CR> gUgn
+ab\n\nab ab	0,1	/foo<CR> Vgn
+ab\n\nab ab	0,1	/foo<CR> dgn
+ab\n\nab ab	0,1	/foo<CR> gn<Esc> gv
+ab\n\nab ab	0,1	/foo<CR> vlgN
+ab\n\nab ab	0,1	/foo<CR> vgnd
+ab\n\nab ab	0,1	/foo<CR> ygn P
+ab\n\nab ab	0,1	/foo<CR> dgN
+ab\n\nab ab	0,1	/foo<CR> ggVGgn
+ab\n\nab ab	0,1	/foo<CR> dgn u .
+ab\n\nab ab	0,1	/foo<CR> vjgn
+ab\n\nab ab	0,1	/foo<CR> gn
+ab\n\nab ab	0,1	/a<CR> dgN .
+ab\n\nab ab	0,1	/a<CR> gn<Esc> gv
+ab\n\nab ab	0,1	/a<CR> 2gN
+ab\n\nab ab	0,1	/a<CR> vgn
+ab\n\nab ab	0,1	/a<CR> gnd
+ab\n\nab ab	0,1	/a<CR> vlgN
+ab\n\nab ab	0,1	/a<CR> gUgn
+ab\n\nab ab	0,1	/a<CR> vgN
+ab\n\nab ab	0,1	/a<CR> gn o gn
+ab\n\nab ab	0,1	/a<CR> gnggn
+ab\n\nab ab	0,1	/a<CR> ggVGgn
+ab\n\nab ab	0,1	/a<CR> vjgn
+ab\n\nab ab	0,1	/o*<CR> cgnQ<Esc> .
+ab\n\nab ab	0,1	/o*<CR> dgn u .
+ab\n\nab ab	0,1	/o*<CR> vgnd
+ab\n\nab ab	0,1	/o*<CR> "adgn "ap
+ab\n\nab ab	0,1	/o*<CR> gn gn
+ab\n\nab ab	0,1	/o*<CR> vgN
+ab\n\nab ab	0,1	/o*<CR> vgn
+ab\n\nab ab	0,1	/o*<CR> 2dgn .
+ab\n\nab ab	0,1	/o*<CR> g~gN
+ab\n\nab ab	0,1	/o*<CR> vjgn
+ab\n\nab ab	0,1	/o*<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,1	/o*<CR> ggVGgn
+ab\n\nab ab	0,1	/^<CR> dgn u .
+ab\n\nab ab	0,1	/^<CR> 3gn
+ab\n\nab ab	0,1	/^<CR> cgN<Esc> u
+ab\n\nab ab	0,1	/^<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,1	/^<CR> vjgn
+ab\n\nab ab	0,1	/^<CR> gnggn
+ab\n\nab ab	0,1	/^<CR> vgN
+ab\n\nab ab	0,1	/^<CR> gn y
+ab\n\nab ab	0,1	/^<CR> dgN .
+ab\n\nab ab	0,1	/^<CR> <C-v>gn
+ab\n\nab ab	0,1	/^<CR> gN
+ab\n\nab ab	0,1	/^<CR> gnd
+ab\n\nab ab	0,1	/$<CR> 2gN
+ab\n\nab ab	0,1	/$<CR> gnggn
+ab\n\nab ab	0,1	/$<CR> dgN .
+ab\n\nab ab	0,1	/$<CR> vgnd
+ab\n\nab ab	0,1	/$<CR> ygn P
+ab\n\nab ab	0,1	/$<CR> dgn ..
+ab\n\nab ab	0,1	/$<CR> gNgN
+ab\n\nab ab	0,1	/$<CR> gnd
+ab\n\nab ab	0,1	/$<CR> vlgN
+ab\n\nab ab	0,1	/$<CR> cgnQ<Esc>
+ab\n\nab ab	0,1	/$<CR> gn y
+ab\n\nab ab	0,1	/$<CR> v3gn
+ab\n\nab ab	0,1	?foo<CR> d2gn
+ab\n\nab ab	0,1	?foo<CR> 2gN
+ab\n\nab ab	0,1	?foo<CR> dgn ..
+ab\n\nab ab	0,1	?foo<CR> ggVGgn
+ab\n\nab ab	0,1	?foo<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,1	?foo<CR> cgnQ<Esc> .
+ab\n\nab ab	0,1	?foo<CR> dgN
+ab\n\nab ab	0,1	?foo<CR> 2dgn .
+ab\n\nab ab	0,1	?foo<CR> gnggn
+ab\n\nab ab	0,1	?foo<CR> dgn u .
+ab\n\nab ab	0,1	?foo<CR> dgn
+ab\n\nab ab	0,1	?foo<CR> vlgN
+ab\n\nab ab	0,1	:s/a/A/<CR> cgnQ<Esc>
+ab\n\nab ab	0,1	:s/a/A/<CR> cgN<Esc> u
+ab\n\nab ab	0,1	:s/a/A/<CR> vjgn
+ab\n\nab ab	0,1	:s/a/A/<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,1	:s/a/A/<CR> 3gn
+ab\n\nab ab	0,1	:s/a/A/<CR> dgN
+ab\n\nab ab	0,1	:s/a/A/<CR> "adgn "ap
+ab\n\nab ab	0,1	:s/a/A/<CR> gN
+ab\n\nab ab	0,1	:s/a/A/<CR> gn o gn
+ab\n\nab ab	0,1	:s/a/A/<CR> ygn P
+ab\n\nab ab	0,1	:s/a/A/<CR> dgn ..
+ab\n\nab ab	0,1	:s/a/A/<CR> ggVGgn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> gn o gn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> vgnd
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> vgn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> gn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> "adgn "ap
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> cgN<Esc> u
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> cgnQ<Esc>
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> v3gn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> dgn ..
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> gnggn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> cgnQ<Esc> .
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> 3gn
+ab\n\nab ab	0,1	/x\|<CR> cgnQ<Esc>
+ab\n\nab ab	0,1	/x\|<CR> gn y
+ab\n\nab ab	0,1	/x\|<CR> ggVGgn
+ab\n\nab ab	0,1	/x\|<CR> v3gn
+ab\n\nab ab	0,1	/x\|<CR> 3gn
+ab\n\nab ab	0,1	/x\|<CR> d2gn
+ab\n\nab ab	0,1	/x\|<CR> cgN<Esc> u
+ab\n\nab ab	0,1	/x\|<CR> "adgn "ap
+ab\n\nab ab	0,1	/x\|<CR> gN
+ab\n\nab ab	0,1	/x\|<CR> gn<Esc> gv
+ab\n\nab ab	0,1	/x\|<CR> Vgn
+ab\n\nab ab	0,1	/x\|<CR> vlgN
+ab\n\nab ab	0,1	dgN .
+ab\n\nab ab	0,1	gNgN
+ab\n\nab ab	0,1	gUgn
+ab\n\nab ab	0,1	cgnQ<Esc>
+ab\n\nab ab	0,1	ygn P
+ab\n\nab ab	0,1	gN
+ab\n\nab ab	0,1	cgN<Esc> u
+ab\n\nab ab	0,1	"adgn "ap
+ab\n\nab ab	0,1	cgnQ<Esc> .
+ab\n\nab ab	0,1	dgn u .
+ab\n\nab ab	0,1	2gN
+ab\n\nab ab	0,1	vgn
+ab\n\nab ab	0,1	/b<CR> gUgn
+ab\n\nab ab	0,1	/b<CR> gn<Esc> gv
+ab\n\nab ab	0,1	/b<CR> gN
+ab\n\nab ab	0,1	/b<CR> vgnd
+ab\n\nab ab	0,1	/b<CR> gn y
+ab\n\nab ab	0,1	/b<CR> v3gn
+ab\n\nab ab	0,1	/b<CR> 3gn
+ab\n\nab ab	0,1	/b<CR> vlgN
+ab\n\nab ab	0,1	/b<CR> gnggn
+ab\n\nab ab	0,1	/b<CR> cgnQ<Esc>
+ab\n\nab ab	0,1	/b<CR> Vgn
+ab\n\nab ab	0,1	/b<CR> 2dgn .
+ab\n\nab ab	0,1	/oo<CR> gnggn
+ab\n\nab ab	0,1	/oo<CR> g~gN
+ab\n\nab ab	0,1	/oo<CR> "adgn "ap
+ab\n\nab ab	0,1	/oo<CR> gn<Esc> gv
+ab\n\nab ab	0,1	/oo<CR> gn
+ab\n\nab ab	0,1	/oo<CR> 2dgn .
+ab\n\nab ab	0,1	/oo<CR> ygn P
+ab\n\nab ab	0,1	/oo<CR> gn o gn
+ab\n\nab ab	0,1	/oo<CR> gn y
+ab\n\nab ab	0,1	/oo<CR> dgn u .
+ab\n\nab ab	0,1	/oo<CR> dgn ..
+ab\n\nab ab	0,1	/oo<CR> gn gn
+ab\n\nab ab	0,1	/foo<CR> vgn
+ab\n\nab ab	0,1	/foo<CR> dgn ..
+ab\n\nab ab	0,1	/foo<CR> gn o gn
+ab\n\nab ab	0,1	/foo<CR> <C-v>gn
+ab\n\nab ab	0,1	/foo<CR> vgN
+ab\n\nab ab	0,1	/foo<CR> gN
+ab\n\nab ab	0,1	/foo<CR> 2gN
+ab\n\nab ab	0,1	/a<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,1	/a<CR> cgnQ<Esc>
+ab\n\nab ab	0,1	/a<CR> gn
+ab\n\nab ab	0,1	/a<CR> 3gn
+ab\n\nab ab	0,1	/a<CR> cgN<Esc> u
+ab\n\nab ab	0,1	/a<CR> gNgN
+ab\n\nab ab	0,1	/a<CR> "adgn "ap
+ab\n\nab ab	0,1	/o*<CR> gnd
+ab\n\nab ab	0,1	/o*<CR> dgN .
+ab\n\nab ab	0,1	/o*<CR> 3gn
+ab\n\nab ab	0,1	/o*<CR> gnggn
+ab\n\nab ab	0,1	/o*<CR> dgn ..
+ab\n\nab ab	0,1	/o*<CR> gUgn
+ab\n\nab ab	0,1	/o*<CR> gn y
+ab\n\nab ab	0,1	/^<CR> vgnd
+ab\n\nab ab	0,1	/^<CR> dgn ..
+ab\n\nab ab	0,1	/^<CR> cgnQ<Esc> .
+ab\n\nab ab	0,1	/^<CR> vlgN
+ab\n\nab ab	0,1	/^<CR> 2gN
+ab\n\nab ab	0,1	/^<CR> gUgn
+ab\n\nab ab	0,1	/^<CR> gn o gn
+ab\n\nab ab	0,1	/^<CR> vgn
+ab\n\nab ab	0,1	/^<CR> ggVGgn
+ab\n\nab ab	0,1	/^<CR> v3gn
+ab\n\nab ab	0,1	/$<CR> cgnQ<Esc> .
+ab\n\nab ab	0,1	/$<CR> <C-v>gn
+ab\n\nab ab	0,1	/$<CR> dgn u .
+ab\n\nab ab	0,1	/$<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,1	/$<CR> "adgn "ap
+ab\n\nab ab	0,1	/$<CR> 3gn
+ab\n\nab ab	0,1	/$<CR> gn gn
+ab\n\nab ab	0,1	/$<CR> vgN
+ab\n\nab ab	0,1	/$<CR> cgN<Esc> u
+ab\n\nab ab	0,1	?foo<CR> gn<Esc> gv
+ab\n\nab ab	0,1	?foo<CR> g~gN
+ab\n\nab ab	0,1	?foo<CR> vgN
+ab\n\nab ab	0,1	?foo<CR> 3gn
+ab\n\nab ab	0,1	?foo<CR> gUgn
+ab\n\nab ab	0,1	?foo<CR> vgn
+ab\n\nab ab	0,1	?foo<CR> ygn P
+ab\n\nab ab	0,1	?foo<CR> dgN .
+ab\n\nab ab	0,1	?foo<CR> <C-v>gn
+ab\n\nab ab	0,1	:s/a/A/<CR> gn y
+ab\n\nab ab	0,1	:s/a/A/<CR> Vgn
+ab\n\nab ab	0,1	:s/a/A/<CR> <C-v>gn
+ab\n\nab ab	0,1	:s/a/A/<CR> gn
+ab\n\nab ab	0,1	:s/a/A/<CR> gn gn
+ab\n\nab ab	0,1	:s/a/A/<CR> gnd
+ab\n\nab ab	0,1	:s/a/A/<CR> cgnQ<Esc> .
+ab\n\nab ab	0,1	:s/a/A/<CR> vgn
+ab\n\nab ab	0,1	:s/a/A/<CR> gUgn
+ab\n\nab ab	0,1	:s/a/A/<CR> dgn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> vjgn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> gn<Esc> gv
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> 2dgn .
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> Vgn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> ygn P
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> 2gN
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> <C-v>gn
+ab\n\nab ab	0,1	/\<lt>a\>\|b<CR> ggVGgn
+ab\n\nab ab	0,1	/x\|<CR> vgnd
+ab\n\nab ab	0,1	/x\|<CR> vgn
+ab\n\nab ab	0,1	/x\|<CR> dgN
+ab\n\nab ab	0,1	/x\|<CR> gUgn
+ab\n\nab ab	0,1	/x\|<CR> gn
+ab\n\nab ab	0,1	/x\|<CR> gn :s/a/X/<CR>
+ab\n\nab ab	0,1	/x\|<CR> gNgN
+ab\n\nab ab	0,1	/x\|<CR> <C-v>gn
+ab\n\nab ab	0,1	/x\|<CR> gn gn
+ab\n\nab ab	0,1	gn o gn
+ab\n\nab ab	0,1	vlgN
+ab\n\nab ab	0,1	3gn
+ab\n\nab ab	0,1	dgN
+ab\n\nab ab	0,1	vgN
+ab\n\nab ab	0,1	vjgn
+ab\n\nab ab	0,1	v3gn
+ab\n\nab ab	0,1	gn gn
+ab\n\nab ab	0,1	/b<CR> 2gN
+ab\n\nab ab	0,1	/b<CR> vgN
+ab\n\nab ab	0,1	/b<CR> d2gn
+ab\n\nab ab	0,1	/b<CR> vgn
+ab\n\nab ab	0,1	/b<CR> cgnQ<Esc> .
+ab\n\nab ab	0,1	/b<CR> gn o gn
+ab\n\nab ab	0,1	/b<CR> dgn u .
+ab\n\nab ab	0,1	/b<CR> cgN<Esc> u
+ab\n\nab ab	0,1	/oo<CR> dgn
+ab\n\nab ab	0,1	/oo<CR> vgnd
+ab\n\nab ab	0,1	/oo<CR> d2gn
+ab\n\nab ab	0,1	/oo<CR> vgn
+ab\n\nab ab	0,1	/oo<CR> vjgn
+ab\n\nab ab	0,1	/oo<CR> <C-v>gn
+ab\n\nab ab	0,1	/oo<CR> cgnQ<Esc>
+ab\n\nab ab	0,1	/oo<CR> v3gn
+ab\n\nab ab	0,1	/oo<CR> gUgn
+ab\n\nab ab	0,1	/oo<CR> vlgN
+ab\n\nab ab	1,0	/foo<CR> cgnQ<Esc>
+ab\n\nab ab	1,0	/foo<CR> dgN
+ab\n\nab ab	1,0	/foo<CR> gn
+ab\n\nab ab	1,0	/foo<CR> ygn P
+ab\n\nab ab	1,0	/foo<CR> vlgN
+ab\n\nab ab	1,0	/foo<CR> gnggn
+ab\n\nab ab	1,0	/foo<CR> gn o gn
+ab\n\nab ab	1,0	/foo<CR> gnd
+ab\n\nab ab	1,0	/foo<CR> d2gn
+ab\n\nab ab	1,0	/foo<CR> gNgN
+ab\n\nab ab	1,0	/foo<CR> dgn ..
+ab\n\nab ab	1,0	/foo<CR> gn gn
+ab\n\nab ab	1,0	/a<CR> vlgN
+ab\n\nab ab	1,0	/a<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	/a<CR> "adgn "ap
+ab\n\nab ab	1,0	/a<CR> vgnd
+ab\n\nab ab	1,0	/a<CR> dgn
+ab\n\nab ab	1,0	/a<CR> gn
+ab\n\nab ab	1,0	/a<CR> gUgn
+ab\n\nab ab	1,0	/a<CR> cgN<Esc> u
+ab\n\nab ab	1,0	/a<CR> gn y
+ab\n\nab ab	1,0	/a<CR> ggVGgn
+ab\n\nab ab	1,0	/a<CR> 2gN
+ab\n\nab ab	1,0	/a<CR> 2dgn .
+ab\n\nab ab	1,0	/o*<CR> 2dgn .
+ab\n\nab ab	1,0	/o*<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	/o*<CR> cgnQ<Esc>
+ab\n\nab ab	1,0	/o*<CR> gnd
+ab\n\nab ab	1,0	/o*<CR> vjgn
+ab\n\nab ab	1,0	/o*<CR> <C-v>gn
+ab\n\nab ab	1,0	/o*<CR> 2gN
+ab\n\nab ab	1,0	/o*<CR> 3gn
+ab\n\nab ab	1,0	/o*<CR> vgnd
+ab\n\nab ab	1,0	/o*<CR> gn :s/a/X/<CR>
+ab\n\nab ab	1,0	/o*<CR> dgn
+ab\n\nab ab	1,0	/o*<CR> gn gn
+ab\n\nab ab	1,0	/^<CR> dgN
+ab\n\nab ab	1,0	/^<CR> cgN<Esc> u
+ab\n\nab ab	1,0	/^<CR> gn :s/a/X/<CR>
+ab\n\nab ab	1,0	/^<CR> gnd
+ab\n\nab ab	1,0	/^<CR> dgN .
+ab\n\nab ab	1,0	/^<CR> gUgn
+ab\n\nab ab	1,0	/^<CR> gn<Esc> gv
+ab\n\nab ab	1,0	/^<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	/^<CR> "adgn "ap
+ab\n\nab ab	1,0	/^<CR> <C-v>gn
+ab\n\nab ab	1,0	/^<CR> vgn
+ab\n\nab ab	1,0	/^<CR> vgN
+ab\n\nab ab	1,0	/$<CR> 2gN
+ab\n\nab ab	1,0	/$<CR> vgn
+ab\n\nab ab	1,0	/$<CR> gn y
+ab\n\nab ab	1,0	/$<CR> ygn P
+ab\n\nab ab	1,0	/$<CR> Vgn
+ab\n\nab ab	1,0	/$<CR> dgn u .
+ab\n\nab ab	1,0	/$<CR> vgN
+ab\n\nab ab	1,0	/$<CR> dgn
+ab\n\nab ab	1,0	/$<CR> vgnd
+ab\n\nab ab	1,0	/$<CR> d2gn
+ab\n\nab ab	1,0	/$<CR> vjgn
+ab\n\nab ab	1,0	/$<CR> "adgn "ap
+ab\n\nab ab	1,0	?foo<CR> dgN .
+ab\n\nab ab	1,0	?foo<CR> gn :s/a/X/<CR>
+ab\n\nab ab	1,0	?foo<CR> gUgn
+ab\n\nab ab	1,0	?foo<CR> 2dgn .
+ab\n\nab ab	1,0	?foo<CR> gnd
+ab\n\nab ab	1,0	?foo<CR> vlgN
+ab\n\nab ab	1,0	?foo<CR> "adgn "ap
+ab\n\nab ab	1,0	?foo<CR> gn o gn
+ab\n\nab ab	1,0	?foo<CR> 2gN
+ab\n\nab ab	1,0	?foo<CR> vgn
+ab\n\nab ab	1,0	?foo<CR> gn
+ab\n\nab ab	1,0	?foo<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	:s/a/A/<CR> dgN .
+ab\n\nab ab	1,0	:s/a/A/<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	:s/a/A/<CR> gn<Esc> gv
+ab\n\nab ab	1,0	:s/a/A/<CR> ygn P
+ab\n\nab ab	1,0	:s/a/A/<CR> dgn u .
+ab\n\nab ab	1,0	:s/a/A/<CR> vjgn
+ab\n\nab ab	1,0	:s/a/A/<CR> gnd
+ab\n\nab ab	1,0	:s/a/A/<CR> gn
+ab\n\nab ab	1,0	:s/a/A/<CR> g~gN
+ab\n\nab ab	1,0	:s/a/A/<CR> 2gN
+ab\n\nab ab	1,0	:s/a/A/<CR> v3gn
+ab\n\nab ab	1,0	:s/a/A/<CR> vlgN
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> dgn u .
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> 3gn
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> gn<Esc> gv
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> 2dgn .
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> dgN .
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> gn :s/a/X/<CR>
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> cgnQ<Esc>
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> dgn ..
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> Vgn
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> 2gN
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> gn gn
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> vgn
+ab\n\nab ab	1,0	/x\|<CR> gn gn
+ab\n\nab ab	1,0	/x\|<CR> ggVGgn
+ab\n\nab ab	1,0	/x\|<CR> vgn
+ab\n\nab ab	1,0	/x\|<CR> dgn ..
+ab\n\nab ab	1,0	/x\|<CR> <C-v>gn
+ab\n\nab ab	1,0	/x\|<CR> vjgn
+ab\n\nab ab	1,0	/x\|<CR> gn y
+ab\n\nab ab	1,0	/x\|<CR> 2gN
+ab\n\nab ab	1,0	/x\|<CR> g~gN
+ab\n\nab ab	1,0	/x\|<CR> gnggn
+ab\n\nab ab	1,0	/x\|<CR> dgN .
+ab\n\nab ab	1,0	/x\|<CR> gn :s/a/X/<CR>
+ab\n\nab ab	1,0	vjgn
+ab\n\nab ab	1,0	vgN
+ab\n\nab ab	1,0	gNgN
+ab\n\nab ab	1,0	dgN
+ab\n\nab ab	1,0	vgn
+ab\n\nab ab	1,0	d2gn
+ab\n\nab ab	1,0	v3gn
+ab\n\nab ab	1,0	g~gN
+ab\n\nab ab	1,0	gUgn
+ab\n\nab ab	1,0	gnggn
+ab\n\nab ab	1,0	vlgN
+ab\n\nab ab	1,0	ygn P
+ab\n\nab ab	1,0	/b<CR> gn y
+ab\n\nab ab	1,0	/b<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	/b<CR> 2gN
+ab\n\nab ab	1,0	/b<CR> gnd
+ab\n\nab ab	1,0	/b<CR> 2dgn .
+ab\n\nab ab	1,0	/b<CR> vjgn
+ab\n\nab ab	1,0	/b<CR> gN
+ab\n\nab ab	1,0	/b<CR> dgN
+ab\n\nab ab	1,0	/b<CR> vgnd
+ab\n\nab ab	1,0	/b<CR> g~gN
+ab\n\nab ab	1,0	/b<CR> Vgn
+ab\n\nab ab	1,0	/b<CR> ygn P
+ab\n\nab ab	1,0	/oo<CR> d2gn
+ab\n\nab ab	1,0	/oo<CR> vgN
+ab\n\nab ab	1,0	/oo<CR> cgnQ<Esc>
+ab\n\nab ab	1,0	/oo<CR> gNgN
+ab\n\nab ab	1,0	/oo<CR> gN
+ab\n\nab ab	1,0	/oo<CR> ygn P
+ab\n\nab ab	1,0	/oo<CR> gUgn
+ab\n\nab ab	1,0	/oo<CR> v3gn
+ab\n\nab ab	1,0	/oo<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	/oo<CR> vjgn
+ab\n\nab ab	1,0	/oo<CR> ggVGgn
+ab\n\nab ab	1,0	/oo<CR> dgn u .
+ab\n\nab ab	1,0	/foo<CR> ggVGgn
+ab\n\nab ab	1,0	/foo<CR> 2dgn .
+ab\n\nab ab	1,0	/foo<CR> <C-v>gn
+ab\n\nab ab	1,0	/foo<CR> 2gN
+ab\n\nab ab	1,0	/foo<CR> gn :s/a/X/<CR>
+ab\n\nab ab	1,0	/foo<CR> gUgn
+ab\n\nab ab	1,0	/foo<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	/a<CR> gNgN
+ab\n\nab ab	1,0	/a<CR> gnd
+ab\n\nab ab	1,0	/a<CR> vgn
+ab\n\nab ab	1,0	/a<CR> ygn P
+ab\n\nab ab	1,0	/a<CR> dgN
+ab\n\nab ab	1,0	/a<CR> v3gn
+ab\n\nab ab	1,0	/a<CR> vjgn
+ab\n\nab ab	1,0	/a<CR> gn<Esc> gv
+ab\n\nab ab	1,0	/a<CR> d2gn
+ab\n\nab ab	1,0	/o*<CR> dgN
+ab\n\nab ab	1,0	/o*<CR> vgn
+ab\n\nab ab	1,0	/o*<CR> dgn ..
+ab\n\nab ab	1,0	/o*<CR> d2gn
+ab\n\nab ab	1,0	/o*<CR> gn y
+ab\n\nab ab	1,0	/o*<CR> cgN<Esc> u
+ab\n\nab ab	1,0	/o*<CR> gnggn
+ab\n\nab ab	1,0	/o*<CR> gUgn
+ab\n\nab ab	1,0	/o*<CR> g~gN
+ab\n\nab ab	1,0	/^<CR> cgnQ<Esc>
+ab\n\nab ab	1,0	/^<CR> dgn u .
+ab\n\nab ab	1,0	/^<CR> g~gN
+ab\n\nab ab	1,0	/^<CR> 2dgn .
+ab\n\nab ab	1,0	/^<CR> dgn ..
+ab\n\nab ab	1,0	/^<CR> ygn P
+ab\n\nab ab	1,0	/^<CR> gN
+ab\n\nab ab	1,0	/^<CR> gn y
+ab\n\nab ab	1,0	/^<CR> dgn
+ab\n\nab ab	1,0	/$<CR> dgN .
+ab\n\nab ab	1,0	/$<CR> <C-v>gn
+ab\n\nab ab	1,0	/$<CR> gn :s/a/X/<CR>
+ab\n\nab ab	1,0	/$<CR> gn<Esc> gv
+ab\n\nab ab	1,0	/$<CR> v3gn
+ab\n\nab ab	1,0	/$<CR> gN
+ab\n\nab ab	1,0	/$<CR> g~gN
+ab\n\nab ab	1,0	/$<CR> gnd
+ab\n\nab ab	1,0	/$<CR> 3gn
+ab\n\nab ab	1,0	?foo<CR> gn gn
+ab\n\nab ab	1,0	?foo<CR> gN
+ab\n\nab ab	1,0	?foo<CR> gNgN
+ab\n\nab ab	1,0	?foo<CR> v3gn
+ab\n\nab ab	1,0	?foo<CR> cgN<Esc> u
+ab\n\nab ab	1,0	?foo<CR> ygn P
+ab\n\nab ab	1,0	?foo<CR> dgn u .
+ab\n\nab ab	1,0	?foo<CR> gnggn
+ab\n\nab ab	1,0	?foo<CR> 3gn
+ab\n\nab ab	1,0	:s/a/A/<CR> gUgn
+ab\n\nab ab	1,0	:s/a/A/<CR> dgN
+ab\n\nab ab	1,0	:s/a/A/<CR> gn y
+ab\n\nab ab	1,0	:s/a/A/<CR> dgn ..
+ab\n\nab ab	1,0	:s/a/A/<CR> vgN
+ab\n\nab ab	1,0	:s/a/A/<CR> gn gn
+ab\n\nab ab	1,0	:s/a/A/<CR> vgn
+ab\n\nab ab	1,0	:s/a/A/<CR> d2gn
+ab\n\nab ab	1,0	:s/a/A/<CR> cgN<Esc> u
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> gnggn
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> dgn
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> gn o gn
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> ggVGgn
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> "adgn "ap
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> vgnd
+ab\n\nab ab	1,0	/\<lt>a\>\|b<CR> g~gN
+ab\n\nab ab	1,0	/x\|<CR> gnd
+ab\n\nab ab	1,0	/x\|<CR> cgnQ<Esc> .
+ab\n\nab ab	1,0	/x\|<CR> cgnQ<Esc>
+ab\n\nab ab	1,0	/x\|<CR> cgN<Esc> u
+ab\n\nab ab	1,0	/x\|<CR> ygn P
+ab\n\nab ab	1,0	/x\|<CR> Vgn
+ab\n\nab ab	1,0	/x\|<CR> dgn
+ab\n\nab ab	1,0	/x\|<CR> 2dgn .
+ab\n\nab ab	1,0	/x\|<CR> "adgn "ap
+ab\n\nab ab	1,0	2dgn .
+ab\n\nab ab	1,0	3gn
+ab\n\nab ab	1,0	"adgn "ap
+ab\n\nab ab	1,0	vgnd
+ab\n\nab ab	1,0	cgnQ<Esc>
+ab\n\nab ab	1,0	gn gn
+ab\n\nab ab	1,0	gn o gn
+ab\n\nab ab	1,0	/b<CR> gn<Esc> gv
+ab\n\nab ab	1,0	/b<CR> cgN<Esc> u
+ab\n\nab ab	1,0	/b<CR> vlgN
+ab\n\nab ab	1,0	/b<CR> cgnQ<Esc>
+ab\n\nab ab	1,0	/b<CR> gNgN
+ab\n\nab ab	1,0	/b<CR> "adgn "ap
+ab\n\nab ab	1,0	/b<CR> dgn u .
+ab\n\nab ab	1,0	/b<CR> <C-v>gn
+ab\n\nab ab	1,0	/b<CR> ggVGgn
+ab\n\nab ab	1,0	/oo<CR> gn
+ab\n\nab ab	1,0	/oo<CR> gn o gn
+ab\n\nab ab	1,0	/oo<CR> gn :s/a/X/<CR>
+ab\n\nab ab	1,0	/oo<CR> g~gN
+ab\n\nab ab	1,0	/oo<CR> <C-v>gn
+ab\n\nab ab	1,0	/oo<CR> gn gn
+ab\n\nab ab	1,0	/oo<CR> vlgN
+ab\n\nab ab	1,0	/oo<CR> vgnd
+ab\n\nab ab	2,0	/foo<CR> vgnd
+ab\n\nab ab	2,0	/foo<CR> gn o gn
+ab\n\nab ab	2,0	/foo<CR> dgN .
+ab\n\nab ab	2,0	/foo<CR> vlgN
+ab\n\nab ab	2,0	/foo<CR> gn :s/a/X/<CR>
+ab\n\nab ab	2,0	/foo<CR> g~gN
+ab\n\nab ab	2,0	/foo<CR> ygn P
+ab\n\nab ab	2,0	/foo<CR> 3gn
+ab\n\nab ab	2,0	/foo<CR> ggVGgn
+ab\n\nab ab	2,0	/foo<CR> v3gn
+ab\n\nab ab	2,0	/foo<CR> cgnQ<Esc> .
+ab\n\nab ab	2,0	/foo<CR> gnggn
+ab\n\nab ab	2,0	/a<CR> vjgn
+ab\n\nab ab	2,0	/a<CR> gn o gn
+ab\n\nab ab	2,0	/a<CR> 2dgn .
+ab\n\nab ab	2,0	/a<CR> 3gn
+ab\n\nab ab	2,0	/a<CR> dgn ..
+ab\n\nab ab	2,0	/a<CR> vgnd
+ab\n\nab ab	2,0	/a<CR> ggVGgn
+ab\n\nab ab	2,0	/a<CR> d2gn
+ab\n\nab ab	2,0	/a<CR> cgN<Esc> u
+ab\n\nab ab	2,0	/a<CR> vlgN
+ab\n\nab ab	2,0	/a<CR> g~gN
+ab\n\nab ab	2,0	/a<CR> cgnQ<Esc> .
+ab\n\nab ab	2,0	/o*<CR> vgn
+ab\n\nab ab	2,0	/o*<CR> "adgn "ap
+ab\n\nab ab	2,0	/o*<CR> dgn
+ab\n\nab ab	2,0	/o*<CR> gUgn
+ab\n\nab ab	2,0	/o*<CR> dgn u .
+ab\n\nab ab	2,0	/o*<CR> vgnd
+ab\n\nab ab	2,0	/o*<CR> vjgn
+ab\n\nab ab	2,0	/o*<CR> vgN
+ab\n\nab ab	2,0	/o*<CR> g~gN
+ab\n\nab ab	2,0	/o*<CR> v3gn
+ab\n\nab ab	2,0	/o*<CR> 2gN
+ab\n\nab ab	2,0	/o*<CR> cgnQ<Esc> .
+ab\n\nab ab	2,0	/^<CR> gUgn
+ab\n\nab ab	2,0	/^<CR> cgnQ<Esc>
+ab\n\nab ab	2,0	/^<CR> gnd
+ab\n\nab ab	2,0	/^<CR> dgN .
+ab\n\nab ab	2,0	/^<CR> gN
+ab\n\nab ab	2,0	/^<CR> gn o gn
+ab\n\nab ab	2,0	/^<CR> dgn u .
+ab\n\nab ab	2,0	/^<CR> <C-v>gn
+ab\n\nab ab	2,0	/^<CR> dgN
+ab\n\nab ab	2,0	/^<CR> Vgn
+ab\n\nab ab	2,0	/^<CR> v3gn
+ab\n\nab ab	2,0	/^<CR> ygn P
+ab\n\nab ab	2,0	/$<CR> ggVGgn
+ab\n\nab ab	2,0	/$<CR> dgN .
+ab\n\nab ab	2,0	/$<CR> gn y
+ab\n\nab ab	2,0	/$<CR> gn o gn
+ab\n\nab ab	2,0	/$<CR> d2gn
+ab\n\nab ab	2,0	/$<CR> gn :s/a/X/<CR>
+ab\n\nab ab	2,0	/$<CR> 2gN
+ab\n\nab ab	2,0	/$<CR> cgnQ<Esc> .
+ab\n\nab ab	2,0	/$<CR> vlgN
+ab\n\nab ab	2,0	/$<CR> dgn
+ab\n\nab ab	2,0	/$<CR> cgnQ<Esc>
+ab\n\nab ab	2,0	/$<CR> gn<Esc> gv
+ab\n\nab ab	2,0	?foo<CR> dgn u .
+ab\n\nab ab	2,0	?foo<CR> gn o gn
+ab\n\nab ab	2,0	?foo<CR> cgnQ<Esc> .
+ab\n\nab ab	2,0	?foo<CR> ygn P
+ab\n\nab ab	2,0	?foo<CR> gn<Esc> gv
+ab\n\nab ab	2,0	?foo<CR> cgnQ<Esc>
+ab\n\nab ab	2,0	?foo<CR> <C-v>gn
+ab\n\nab ab	2,0	?foo<CR> dgN
+ab\n\nab ab	2,0	?foo<CR> gUgn
+ab\n\nab ab	2,0	?foo<CR> gn :s/a/X/<CR>
+ab\n\nab ab	2,0	?foo<CR> ggVGgn
+ab\n\nab ab	2,0	?foo<CR> 2dgn .
+ab\n\nab ab	2,0	:s/a/A/<CR> cgnQ<Esc>
+ab\n\nab ab	2,0	:s/a/A/<CR> <C-v>gn
+ab\n\nab ab	2,0	:s/a/A/<CR> vjgn
+ab\n\nab ab	2,0	:s/a/A/<CR> cgnQ<Esc> .
+ab\n\nab ab	2,0	:s/a/A/<CR> ggVGgn
+ab\n\nab ab	2,0	:s/a/A/<CR> gUgn
+ab\n\nab ab	2,0	:s/a/A/<CR> gn
+ab\n\nab ab	2,0	:s/a/A/<CR> dgN
+ab\n\nab ab	2,0	:s/a/A/<CR> Vgn
+ab\n\nab ab	2,0	:s/a/A/<CR> dgn ..
+ab\n\nab ab	2,0	:s/a/A/<CR> gn gn
+ab\n\nab ab	2,0	:s/a/A/<CR> dgN .
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> <C-v>gn
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> vjgn
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> dgn ..
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> gn :s/a/X/<CR>
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> v3gn
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> 3gn
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> cgN<Esc> u
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> gn
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> dgN .
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> d2gn
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> gn y
+ab\n\nab ab	2,0	/\<lt>a\>\|b<CR> ggVGgn
+ab\n\nab ab	2,0	/x\|<CR> dgN .
+ab\n\nab ab	2,0	/x\|<CR> gn<Esc> gv
+ab\n\nab ab	2,0	/x\|<CR> ygn P
+ab\n\nab ab	2,0	/x\|<CR> dgn ..
+ab\n\nab ab	2,0	/x\|<CR> gnd
+ab\n\nab ab	2,0	/x\|<CR> 3gn
+ab\n\nab ab	2,0	/x\|<CR> Vgn
+ab\n\nab ab	2,0	/x\|<CR> d2gn
+ab\n\nab ab	2,0	/x\|<CR> gNgN
+ab\n\nab ab	2,0	/x\|<CR> dgN
+ab\n\nab ab	2,0	/x\|<CR> gn y
+ab\n\nab ab	2,0	/x\|<CR> gn gn
+ab\n\nab ab	2,0	vjgn
+ab\n\nab ab	2,0	gnd
+ab\n\nab ab	2,0	2gN
+ab\n\nab ab	2,0	"adgn "ap
+ab\n\nab ab	2,0	vgnd
+ab\n\nab ab	2,0	gn<Esc> gv
+ab\n\nab ab	2,0	gUgn
+ab\n\nab ab	2,0	gnggn
+ab\n\nab ab	2,0	d2gn
+ab\n\nab ab	2,0	Vgn
+ab\n\nab ab	2,0	cgnQ<Esc> .
+ab\n\nab ab	2,0	v3gn
+ab\n\nab ab	2,0	/b<CR> gn y
+ab\n\nab ab	2,0	/b<CR> gNgN
+ab\n\nab ab	2,0	/b<CR> gn o gn
+ab\n\nab ab	2,0	/b<CR> vgn
+ab\n\nab ab	2,0	/b<CR> vlgN
+ab\n\nab ab	2,0	/b<CR> gnggn
+ab\n\nab ab	2,0	/b<CR> vjgn
+ab\n\nab ab	2,0	/b<CR> dgn ..
+ab\n\nab ab	2,0	/b<CR> <C-v>gn
+ab\n\nab ab	2,0	/b<CR> gn :s/a/X/<CR>
+ab\n\nab ab	2,0	/b<CR> gUgn
+ab\n\nab ab	2,0	/b<CR> cgnQ<Esc> .
+ab\n\nab ab	2,0	/oo<CR> dgn
+ab\n\nab ab	2,0	/oo<CR> cgnQ<Esc> .
+ab\n\nab ab	2,0	/oo<CR> dgn u .
+ab\n\nab ab	2,0	/oo<CR> gnd
+ab\n\nab ab	2,0	/oo<CR> gn y
+ab\n\nab ab	2,0	/oo<CR> gn
+ab\n\nab ab	2,0	/oo<CR> 2gN
+ab\n\nab ab	2,0	/oo<CR> <C-v>gn
+ab\n\nab ab	2,0	/oo<CR> vlgN
+ab\n\nab ab	2,0	/oo<CR> cgnQ<Esc>
+ab\n\nab ab	2,0	/oo<CR> gUgn
+ab\n\nab ab	2,0	/oo<CR> dgN .
+abc def \nghijklmno pq\nr	0,0	g_ j
+abc def \nghijklmno pq\nr	0,0	g_ vhd j.
+abc def \nghijklmno pq\nr	0,0	g_ vd j.
+abc def \nghijklmno pq\nr	0,0	g_ v g~ j.
+abc def \nghijklmno pq\nr	0,0	5g_ vd j.
+abc def \nghijklmno pq\nr	0,0	5g_ j
+abc def \nghijklmno pq\nr	0,4	5g_ vd .
+abc def \nghijklmno pq\nr	0,4	5g_ vg~ 0.
+abc def \nghijklmno pq\nr	0,4	5g_ vd 0.
+abc def \nghijklmno pq\nr	1,4	5g_ vd 0.
+abc def \nghijklmno pq\nr	1,4	5g_ v g~ 0.
+abc def \nghijklmno pq\nr	0,0	g_ vg~ 0.
+abc def \nghijklmno pq\nr	0,0	g_ vg~ j0.
+abc def \nghijklmno pq\nr	1,0	g_ vg~ k.
+abc def \nghijklmno pq\nr	0,0	$ vg~ j0.
+abc def \nghijklmno pq\nr x \nst u	3,0	3g_ k
+abc def \nghijklmno pq\nr x \nst u	3,0	3g_ vg~ k0.
+abc def \nghijklmno pq\nr x \nst u	3,1	3g_ gn
+abc def \nghijklmno pq\nr x \nst u	2,0	d3g_ k
+abc def \nghijklmno pq\nr x \nst u	3,0	3g_ v g~ 0.
+abc def \nghijklmno pq\nr x \nst u	3,2	2g_ kj
+abc def \nghijklmno pq\nr x \nst u	3,2	2g_ vd .

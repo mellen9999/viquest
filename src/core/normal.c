@@ -19,7 +19,7 @@ typedef struct {
   bool odd;  // vim's answer proves nothing: a search failed on a pattern this engine does not read, or ]] ran off the end
 } Mo;
 
-static const char gkeys[] = "gvieEJpP~uU?&\x01\x18"; // the keys that may follow g. the last two are ^A ^X
+static const char gkeys[] = "gvieEJpP~uU?&_I*#nN\x01\x18"; // the keys that may follow g. the last two are ^A ^X
 enum { CMD_GAMP = 'g' << 8 | '&' };
 
 void vi_init(Vi *v) {
@@ -296,6 +296,18 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   case '^':
     p->c = mot_first(b, p->r);
     break;
+  case CMD_GUND: { // g_: the row's last thing, n - 1 rows down (nv_g_underscore_cmd)
+    m.incl = true;
+    if (n > 1 && !mot_down(b, p, n - 1)) {
+      m.res = MO_FAIL, m.want = W_END; // vim aims at the row's end before it tries, and keeps that when it fails
+      break;
+    }
+    const Line *l = &b->row[p->r];
+    int c = l->len - 1;
+    while (c > 0 && blank(l->c[c].ch)) c--;
+    p->c = c > 0 ? c : 0;
+    break;
+  }
   case '$':
     m.want = W_END;
     m.incl = true;
@@ -428,7 +440,7 @@ bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
   if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
   if (in("*#", cmd)) memcpy(pat, v->pat, sizeof pat);
   Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false, {{{0}}, 0}, false};
-  if (!in("*#", cmd) || find_star(v, cmd)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
+  if (!in("*#", cmd) || find_star(v, cmd, true)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
   if (in("*#", cmd)) memcpy(v->pat, pat, sizeof pat), v->plast = plast;
   v->find = find;
   v->find_ch = find_ch;
@@ -577,6 +589,30 @@ static int run(Vi *v, int k, int cmd) {
   v->rec.up = v->reg_up;
 
   if (cmd == '&' || cmd == CMD_GAMP) return amp(v, cmd);
+  bool whole = cmd != CMD_GSTAR && cmd != CMD_GHASH; // g* g#: * and # with no \< \> about the word (nv_ident)
+  if (!whole) cmd &= 0xff;
+  if (cmd == CMD_GII) { // gI: i in the row's first cell. vim goes there before it sees an operator or a selection, and beeps at those
+    if ((lock = vi_gate(v, cmd)) > 0) return lock;
+    Pos was = v->cur;
+    v->cur.c = 0;
+    v->want = 0;
+    int ev = was.c ? EV_MOVED : 0;
+    if (v->op || v->vis) return vi_finish(v, ev | EV_BELL);
+    undo_open(v);
+    return ins_begin(v, 'i', n) | ev;
+  }
+  if (cmd == CMD_GN || cmd == CMD_GNN) { // gn gN: the match lit, and an operator takes it as it takes a selection (current_search)
+    if ((lock = vi_gate(v, cmd)) > 0) return lock;
+    Pos was = v->cur, at = v->vis ? v->vis_at : v->cur;
+    int got = find_gn(v, n, cmd == CMD_GN, &v->cur, &at);
+    if (got <= 0) return v->gap |= got < 0, vi_finish(v, EV_BELL); // nothing moves, and a selection stays as it was
+    v->vis = 'v';
+    v->vis_at = at;
+    if (!v->op) return vi_finish(v, (was.r != v->cur.r || was.c != v->cur.c ? EV_MOVED : 0));
+    int op = v->op;
+    v->op = 0;
+    return vis_gn(v, op, was);
+  }
   if ((v->reg == REG_COLON || v->reg == REG_SLASH) && (in("dcy", v->op) || (v->vis ? in("dxXDcsCSyYR", cmd) : !v->op && in("xXDCsSY", cmd))))
     return v->wart = true, vi_finish(v, EV_BELL); // ": "/ are read only. vim beeps, yet c writes on and a cut may move first (op_delete)
   if (!v->op && (v->vis || cmd == 'v' || cmd == 'V' || cmd == K_CTRL_V || cmd == CMD_GV)) { // a selection is open, or is asked for
@@ -643,7 +679,7 @@ static int run(Vi *v, int k, int cmd) {
   if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
 
-  if (in("*#", cmd) && !find_star(v, cmd)) return vi_finish(v, EV_BELL);
+  if (in("*#", cmd) && !find_star(v, cmd, whole)) return vi_finish(v, EV_BELL);
   if (in("nN", cmd) && find_pat(v)[0]) find_last(v); // n takes up :s's pattern when that was used last, for good
   Mo m = motion(v, cmd, n, counted, op);
   if (m.res == MO_FAIL && in("/?nN*#", cmd)) v->miss = !find_pat(v)[0] ? MISS_OLD : m.odd ? MISS_ODD : MISS_PAT;
