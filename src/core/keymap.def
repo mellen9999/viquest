@@ -56,7 +56,7 @@ KEY(YANK,   BOTTLE, "y p P",    "ypP",  "y Y p P",     "y + move: copy. p: pour 
 KEY(GPUT,   BOTTLE, "gp gP",    "",     "gp gP",       "pour, and stand just past what you poured")
 KEY(REG,    BOTTLE, "\"a",      "\"",   "\"",          "\"a first: fill or pour the bottle named a")
 KEY(IREG,   BOTTLE, "^Ra ^A",   "",     "",            "writing: ^Ra pours a, ^A what you last wrote")
-KEY(UNDO,   ECHO,   "u ^R",     "u",    "u ^R",        "u: take back a change. ^R: do it again")
+KEY(UNDO,   ECHO,   "u U ^R",   "u",    "u U ^R",      "u takes back a change, U a row, ^R redoes")
 KEY(DOT,    ECHO,   ".",        ".",    ".",           "do the last change again, here")
 KEY(SEARCH, STONE,  "/ ? n N",  "/?nN", "/ ? n N gn gN", "/name enter: fly to it. ?: back. n N: more")
 KEY(STAR,   STONE,  "* #",      "*#",   "* # g* g#",   "fly to the next word like this one. #: back")

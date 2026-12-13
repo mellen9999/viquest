@@ -73,6 +73,7 @@ static int cut(Vi *v, Blk k, bool change) {
   int sc = k.sc < b->row[k.top].len ? k.sc : b->row[k.top].len; // the block's corner on its top row
   mark_span(v, (Pos){k.top, sc}, (Pos){k.bot, sc});
   v->uforce = true;
+  if (k.top == k.bot) undo_keep(v, k.top, (Pos){k.top, sc}); // u_save of one row: U keeps it
   undo_save(v, k.top, k.bot - k.top + 1, k.bot - k.top + 1);
   bool changed = false;
   for (int r = k.top; r <= k.bot; r++) {
@@ -176,6 +177,7 @@ void blk_esc(Vi *v, bool stop) {
     // c, after a backspace pulled the rows up: vim saved the rows as they stood for u, and this one is past them
     else if (op == 'c' && r + v->bins.rows - b->n > k.bot) v->wart = true;
   }
+  if (op != 'c' && last - top == 1) undo_keep(v, top + 1, v->cur); // I A save the rows below the first: one alone, U keeps it (op_insert). c saved them when it cut
   if (op != 'c') undo_save(v, top + 1, last - top, last - top); // the rows below the first, none on a block one row high. c saved them when it cut
   for (int r = top + 1; r <= last; r++) {
     if (at[r] < 0) continue;
@@ -221,6 +223,7 @@ static int over(Vi *v, int op, int ch, Blk k) {
   if (op == 'r' && b->bare) return 0;
   if (op == 'r' && ch == K_ENTER) return split(v, k);
   v->uforce = true;
+  if (k.top == k.bot) undo_keep(v, k.top, (Pos){k.top, k.sc < b->row[k.top].len ? k.sc : b->row[k.top].len}); // u_save of one row: U keeps it
   undo_save(v, k.top, k.bot - k.top + 1, k.bot - k.top + 1);
   bool changed = false;
   for (int r = k.top; r <= k.bot; r++) {

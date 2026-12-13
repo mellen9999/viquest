@@ -31754,3 +31754,159 @@ one\ntwo\nthree\nfour	2,0	ma i<F5>z<Esc> ".p `[
 one\ntwo\nthree\nfour	2,0	i<F5>z<Esc> ".p `]
 one\ntwo\nthree\nfour	2,0	i<F5>z<Esc> ".p '[
 one\ntwo\nthree\nfour	2,0	i<F5>zy<Esc> 0".gp `[
+# U puts back the row last changed, after every kind of change on one row or many, with u ^R and . around it, and r is the last writing too, as ^A ". and @. find it
+abc def\nghi jkl\nmn	0,2	U
+abc def\nghi jkl\nmn	1,2	U
+abc def\nghi jkl\nmn	0,2	x U
+abc def\nghi jkl\nmn	0,2	x U U
+abc def\nghi jkl\nmn	0,2	x x j U
+abc def\nghi jkl\nmn	0,2	x j x U
+abc def\nghi jkl\nmn	0,2	x u U
+abc def\nghi jkl\nmn	0,2	x U u
+abc def\nghi jkl\nmn	0,2	dw U
+abc def\nghi jkl\nmn	0,2	dd U
+abc def\nghi jkl\nmn	1,2	x dd U
+abc def\nghi jkl\nmn	1,2	x kdd U
+abc def\nghi jkl\nmn	1,2	x yyP U
+abc def\nghi jkl\nmn	1,2	x yykp U
+abc def\nghi jkl\nmn	1,2	x J U
+abc def\nghi jkl\nmn	0,2	x J U
+abc def\nghi jkl\nmn	0,2	x o<F5>z<Esc> U
+abc def\nghi jkl\nmn	0,2	i<F5>zz<Esc> U
+abc def\nghi jkl\nmn	0,2	i<F5>z<CR>z<Esc> U
+abc def\nghi jkl\nmn	0,2	x :s/g/G/<CR> U
+abc def\nghi jkl\nmn	1,2	x :s/g/G/<CR> U
+abc def\nghi jkl\nmn	0,2	x <C-a> U
+abc def 1\nghi jkl\nmn	0,2	x $<C-a> U
+abc def\nghi jkl\nmn	0,2	x ~ U
+abc def\nghi jkl\nmn	0,2	x rz U
+abc def\nghi jkl\nmn	0,2	x >> U
+abc def\nghi jkl\nmn	0,2	x cw<F5>q<Esc> U
+abc def\nghi jkl\nmn	0,2	x 2U
+abc def\nghi jkl\nmn	0,2	x dU
+abc def\nghi jkl\nmn	0,2	x gUU
+abc def\nghi jkl\nmn	0,2	x vU
+abc def\nghi jkl\nmn	0,2	x .U
+abc def\nghi jkl\nmn	0,5	x hh U
+abc def\nghi jkl\nmn	0,5	x j U
+abc def\nghi jkl\nmn	0,5	x j U U
+abc def\nghi jkl\nmn	0,5	x U .
+abc def\nghi jkl\nmn	0,5	x :m2<CR> U
+abc def\nghi jkl\nmn	0,5	x Gx U
+abc def\nghi jkl\nmn	2,1	x ggdd U
+abc def\nghi jkl\nmno pqr	0,4	:><CR> U
+abc def\nghi jkl\nmno pqr	0,4	:<lt><CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :><CR> U
+abc def\nghi jkl\nmno pqr	0,4	:j<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :j<CR> U
+abc def\nghi jkl\nmno pqr	0,4	:norm<Space>x<CR> U
+abc def\nghi jkl\nmno pqr	0,4	:norm<Space>xx<CR> U
+abc def\nghi jkl\nmno pqr	0,4	:g/abc/s//X/<CR> U
+abc def\nghi jkl\nmno pqr	0,4	:g/h/norm<Space>x<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x &<CR>
+abc def\nghi jkl\nmno pqr	0,4	x :s/b/Y/<CR> j :s<CR> k U
+abc def\nghi jkl\nmno pqr	0,4	:s/c/Z/<CR> j g& U
+abc def\nghi jkl\nmno pqr	0,4	:%s/[aeo]/Q/g<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :2s/h/H/<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :2s/h/H/<CR> j U
+abc def\nghi jkl\nmno pqr	0,4	:pu<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :pu<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :pu<CR> k U
+abc def\nghi jkl\nmno pqr	0,4	vlld U
+abc def\nghi jkl\nmno pqr	0,4	vll~ U
+abc def\nghi jkl\nmno pqr	0,4	vllU U
+abc def\nghi jkl\nmno pqr	0,4	vllrz U
+abc def\nghi jkl\nmno pqr	0,4	Vd U
+abc def\nghi jkl\nmno pqr	0,4	V> U
+abc def\nghi jkl\nmno pqr	0,4	vjd U
+abc def\nghi jkl\nmno pqr	0,4	vJ U
+abc def\nghi jkl\nmno pqr	0,4	xp U
+abc def\nghi jkl\nmno pqr	0,4	qaxq @a U
+abc def\nghi jkl\nmno pqr	0,4	qaxUq @a
+abc def\nghi jkl\nmno pqr	0,4	ci(<F5>z<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	cwQ<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	cw<F5>Q<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	i<C-t><Esc> U
+abc def\nghi jkl\nmno pqr	0,4	A<F5>z<C-t><Esc> U
+abc def\nghi jkl\nmno pqr	0,4	A<F5>z<C-d><Esc> U
+abc def\nghi jkl\nmno pqr	0,4	yyA<F5><C-r>"<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	yjA<F5><C-r>"<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	R<F5>z<CR>q<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	x 5U
+abc def\nghi jkl\nmno pqr	0,4	x U .
+abc def\nghi jkl\nmno pqr	0,4	x U u
+abc def\nghi jkl\nmno pqr	0,4	x U u U
+abc def\nghi jkl\nmno pqr	0,4	x u U
+abc def\nghi jkl\nmno pqr	0,4	x u <C-r> U
+abc def\nghi jkl\nmno pqr	0,4	5x U
+abc def\nghi jkl\nmno pqr	0,4	3~ U
+abc def\nghi jkl\nmno pqr	0,4	guw U
+abc def\nghi jkl\nmno pqr	0,4	gUiw U
+abc def\nghi jkl\nmno pqr	0,4	i<F5><Esc> j x k U
+abc def\nghi jkl\nmno pqr	0,4	i<F5><Esc> U
+abc def\nghi jkl\nmno pqr	0,4	A<F5>z<BS><BS><Esc> U
+abc def\nghi jkl\nmno pqr	0,4	jI<F5><BS>z<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	jI<F5><BS><Esc> U
+abc def\nghi jkl\nmno pqr	0,4	x jx kU
+abc def\nghi jkl\nmno pqr	0,4	x jx U
+abc def\nghi jkl\nmno pqr	0,4	x ggOz<Esc> jU
+abc def\nghi jkl\nmno pqr	0,4	jx ggOz<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	jx ggdd U
+abc def\nghi jkl\nmno pqr	0,4	jx kJ U
+abc def\nghi jkl\nmno pqr	0,4	jx :1d<CR> U
+abc def\nghi jkl\nmno pqr	0,4	jx :1d<CR> jU
+abc def\nghi jkl\nmno pqr	0,4	x yyp U
+abc def\nghi jkl\nmno pqr	0,4	x yyP U
+abc def\nghi jkl\nmno pqr	0,4	x yyP jU
+abc def\nghi jkl\nmno pqr	0,4	jx ggyyP U
+abc def\nghi jkl\nmno pqr	0,4	A<F5>a<CR>b<BS><BS>c<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	ra U
+abc def\nghi jkl\nmno pqr	0,4	3rz U
+abc def\nghi jkl\nmno pqr	0,4	r<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x 2r<CR> U
+abc def\nghi jkl\nmno pqr	0,4	dd U
+abc def\nghi jkl\nmno pqr	0,4	x <C-v>jd U
+abc def\nghi jkl\nmno pqr	0,4	x <C-v>jIz<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	x <C-v>jAz<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	<C-v>jIz<Esc> j U
+abc def\nghi jkl\nmno pqr	0,4	<C-v>Iz<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	<C-v>jjAz<Esc> j U
+abc def\nghi jkl\nmno pqr	0,4	<C-v>jcz<Esc> j U
+abc def\nghi jkl\nmno pqr	0,4	<C-v>jcz<Esc> U
+abc def\nghi jkl\nmno pqr	0,4	x <C-v>j> U
+abc def\nghi jkl\nmno pqr	0,4	<C-v>> U
+abc def\nghi jkl\nmno pqr	0,4	x :sort<CR> U
+abc def\nghi jkl\nmno pqr	0,4	jx :sort<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :m+1<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :t.<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :co0<CR> U
+abc def\nghi jkl\nmno pqr	0,4	x :1,2>  <CR> U
+abc def\nghi jkl\nmno pqr	0,4	x ma :2<CR> U
+a1 b2\nc3 d4\ne5	0,0	<C-a> U
+a1 b2\nc3 d4\ne5	0,0	5<C-x> U
+a1 b2\nc3 d4\ne5	0,0	x <C-a> U
+a1 b2\nc3 d4\ne5	0,0	v<C-a> U
+a1 b2\nc3 d4\ne5	0,0	Vj<C-a> U
+a1 b2\nc3 d4\ne5	0,0	x Vj<C-a> U
+a1 b2\nc3 d4\ne5	0,0	Vjg<C-a> j U
+abc def\nghi jkl\nmno pqr	0,4	Az<Esc> r<CR> i<F5><C-a><Esc>
+abc def\nghi jkl\nmno pqr	0,4	Az<Esc> r<CR> ".p
+abc def\nghi jkl\nmno pqr	0,4	Az<Esc> r<CR> @.
+abc def\nghi jkl\nmno pqr	0,4	Az<Esc> rq ".p
+abc def\nghi jkl\nmno pqr	0,4	Az<Esc> R<F5>q<Esc> ".p
+abc def\nghi jkl\nmno pqr	0,4	rx A<F5><C-a><Esc>
+abc def\nghi jkl\nmno pqr	0,4	rx A<F5><C-r>.<Esc>
+abc def\nghi jkl\nmno pqr	0,4	rx 3".p
+abc def\nghi jkl\nmno pqr	0,4	rx 2@.
+abc def\nghi jkl\nmno pqr	0,4	r<CR> 3".P
+abc def\nghi jkl\nmno pqr	0,4	r<CR> ".gp
+abc def\nghi jkl\nmno pqr	0,4	r<CR> x ".gP
+abc def\nghi jkl\nmno pqr	0,4	r<CR> a<F5><C-a><C-a><Esc>
+abc def\nghi jkl\nmno pqr	0,4	rx o<F5><C-a><Esc> .
+abc def\nghi jkl\nmno pqr	0,4	r<CR> 2A<F5><C-a><Esc>
+abc def\nghi jkl\nmno pqr	0,4	r<Space> ".p
+abc def\nghi jkl\nmno pqr	0,4	r. ".p
+abc def\nghi jkl\nmno pqr	0,4	rx u ".p
+abc def\nghi jkl\nmno pqr	0,4	rx <C-v>jIq<Esc> ".p
+abc def\nghi jkl\nmno pqr	0,4	2rx ".p
+abc def\nghi jkl\nmno pqr	0,4	rx 3. ".p

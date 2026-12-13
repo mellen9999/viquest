@@ -164,6 +164,8 @@ typedef struct {
   bool uopen, uforce;  // uforce: the command counts as a change even if the text came out the same
   bool ufresh;         // this key closed a command and its record is the newest: undo_amend may fold more into it
   Pos ucur;            // where undo puts the cursor back
+  Line uline;          // for U: a row as it stood before a change saved it alone (u_saveline), kept by its number
+  int uline_r, uline_col; // which row, -1 none, and where the cursor stood in it then
   Saved usaved[SAVED_N]; // what the command now running has saved, oldest first
   int usaved_n;
   int upend, ulines;   // the save whose nnew is not known yet, -1 none, and how many rows the text had when it was made
@@ -335,6 +337,9 @@ void undo_open(Vi *v);                        // a command that may change the t
 void undo_save(Vi *v, int top, int n, int after); // it is about to change n rows from row top, as vim's u_save is told.
                                               // after: how many rows will stand there instead, -1 when only the end will tell
 void undo_close(Vi *v);                       // it is over: remember what it changed
+void undo_keep(Vi *v, int r, Pos at);         // U keeps row r as it stands, vim's cursor at at. undo_save does it for one row, after unknown
+void undo_forget_line(Vi *v);                 // U has no row to put back now: rows came or went (u_clearline)
+int undo_line(Vi *v);                         // U: the row kept and the row there now trade places (u_undoline)
 bool undo_step(Vi *v, bool redo);             // false: nothing to undo
 void undo_amend(Vi *v);                       // the world changed the text because of the command just over: its record takes that in
 

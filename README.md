@@ -18,7 +18,7 @@ working title. the whole road: the surface (three dungeons, four finds along the
 | quill | `i a I A` `o O` `c C s S` `R` `gI` `r ~ J gJ`, `g~ gu gU g?` + any move, `>> <<` and `>` `<` + any move to push rows right or pull them left. while writing, `ctrl-w` cuts back a word, `ctrl-u` the row, `ctrl-t` `ctrl-d` push or pull its indent, tab writes blanks to the next eighth column, and `ctrl-v` then a number writes the letter of that number (`ctrl-v 065`, `ctrl-v x41`, `ctrl-v u0041` are all `A`) |
 | lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` `is as` |
 | bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1`, `":` the last `:` line, `"/` the last pattern, `".` what you wrote last, and while writing `ctrl-r a` pours `a` in and `ctrl-a` writes what you wrote last again |
-| echo | `.` `u` `^R` |
+| echo | `.` `u` `^R`, and `U` puts back the row you last changed |
 | lodestone | `/` `?` + a name and enter, `n N`, `* # g* g#`, `gn gN` |
 | chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts, `'[ '] '< '> '^` and `gi`, `ctrl-o` back along the leaps you made and `ctrl-i` (tab) on again |
 | lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J > <` (`3>` pushes three times), `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |

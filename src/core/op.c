@@ -111,6 +111,7 @@ int op_run(Vi *v, int op, Range g) {
     // column that lands on the row above, and vim then changes this whole row
     if (a.c > 0) {
       v->uforce = true;
+      undo_keep(v, a.r, a);
       undo_save(v, a.r, 1, 1);
       mark_span(v, a, (Pos){a.r, a.c - 1});
       rest(v); // and aims at where it stands, as after any operator (do_pending_operator)
@@ -162,7 +163,9 @@ int op_run(Vi *v, int op, Range g) {
       int last = b->row[a.r].len - 1; // where vim's cursor is when it first saves for undo: a row down, in a column of the first row
       v->ucur = (Pos){a.r + 1, g.vis || a.c <= last ? a.c : last < 0 ? 0 : last}; // a selection's cursor may stand one further
     }
+    undo_keep(v, a.r, g.vis ? (Pos){a.r, 0} : a);
     undo_save(v, a.r, 1, -1);
+    if (rows > 1) undo_forget_line(v); // U cannot put back a 2cc
     changed = rows > 1 || b->row[a.r].len > 0;
     b->row[a.r].len = 0;
     v->cur = (Pos){a.r, 0};
@@ -170,12 +173,14 @@ int op_run(Vi *v, int op, Range g) {
     undo_save(v, a.r, rows, rows == b->n);
     buf_del_rows(b, a.r, rows);
     mark_rows(v, a.r, a.r + rows - 1, MARK_GONE, -rows);
+    undo_forget_line(v); // nor a dd
     changed = true;
     v->cur.r = a.r < b->n ? a.r : b->n - 1;
     v->cur.c = mot_first(b, v->cur.r);
   } else {
     Line *la = &b->row[a.r], *lz = &b->row[z.r];
     if (rows == 1) {
+      undo_keep(v, a.r, a); // vim's cursor stands where the cut begins
       undo_save(v, a.r, 1, -1);
       if (end > a.c) {
         buf_del(b, a.r, a.c, end - a.c);
@@ -375,6 +380,7 @@ int op_replace(Vi *v, int ch, int n) {
     buf_del(b, v->cur.r, v->cur.c, n);
     buf_split(b, v->cur.r, v->cur.c);
     mark_rows(v, v->cur.r + 1, INT16_MAX, 1, 0);
+    undo_forget_line(v); // a row came: U has none to put back (open_line)
     v->cur = (Pos){v->cur.r + 1, 0};
     v->want = 0;
     v->rsp = 0; // the enter is typed in insert mode, and leaving it empties R's stack
@@ -404,6 +410,7 @@ int op_over(Vi *v, int op, int ch, Range g) {
   bool empty = !g.line && !g.incl && a.r == z.r && a.c == z.c;
   if (op == 'r' && (b->bare || empty)) return rest(v), 0; // nothing to do, and nothing for u to take back
   v->uforce = true;
+  if (a.r == z.r) undo_keep(v, a.r, g.line && g.vis ? (Pos){a.r, 0} : a); // u_save of one row: U keeps it, vim's cursor at the start (V's at 0)
   undo_save(v, a.r, z.r - a.r + 1, z.r - a.r + 1);
   bool changed = false;
   for (int r = a.r; r <= z.r; r++)

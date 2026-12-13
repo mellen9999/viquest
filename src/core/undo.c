@@ -45,8 +45,39 @@ static void settle(Vi *v) {
   v->upend = -1;
 }
 
-// u_savecommon. a single row saved a moment ago is not saved twice: its save is taken up again
+// U keeps a row saved alone by u_save as it stands, and the column vim's cursor stood at in it, unless it keeps that
+// very row already (u_saveline). by its number: rows that come or go above it do not move it
+void undo_keep(Vi *v, int r, Pos at) {
+  if (r == v->uline_r || r < 0 || r >= v->buf.n) return;
+  v->uline_r = r;
+  v->uline_col = at.r == r ? at.c : 0;
+  memcpy(v->uline.c, v->buf.row[r].c, (size_t)v->buf.row[r].len * sizeof(Cell));
+  v->uline.len = v->buf.row[r].len;
+}
+
+void undo_forget_line(Vi *v) { v->uline_r = -1; }
+
+int undo_line(Vi *v) {
+  int r = v->uline_r;
+  if (r < 0 || r >= v->buf.n) return EV_BELL;
+  undo_save(v, r, 1, -1); // for u (u_savecommon)
+  Line *l = &v->buf.row[r];
+  Line was = *l;
+  memcpy(l->c, v->uline.c, (size_t)v->uline.len * sizeof(Cell));
+  l->len = v->uline.len;
+  memcpy(v->uline.c, was.c, (size_t)was.len * sizeof(Cell));
+  v->uline.len = was.len;
+  int c = v->uline_col;
+  if (v->cur.r == r) v->uline_col = v->cur.c; // the column it stood at goes back with it, the next time
+  v->cur = (Pos){r, c < l->len ? c : l->len ? l->len - 1 : 0};
+  v->uforce = true;
+  return EV_CHANGED | EV_MOVED;
+}
+
+// u_savecommon, and u_save: n == 1 and after unknown is a row saved alone, which U keeps. a single row saved a
+// moment ago is not saved twice: its save is taken up again
 void undo_save(Vi *v, int top, int n, int after) {
+  if (n == 1 && after < 0) undo_keep(v, top, v->cur);
   if (!v->uopen) return;
   int lines = v->buf.n, at = -1;
   for (int i = v->usaved_n - 1; n == 1 && i >= 0 && i >= v->usaved_n - 10; i--) {

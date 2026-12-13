@@ -450,7 +450,7 @@ static int copymove(Vi *v, Cmd *c) {
   if (!address(&x, &p, false, &dest)) return EV_BELL;
   if (dest == MAXL || dest < 0 || dest > v->buf.n) return fail(v, EXE_RANGE);
   int ev = c->id == X_M ? move(v, c->l1, c->l2, dest) : copy(v, c->l1, c->l2, dest);
-  if (!(ev & EV_BELL)) begin(v, v->cur.r + 1);
+  if (!(ev & EV_BELL)) undo_forget_line(v), begin(v, v->cur.r + 1); // U has no row to put back, even when none moved (ex_copymove)
   return ev;
 }
 

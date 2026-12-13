@@ -48,6 +48,7 @@ for line in cases:gmatch('[^\n]+') do
     feed('@z')
     vim.o.undolevels = -1
     vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(text, '\\n', { plain = true }))
+    vim.cmd('silent! 1t0 | silent! 1d _') -- U has no row to put back: :t and :d forget the one it kept
     vim.o.undolevels = 1000
     vim.api.nvim_win_set_cursor(0, { tonumber(r) + 1, tonumber(c) })
     vim.cmd('delmarks a-zA-Z<>[].^"') -- no marks, no last selection, and '' leads back to where the case began

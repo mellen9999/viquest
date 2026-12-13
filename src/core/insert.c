@@ -122,6 +122,7 @@ static int type(Vi *v, int k) {
     if (!buf_split(b, p->r, p->c)) return v->full = true, EV_BELL;
     if (over) push(v, 0), push(v, 0); // R writes over no letter with an enter (ins_eol, open_line)
     mark_rows(v, p->r + 1, INT16_MAX, 1, 0); // the marks on the row stay on it, even those past the break
+    undo_forget_line(v); // a row came: U has none to put back (open_line)
     *p = (Pos){p->r + 1, 0};
   } else if (k == K_BS || k == K_CTRL_W || k == K_CTRL_U) {
     if (p->c > 0) { // ^W back over a word, the blanks after it first. ^U to the row's start. both stop where the writing began
@@ -228,6 +229,7 @@ int ins_begin(Vi *v, int cmd, int n) {
     undo_save(v, v->cur.r + (cmd == 'o'), 0, -1);
     if (!buf_ins_rows(b, v->cur.r + (cmd == 'o'), 1)) return v->full = true, vi_finish(v, EV_BELL);
     mark_rows(v, v->cur.r + (cmd == 'o'), INT16_MAX, 1, 0);
+    undo_forget_line(v);
     v->cur = (Pos){v->cur.r + (cmd == 'o'), 0};
     v->uforce = true;
     ev = EV_CHANGED;
@@ -323,6 +325,7 @@ int ins_key(Vi *v, int k) {
         break;
       }
       mark_rows(v, v->cur.r + 1, INT16_MAX, 1, 0);
+      undo_forget_line(v);
       v->cur = (Pos){v->cur.r + 1, 0};
     }
     v->ins_last = K_ESC; // what it read last was the esc: a ^D first is no 0^D

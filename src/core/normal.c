@@ -26,6 +26,7 @@ enum { CMD_GAMP = 'g' << 8 | '&' };
 void vi_init(Vi *v) {
   memset(v, 0, sizeof *v);
   buf_clear(&v->buf);
+  v->uline_r = -1;
   v->reg_last = REG_NONE;
   v->locked = -1;
   v->vis_kind = 'v';
@@ -40,7 +41,8 @@ void vi_fresh(Vi *v) {
   v->mode = MODE_NORMAL;
   v->vis = 0;
   v->bins.op = 0;
-  v->rsp = 0; // new text: nothing written over to put back
+  v->rsp = 0; // new text: nothing written over to put back, and no row for U
+  v->uline_r = -1;
   vi_reset(v);
 }
 
@@ -687,7 +689,7 @@ static int run(Vi *v, int k, int cmd) {
     return operate(v, op, m);
   }
 
-  if (!op && (in("iaIAoOpPu.J~R", cmd) || cmd == K_CTRL_R || cmd == CMD_GI || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP)) {
+  if (!op && (in("iaIAoOpPuU.J~R", cmd) || cmd == K_CTRL_R || cmd == CMD_GI || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP)) {
     if ((lock = vi_gate(v, cmd)) > 0) return lock;
     if (cmd == '.') return again(v, n, counted);
     if (cmd == CMD_GI) { // gi: i, from where writing last stopped. . repeats it as i
@@ -700,6 +702,12 @@ static int run(Vi *v, int k, int cmd) {
       vi_rec(v, 'i');
       undo_open(v);
       return ins_begin(v, 'i', n) | (was.r != v->cur.r || was.c != v->cur.c ? EV_MOVED : 0);
+    }
+    if (cmd == 'U') { // the row U keeps back as it was, a change u takes back. a count means nothing to it
+      undo_open(v);
+      int ev = undo_line(v);
+      v->want = v->cur.c; // even when there is none: j and k aim at this column now (nv_Undo)
+      return vi_finish(v, ev);
     }
     if (cmd == 'u' || cmd == K_CTRL_R) {
       int ev = vi_undo(v, n, cmd != 'u');
@@ -716,9 +724,9 @@ static int run(Vi *v, int k, int cmd) {
   }
 
   lock = vi_gate(v, cmd);
-  if (lock < 0 && in("!=KQUz\x02\x04\x05\x06\x15\x19", cmd)) v->gap = true; // vim's, left out: filters, ex mode, folds, the scrolls ^B ^D ^E ^F ^U ^Y
+  if (lock < 0 && in("!=KQz\x02\x04\x05\x06\x15\x19", cmd)) v->gap = true; // vim's, left out: filters, ex mode, folds, the scrolls ^B ^D ^E ^F ^U ^Y
   // a count or an operator followed by something that is not a move is thrown away, like vim
-  if (lock < 0 || in("xXDCsSYdcy<>iaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
+  if (lock < 0 || in("xXDCsSYdcy<>iaIAoOpPuU.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
 
   if (in("*#", cmd) && !find_star(v, cmd, whole)) return vi_finish(v, EV_BELL);
@@ -824,7 +832,10 @@ static int normal(Vi *v, int k) {
       v->rec.count = v->count;
       v->rec.reg = REG_NONE;
       int ev = op_replace(v, k, n);
-      if (!(ev & EV_BELL)) vi_commit(v);
+      if (!(ev & EV_BELL)) { // its letter, once, is the last writing too: an enter as insert mode typed it (set_last_insert)
+        vi_commit(v);
+        v->li[0] = k == K_ENTER ? K_NL : k, v->li_n = 1, v->li_has = 1;
+      }
       return vi_finish(v, ev);
     } else if (first == 'i' || first == 'a') {
       cmd = CMD_OBJ | first << 8 | k;

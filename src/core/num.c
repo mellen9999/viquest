@@ -126,6 +126,7 @@ int num_add(Vi *v, bool sub, int n) {
   Pos at, end, from = v->cur;
   int ev = 0;
   v->uforce = true;
+  undo_keep(v, v->cur.r, v->cur); // u_save_cursor, before it looks for a number
   undo_save(v, v->cur.r, 1, 1);
   if (!addsub(v, v->cur.r, v->cur.c, 0, false, false, false, sub, (uint64_t)n, &at, &end, &ev)) return ev;
   mark_span(v, at, (Pos){end.r, end.c > 0 ? end.c - 1 : 0});
@@ -139,6 +140,7 @@ int num_over(Vi *v, bool sub, bool more, int n, Range g, const Blk *k) {
   int ev = 0, changed = 0;
   uint64_t amount = (uint64_t)n;
   v->uforce = true;
+  if (g.a.r == g.z.r) undo_keep(v, g.a.r, v->cur);
   undo_save(v, g.a.r, g.z.r - g.a.r + 1, g.z.r - g.a.r + 1);
   if (!g.line && !k && !g.incl) g.z = mark_dec(&v->buf, g.z); // the row's end it stopped on is not looked at
   for (int r = g.a.r; r <= g.z.r; r++) {
