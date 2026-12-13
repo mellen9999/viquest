@@ -15855,3 +15855,1624 @@ x	0,0	ma :<lt>Esc> "/x ""p
 x	0,0	ma :<lt>Esc> "/w
 x	0,0	ma :<lt>Esc> :d<Space>/<CR>
 x	0,0	ma :<lt>Esc> :y<Space>:<CR>
+# the i and I flags of :s: letters in either case, or not, unless the pattern holds \c or \C; kept by & && g& as the other flags are
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/ig<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/ig<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/ig<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ig<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/I<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/I<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gI<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gI<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gI<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gI<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/AB/X/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/AB/X/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/AB/X/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/AB/X/i<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\cab/X/I<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\cab/X/I<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\Cab/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\Cab/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\Cab/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\Cab/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab\c/X/g<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab\c/X/g<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab\c/X/g<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab\c/X/g<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[a-z]b/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[a-z]b/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[A-Z]\+/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[A-Z]\+/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/[A-Z]\+/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/[A-Z]\+/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(a\)\1/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(a\)\1/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(a\)\1/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(a\)\1/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\(.\)\1/<\1>/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\(.\)\1/<\1>/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/foo/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/foo/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/foo/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/foo/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/FOO/&&/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/FOO/&&/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/FOO/&&/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/FOO/&&/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/o\+/0/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/o\+/0/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\<b/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\<b/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\<b/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\<b/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/b$/X/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/b$/X/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/b$/X/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b$/X/i<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/^a/X/i<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/^a/X/i<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/a/X/gin<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/a/X/gin<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/a/X/gin<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a/X/gin<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/x/Y/gie<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/x/Y/gie<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/x/Y/gie<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/x/Y/gie<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/iI<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/iI<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/Ii<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/Ii<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/Ii<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/Ii<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/ip<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/ip<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/ip<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/ip<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/i#<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/i#<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gi|s/x/Y/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gi|s/x/Y/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/gi|s/x/Y/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/c<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/c<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/ab/X/c<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/ab/X/c<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/a\zsb/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/a\zsb/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/a\zsb/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/a\zsb/X/gi<CR> :s/a/Z/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/b\ze /X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/b\ze /X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:s/b\ze /X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> :&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> :&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> :%&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> g&
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> &
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> :s<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> :%s//Y/&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> n
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> :~<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> j:&&<CR>
+Ab aB ab AB\nxAbx ABAB\n\naBc	0,0	:%s/b\ze /X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/ig<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/ig<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/ig<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ig<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/I<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/I<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gI<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gI<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gI<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gI<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/AB/X/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/AB/X/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/AB/X/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/AB/X/i<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\cab/X/I<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\cab/X/I<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\Cab/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\Cab/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\Cab/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\Cab/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab\c/X/g<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab\c/X/g<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab\c/X/g<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab\c/X/g<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[a-z]b/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[a-z]b/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[A-Z]\+/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[A-Z]\+/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/[A-Z]\+/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/[A-Z]\+/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(a\)\1/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(a\)\1/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(a\)\1/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(a\)\1/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\(.\)\1/<\1>/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\(.\)\1/<\1>/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/foo/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/foo/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/foo/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/foo/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/FOO/&&/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/FOO/&&/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/FOO/&&/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/FOO/&&/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/o\+/0/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/o\+/0/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\<b/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\<b/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\<b/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\<b/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/b$/X/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/b$/X/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/b$/X/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b$/X/i<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/^a/X/i<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/^a/X/i<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/a/X/gin<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/a/X/gin<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/a/X/gin<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a/X/gin<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/x/Y/gie<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/x/Y/gie<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/x/Y/gie<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/x/Y/gie<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/iI<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/iI<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/Ii<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/Ii<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/Ii<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/Ii<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/ip<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/ip<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/ip<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/ip<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/i#<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/i#<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gi|s/x/Y/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gi|s/x/Y/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/gi|s/x/Y/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/c<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/c<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/ab/X/c<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/ab/X/c<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/a\zsb/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/a\zsb/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/a\zsb/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/a\zsb/X/gi<CR> :s/a/Z/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/b\ze /X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/b\ze /X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:s/b\ze /X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> :&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> :&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> :%&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> g&
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> &
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> :s<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> :%s//Y/&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> n
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> :~<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> j:&&<CR>
+Foo fOO foo\nbar BAR Bar	0,0	:%s/b\ze /X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> g&
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> &
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> n
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/ig<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/ig<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/ig<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ig<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> g&
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> &
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> n
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/I<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/I<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gI<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gI<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gI<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gI<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/AB/X/i<CR>
+aA Aa\nAA aa	0,0	:s/AB/X/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/AB/X/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> g&
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> &
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> n
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/AB/X/i<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> g&
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> &
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> n
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/\cab/X/I<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> g&
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> &
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> n
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/\cab/X/I<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/\Cab/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/\Cab/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/\Cab/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/\Cab/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab\c/X/g<CR>
+aA Aa\nAA aa	0,0	:s/ab\c/X/g<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab\c/X/g<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> &
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> n
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab\c/X/g<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> &
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> n
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/[a-z]b/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/[a-z]b/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/[A-Z]\+/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/[A-Z]\+/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/[A-Z]\+/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/[A-Z]\+/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/\(a\)\1/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/\(a\)\1/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/\(a\)\1/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/\(a\)\1/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> g&
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> &
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> n
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/\(.\)\1/<\1>/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/\(.\)\1/<\1>/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/foo/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/foo/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/foo/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/foo/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/FOO/&&/gi<CR>
+aA Aa\nAA aa	0,0	:s/FOO/&&/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/FOO/&&/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/FOO/&&/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> g&
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> &
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> n
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/o\+/0/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/o\+/0/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/\<b/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/\<b/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/\<b/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/\<b/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/b$/X/i<CR>
+aA Aa\nAA aa	0,0	:s/b$/X/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/b$/X/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> g&
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> &
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> n
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/b$/X/i<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> g&
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> &
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> n
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/^a/X/i<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> g&
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> &
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> n
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/^a/X/i<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/a/X/gin<CR>
+aA Aa\nAA aa	0,0	:s/a/X/gin<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/a/X/gin<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> g&
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> &
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> n
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/a/X/gin<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/x/Y/gie<CR>
+aA Aa\nAA aa	0,0	:s/x/Y/gie<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/x/Y/gie<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> g&
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> &
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> n
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/x/Y/gie<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> g&
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> &
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> n
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/iI<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/iI<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/Ii<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/Ii<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/Ii<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/Ii<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/ip<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/ip<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/ip<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/ip<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> g&
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> &
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> n
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/i#<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/i#<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gi|s/x/Y/i<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gi|s/x/Y/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/gi|s/x/Y/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/gi|s/x/Y/i<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/c<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/c<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/ab/X/c<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> g&
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> &
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> n
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/ab/X/c<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> &
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> n
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:s/\%(a\|b\)\{2}/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/\%(a\|b\)\{2}/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/a\zsb/X/gi<CR>
+aA Aa\nAA aa	0,0	:s/a\zsb/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/a\zsb/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/a\zsb/X/gi<CR> :s/a/Z/&<CR>
+aA Aa\nAA aa	0,0	:s/b\ze /X/gi<CR>
+aA Aa\nAA aa	0,0	:s/b\ze /X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:s/b\ze /X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :&&<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :&<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :%&&<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> g&
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> &
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :s<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :%s//Y/&<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> n
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :~<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> j:&&<CR>
+aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :s/a/Z/&<CR>

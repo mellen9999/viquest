@@ -100,7 +100,7 @@ typedef struct {
   bool at_start, prev_at_start, slash;
   Node node[NODE_MAX];
   int n, groups;
-  bool closed[GROUPS], fold, refs, zend;
+  bool closed[GROUPS], fold, cased, refs, zend; // cased: \C
 } Rx;
 
 static int peek(Rx *x) {
@@ -248,6 +248,7 @@ static int concat(Rx *x) {
   for (int c = peek(x); cat >= 0 && c && c != (MAG | '|') && c != (MAG | '&') && c != (MAG | ')'); c = peek(x)) {
     if (c == (MAG | 'c') || c == (MAG | 'C') || c == (MAG | 'm')) {
       x->fold |= c == (MAG | 'c');
+      x->cased |= c == (MAG | 'C');
       bool as = x->prev_at_start;
       int pr = x->prev, pp = x->prevprev;
       skip(x);
@@ -376,11 +377,13 @@ static bool gen(const Rx *x, Prog *g, int k) {
 }
 
 // read a pattern into a program. false: it holds something this engine does not read, or vim would call it an error
-static bool compile(const char *p, Prog *g) {
+// ic: the i flag of :s, under which letters match in either case unless the pattern holds \C (a \c wins over both)
+static bool compile(const char *p, Prog *g, bool ic) {
   static Rx x;
   memset(&x, 0, sizeof x);
   x.p = p, x.cur = x.prev = x.prevprev = -1, x.at_start = true;
   int root = reg(&x, 0);
+  x.fold |= ic && !x.cased;
   g->n = 0, g->refs = x.refs, g->fold = x.fold, g->zend = x.zend;
   return root >= 0 && gen(&x, g, root) && emit(g, I_CLOSE) >= 0 && emit(g, I_MATCH) >= 0; // CLOSE 0: where the whole match ends
 }
@@ -573,9 +576,9 @@ static int run(int c, Subs *got, bool seed) {
 static Prog prog; // one search at a time
 
 // read a pattern to search with: one budget of work for the whole search, however many rows it looks at
-static bool load(const char *pat) {
+static bool load(const char *pat, bool ic) {
   vm.work = 0;
-  return compile(pat, &prog);
+  return compile(pat, &prog, ic);
 }
 
 static void vm_begin(const Prog *g, const Line *l) {
@@ -660,16 +663,16 @@ void find_last(Vi *v) {
 }
 
 bool find_read(const char *pat) {
-  return compile(pat, &prog);
+  return compile(pat, &prog, false);
 }
 
 int find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]) {
-  return load(pat) ? row_map(&prog, l, end) : -1;
+  return load(pat, false) ? row_map(&prog, l, end) : -1;
 }
 
-int find_next(const char *pat, const Line *l, int c, Groups *at) {
+int find_next(const char *pat, bool ic, const Line *l, int c, Groups *at) {
   Subs s;
-  if (!load(pat)) return -1;
+  if (!load(pat, ic)) return -1;
   vm_begin(&prog, l);
   int e = run(c, &s, true);
   if (e < 0) return e == ODD ? -1 : 0;
@@ -684,7 +687,7 @@ int find_next(const char *pat, const Line *l, int c, Groups *at) {
 bool find_map(const Vi *v, Hits *h) {
   const Buf *b = &v->buf;
   const char *pat = find_pat(v);
-  if (!pat[0] || !load(pat)) return false;
+  if (!pat[0] || !load(pat, false)) return false;
   for (int r = 0; r < b->n; r++) {
     int got = row_map(&prog, &b->row[r], h->end[r]);
     if (got < 0) return false;

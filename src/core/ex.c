@@ -5,7 +5,7 @@
 // a name vi does not know at all is the host's to read, when the line was typed by hand (EV_HOST).
 // left out, refused out loud (vi.gap): > < ! a i c and the rest of vim's that change text, a range given backwards
 // (vim asks whether to swap it), a pattern this engine does not read or finds too much to try (where vim's NFA engine
-// gives up and its backtracking one takes over), a lone / in a range with a letter offset kept from a search, the c and i flags of :s,
+// gives up and its backtracking one takes over), a lone / in a range with a letter offset kept from a search, the c flag of :s,
 // \n \t \b and \= in what :s writes, the registers * + # after :d :y :pu, and . % = after :pu.
 #include "vi.h"
 #include "cell.h"
@@ -560,7 +560,7 @@ static bool tilde(Vi *v, const char *sub, char *out) {
 static int sub_matches(const Vi *v, const Line *l, Groups *at) {
   int ns = 0, matchcol = 0, prev = -1;
   for (Groups g;;) {
-    int got = find_next(v->spat, l, matchcol, &g);
+    int got = find_next(v->spat, v->sub_ic, l, matchcol, &g);
     if (got <= 0) return got < 0 ? -1 : ns;
     if (matchcol == prev && g.e[0] == matchcol) {
       if (matchcol >= l->len) break;
@@ -613,7 +613,7 @@ static int sub(Vi *v, Cmd *c, char **next) {
   if (*cmd == '&') { // the flags of the last :s, and more after them
     cmd++;
   } else {
-    v->sub_all = v->sub_count = false;
+    v->sub_all = v->sub_count = v->sub_ic = false;
     v->sub_err = true;
   }
   for (; *cmd; cmd++) {
@@ -621,8 +621,9 @@ static int sub(Vi *v, Cmd *c, char **next) {
     else if (*cmd == 'n') v->sub_count = true;
     else if (*cmd == 'e') v->sub_err = !v->sub_err;
     else if (*cmd == 'r') which = W_LAST;
-    else if (*cmd == 'c' || *cmd == 'i') return gap(v); // ask at each match, ignore case: left out
-    else if (!strchr("p#lI", *cmd)) break;            // show the row: nothing to show it on. I: case counts, as it does
+    else if (*cmd == 'i' || *cmd == 'I') v->sub_ic = *cmd == 'i'; // the case of letters: not counted, counted
+    else if (*cmd == 'c') return gap(v);              // ask at each match: left out
+    else if (!strchr("p#l", *cmd)) break;             // show the row: nothing to show it on
   }
   cmd = white(cmd);
   int l1 = c->l1, l2 = c->l2;

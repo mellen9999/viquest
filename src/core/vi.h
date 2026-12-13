@@ -94,7 +94,7 @@ typedef struct {
   char sub_old[EXL_MAX + 1]; // what the last :s wrote, as typed (old_sub), and whether there was one
   bool sub_had;
   char sub_prev[EXL_MAX + 1]; // and with its ~ filled in, for the next ~ (reg_prev_sub)
-  bool sub_all, sub_err, sub_count; // the flags of the last :s, which & keeps: g, not e, n
+  bool sub_all, sub_err, sub_count, sub_ic; // the flags of the last :s, which & keeps: g, not e, n, i (I takes it off)
   char cmd_last[EXL_MAX + 1]; // the last line typed after :, for @: (last_cmdline). cmd_new: the one now running is to become it
   bool cmd_new;
   int ex_err;          // why the last line after : failed, EXE_*. whoever reads it clears it
@@ -266,7 +266,7 @@ int find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]);
 // whole match, -1 a group that took nothing. 1: found. 0: none. -1: not read here, or too much to try
 enum { GROUPS = 10 };
 typedef struct { int16_t m[GROUPS], e[GROUPS]; } Groups;
-int find_next(const char *pat, const Line *l, int c, Groups *at);
+int find_next(const char *pat, bool ic, const Line *l, int c, Groups *at);
 
 // marks (mark.c)
 int mark_index(int key);                                  // a-z: 0-25, A-Z: 26-51, else -1
