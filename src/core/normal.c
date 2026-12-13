@@ -352,10 +352,7 @@ static int again(Vi *v, int n, bool counted) {
   if (d.vis) vis_redo(v, &d);
   int ev = 0, lit = 0;
   for (int i = 0; i < d.n; i++) {
-    if (d.ins && i == d.ins && v->mode != MODE_INSERT) { // the command failed this time: its text is not typed
-      v->wart = true;
-      break;
-    }
+    if (d.ins && i == d.ins && v->mode != MODE_INSERT) break; // the command failed this time: its text is not typed
     ev |= vi_key(v, d.key[i]);
     if (v->lit) lit = v->lit;
   }

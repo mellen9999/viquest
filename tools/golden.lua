@@ -1,13 +1,15 @@
 -- runs inside real vim (nvim --clean --headless -l -). `cases` is prepended by tools/golden.sh.
 -- vim defaults are pinned so the answers do not depend on whose machine made them.
 vim.cmd('set cpo&vim sol noai nosi nocin nojs tw=0 ww=b,s ve= sel=inclusive bs=indent,eol,start isk=@,48-57,_,192-255 mps=(:),{:},[:] para= sect= report=99999 nosm nosmd nosta sts=0 fo= com= nomore notildeop cb= mouse= ws noic noscs magic nohls nois')
+-- messages go to a ui that shows none: vim pauses a second or three after one when the keys are typed
+vim.ui_attach(vim.api.nvim_create_namespace('quiet'), { ext_messages = true }, function() end)
 pcall(vim.cmd, 'mapclear')
 pcall(vim.cmd, 'mapclear!')
 -- <F5> stands before typed text: when the command did not start insert mode, the text is thrown away
 -- instead of running as commands. in insert mode it does nothing
 vim.keymap.set('i', '<F5>', '<Nop>')
 vim.keymap.set({ 'n', 'x' }, '<F5>', function() repeat local c = vim.fn.getchar(0) until c == 0 or c == 27 end) -- text always ends in <Esc>
--- typed as one :normal, silently: a message on screen makes vim pause a second before the next insert.
+-- the setup before each case, as one :normal, silently.
 -- setting undolevels closes the undo block, as typing the next command by hand would
 local feed = function(keys)
   vim.cmd('silent! execute "normal ' .. keys:gsub('[\\"<]', '\\%0') .. '"')
@@ -39,8 +41,14 @@ for line in cases:gmatch('[^\n]+') do
     vim.fn.setcharsearch({ char = '' })
     vim.fn.setreg('/', '') -- no last pattern, and the next n goes forward
     vim.v.searchforward = 1
-    -- one command at a time: a command that fails makes vim drop the rest of what was typed ahead
-    for cmd in keys:gmatch('%S+') do feed(cmd) end
+    -- one command at a time, typed, as a hero types them: q records only typed keys, and a command that fails
+    -- drops what a register or a . was about to run, not what was typed after it.
+    -- then the cursor goes back on its row, as the main loop puts it before the next key
+    for cmd in keys:gmatch('%S+') do
+      vim.api.nvim_feedkeys(vim.keycode(cmd), 'xt', false)
+      vim.cmd('execute "normal! \\<Ignore>"')
+      vim.o.undolevels = 1000
+    end
     local cur = vim.api.nvim_win_get_cursor(0)
     local out = table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\\n')
     io.write(line, '\t', out, '\t', cur[1] - 1, ',', cur[2])
