@@ -170,6 +170,7 @@ typedef struct {
   int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
   bool ins_lit;        // ^V was typed while writing: the next key goes in as it is
   int ins_reg;         // ^R was typed while writing: the next key names a register. 2: ^R^R, its text as it is
+  int ins_last;        // the key typed before this one while writing (0^D reads it)
   int ins_row;         // the row it began on: a backspace that joins that row to the one above saves both for undo
   uint8_t rstack[2 * BUF_ROWS * (BUF_COLS + 1)]; // what R and r wrote over, for a backspace in R to put back (vim's replace stack)
   int rsp;
@@ -289,7 +290,7 @@ Pos mark_dec(const Buf *b, Pos p);                        // one cell back, onto
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
 typedef struct { Pos a, z; bool incl, line, one, vis, keep; } Range; // one: a move whose cut always goes to register 1. vis: it was a selection.
 // keep: an exclusive end in a row's first column stays there (d and c after <BS> onto the row above: CA_NO_ADJ_OP_END)
-int op_run(Vi *v, int op, Range g);           // d c y
+int op_run(Vi *v, int op, Range g);           // d c y, and > <
 int num_add(Vi *v, bool sub, int n); // ^A ^X: n more or less on the number here (num.c)
 int num_over(Vi *v, bool sub, bool more, int n, Range g, const Blk *k); // and over a selection's rows, k for a block. more: g^A g^X
 char op_letter(int op, int ch, char was); // a letter after r (to ch), ~ u U (its case) or ? (rot13)
@@ -300,6 +301,10 @@ int op_join(Vi *v, int n, bool spaces);       // J, and gJ: no spaces
 int op_tilde(Vi *v, int n);                   // ~
 int op_replace(Vi *v, int ch, int n);         // r
 int op_over(Vi *v, int op, int ch, Range g);  // r ~ u U over a selection. ch: the letter for r
+enum { SHIFT_W = 2 };                         // the blanks one > or < moves a row by: vim's 'shiftwidth', with 'expandtab'
+// > < over rows r1..r2, or the block k, amount times. top: the cursor goes to the first row's first thing (>>), else to
+// the last row (:>). '[ goes to from. it saves for undo, with the cursor where it stands
+int op_shift(Vi *v, bool left, int amount, int r1, int r2, Pos from, const Blk *k, bool top);
 
 // insert mode (insert.c)
 int ins_begin(Vi *v, int cmd, int n);         // i a I A o O, or c once its cut is done (cmd 'c')

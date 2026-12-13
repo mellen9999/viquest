@@ -15,15 +15,15 @@ working title. the whole road: the surface (three dungeons, four finds along the
 | blade | `d` + any move, `dd`, `D` |
 | stride | `{ }` paragraphs, `( )` sentences, `[[ ]] [] ][` sections |
 | twin | `%`, `[( [{ ]) ]}` out to the bracket you are in |
-| quill | `i a I A` `o O` `c C s S` `R` `gI` `r ~ J gJ`, `g~ gu gU g?` + any move. while writing, `ctrl-w` cuts back a word and `ctrl-u` the row |
+| quill | `i a I A` `o O` `c C s S` `R` `gI` `r ~ J gJ`, `g~ gu gU g?` + any move, `>> <<` and `>` `<` + any move to push rows right or pull them left. while writing, `ctrl-w` cuts back a word, `ctrl-u` the row, and `ctrl-t` `ctrl-d` push or pull its indent |
 | lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` `is as` |
 | bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1`, `":` the last `:` line, `"/` the last pattern, and while writing `ctrl-r a` pours `a` in |
 | echo | `.` `u` `^R` |
 | lodestone | `/` `?` + a name and enter, `n N`, `* # g* g#`, `gn gN` |
 | chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts, `'[ '] '< '> '^` and `gi` |
-| lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J`, `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |
+| lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J > <` (`3>` pushes three times), `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |
 | reel | `qa` keeps every key you type in `a` until `q`, `@a` plays them back as one stroke, `3@a` three times, `@@` the last again. words yanked into a register play as keys too |
-| crown | `:` opens vim's line: `:s/a/b/` writes b for a on your row (`g` after: every a, `i`: A too, `\1` in b: what a group in a took), `&` again, `g&` on every row, `:3` goes to row 3, a range like `:2,5` or `:%` reaches rows, `:g/a/d` cuts every row with a in it, `:g/a/norm keys` types keys on each, `:d :y :m :t :j :pu :k`, `:sort` (`n` by number, `u` once each, `!` backwards), `:u :red`, `@:` the last line again |
+| crown | `:` opens vim's line: `:s/a/b/` writes b for a on your row (`g` after: every a, `i`: A too, `\1` in b: what a group in a took), `&` again, `g&` on every row, `:3` goes to row 3, a range like `:2,5` or `:%` reaches rows, `:g/a/d` cuts every row with a in it, `:g/a/norm keys` types keys on each, `:d :y :m :t :j :pu :k :> :<`, `:sort` (`n` by number, `u` once each, `!` backwards), `:u :red`, `@:` the last line again |
 
 ## play
 

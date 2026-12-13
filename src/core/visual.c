@@ -186,7 +186,7 @@ static int land(Vi *v, int ev, Pos from) {
   return vi_finish(v, (ev & ~EV_MOVED) | moved(v, from));
 }
 
-// an operator typed over the selection
+// an operator typed over the selection. ch: the letter for r, the count typed before > < (0: none)
 static int over(Vi *v, int cmd, int ch) {
   const Buf *b = &v->buf;
   Pos from = v->cur;
@@ -195,7 +195,10 @@ static int over(Vi *v, int cmd, int ch) {
     if (cmd == 'D' || cmd == 'C') v->want = WANT_END;
     Blk k = take_blk(v);
     undo_open(v);
-    if (op == 'J' || op == CMD_GJ) {
+    if (op == '<' || op == '>') {
+      if (!v->force && !v->vis_gn) v->rec.count = ch; // . shifts as far again
+      ev = op_shift(v, op == '<', ch ? ch : 1, k.top, k.bot, v->cur, &k, false);
+    } else if (op == 'J' || op == CMD_GJ) {
       int n = max(k.bot - k.top + 1, 2);
       ev = k.top + n > b->n ? EV_BELL : op_join(v, n, op == 'J');
     } else {
@@ -207,11 +210,14 @@ static int over(Vi *v, int cmd, int ch) {
   }
   // these take the rows whole. vim notes the kind they were typed over, for gv. . runs them as x c y over rows
   if (in("XDCSY", cmd) && !v->vis_redo) v->vis_orig = v->vis, v->vis_kind = 'V';
-  Range g = take(v, in("XDCSY", cmd) ? 'V' : v->vis, op == 'J' || op == CMD_GJ);
+  Range g = take(v, in("XDCSY", cmd) ? 'V' : v->vis, in("J<>", op) || op == CMD_GJ);
   undo_open(v);
   if (in("dcy", op)) {
     ev = op_run(v, op, g);
     if (op == 'c' && !(ev & EV_BELL)) return (ev & ~EV_MOVED) | ins_begin(v, 'c', 1) | moved(v, from);
+  } else if (op == '<' || op == '>') {
+    if (!v->vis_gn) v->rec.count = ch;
+    ev = op_shift(v, op == '<', ch ? ch : 1, g.a.r, g.z.r, g.a, NULL, true);
   } else if (op == 'J' || op == CMD_GJ) {
     int n = g.z.r - g.a.r + 1 < 2 ? 2 : g.z.r - g.a.r + 1;
     ev = g.a.r + n > b->n ? EV_BELL : op_join(v, n, op == 'J');
@@ -450,6 +456,10 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
   if (cmd == K_CTRL_A || cmd == K_CTRL_X || cmd == CMD_GCA || cmd == CMD_GCX) {
     if ((lock = vi_gate(v, cmd)) > 0) return lock;
     return numbers(v, cmd, n, counted);
+  }
+  if (cmd == '<' || cmd == '>') { // shifted as many times as the count says
+    if ((lock = vi_gate(v, cmd)) > 0) return lock;
+    return over(v, cmd, counted ? n : 0);
   }
   if (cmd == 'R') cmd = 'S'; // R over a selection writes over its rows, as S does (nv_Replace)
   if (in("dxXDcsCSyYJ~uUr", cmd) || cmd == CMD_GJ || cmd == CMD_GROT) {

@@ -674,9 +674,9 @@ static int run(Vi *v, int k, int cmd) {
   }
 
   lock = vi_gate(v, cmd);
-  if (lock < 0 && in("!<=>KQUz", cmd)) v->gap = true; // vim's, left out: shifts, filters, ex mode, folds
+  if (lock < 0 && in("!=KQUz", cmd)) v->gap = true; // vim's, left out: filters, ex mode, folds
   // a count or an operator followed by something that is not a move is thrown away, like vim
-  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
+  if (lock < 0 || in("xXDCsSYdcy<>iaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
 
   if (in("*#", cmd) && !find_star(v, cmd, whole)) return vi_finish(v, EV_BELL);
@@ -861,7 +861,7 @@ static int normal(Vi *v, int k) {
       if (k == K_CTRL_V) pending(v, '^');
       return pending(v, k == K_CTRL_V ? 'V' : k);
     }
-    if (in("dcy", k) && !v->op && !v->vis) {
+    if (in("dcy<>", k) && !v->op && !v->vis) {
       if ((lock = vi_gate(v, k)) > 0) return lock;
       v->op = k;
       v->opcount = v->count;

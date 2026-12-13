@@ -67,8 +67,9 @@ int op_run(Vi *v, int op, Range g) {
   }
   int rows = z.r - a.r + 1;
   bool empty = !line && !incl && rows == 1 && a.c == z.c;
-  bool change_case = op != 'd' && op != 'c' && op != 'y'; // g~ gu gU g?
-  if (b->bare && !change_case && op != 'y') { // nothing is here to cut. c still counts as a change, one that u takes back
+  bool shift = op == '<' || op == '>';
+  bool change_case = !shift && op != 'd' && op != 'c' && op != 'y'; // g~ gu gU g?
+  if (b->bare && !change_case && !shift && op != 'y') { // nothing is here to cut. c still counts as a change, one that u takes back
     if (op == 'c') v->uforce = true, undo_save(v, 0, 1, -1);
     rest(v);
     return 0;
@@ -88,6 +89,12 @@ int op_run(Vi *v, int op, Range g) {
         incl = true;
       }
     }
+  }
+  if (shift) { // > <: the rows the move reached, whole (op_shift). refused, the cursor stays
+    v->cur = a;
+    int ev = op_shift(v, op == '<', 1, a.r, z.r, a, NULL, true);
+    if (ev & EV_BELL) v->cur = from;
+    return ev | moved(v, from);
   }
   // vi's old habit: a cut over several rows that would leave only blanks takes the rows whole
   if (op == 'd' && !g.vis && !v->force && !line && rows > 1) {

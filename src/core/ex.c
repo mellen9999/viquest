@@ -1,9 +1,9 @@
 // the line after :, read as vim reads it (ex_docmd.c: do_one_cmd, parse_cmd_address, get_address, ex_operators,
 // ex_copymove, ex_join, ex_put, ex_mark, ex_normal. ex_cmds.c: do_sub, ex_global, global_exe, do_move, ex_copy).
 // kept: a range of rows (. $ % * N 'x /pat/ ?pat? \/ \? \& +N -N and , ; between), a range alone, which goes to its
-// last row, and the commands that edit by the row: s & && ~ g v d y m t co j pu norm k mark p u red noh sort, with | between.
+// last row, and the commands that edit by the row: s & && ~ g v d y m t co j pu norm k mark p u red noh sort > <, with | between.
 // a name vi does not know at all is the host's to read, when the line was typed by hand (EV_HOST).
-// left out, refused out loud (vi.gap): > < ! a i c and the rest of vim's that change text, a range given backwards
+// left out, refused out loud (vi.gap): ! a i c and the rest of vim's that change text, a range given backwards
 // (vim asks whether to swap it), a pattern this engine does not read or finds too much to try (where vim's NFA engine
 // gives up and its backtracking one takes over), a lone / in a range with a letter offset kept from a search, the c flag of :s,
 // \n \t \b and \= in what :s writes, the registers * + # after :d :y :pu, and . % = after :pu.
@@ -15,7 +15,7 @@ enum { MAXL = 1 << 24 }; // no address was given (MAXLNUM)
 enum { NORM_DEEP = 20 };  // :normal inside :normal, no deeper (vim's 'maxmapdepth' is 1000)
 enum { W_SEARCH, W_SUBST, W_LAST }; // which pattern a command with none of its own takes (RE_SEARCH, RE_SUBST, RE_LAST)
 
-enum { X_NONE, X_HOST, X_GAP, X_GOTO, X_S, X_AMP, X_TILDE, X_G, X_V, X_D, X_Y, X_M, X_T, X_J, X_PU, X_NORM, X_K, X_P, X_U, X_RED, X_NOH, X_SORT, X_N };
+enum { X_NONE, X_HOST, X_GAP, X_GOTO, X_S, X_AMP, X_TILDE, X_G, X_V, X_D, X_Y, X_M, X_T, X_J, X_PU, X_NORM, X_K, X_P, X_U, X_RED, X_NOH, X_SORT, X_SHIFT, X_N };
 
 // what each takes (ex_cmds.lua): a range, !, a register, a count, p l # after, | and " after it, row 0, any text,
 // the whole text when no range is given, text it must have
@@ -28,7 +28,7 @@ static const uint16_t takes[X_N] = {
   [X_J] = F_RANGE | F_BANG | F_COUNT | F_FLAGS | F_BAR, [X_PU] = F_RANGE | F_BANG | F_REG | F_BAR | F_ZERO,
   [X_NORM] = F_RANGE | F_BANG | F_EXTRA | F_NEED, [X_K] = F_RANGE | F_EXTRA | F_BAR, [X_P] = F_RANGE | F_COUNT | F_FLAGS | F_BAR,
   [X_U] = F_RANGE | F_BANG | F_COUNT | F_ZERO | F_BAR, [X_RED] = F_BAR, [X_NOH] = F_BAR,
-  [X_SORT] = F_RANGE | F_BANG | F_EXTRA | F_ALL,
+  [X_SORT] = F_RANGE | F_BANG | F_EXTRA | F_ALL, [X_SHIFT] = F_RANGE | F_COUNT | F_FLAGS | F_BAR,
 };
 
 typedef struct { const char *name; uint8_t min, id; } Name;
@@ -47,6 +47,7 @@ typedef struct {
   bool stray;        // text that looks like a range was left unread before the name: :s and :g read their own
                      // letter there (eap->cmd), and find none
   int reg;           // REG_NONE: none named
+  int amount;        // :> :<, so many times: one more for each > or < after the first
   char *arg;
 } Cmd;
 
@@ -305,7 +306,8 @@ static int name(char **pp, bool *print) {
   while (alpha(*e)) e++;
   if (e == p) {
     if (*p == '&' || *p == '~') return *pp = p + 1, *p == '&' ? X_AMP : X_TILDE;
-    return *p && strchr("<>!=@*#", *p) ? X_GAP : X_HOST;
+    if (*p == '<' || *p == '>') return *pp = p + 1, X_SHIFT;
+    return *p && strchr("!=@*#", *p) ? X_GAP : X_HOST;
   }
   int len = (int)(e - p);
   if (*p == 'd' && (e[-1] == 'l' || e[-1] == 'p')) { // :dl :dp: delete, and show the row after
@@ -369,6 +371,17 @@ static int cut(Vi *v, Cmd *c) {
   v->reg = REG_NONE;
   v->reg_up = false;
   return ev & (EV_CHANGED | EV_YANKED | EV_BELL);
+}
+
+// :> :< (ex_operators): a jump, and the cursor to the first row's first thing, then the rows shift and the cursor
+// stays on the last, where the shift left it. '[ is the first row's first column
+static int shift(Vi *v, Cmd *c, bool left) {
+  mark_jump(v);
+  begin(v, c->l1);
+  undo_open(v);
+  int ev = op_shift(v, left, c->amount, c->l1 - 1, c->l2 - 1, (Pos){c->l1 - 1, 0}, NULL, false);
+  held(v);
+  return ev & (EV_CHANGED | EV_BELL);
 }
 
 // the rows of a move or a copy, held aside
@@ -902,6 +915,9 @@ static int one(Vi *v, char *p, char **next, int *id) {
     if (c.l2 == 0) c.l2 = 1;
   }
   c.arg = white(p);
+  if (k == X_SHIFT) // the blanks after the name may stand before the next > or <, not between those that follow
+    for (c.amount = 1; *c.arg == *named; c.arg++) c.amount++;
+  c.arg = white(c.arg);
   if (t & F_BAR) *next = bar(c.arg);
   if ((t & F_ALL) && !c.n) c.l1 = 1, c.l2 = b->n;
   if ((t & F_REG) && *c.arg && !((t & F_COUNT) && digit(*c.arg))) { // a register
@@ -937,6 +953,7 @@ static int one(Vi *v, char *p, char **next, int *id) {
   case X_NORM: return normal(v, &c);
   case X_SORT: return sort(v, &c, next);
   case X_K: return mark(v, &c);
+  case X_SHIFT: return shift(v, &c, *named == '<');
   case X_P:
     if (b->bare) return fail(v, EXE_EMPTY);
     mark_jump(v);

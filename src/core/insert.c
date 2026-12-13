@@ -1,6 +1,6 @@
 // insert mode: typed text goes into the buffer until <Esc>. what the keys do is vim's
 // (edit.c: edit, ins_bs, ins_eol, ins_esc), with 'backspace' set to cross everything. ^W cuts back a word, ^U to the
-// row's start, and both stop once where the writing began.
+// row's start, and both stop once where the writing began. ^T and ^D push the row's indent out or pull it in.
 // R is insert mode that writes over the letters in its way, and a backspace puts back what it wrote over.
 // what it wrote over goes on vim's replace stack (edit.c, change.c): a 0 for each letter written, then the letter
 // that stood there, if one did. an enter puts two 0s. r puts its letters there too, and only leaving insert mode
@@ -46,10 +46,52 @@ static void put_back(Vi *v) {
 static bool space(int c) { return c == ' ' || (c >= '\t' && c <= '\r'); }
 static bool word(int c) { return (c >= '0' && c <= '9') || ((c | 32) >= 'a' && (c | 32) <= 'z') || c == '_'; } // 'iskeyword'
 
+// ^T ^D (ins_shift, change_indent): the indent SHIFT_W more or less, to a multiple of SHIFT_W. 0^D and ^^D: none, and
+// the 0 or ^ just typed goes. the cursor keeps its place in the text, or in the indent its distance from the text,
+// and where the writing began moves with the text
+static int reindent(Vi *v, bool less, int lastc) {
+  Buf *b = &v->buf;
+  Pos *p = &v->cur;
+  Line *l = &b->row[p->r];
+  for (int c = 0; c < l->len; c++)
+    if (l->c[c].ch == '\t') return v->gap = true, EV_BELL;
+  bool none = less && (lastc == '0' || lastc == '^') && p->c > 0;
+  if (none) save(v), buf_del(b, p->r, --p->c, 1);
+  if (none && v->ins_cmd == 'R') put_back(v); // what the 0 wrote over comes back
+  int ind = 0;
+  while (ind < l->len && l->c[ind].ch == ' ') ind++;
+  int want = none ? 0 : !less ? (ind / SHIFT_W + 1) * SHIFT_W : ind % SHIFT_W ? ind / SHIFT_W * SHIFT_W : ind > SHIFT_W ? ind - SHIFT_W : 0;
+  if (l->len - ind + want > BUF_COLS) return v->full = true, EV_BELL;
+  save(v);
+  buf_del(b, p->r, 0, ind);
+  for (int i = 0; i < want; i++) buf_ins(b, p->r, 0, (Cell){' ', 0, 0});
+  int off = p->c - ind, less_by = off > 0 ? ind - want : INT16_MAX; // how far the start of the writing moves back
+  int was = p->c;
+  p->c = off >= 0 ? want + off : want + off > 0 ? want + off : 0;
+  // R from the indent: as many letters more or fewer stand written before the cursor. fewer: the top two groups of
+  // the stack are made one (replace_join). more: written over nothing
+  for (; v->ins_cmd == 'R' && off <= 0 && was > p->c; was--)
+    for (int i = v->rsp - 1; i >= 0; i--)
+      if (!v->rstack[i]) {
+        memmove(v->rstack + i, v->rstack + i + 1, (size_t)(--v->rsp - i));
+        break;
+      }
+  for (; v->ins_cmd == 'R' && off <= 0 && was < p->c; was++) push(v, 0);
+  if (p->r == v->ins_from.r && v->ins_from.c) v->ins_from.c = v->ins_from.c <= less_by ? 0 : v->ins_from.c - less_by;
+  v->uforce = true;
+  return EV_CHANGED | EV_MOVED;
+}
+
 static int type(Vi *v, int k) {
   Buf *b = &v->buf;
   Pos *p = &v->cur;
   bool over = v->ins_cmd == 'R';
+  int lastc = v->ins_last;
+  v->ins_last = k;
+  if (k == K_CTRL_T || k == K_CTRL_D) {
+    if (v->bins.op) return v->gap = true, EV_BELL; // a block's writing keeps more books than this does
+    return reindent(v, k == K_CTRL_D, lastc);
+  }
   if (k >= 32 && k <= 126) {
     save(v);
     Line *l = &b->row[p->r];
@@ -145,6 +187,7 @@ int ins_begin(Vi *v, int cmd, int n) {
   v->ins_cmd = cmd;
   v->ins_lit = false;
   v->ins_reg = 0;
+  v->ins_last = 0;
   v->ins_n = cmd == 'c' ? 1 : n;
   v->rec.ins = v->rec.n;
   v->count = v->opcount = v->op = v->wait = 0;
@@ -200,6 +243,10 @@ int ins_key(Vi *v, int k) {
     return EV_PENDING;
   }
   if (k == K_CTRL_A || k == K_CTRL_X) return v->gap = true, EV_NOKEY; // vim's, left out: the last text again, completion
+  if ((k == K_CTRL_T || k == K_CTRL_D) && !(v->keys & (1ull << SK_SHIFT))) {
+    v->locked = SK_SHIFT;
+    return EV_LOCKED;
+  }
   if (k != K_ESC && k != K_CTRL_C) {
     int ev = type(v, k);
     if (ev & EV_CHANGED) vi_rec(v, k);

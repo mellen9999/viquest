@@ -1,6 +1,6 @@
 -- runs inside real vim (nvim --clean --headless -l -). `cases` is prepended by tools/golden.sh.
 -- vim defaults are pinned so the answers do not depend on whose machine made them.
-vim.cmd('set cpo&vim sol noai nosi nocin nojs tw=0 ww=b,s ve= sel=inclusive bs=indent,eol,start isk=@,48-57,_,192-255 mps=(:),{:},[:] report=99999 nosm nosmd nosta sts=0 fo= com= nomore notildeop cb= mouse= ws noic noscs magic nohls nois')
+vim.cmd('set cpo&vim sol noai nosi nocin nojs tw=0 ww=b,s ve= sel=inclusive bs=indent,eol,start isk=@,48-57,_,192-255 mps=(:),{:},[:] report=99999 nosm nosmd nosta sts=0 et sw=2 nosr fo= com= nomore notildeop cb= mouse= ws noic noscs magic nohls nois')
 -- messages go to a ui that shows none: vim pauses a second or three after one when the keys are typed
 vim.ui_attach(vim.api.nvim_create_namespace('quiet'), { ext_messages = true }, function() end)
 pcall(vim.cmd, 'mapclear')

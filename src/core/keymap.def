@@ -50,6 +50,7 @@ KEY(CHANGE, QUILL,  "c + move", "c",    "c C s S",     "cut what the move passes
 KEY(TWEAK,  QUILL,  "r ~ J gJ", "r~J",  "r ~ J gJ",    "r swaps a letter, ~ its case. J gJ join rows")
 KEY(CASE,   QUILL,  "g~ gu gU", "",     "g~ gu gU g?", "g~ flips case, gu lower, gU upper, g? rot13")
 KEY(OVER,   QUILL,  "R",        "",     "R",           "write over the letters in your way")
+KEY(SHIFT,  QUILL,  ">> <<",    "",     "> <",         ">>: push a row right. <<: pull it back left")
 KEY(OBJECT, LENS,   "iw a( i\"", "iw",  "iw aw iW aW i( a( i) a) ib ab i[ a[ i] a] i{ a{ i} a} iB aB i< a< i> a> i\" a\" i' a' i` a` ip ap is as", "after d c y: inside a thing, or all of it")
 KEY(YANK,   BOTTLE, "y p P",    "ypP",  "y Y p P",     "y + move: copy. p: pour after you. P: before")
 KEY(GPUT,   BOTTLE, "gp gP",    "",     "gp gP",       "pour, and stand just past what you poured")

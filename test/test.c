@@ -112,7 +112,9 @@ static void test_golden(const char *path) {
         s += 4;
         if (v.mode != MODE_INSERT) s += strcspn(s, " ");
       } else {
-        int ev = vi_key(&v, keys_next(&s));
+        int key = keys_next(&s);
+        if (key == K_OTHER) odd = true; // an arrow: vim's, and no key of this engine's
+        int ev = vi_key(&v, key);
         if (v.miss == MISS_ODD || v.miss == MISS_MARK_ODD) odd = true;
         if (ev & EV_HOST) odd = true; // a line the game reads (vim's :read, say, saves for u before it fails): vim's answer is no key to it
       }
@@ -2335,6 +2337,51 @@ static void gen_gk(int *lit, bool *was, bool *sure) {
   }
 }
 
+// > and <: doubled, counted, after a move or an object, over a selection or a block with a count (that many times),
+// . u and the marks they set after. :> and :< with ranges, more > < and a count. ^T ^D 0^D ^^D while writing and in R
+static void gen_shift(int *lit, bool *was, bool *sure) {
+  static const char *const way[] = {">", "<lt>"};
+  uint32_t kind = rng() % 24;
+  if (*lit) {
+    if (kind < 9) gen_count(3), fputs(way[rng() % 2], stdout), *lit = 0, *was = true;
+    else gen_block(lit, was, sure, true);
+  } else if (kind < 6) {
+    gen_count(4);
+    const char *w = way[rng() % 2];
+    printf("%s%s", w, w);
+  } else if (kind < 9) {
+    gen_count(2);
+    fputs(way[rng() % 2], stdout);
+    if (rng() % 8 == 0) putchar("vV"[rng() % 2]);
+    uint32_t m = rng() % 4;
+    if (m == 0) gen_object();
+    else if (m == 1) gen_search();
+    else gen_move();
+  } else if (kind < 12) {
+    putchar(':');
+    if (rng() % 4) gen_line_range(false);
+    const char *w = way[rng() % 2];
+    for (int n = 1 + (int)(rng() % 3); n > 0; n--) fputs(w, stdout);
+    if (rng() % 6 == 0) fputs("<Space>", stdout), fputs(w, stdout);
+    if (rng() % 4 == 0) printf("<Space>%d", 1 + (int)(rng() % 3));
+    if (rng() % 8 == 0) fputs("|d", stdout);
+    fputs("<CR>", stdout);
+  } else if (kind < 16) {
+    static const char *const bits[] = {"x", "ab", "<Space>", "<C-t>", "<C-t>", "<C-d>", "<C-d>", "0<C-d>", "^<C-d>", "<BS>", "<C-w>", "<CR>"};
+    static const char *const cmd[] = {"i", "a", "A", "I", "o", "O", "R", "cw", "S", "C", "s", "gI"};
+    gen_count(2);
+    fputs(cmd[rng() % (sizeof cmd / sizeof *cmd)], stdout);
+    printf("<F5>");
+    for (int n = 1 + (int)(rng() % 4); n > 0; n--) fputs(bits[rng() % (sizeof bits / sizeof *bits)], stdout);
+    printf("<Esc>");
+  } else if (kind < 19) {
+    gen_count(2);
+    fputs((const char *const[]){"u", ".", ".", "`[", "`]", "j", "k"}[rng() % 7], stdout);
+  } else {
+    gen_block(lit, was, sure, true);
+  }
+}
+
 // typed text that cuts back as it goes, ^W a word, ^U to where the writing began, and pours registers with ^R
 static void gen_wipe_text(void) {
   static const char *const bits[] = {"x", "ab", "<Space>", ".", "<C-w>", "<C-w>", "<C-u>", "<BS>", "<CR>", "1", "<C-r>\"", "<C-r>0", "<C-r>a", "<C-r><C-r>0"};
@@ -2567,10 +2614,11 @@ static void gen_br(int *lit, bool *was, bool *sure) {
 // full of the line after :, then up to `sen` full of sentences, over prose with a row of nroff now and then, then up
 // to `num` full of numbers for ^A ^X and letters for g?, then up to `rx` full of patterns with groups and counts,
 // then up to `zs` full of brackets left open and rows that open with { or }, then up to `off` full of patterns with
-// \zs \ze, then up to `srt` full of searches with offsets, then up to `gk` full of :sort, and the rest full of g_ gI g* g# gn gN.
+// \zs \ze, then up to `srt` full of searches with offsets, then up to `gk` full of :sort, then up to `sh` full of g_ gI g* g#
+// gn gN, and the rest full of > < :> :< and ^T ^D while writing.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000, off = n < 180000 ? n : 180000, srt = n < 190000 ? n : 190000, gk = n < 200000 ? n : 200000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000, off = n < 180000 ? n : 180000, srt = n < 190000 ? n : 190000, gk = n < 200000 ? n : 200000, sh = n < 210000 ? n : 210000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -2607,6 +2655,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= sh) gen_shift(&lit, &was, &sure);
       else if (i >= gk) gen_gk(&lit, &was, &sure);
       else if (i >= srt) gen_sort(&lit, &was, &sure);
       else if (i >= off) gen_offset(&lit, &was, &sure);
