@@ -2,7 +2,7 @@
 // and so is how a pattern reads (regexp.c: peekchr, nfa_reg down to nfa_regatom, skip_anyof. search.c:
 // skip_regexp), for the part of it this engine knows: plain text, \ before a sign, . * \+ \= \? \{n,m} \{-n,m},
 // \( \) \%( \) \| and \1 to \9, ^ and $ where vim reads them so, \< \>, [abc] [a-z] [^x], \s \d \w \a \l \u
-// and their capitals, \c \C \m. the rest (\v \zs \@ \& \n, offsets after a closing / and so on) is refused out
+// and their capitals, \zs \ze, \c \C \m. the rest (\v \@ \& \n, offsets after a closing / and so on) is refused out
 // loud as MISS_ODD, never misread, and so is a pattern that is too much to try (vim's NFA engine gives up on it
 // too, and its backtracking engine, which reads some patterns otherwise, takes over).
 // what a pattern matches is what vim's NFA engine matches: see run.
@@ -83,7 +83,7 @@ static int set_read(const char *p, int i, uint8_t *set, bool *not) {
 }
 
 // a pattern is read into parts (vim: regexp.c, nfa_reg down to nfa_regatom), then the parts become a program
-enum { N_SET, N_BOL, N_EOL, N_BOW, N_EOW, N_REF, N_CAT, N_ALT, N_GROUP, N_MULTI };
+enum { N_SET, N_BOL, N_EOL, N_BOW, N_EOW, N_REF, N_CAT, N_ALT, N_GROUP, N_MULTI, N_ZS, N_ZE };
 typedef struct {
   uint8_t kind, no;      // no: the group a \( opens (0: \%( keeps none), or the one \1 to \9 names
   bool fold, not, lazy;  // fold: letters match in either case under \c. not: [^ ]. lazy: \{-
@@ -100,7 +100,7 @@ typedef struct {
   bool at_start, prev_at_start, slash;
   Node node[NODE_MAX];
   int n, groups;
-  bool closed[GROUPS], fold, refs;
+  bool closed[GROUPS], fold, refs, zend;
 } Rx;
 
 static int peek(Rx *x) {
@@ -194,6 +194,12 @@ static int atom(Rx *x) {
     return part(x, c == (MAG | '^') ? N_BOL : c == (MAG | '$') ? N_EOL : c == (MAG | '<') ? N_BOW : N_EOW);
   if (c == (MAG | '(')) return reg(x, 1);
   if (c == (MAG | '%')) return (get(x) & ~MAG) == '(' ? reg(x, 2) : -1; // \%( holds a group it keeps no note of
+  if (c == (MAG | 'z')) { // \zs \ze: the match begins, or ends, here. no multi may follow (vim's E888)
+    int z = get(x);
+    if ((z != 's' && z != 'e') || multi(peek(x))) return -1;
+    x->zend |= z == 'e';
+    return part(x, z == 's' ? N_ZS : N_ZE);
+  }
   if (c > (MAG | '0') && c <= (MAG | '9')) { // \1: what that group took, once it has closed
     if (!x->closed[c & 15] || (k = part(x, N_REF)) < 0) return -1;
     x->node[k].no = (uint8_t)(c & 15);
@@ -281,10 +287,11 @@ static int reg(Rx *x, int paren) {
 // in the order of their priority, one state taken once per list, and a zero-width test such as ^ or \< passed in
 // place, which may leave a thread of lower priority standing where one of higher would have been.
 // SPLIT goes to x first, then y. OPEN and CLOSE set where a group begins and ends (OPEN 0: \%(, which keeps none).
-// REF is \1 to \9, and SKIP walks over the rest of what it took. SPLIT JMP CLOSE are passed through, never listed
-enum { I_SET, I_BOL, I_EOL, I_BOW, I_EOW, I_REF, I_SKIP, I_OPEN, I_CLOSE, I_SPLIT, I_JMP, I_MATCH };
+// REF is \1 to \9, and SKIP walks over the rest of what it took. ZS and ZE are \zs and \ze: the match begins, or
+// ends, here (an OPEN and a CLOSE of group 0). SPLIT JMP CLOSE ZE are passed through, never listed
+enum { I_SET, I_BOL, I_EOL, I_BOW, I_EOW, I_REF, I_SKIP, I_OPEN, I_CLOSE, I_SPLIT, I_JMP, I_MATCH, I_ZS, I_ZE };
 typedef struct { uint8_t op, no; int16_t x, y; uint8_t set[16]; } Ins;
-typedef struct { Ins in[PROG_MAX]; int n; bool refs, fold; } Prog; // fold: \c, so \1 takes its text in either case
+typedef struct { Ins in[PROG_MAX]; int n; bool refs, fold, zend; } Prog; // fold: \c, so \1 takes its text in either case. zend: a \ze
 
 static int emit(Prog *g, int op) {
   if (g->n == PROG_MAX) return -1;
@@ -354,6 +361,8 @@ static bool gen(const Rx *x, Prog *g, int k) {
     if ((at = emit(g, I_REF)) < 0 || emit(g, I_SKIP) < 0) return false;
     g->in[at].no = n->no;
     return true;
+  case N_ZS: case N_ZE:
+    return emit(g, n->kind == N_ZS ? I_ZS : I_ZE) >= 0;
   default:
     if ((at = emit(g, n->kind == N_SET ? I_SET : I_BOL + n->kind - N_BOL)) < 0) return false;
     Ins *in = &g->in[at];
@@ -372,7 +381,7 @@ static bool compile(const char *p, Prog *g) {
   memset(&x, 0, sizeof x);
   x.p = p, x.cur = x.prev = x.prevprev = -1, x.at_start = true;
   int root = reg(&x, 0);
-  g->n = 0, g->refs = x.refs, g->fold = x.fold;
+  g->n = 0, g->refs = x.refs, g->fold = x.fold, g->zend = x.zend;
   return root >= 0 && gen(&x, g, root) && emit(g, I_CLOSE) >= 0 && emit(g, I_MATCH) >= 0; // CLOSE 0: where the whole match ends
 }
 
@@ -424,7 +433,7 @@ static bool addstate(List *l, int pc, Subs *s, int off_arg) {
   bool here = false, ok = true;
   if (++vm.work > WORK_MAX || ++vm.depth >= DEPTH_MAX) return false;
   if (off_arg <= -HERE) here = true, off = 0, listindex = -(off_arg + HERE);
-  if (in->op != I_SPLIT && in->op != I_JMP && in->op != I_CLOSE) {
+  if (in->op != I_SPLIT && in->op != I_JMP && in->op != I_CLOSE && in->op != I_ZE) {
     if (in->op == I_BOL && vm.at > 0 && vm.at < vm.l->len) return vm.depth--, true; // ^ will not hold further on
     if (vm.last[pc] == l->id && in->op != I_SKIP) { // there already
       if (!vm.g->refs && in->op != I_MATCH) {
@@ -444,8 +453,8 @@ static bool addstate(List *l, int pc, Subs *s, int off_arg) {
     ok = addstate(l, pc + in->x, s, off_arg);
   } else if (in->op == I_OPEN && !in->no) {
     ok = addstate(l, pc + 1, s, off_arg);
-  } else if (in->op == I_OPEN) { // the group begins here: what it had is put back after
-    int no = in->no, use = -1, m = s->m[no], e = s->e[no];
+  } else if (in->op == I_OPEN || in->op == I_ZS) { // the group begins here: what it had is put back after
+    int no = in->no, use = -1, m = s->m[no], e = s->e[no]; // ZS is group 0's
     if (no >= s->use) {
       use = s->use;
       for (k = s->use; k < no; k++) s->m[k] = s->e[k] = -1;
@@ -455,7 +464,9 @@ static bool addstate(List *l, int pc, Subs *s, int off_arg) {
     ok = addstate(l, pc + 1, s, off_arg);
     if (use < 0) s->m[no] = (int8_t)m, s->e[no] = (int8_t)e;
     else s->use = (int8_t)use;
-  } else if (in->op == I_CLOSE) {
+  } else if (in->op == I_CLOSE && !in->no && vm.g->zend && s->e[0] >= 0) { // where \ze ended the match stands
+    ok = addstate(l, pc + 1, s, off_arg);
+  } else if (in->op == I_CLOSE || in->op == I_ZE) {
     int no = in->no, use = s->use, m = s->m[no], e = s->e[no];
     if (s->use <= no) s->use = (int8_t)(no + 1);
     s->e[no] = (int8_t)(vm.at + off);
@@ -496,7 +507,7 @@ static bool ref(const Subs *s, int no, int *len) {
 
 // the first match from column c on, the one vim's NFA engine finds when it starts there (nfa_regmatch): where it
 // ends, and what each group took into *got, with where the match begins as group 0. seed: a match may begin
-// further on too, else only at c. -1: no match. ODD: too much to try.
+// further on too, else only at c. -1: no match. ODD: too much to try. a \ze before a \zs ends it where it begins.
 // a thread that begins further on comes after all that began before it, and takes no state that one of them holds
 // unless that state leads nowhere, so the match found from c is the one found from where it begins
 static int run(int c, Subs *got, bool seed) {
@@ -555,6 +566,7 @@ static int run(int c, Subs *got, bool seed) {
     if (!len) break;
     vm.at += len;
   }
+  if (end >= 0 && end < got->m[0]) end = got->e[0] = got->m[0];
   return end;
 }
 

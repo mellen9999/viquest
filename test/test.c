@@ -2281,6 +2281,8 @@ static bool gen_rx_atom(int depth) {
 }
 
 // an atom and maybe a count. a count with no end is put only on what must take a letter
+static bool gen_rx_z; // and \zs \ze among the pieces
+
 static bool gen_rx_piece(int depth) {
   static const char *const bound[] = {"\\=", "\\{,2}", "\\{0}", "\\{2}", "\\{1,2}", "\\{-1,2}", "\\{3,1}"};
   static const char *const open[] = {"*", "\\{-}", "\\+", "\\{1,}", "\\{-1,}", "\\{2,}"};
@@ -2303,7 +2305,10 @@ static bool gen_rx_alt(int depth) {
   for (int b = rng() % 4 ? 1 : 2; b > 0; b--) {
     bool all = true;
     if (rng() % 8 == 0) gen_rx_put("^");
-    for (int n = 1 + (int)(rng() % (depth ? 2 : 3)); n > 0; n--) all &= gen_rx_piece(depth);
+    for (int n = 1 + (int)(rng() % (depth ? 2 : 3)); n > 0; n--) {
+      if (gen_rx_z && rng() % 4 == 0) gen_rx_put(rng() % 2 ? "\\zs" : "\\ze");
+      all &= gen_rx_piece(depth);
+    }
     if (rng() % 8 == 0) gen_rx_put("$");
     if (b > 1) gen_rx_put("\\|");
     none |= all;
@@ -2406,10 +2411,10 @@ static void gen_br(int *lit, bool *was, bool *sure) {
 // then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, then up to `mac` full of q and @, then up to `ex`
 // full of the line after :, then up to `sen` full of sentences, over prose with a row of nroff now and then, then up
 // to `num` full of numbers for ^A ^X and letters for g?, then up to `rx` full of patterns with groups and counts,
-// and the rest full of brackets left open and rows that open with { or }.
+// then up to `zs` full of brackets left open and rows that open with { or }, and the rest full of patterns with \zs \ze.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -2417,11 +2422,12 @@ static int cases(int n) {
     int len[5];
     const char *alpha = i >= old && rng() % 4 == 0 ? gen_quoted : gen_alpha;
     if (i >= far && rng() % 3 == 0) alpha = gen_nested;
-    if (i >= ex) alpha = i >= rx ? gen_brtext : i >= num ? gen_rxtext : i >= sen ? gen_numbers : gen_prose;
+    if (i >= ex) alpha = i >= zs ? gen_rxtext : i >= rx ? gen_brtext : i >= num ? gen_rxtext : i >= sen ? gen_numbers : gen_prose;
+    gen_rx_z = i >= zs;
     size_t na = strlen(alpha);
     for (int r = 0; r < rows; r++) {
       if (r) text[o++] = '\\', text[o++] = 'n';
-      if (((i >= ex && i < sen) || i >= rx) && rng() % 12 == 0) { // a paragraph begins: .PP or .SH
+      if (((i >= ex && i < sen) || (i >= rx && i < zs)) && rng() % 12 == 0) { // a paragraph begins: .PP or .SH
         const char *m = rng() % 2 ? ".PP" : ".SH a";
         len[r] = (int)strlen(m);
         memcpy(text + o, m, (size_t)len[r]);
@@ -2432,7 +2438,7 @@ static int cases(int n) {
       len[r] = shape == 0 ? 0 : (int)(rng() % 14);
       int indent = shape == 1 ? len[r] : shape < 4 ? (int)(rng() % 4) : 0; // empty rows, blank rows, indented rows
       for (int c = 0; c < len[r]; c++) text[o++] = c < indent ? ' ' : alpha[rng() % na];
-      if (i >= rx && len[r] && rng() % 3 == 0) text[o - (size_t)len[r]] = "{}"[rng() % 2]; // a section begins, or ends
+      if (i >= rx && i < zs && len[r] && rng() % 3 == 0) text[o - (size_t)len[r]] = "{}"[rng() % 2]; // a section begins, or ends
     }
     text[o] = 0;
     int r = (int)(rng() % (uint32_t)rows), c = len[r] ? (int)(rng() % (uint32_t)len[r]) : 0;
@@ -2444,6 +2450,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= zs) gen_rx(&lit, &was, &sure);
       else if (i >= rx) gen_br(&lit, &was, &sure);
       else if (i >= num) gen_rx(&lit, &was, &sure);
       else if (i >= sen) gen_num(&lit, &was, &sure);

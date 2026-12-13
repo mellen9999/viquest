@@ -10916,3 +10916,1084 @@ x\na b\n}((	1,1	d]]
 x\na b\n}((	0,0	d]]
   a b\n}((	0,2	d]]
 x\n  a b	1,3	d[[
+# \zs \ze: where the match begins and ends, in / ? n N, d/ c/ v/, :s & \0, :g, with groups, counts and \1, and vim errors (\zs*, \zx)
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/foo\zsbar<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/foo\zsbar<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/foo\zsbar<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?foo\zsbar<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?foo\zsbar<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/foo\zsbar<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/foo\zsbar<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/foo\zsbar/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/foo\zsbar/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/foo\zsbar/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/foo\zsbar/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/foo\zsbar<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/foo\zebar<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/foo\zebar<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/foo\zebar<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?foo\zebar<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?foo\zebar<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/foo\zebar<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/foo\zebar<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/foo\zebar/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/foo\zebar/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/foo\zebar/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/foo\zebar/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/foo\zebar<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zsa<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zsa<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\zsa<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zsa<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zsa<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\zsa<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\zsa<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zsa/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zsa/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\zsa/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\zsa/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\zsa<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zs<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/a\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zs<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/a\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/a\zs<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zs/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zs/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/a\zs/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/a\zs/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/a\zs<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\ze<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/a\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\ze<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/a\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/a\ze<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\ze/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\ze/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/a\ze/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/a\ze/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/a\ze<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zea<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zea<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\zea<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zea<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zea<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\zea<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\zea<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zea/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zea/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\zea/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\zea/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\zea<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zsb\|b<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zsb\|b<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/a\zsb\|b<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zsb\|b<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zsb\|b<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/a\zsb\|b<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/a\zsb\|b<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zsb\|b/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zsb\|b/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/a\zsb\|b/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/a\zsb\|b/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/a\zsb\|b<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\(a\)\zs\1<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\(a\)\zs\1<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\(a\)\zs\1<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\(a\)\zs\1<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\(a\)\zs\1<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\(a\)\zs\1<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\(a\)\zs\1<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\(a\)\zs\1/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\(a\)\zs\1/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\(a\)\zs\1/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\(a\)\zs\1/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\(a\)\zs\1<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/b\zea\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/b\zea\zs<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/b\zea\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?b\zea\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?b\zea\zs<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/b\zea\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/b\zea\zs<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/b\zea\zs/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/b\zea\zs/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/b\zea\zs/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/b\zea\zs/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/b\zea\zs<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zs<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zs<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\zs<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\zs<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zs/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zs/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\zs/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\zs/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\zs<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\ze<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\ze<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\ze<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\ze/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\ze/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\ze/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\ze/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\ze<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\{-}\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\{-}\zsb<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/a\{-}\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\{-}\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\{-}\zsb<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/a\{-}\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/a\{-}\zsb<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\{-}\zsb/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\{-}\zsb/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/a\{-}\zsb/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/a\{-}\zsb/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/a\{-}\zsb<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a*\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a*\zsb<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/a*\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a*\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a*\zsb<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/a*\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/a*\zsb<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a*\zsb/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a*\zsb/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/a*\zsb/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/a*\zsb/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/a*\zsb<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\<\zs\w<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\<\zs\w<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\<\zs\w<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\<\zs\w<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\<\zs\w<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\<\zs\w<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\<\zs\w<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\<\zs\w/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\<\zs\w/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\<\zs\w/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\<\zs\w/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\<\zs\w<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\w\ze\><CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\w\ze\><CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\w\ze\><CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\w\ze\><CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\w\ze\><CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\w\ze\><CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\w\ze\><CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\w\ze\>/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\w\ze\>/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\w\ze\>/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\w\ze\>/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\w\ze\><CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/b\ze\(a\|$\)<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/b\ze\(a\|$\)<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/b\ze\(a\|$\)<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?b\ze\(a\|$\)<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?b\ze\(a\|$\)<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/b\ze\(a\|$\)<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/b\ze\(a\|$\)<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/b\ze\(a\|$\)/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/b\ze\(a\|$\)/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/b\ze\(a\|$\)/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/b\ze\(a\|$\)/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/b\ze\(a\|$\)<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\(a\zs\|b\)\+<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\(a\zs\|b\)\+<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\(a\zs\|b\)\+<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\(a\zs\|b\)\+<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\(a\zs\|b\)\+<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\(a\zs\|b\)\+<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\(a\zs\|b\)\+<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\(a\zs\|b\)\+/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\(a\zs\|b\)\+/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\(a\zs\|b\)\+/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\(a\zs\|b\)\+/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\(a\zs\|b\)\+<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zeb\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zeb\zsb<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/a\zeb\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zeb\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zeb\zsb<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/a\zeb\zsb<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/a\zeb\zsb<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zeb\zsb/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zeb\zsb/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/a\zeb\zsb/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/a\zeb\zsb/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/a\zeb\zsb<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zsa\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zsa\ze<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\zsa\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zsa\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zsa\ze<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\zsa\ze<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\zsa\ze<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zsa\ze/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zsa\ze/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\zsa\ze/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\zsa\ze/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\zsa\ze<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/.\zs.\ze.<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/.\zs.\ze.<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/.\zs.\ze.<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?.\zs.\ze.<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?.\zs.\ze.<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/.\zs.\ze.<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/.\zs.\ze.<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/.\zs.\ze./-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/.\zs.\ze./[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/.\zs.\ze./<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/.\zs.\ze./s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/.\zs.\ze.<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/^\zsa<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/^\zsa<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/^\zsa<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?^\zsa<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?^\zsa<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/^\zsa<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/^\zsa<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/^\zsa/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/^\zsa/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/^\zsa/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/^\zsa/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/^\zsa<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zs$<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zs$<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/a\zs$<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zs$<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zs$<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/a\zs$<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/a\zs$<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zs$/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zs$/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/a\zs$/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/a\zs$/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/a\zs$<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\(\zsa\)*<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\(\zsa\)*<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\(\zsa\)*<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\(\zsa\)*<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\(\zsa\)*<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\(\zsa\)*<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\(\zsa\)*<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\(\zsa\)*/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\(\zsa\)*/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\(\zsa\)*/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\(\zsa\)*/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\(\zsa\)*<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zs*<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zs*<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\zs*<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zs*<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zs*<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\zs*<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\zs*<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zs*/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zs*/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\zs*/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\zs*/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\zs*<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zs\+<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/a\zs\+<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/a\zs\+<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zs\+<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?a\zs\+<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/a\zs\+<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/a\zs\+<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zs\+/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/a\zs\+/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/a\zs\+/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/a\zs\+/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/a\zs\+<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zx<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\zx<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\zx<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zx<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\zx<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\zx<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\zx<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zx/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\zx/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\zx/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\zx/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\zx<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\z(a\)<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\z(a\)<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\z(a\)<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\z(a\)<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\z(a\)<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\z(a\)<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\z(a\)<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\z(a\)/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\z(a\)/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\z(a\)/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\z(a\)/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\z(a\)<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\%(a\zs\)\{2}<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/\%(a\zs\)\{2}<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/\%(a\zs\)\{2}<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\%(a\zs\)\{2}<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?\%(a\zs\)\{2}<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/\%(a\zs\)\{2}<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/\%(a\zs\)\{2}<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\%(a\zs\)\{2}/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/\%(a\zs\)\{2}/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/\%(a\zs\)\{2}/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/\%(a\zs\)\{2}/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/\%(a\zs\)\{2}<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/ab\zs\|a<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/ab\zs\|a<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/ab\zs\|a<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?ab\zs\|a<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?ab\zs\|a<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/ab\zs\|a<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/ab\zs\|a<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/ab\zs\|a/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/ab\zs\|a/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/ab\zs\|a/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/ab\zs\|a/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/ab\zs\|a<CR>d
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/b\zs\|ab<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	/b\zs\|ab<CR> n
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	3/b\zs\|ab<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?b\zs\|ab<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	?b\zs\|ab<CR> N
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	d/b\zs\|ab<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	c/b\zs\|ab<CR><F5>X<Esc>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/b\zs\|ab/-/<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:s/b\zs\|ab/[&]/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:%s/b\zs\|ab/<\0>/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	:g/b\zs\|ab/s//+/g<CR>
+foo bar foobar barfoo\nab aab abab b\nx1 y22 z333 the end\naaa bbb ab	0,0	v/b\zs\|ab<CR>d
+aaa\nabab\n\nba a	0,0	/foo\zsbar<CR>
+aaa\nabab\n\nba a	0,0	/foo\zsbar<CR> n
+aaa\nabab\n\nba a	0,0	3/foo\zsbar<CR>
+aaa\nabab\n\nba a	0,0	?foo\zsbar<CR>
+aaa\nabab\n\nba a	0,0	?foo\zsbar<CR> N
+aaa\nabab\n\nba a	0,0	d/foo\zsbar<CR>
+aaa\nabab\n\nba a	0,0	c/foo\zsbar<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/foo\zsbar/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/foo\zsbar/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/foo\zsbar/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/foo\zsbar/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/foo\zsbar<CR>d
+aaa\nabab\n\nba a	0,0	/foo\zebar<CR>
+aaa\nabab\n\nba a	0,0	/foo\zebar<CR> n
+aaa\nabab\n\nba a	0,0	3/foo\zebar<CR>
+aaa\nabab\n\nba a	0,0	?foo\zebar<CR>
+aaa\nabab\n\nba a	0,0	?foo\zebar<CR> N
+aaa\nabab\n\nba a	0,0	d/foo\zebar<CR>
+aaa\nabab\n\nba a	0,0	c/foo\zebar<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/foo\zebar/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/foo\zebar/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/foo\zebar/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/foo\zebar/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/foo\zebar<CR>d
+aaa\nabab\n\nba a	0,0	/\zsa<CR>
+aaa\nabab\n\nba a	0,0	/\zsa<CR> n
+aaa\nabab\n\nba a	0,0	3/\zsa<CR>
+aaa\nabab\n\nba a	0,0	?\zsa<CR>
+aaa\nabab\n\nba a	0,0	?\zsa<CR> N
+aaa\nabab\n\nba a	0,0	d/\zsa<CR>
+aaa\nabab\n\nba a	0,0	c/\zsa<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\zsa/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\zsa/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\zsa/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\zsa/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\zsa<CR>d
+aaa\nabab\n\nba a	0,0	/a\zs<CR>
+aaa\nabab\n\nba a	0,0	/a\zs<CR> n
+aaa\nabab\n\nba a	0,0	3/a\zs<CR>
+aaa\nabab\n\nba a	0,0	?a\zs<CR>
+aaa\nabab\n\nba a	0,0	?a\zs<CR> N
+aaa\nabab\n\nba a	0,0	d/a\zs<CR>
+aaa\nabab\n\nba a	0,0	c/a\zs<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/a\zs/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/a\zs/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/a\zs/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/a\zs/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/a\zs<CR>d
+aaa\nabab\n\nba a	0,0	/a\ze<CR>
+aaa\nabab\n\nba a	0,0	/a\ze<CR> n
+aaa\nabab\n\nba a	0,0	3/a\ze<CR>
+aaa\nabab\n\nba a	0,0	?a\ze<CR>
+aaa\nabab\n\nba a	0,0	?a\ze<CR> N
+aaa\nabab\n\nba a	0,0	d/a\ze<CR>
+aaa\nabab\n\nba a	0,0	c/a\ze<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/a\ze/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/a\ze/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/a\ze/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/a\ze/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/a\ze<CR>d
+aaa\nabab\n\nba a	0,0	/\zea<CR>
+aaa\nabab\n\nba a	0,0	/\zea<CR> n
+aaa\nabab\n\nba a	0,0	3/\zea<CR>
+aaa\nabab\n\nba a	0,0	?\zea<CR>
+aaa\nabab\n\nba a	0,0	?\zea<CR> N
+aaa\nabab\n\nba a	0,0	d/\zea<CR>
+aaa\nabab\n\nba a	0,0	c/\zea<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\zea/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\zea/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\zea/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\zea/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\zea<CR>d
+aaa\nabab\n\nba a	0,0	/a\zsb\|b<CR>
+aaa\nabab\n\nba a	0,0	/a\zsb\|b<CR> n
+aaa\nabab\n\nba a	0,0	3/a\zsb\|b<CR>
+aaa\nabab\n\nba a	0,0	?a\zsb\|b<CR>
+aaa\nabab\n\nba a	0,0	?a\zsb\|b<CR> N
+aaa\nabab\n\nba a	0,0	d/a\zsb\|b<CR>
+aaa\nabab\n\nba a	0,0	c/a\zsb\|b<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/a\zsb\|b/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/a\zsb\|b/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/a\zsb\|b/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/a\zsb\|b/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/a\zsb\|b<CR>d
+aaa\nabab\n\nba a	0,0	/\(a\)\zs\1<CR>
+aaa\nabab\n\nba a	0,0	/\(a\)\zs\1<CR> n
+aaa\nabab\n\nba a	0,0	3/\(a\)\zs\1<CR>
+aaa\nabab\n\nba a	0,0	?\(a\)\zs\1<CR>
+aaa\nabab\n\nba a	0,0	?\(a\)\zs\1<CR> N
+aaa\nabab\n\nba a	0,0	d/\(a\)\zs\1<CR>
+aaa\nabab\n\nba a	0,0	c/\(a\)\zs\1<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\(a\)\zs\1/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\(a\)\zs\1/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\(a\)\zs\1/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\(a\)\zs\1/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\(a\)\zs\1<CR>d
+aaa\nabab\n\nba a	0,0	/b\zea\zs<CR>
+aaa\nabab\n\nba a	0,0	/b\zea\zs<CR> n
+aaa\nabab\n\nba a	0,0	3/b\zea\zs<CR>
+aaa\nabab\n\nba a	0,0	?b\zea\zs<CR>
+aaa\nabab\n\nba a	0,0	?b\zea\zs<CR> N
+aaa\nabab\n\nba a	0,0	d/b\zea\zs<CR>
+aaa\nabab\n\nba a	0,0	c/b\zea\zs<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/b\zea\zs/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/b\zea\zs/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/b\zea\zs/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/b\zea\zs/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/b\zea\zs<CR>d
+aaa\nabab\n\nba a	0,0	/\zs<CR>
+aaa\nabab\n\nba a	0,0	/\zs<CR> n
+aaa\nabab\n\nba a	0,0	3/\zs<CR>
+aaa\nabab\n\nba a	0,0	?\zs<CR>
+aaa\nabab\n\nba a	0,0	?\zs<CR> N
+aaa\nabab\n\nba a	0,0	d/\zs<CR>
+aaa\nabab\n\nba a	0,0	c/\zs<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\zs/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\zs/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\zs/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\zs/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\zs<CR>d
+aaa\nabab\n\nba a	0,0	/\ze<CR>
+aaa\nabab\n\nba a	0,0	/\ze<CR> n
+aaa\nabab\n\nba a	0,0	3/\ze<CR>
+aaa\nabab\n\nba a	0,0	?\ze<CR>
+aaa\nabab\n\nba a	0,0	?\ze<CR> N
+aaa\nabab\n\nba a	0,0	d/\ze<CR>
+aaa\nabab\n\nba a	0,0	c/\ze<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\ze/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\ze/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\ze/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\ze/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\ze<CR>d
+aaa\nabab\n\nba a	0,0	/a\{-}\zsb<CR>
+aaa\nabab\n\nba a	0,0	/a\{-}\zsb<CR> n
+aaa\nabab\n\nba a	0,0	3/a\{-}\zsb<CR>
+aaa\nabab\n\nba a	0,0	?a\{-}\zsb<CR>
+aaa\nabab\n\nba a	0,0	?a\{-}\zsb<CR> N
+aaa\nabab\n\nba a	0,0	d/a\{-}\zsb<CR>
+aaa\nabab\n\nba a	0,0	c/a\{-}\zsb<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/a\{-}\zsb/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/a\{-}\zsb/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/a\{-}\zsb/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/a\{-}\zsb/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/a\{-}\zsb<CR>d
+aaa\nabab\n\nba a	0,0	/a*\zsb<CR>
+aaa\nabab\n\nba a	0,0	/a*\zsb<CR> n
+aaa\nabab\n\nba a	0,0	3/a*\zsb<CR>
+aaa\nabab\n\nba a	0,0	?a*\zsb<CR>
+aaa\nabab\n\nba a	0,0	?a*\zsb<CR> N
+aaa\nabab\n\nba a	0,0	d/a*\zsb<CR>
+aaa\nabab\n\nba a	0,0	c/a*\zsb<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/a*\zsb/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/a*\zsb/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/a*\zsb/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/a*\zsb/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/a*\zsb<CR>d
+aaa\nabab\n\nba a	0,0	/\<\zs\w<CR>
+aaa\nabab\n\nba a	0,0	/\<\zs\w<CR> n
+aaa\nabab\n\nba a	0,0	3/\<\zs\w<CR>
+aaa\nabab\n\nba a	0,0	?\<\zs\w<CR>
+aaa\nabab\n\nba a	0,0	?\<\zs\w<CR> N
+aaa\nabab\n\nba a	0,0	d/\<\zs\w<CR>
+aaa\nabab\n\nba a	0,0	c/\<\zs\w<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\<\zs\w/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\<\zs\w/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\<\zs\w/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\<\zs\w/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\<\zs\w<CR>d
+aaa\nabab\n\nba a	0,0	/\w\ze\><CR>
+aaa\nabab\n\nba a	0,0	/\w\ze\><CR> n
+aaa\nabab\n\nba a	0,0	3/\w\ze\><CR>
+aaa\nabab\n\nba a	0,0	?\w\ze\><CR>
+aaa\nabab\n\nba a	0,0	?\w\ze\><CR> N
+aaa\nabab\n\nba a	0,0	d/\w\ze\><CR>
+aaa\nabab\n\nba a	0,0	c/\w\ze\><CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\w\ze\>/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\w\ze\>/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\w\ze\>/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\w\ze\>/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\w\ze\><CR>d
+aaa\nabab\n\nba a	0,0	/b\ze\(a\|$\)<CR>
+aaa\nabab\n\nba a	0,0	/b\ze\(a\|$\)<CR> n
+aaa\nabab\n\nba a	0,0	3/b\ze\(a\|$\)<CR>
+aaa\nabab\n\nba a	0,0	?b\ze\(a\|$\)<CR>
+aaa\nabab\n\nba a	0,0	?b\ze\(a\|$\)<CR> N
+aaa\nabab\n\nba a	0,0	d/b\ze\(a\|$\)<CR>
+aaa\nabab\n\nba a	0,0	c/b\ze\(a\|$\)<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/b\ze\(a\|$\)/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/b\ze\(a\|$\)/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/b\ze\(a\|$\)/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/b\ze\(a\|$\)/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/b\ze\(a\|$\)<CR>d
+aaa\nabab\n\nba a	0,0	/\(a\zs\|b\)\+<CR>
+aaa\nabab\n\nba a	0,0	/\(a\zs\|b\)\+<CR> n
+aaa\nabab\n\nba a	0,0	3/\(a\zs\|b\)\+<CR>
+aaa\nabab\n\nba a	0,0	?\(a\zs\|b\)\+<CR>
+aaa\nabab\n\nba a	0,0	?\(a\zs\|b\)\+<CR> N
+aaa\nabab\n\nba a	0,0	d/\(a\zs\|b\)\+<CR>
+aaa\nabab\n\nba a	0,0	c/\(a\zs\|b\)\+<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\(a\zs\|b\)\+/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\(a\zs\|b\)\+/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\(a\zs\|b\)\+/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\(a\zs\|b\)\+/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\(a\zs\|b\)\+<CR>d
+aaa\nabab\n\nba a	0,0	/a\zeb\zsb<CR>
+aaa\nabab\n\nba a	0,0	/a\zeb\zsb<CR> n
+aaa\nabab\n\nba a	0,0	3/a\zeb\zsb<CR>
+aaa\nabab\n\nba a	0,0	?a\zeb\zsb<CR>
+aaa\nabab\n\nba a	0,0	?a\zeb\zsb<CR> N
+aaa\nabab\n\nba a	0,0	d/a\zeb\zsb<CR>
+aaa\nabab\n\nba a	0,0	c/a\zeb\zsb<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/a\zeb\zsb/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/a\zeb\zsb/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/a\zeb\zsb/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/a\zeb\zsb/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/a\zeb\zsb<CR>d
+aaa\nabab\n\nba a	0,0	/\zsa\ze<CR>
+aaa\nabab\n\nba a	0,0	/\zsa\ze<CR> n
+aaa\nabab\n\nba a	0,0	3/\zsa\ze<CR>
+aaa\nabab\n\nba a	0,0	?\zsa\ze<CR>
+aaa\nabab\n\nba a	0,0	?\zsa\ze<CR> N
+aaa\nabab\n\nba a	0,0	d/\zsa\ze<CR>
+aaa\nabab\n\nba a	0,0	c/\zsa\ze<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\zsa\ze/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\zsa\ze/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\zsa\ze/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\zsa\ze/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\zsa\ze<CR>d
+aaa\nabab\n\nba a	0,0	/.\zs.\ze.<CR>
+aaa\nabab\n\nba a	0,0	/.\zs.\ze.<CR> n
+aaa\nabab\n\nba a	0,0	3/.\zs.\ze.<CR>
+aaa\nabab\n\nba a	0,0	?.\zs.\ze.<CR>
+aaa\nabab\n\nba a	0,0	?.\zs.\ze.<CR> N
+aaa\nabab\n\nba a	0,0	d/.\zs.\ze.<CR>
+aaa\nabab\n\nba a	0,0	c/.\zs.\ze.<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/.\zs.\ze./-/<CR>
+aaa\nabab\n\nba a	0,0	:s/.\zs.\ze./[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/.\zs.\ze./<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/.\zs.\ze./s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/.\zs.\ze.<CR>d
+aaa\nabab\n\nba a	0,0	/^\zsa<CR>
+aaa\nabab\n\nba a	0,0	/^\zsa<CR> n
+aaa\nabab\n\nba a	0,0	3/^\zsa<CR>
+aaa\nabab\n\nba a	0,0	?^\zsa<CR>
+aaa\nabab\n\nba a	0,0	?^\zsa<CR> N
+aaa\nabab\n\nba a	0,0	d/^\zsa<CR>
+aaa\nabab\n\nba a	0,0	c/^\zsa<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/^\zsa/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/^\zsa/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/^\zsa/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/^\zsa/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/^\zsa<CR>d
+aaa\nabab\n\nba a	0,0	/a\zs$<CR>
+aaa\nabab\n\nba a	0,0	/a\zs$<CR> n
+aaa\nabab\n\nba a	0,0	3/a\zs$<CR>
+aaa\nabab\n\nba a	0,0	?a\zs$<CR>
+aaa\nabab\n\nba a	0,0	?a\zs$<CR> N
+aaa\nabab\n\nba a	0,0	d/a\zs$<CR>
+aaa\nabab\n\nba a	0,0	c/a\zs$<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/a\zs$/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/a\zs$/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/a\zs$/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/a\zs$/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/a\zs$<CR>d
+aaa\nabab\n\nba a	0,0	/\(\zsa\)*<CR>
+aaa\nabab\n\nba a	0,0	/\(\zsa\)*<CR> n
+aaa\nabab\n\nba a	0,0	3/\(\zsa\)*<CR>
+aaa\nabab\n\nba a	0,0	?\(\zsa\)*<CR>
+aaa\nabab\n\nba a	0,0	?\(\zsa\)*<CR> N
+aaa\nabab\n\nba a	0,0	d/\(\zsa\)*<CR>
+aaa\nabab\n\nba a	0,0	c/\(\zsa\)*<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\(\zsa\)*/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\(\zsa\)*/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\(\zsa\)*/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\(\zsa\)*/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\(\zsa\)*<CR>d
+aaa\nabab\n\nba a	0,0	/\zs*<CR>
+aaa\nabab\n\nba a	0,0	/\zs*<CR> n
+aaa\nabab\n\nba a	0,0	3/\zs*<CR>
+aaa\nabab\n\nba a	0,0	?\zs*<CR>
+aaa\nabab\n\nba a	0,0	?\zs*<CR> N
+aaa\nabab\n\nba a	0,0	d/\zs*<CR>
+aaa\nabab\n\nba a	0,0	c/\zs*<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\zs*/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\zs*/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\zs*/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\zs*/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\zs*<CR>d
+aaa\nabab\n\nba a	0,0	/a\zs\+<CR>
+aaa\nabab\n\nba a	0,0	/a\zs\+<CR> n
+aaa\nabab\n\nba a	0,0	3/a\zs\+<CR>
+aaa\nabab\n\nba a	0,0	?a\zs\+<CR>
+aaa\nabab\n\nba a	0,0	?a\zs\+<CR> N
+aaa\nabab\n\nba a	0,0	d/a\zs\+<CR>
+aaa\nabab\n\nba a	0,0	c/a\zs\+<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/a\zs\+/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/a\zs\+/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/a\zs\+/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/a\zs\+/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/a\zs\+<CR>d
+aaa\nabab\n\nba a	0,0	/\zx<CR>
+aaa\nabab\n\nba a	0,0	/\zx<CR> n
+aaa\nabab\n\nba a	0,0	3/\zx<CR>
+aaa\nabab\n\nba a	0,0	?\zx<CR>
+aaa\nabab\n\nba a	0,0	?\zx<CR> N
+aaa\nabab\n\nba a	0,0	d/\zx<CR>
+aaa\nabab\n\nba a	0,0	c/\zx<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\zx/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\zx/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\zx/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\zx/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\zx<CR>d
+aaa\nabab\n\nba a	0,0	/\z(a\)<CR>
+aaa\nabab\n\nba a	0,0	/\z(a\)<CR> n
+aaa\nabab\n\nba a	0,0	3/\z(a\)<CR>
+aaa\nabab\n\nba a	0,0	?\z(a\)<CR>
+aaa\nabab\n\nba a	0,0	?\z(a\)<CR> N
+aaa\nabab\n\nba a	0,0	d/\z(a\)<CR>
+aaa\nabab\n\nba a	0,0	c/\z(a\)<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\z(a\)/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\z(a\)/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\z(a\)/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\z(a\)/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\z(a\)<CR>d
+aaa\nabab\n\nba a	0,0	/\%(a\zs\)\{2}<CR>
+aaa\nabab\n\nba a	0,0	/\%(a\zs\)\{2}<CR> n
+aaa\nabab\n\nba a	0,0	3/\%(a\zs\)\{2}<CR>
+aaa\nabab\n\nba a	0,0	?\%(a\zs\)\{2}<CR>
+aaa\nabab\n\nba a	0,0	?\%(a\zs\)\{2}<CR> N
+aaa\nabab\n\nba a	0,0	d/\%(a\zs\)\{2}<CR>
+aaa\nabab\n\nba a	0,0	c/\%(a\zs\)\{2}<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/\%(a\zs\)\{2}/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/\%(a\zs\)\{2}/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/\%(a\zs\)\{2}/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/\%(a\zs\)\{2}/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/\%(a\zs\)\{2}<CR>d
+aaa\nabab\n\nba a	0,0	/ab\zs\|a<CR>
+aaa\nabab\n\nba a	0,0	/ab\zs\|a<CR> n
+aaa\nabab\n\nba a	0,0	3/ab\zs\|a<CR>
+aaa\nabab\n\nba a	0,0	?ab\zs\|a<CR>
+aaa\nabab\n\nba a	0,0	?ab\zs\|a<CR> N
+aaa\nabab\n\nba a	0,0	d/ab\zs\|a<CR>
+aaa\nabab\n\nba a	0,0	c/ab\zs\|a<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/ab\zs\|a/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/ab\zs\|a/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/ab\zs\|a/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/ab\zs\|a/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/ab\zs\|a<CR>d
+aaa\nabab\n\nba a	0,0	/b\zs\|ab<CR>
+aaa\nabab\n\nba a	0,0	/b\zs\|ab<CR> n
+aaa\nabab\n\nba a	0,0	3/b\zs\|ab<CR>
+aaa\nabab\n\nba a	0,0	?b\zs\|ab<CR>
+aaa\nabab\n\nba a	0,0	?b\zs\|ab<CR> N
+aaa\nabab\n\nba a	0,0	d/b\zs\|ab<CR>
+aaa\nabab\n\nba a	0,0	c/b\zs\|ab<CR><F5>X<Esc>
+aaa\nabab\n\nba a	0,0	:s/b\zs\|ab/-/<CR>
+aaa\nabab\n\nba a	0,0	:s/b\zs\|ab/[&]/g<CR>
+aaa\nabab\n\nba a	0,0	:%s/b\zs\|ab/<\0>/g<CR>
+aaa\nabab\n\nba a	0,0	:g/b\zs\|ab/s//+/g<CR>
+aaa\nabab\n\nba a	0,0	v/b\zs\|ab<CR>d
+aaa\nabab\n\nba a	1,2	/foo\zsbar<CR>
+aaa\nabab\n\nba a	1,2	/foo\zsbar<CR> n
+aaa\nabab\n\nba a	1,2	3/foo\zsbar<CR>
+aaa\nabab\n\nba a	1,2	?foo\zsbar<CR>
+aaa\nabab\n\nba a	1,2	?foo\zsbar<CR> N
+aaa\nabab\n\nba a	1,2	d/foo\zsbar<CR>
+aaa\nabab\n\nba a	1,2	c/foo\zsbar<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/foo\zsbar/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/foo\zsbar/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/foo\zsbar/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/foo\zsbar/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/foo\zsbar<CR>d
+aaa\nabab\n\nba a	1,2	/foo\zebar<CR>
+aaa\nabab\n\nba a	1,2	/foo\zebar<CR> n
+aaa\nabab\n\nba a	1,2	3/foo\zebar<CR>
+aaa\nabab\n\nba a	1,2	?foo\zebar<CR>
+aaa\nabab\n\nba a	1,2	?foo\zebar<CR> N
+aaa\nabab\n\nba a	1,2	d/foo\zebar<CR>
+aaa\nabab\n\nba a	1,2	c/foo\zebar<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/foo\zebar/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/foo\zebar/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/foo\zebar/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/foo\zebar/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/foo\zebar<CR>d
+aaa\nabab\n\nba a	1,2	/\zsa<CR>
+aaa\nabab\n\nba a	1,2	/\zsa<CR> n
+aaa\nabab\n\nba a	1,2	3/\zsa<CR>
+aaa\nabab\n\nba a	1,2	?\zsa<CR>
+aaa\nabab\n\nba a	1,2	?\zsa<CR> N
+aaa\nabab\n\nba a	1,2	d/\zsa<CR>
+aaa\nabab\n\nba a	1,2	c/\zsa<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\zsa/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\zsa/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\zsa/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\zsa/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\zsa<CR>d
+aaa\nabab\n\nba a	1,2	/a\zs<CR>
+aaa\nabab\n\nba a	1,2	/a\zs<CR> n
+aaa\nabab\n\nba a	1,2	3/a\zs<CR>
+aaa\nabab\n\nba a	1,2	?a\zs<CR>
+aaa\nabab\n\nba a	1,2	?a\zs<CR> N
+aaa\nabab\n\nba a	1,2	d/a\zs<CR>
+aaa\nabab\n\nba a	1,2	c/a\zs<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/a\zs/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/a\zs/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/a\zs/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/a\zs/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/a\zs<CR>d
+aaa\nabab\n\nba a	1,2	/a\ze<CR>
+aaa\nabab\n\nba a	1,2	/a\ze<CR> n
+aaa\nabab\n\nba a	1,2	3/a\ze<CR>
+aaa\nabab\n\nba a	1,2	?a\ze<CR>
+aaa\nabab\n\nba a	1,2	?a\ze<CR> N
+aaa\nabab\n\nba a	1,2	d/a\ze<CR>
+aaa\nabab\n\nba a	1,2	c/a\ze<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/a\ze/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/a\ze/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/a\ze/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/a\ze/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/a\ze<CR>d
+aaa\nabab\n\nba a	1,2	/\zea<CR>
+aaa\nabab\n\nba a	1,2	/\zea<CR> n
+aaa\nabab\n\nba a	1,2	3/\zea<CR>
+aaa\nabab\n\nba a	1,2	?\zea<CR>
+aaa\nabab\n\nba a	1,2	?\zea<CR> N
+aaa\nabab\n\nba a	1,2	d/\zea<CR>
+aaa\nabab\n\nba a	1,2	c/\zea<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\zea/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\zea/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\zea/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\zea/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\zea<CR>d
+aaa\nabab\n\nba a	1,2	/a\zsb\|b<CR>
+aaa\nabab\n\nba a	1,2	/a\zsb\|b<CR> n
+aaa\nabab\n\nba a	1,2	3/a\zsb\|b<CR>
+aaa\nabab\n\nba a	1,2	?a\zsb\|b<CR>
+aaa\nabab\n\nba a	1,2	?a\zsb\|b<CR> N
+aaa\nabab\n\nba a	1,2	d/a\zsb\|b<CR>
+aaa\nabab\n\nba a	1,2	c/a\zsb\|b<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/a\zsb\|b/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/a\zsb\|b/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/a\zsb\|b/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/a\zsb\|b/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/a\zsb\|b<CR>d
+aaa\nabab\n\nba a	1,2	/\(a\)\zs\1<CR>
+aaa\nabab\n\nba a	1,2	/\(a\)\zs\1<CR> n
+aaa\nabab\n\nba a	1,2	3/\(a\)\zs\1<CR>
+aaa\nabab\n\nba a	1,2	?\(a\)\zs\1<CR>
+aaa\nabab\n\nba a	1,2	?\(a\)\zs\1<CR> N
+aaa\nabab\n\nba a	1,2	d/\(a\)\zs\1<CR>
+aaa\nabab\n\nba a	1,2	c/\(a\)\zs\1<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\(a\)\zs\1/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\(a\)\zs\1/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\(a\)\zs\1/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\(a\)\zs\1/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\(a\)\zs\1<CR>d
+aaa\nabab\n\nba a	1,2	/b\zea\zs<CR>
+aaa\nabab\n\nba a	1,2	/b\zea\zs<CR> n
+aaa\nabab\n\nba a	1,2	3/b\zea\zs<CR>
+aaa\nabab\n\nba a	1,2	?b\zea\zs<CR>
+aaa\nabab\n\nba a	1,2	?b\zea\zs<CR> N
+aaa\nabab\n\nba a	1,2	d/b\zea\zs<CR>
+aaa\nabab\n\nba a	1,2	c/b\zea\zs<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/b\zea\zs/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/b\zea\zs/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/b\zea\zs/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/b\zea\zs/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/b\zea\zs<CR>d
+aaa\nabab\n\nba a	1,2	/\zs<CR>
+aaa\nabab\n\nba a	1,2	/\zs<CR> n
+aaa\nabab\n\nba a	1,2	3/\zs<CR>
+aaa\nabab\n\nba a	1,2	?\zs<CR>
+aaa\nabab\n\nba a	1,2	?\zs<CR> N
+aaa\nabab\n\nba a	1,2	d/\zs<CR>
+aaa\nabab\n\nba a	1,2	c/\zs<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\zs/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\zs/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\zs/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\zs/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\zs<CR>d
+aaa\nabab\n\nba a	1,2	/\ze<CR>
+aaa\nabab\n\nba a	1,2	/\ze<CR> n
+aaa\nabab\n\nba a	1,2	3/\ze<CR>
+aaa\nabab\n\nba a	1,2	?\ze<CR>
+aaa\nabab\n\nba a	1,2	?\ze<CR> N
+aaa\nabab\n\nba a	1,2	d/\ze<CR>
+aaa\nabab\n\nba a	1,2	c/\ze<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\ze/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\ze/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\ze/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\ze/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\ze<CR>d
+aaa\nabab\n\nba a	1,2	/a\{-}\zsb<CR>
+aaa\nabab\n\nba a	1,2	/a\{-}\zsb<CR> n
+aaa\nabab\n\nba a	1,2	3/a\{-}\zsb<CR>
+aaa\nabab\n\nba a	1,2	?a\{-}\zsb<CR>
+aaa\nabab\n\nba a	1,2	?a\{-}\zsb<CR> N
+aaa\nabab\n\nba a	1,2	d/a\{-}\zsb<CR>
+aaa\nabab\n\nba a	1,2	c/a\{-}\zsb<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/a\{-}\zsb/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/a\{-}\zsb/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/a\{-}\zsb/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/a\{-}\zsb/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/a\{-}\zsb<CR>d
+aaa\nabab\n\nba a	1,2	/a*\zsb<CR>
+aaa\nabab\n\nba a	1,2	/a*\zsb<CR> n
+aaa\nabab\n\nba a	1,2	3/a*\zsb<CR>
+aaa\nabab\n\nba a	1,2	?a*\zsb<CR>
+aaa\nabab\n\nba a	1,2	?a*\zsb<CR> N
+aaa\nabab\n\nba a	1,2	d/a*\zsb<CR>
+aaa\nabab\n\nba a	1,2	c/a*\zsb<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/a*\zsb/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/a*\zsb/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/a*\zsb/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/a*\zsb/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/a*\zsb<CR>d
+aaa\nabab\n\nba a	1,2	/\<\zs\w<CR>
+aaa\nabab\n\nba a	1,2	/\<\zs\w<CR> n
+aaa\nabab\n\nba a	1,2	3/\<\zs\w<CR>
+aaa\nabab\n\nba a	1,2	?\<\zs\w<CR>
+aaa\nabab\n\nba a	1,2	?\<\zs\w<CR> N
+aaa\nabab\n\nba a	1,2	d/\<\zs\w<CR>
+aaa\nabab\n\nba a	1,2	c/\<\zs\w<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\<\zs\w/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\<\zs\w/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\<\zs\w/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\<\zs\w/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\<\zs\w<CR>d
+aaa\nabab\n\nba a	1,2	/\w\ze\><CR>
+aaa\nabab\n\nba a	1,2	/\w\ze\><CR> n
+aaa\nabab\n\nba a	1,2	3/\w\ze\><CR>
+aaa\nabab\n\nba a	1,2	?\w\ze\><CR>
+aaa\nabab\n\nba a	1,2	?\w\ze\><CR> N
+aaa\nabab\n\nba a	1,2	d/\w\ze\><CR>
+aaa\nabab\n\nba a	1,2	c/\w\ze\><CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\w\ze\>/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\w\ze\>/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\w\ze\>/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\w\ze\>/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\w\ze\><CR>d
+aaa\nabab\n\nba a	1,2	/b\ze\(a\|$\)<CR>
+aaa\nabab\n\nba a	1,2	/b\ze\(a\|$\)<CR> n
+aaa\nabab\n\nba a	1,2	3/b\ze\(a\|$\)<CR>
+aaa\nabab\n\nba a	1,2	?b\ze\(a\|$\)<CR>
+aaa\nabab\n\nba a	1,2	?b\ze\(a\|$\)<CR> N
+aaa\nabab\n\nba a	1,2	d/b\ze\(a\|$\)<CR>
+aaa\nabab\n\nba a	1,2	c/b\ze\(a\|$\)<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/b\ze\(a\|$\)/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/b\ze\(a\|$\)/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/b\ze\(a\|$\)/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/b\ze\(a\|$\)/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/b\ze\(a\|$\)<CR>d
+aaa\nabab\n\nba a	1,2	/\(a\zs\|b\)\+<CR>
+aaa\nabab\n\nba a	1,2	/\(a\zs\|b\)\+<CR> n
+aaa\nabab\n\nba a	1,2	3/\(a\zs\|b\)\+<CR>
+aaa\nabab\n\nba a	1,2	?\(a\zs\|b\)\+<CR>
+aaa\nabab\n\nba a	1,2	?\(a\zs\|b\)\+<CR> N
+aaa\nabab\n\nba a	1,2	d/\(a\zs\|b\)\+<CR>
+aaa\nabab\n\nba a	1,2	c/\(a\zs\|b\)\+<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\(a\zs\|b\)\+/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\(a\zs\|b\)\+/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\(a\zs\|b\)\+/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\(a\zs\|b\)\+/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\(a\zs\|b\)\+<CR>d
+aaa\nabab\n\nba a	1,2	/a\zeb\zsb<CR>
+aaa\nabab\n\nba a	1,2	/a\zeb\zsb<CR> n
+aaa\nabab\n\nba a	1,2	3/a\zeb\zsb<CR>
+aaa\nabab\n\nba a	1,2	?a\zeb\zsb<CR>
+aaa\nabab\n\nba a	1,2	?a\zeb\zsb<CR> N
+aaa\nabab\n\nba a	1,2	d/a\zeb\zsb<CR>
+aaa\nabab\n\nba a	1,2	c/a\zeb\zsb<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/a\zeb\zsb/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/a\zeb\zsb/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/a\zeb\zsb/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/a\zeb\zsb/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/a\zeb\zsb<CR>d
+aaa\nabab\n\nba a	1,2	/\zsa\ze<CR>
+aaa\nabab\n\nba a	1,2	/\zsa\ze<CR> n
+aaa\nabab\n\nba a	1,2	3/\zsa\ze<CR>
+aaa\nabab\n\nba a	1,2	?\zsa\ze<CR>
+aaa\nabab\n\nba a	1,2	?\zsa\ze<CR> N
+aaa\nabab\n\nba a	1,2	d/\zsa\ze<CR>
+aaa\nabab\n\nba a	1,2	c/\zsa\ze<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\zsa\ze/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\zsa\ze/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\zsa\ze/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\zsa\ze/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\zsa\ze<CR>d
+aaa\nabab\n\nba a	1,2	/.\zs.\ze.<CR>
+aaa\nabab\n\nba a	1,2	/.\zs.\ze.<CR> n
+aaa\nabab\n\nba a	1,2	3/.\zs.\ze.<CR>
+aaa\nabab\n\nba a	1,2	?.\zs.\ze.<CR>
+aaa\nabab\n\nba a	1,2	?.\zs.\ze.<CR> N
+aaa\nabab\n\nba a	1,2	d/.\zs.\ze.<CR>
+aaa\nabab\n\nba a	1,2	c/.\zs.\ze.<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/.\zs.\ze./-/<CR>
+aaa\nabab\n\nba a	1,2	:s/.\zs.\ze./[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/.\zs.\ze./<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/.\zs.\ze./s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/.\zs.\ze.<CR>d
+aaa\nabab\n\nba a	1,2	/^\zsa<CR>
+aaa\nabab\n\nba a	1,2	/^\zsa<CR> n
+aaa\nabab\n\nba a	1,2	3/^\zsa<CR>
+aaa\nabab\n\nba a	1,2	?^\zsa<CR>
+aaa\nabab\n\nba a	1,2	?^\zsa<CR> N
+aaa\nabab\n\nba a	1,2	d/^\zsa<CR>
+aaa\nabab\n\nba a	1,2	c/^\zsa<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/^\zsa/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/^\zsa/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/^\zsa/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/^\zsa/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/^\zsa<CR>d
+aaa\nabab\n\nba a	1,2	/a\zs$<CR>
+aaa\nabab\n\nba a	1,2	/a\zs$<CR> n
+aaa\nabab\n\nba a	1,2	3/a\zs$<CR>
+aaa\nabab\n\nba a	1,2	?a\zs$<CR>
+aaa\nabab\n\nba a	1,2	?a\zs$<CR> N
+aaa\nabab\n\nba a	1,2	d/a\zs$<CR>
+aaa\nabab\n\nba a	1,2	c/a\zs$<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/a\zs$/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/a\zs$/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/a\zs$/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/a\zs$/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/a\zs$<CR>d
+aaa\nabab\n\nba a	1,2	/\(\zsa\)*<CR>
+aaa\nabab\n\nba a	1,2	/\(\zsa\)*<CR> n
+aaa\nabab\n\nba a	1,2	3/\(\zsa\)*<CR>
+aaa\nabab\n\nba a	1,2	?\(\zsa\)*<CR>
+aaa\nabab\n\nba a	1,2	?\(\zsa\)*<CR> N
+aaa\nabab\n\nba a	1,2	d/\(\zsa\)*<CR>
+aaa\nabab\n\nba a	1,2	c/\(\zsa\)*<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\(\zsa\)*/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\(\zsa\)*/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\(\zsa\)*/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\(\zsa\)*/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\(\zsa\)*<CR>d
+aaa\nabab\n\nba a	1,2	/\zs*<CR>
+aaa\nabab\n\nba a	1,2	/\zs*<CR> n
+aaa\nabab\n\nba a	1,2	3/\zs*<CR>
+aaa\nabab\n\nba a	1,2	?\zs*<CR>
+aaa\nabab\n\nba a	1,2	?\zs*<CR> N
+aaa\nabab\n\nba a	1,2	d/\zs*<CR>
+aaa\nabab\n\nba a	1,2	c/\zs*<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\zs*/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\zs*/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\zs*/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\zs*/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\zs*<CR>d
+aaa\nabab\n\nba a	1,2	/a\zs\+<CR>
+aaa\nabab\n\nba a	1,2	/a\zs\+<CR> n
+aaa\nabab\n\nba a	1,2	3/a\zs\+<CR>
+aaa\nabab\n\nba a	1,2	?a\zs\+<CR>
+aaa\nabab\n\nba a	1,2	?a\zs\+<CR> N
+aaa\nabab\n\nba a	1,2	d/a\zs\+<CR>
+aaa\nabab\n\nba a	1,2	c/a\zs\+<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/a\zs\+/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/a\zs\+/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/a\zs\+/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/a\zs\+/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/a\zs\+<CR>d
+aaa\nabab\n\nba a	1,2	/\zx<CR>
+aaa\nabab\n\nba a	1,2	/\zx<CR> n
+aaa\nabab\n\nba a	1,2	3/\zx<CR>
+aaa\nabab\n\nba a	1,2	?\zx<CR>
+aaa\nabab\n\nba a	1,2	?\zx<CR> N
+aaa\nabab\n\nba a	1,2	d/\zx<CR>
+aaa\nabab\n\nba a	1,2	c/\zx<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\zx/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\zx/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\zx/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\zx/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\zx<CR>d
+aaa\nabab\n\nba a	1,2	/\z(a\)<CR>
+aaa\nabab\n\nba a	1,2	/\z(a\)<CR> n
+aaa\nabab\n\nba a	1,2	3/\z(a\)<CR>
+aaa\nabab\n\nba a	1,2	?\z(a\)<CR>
+aaa\nabab\n\nba a	1,2	?\z(a\)<CR> N
+aaa\nabab\n\nba a	1,2	d/\z(a\)<CR>
+aaa\nabab\n\nba a	1,2	c/\z(a\)<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\z(a\)/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\z(a\)/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\z(a\)/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\z(a\)/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\z(a\)<CR>d
+aaa\nabab\n\nba a	1,2	/\%(a\zs\)\{2}<CR>
+aaa\nabab\n\nba a	1,2	/\%(a\zs\)\{2}<CR> n
+aaa\nabab\n\nba a	1,2	3/\%(a\zs\)\{2}<CR>
+aaa\nabab\n\nba a	1,2	?\%(a\zs\)\{2}<CR>
+aaa\nabab\n\nba a	1,2	?\%(a\zs\)\{2}<CR> N
+aaa\nabab\n\nba a	1,2	d/\%(a\zs\)\{2}<CR>
+aaa\nabab\n\nba a	1,2	c/\%(a\zs\)\{2}<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/\%(a\zs\)\{2}/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/\%(a\zs\)\{2}/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/\%(a\zs\)\{2}/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/\%(a\zs\)\{2}/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/\%(a\zs\)\{2}<CR>d
+aaa\nabab\n\nba a	1,2	/ab\zs\|a<CR>
+aaa\nabab\n\nba a	1,2	/ab\zs\|a<CR> n
+aaa\nabab\n\nba a	1,2	3/ab\zs\|a<CR>
+aaa\nabab\n\nba a	1,2	?ab\zs\|a<CR>
+aaa\nabab\n\nba a	1,2	?ab\zs\|a<CR> N
+aaa\nabab\n\nba a	1,2	d/ab\zs\|a<CR>
+aaa\nabab\n\nba a	1,2	c/ab\zs\|a<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/ab\zs\|a/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/ab\zs\|a/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/ab\zs\|a/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/ab\zs\|a/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/ab\zs\|a<CR>d
+aaa\nabab\n\nba a	1,2	/b\zs\|ab<CR>
+aaa\nabab\n\nba a	1,2	/b\zs\|ab<CR> n
+aaa\nabab\n\nba a	1,2	3/b\zs\|ab<CR>
+aaa\nabab\n\nba a	1,2	?b\zs\|ab<CR>
+aaa\nabab\n\nba a	1,2	?b\zs\|ab<CR> N
+aaa\nabab\n\nba a	1,2	d/b\zs\|ab<CR>
+aaa\nabab\n\nba a	1,2	c/b\zs\|ab<CR><F5>X<Esc>
+aaa\nabab\n\nba a	1,2	:s/b\zs\|ab/-/<CR>
+aaa\nabab\n\nba a	1,2	:s/b\zs\|ab/[&]/g<CR>
+aaa\nabab\n\nba a	1,2	:%s/b\zs\|ab/<\0>/g<CR>
+aaa\nabab\n\nba a	1,2	:g/b\zs\|ab/s//+/g<CR>
+aaa\nabab\n\nba a	1,2	v/b\zs\|ab<CR>d
