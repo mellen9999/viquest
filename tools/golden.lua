@@ -25,6 +25,8 @@ for line in cases:gmatch('[^\n]+') do
     vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(text, '\\n', { plain = true }))
     vim.o.undolevels = 1000
     vim.api.nvim_win_set_cursor(0, { tonumber(r) + 1, tonumber(c) })
+    vim.cmd('delmarks a-zA-Z') -- no marks, and '' leads back to where the case began
+    vim.cmd("normal! m'")
     vim.fn.setcharsearch({ char = '' })
     vim.fn.setreg('/', '') -- no last pattern, and the next n goes forward
     vim.v.searchforward = 1

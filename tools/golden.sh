@@ -14,7 +14,7 @@ oracle() {
   fi
 }
 cases=test/golden.cases.tmp
-{ cat test/golden_hand.txt; build/debug/viquest-test cases "${VIQUEST_CASES:-22000}"; } > "$cases"
+{ cat test/golden_hand.txt; build/debug/viquest-test cases "${VIQUEST_CASES:-30000}"; } > "$cases"
 { printf 'local cases = [==[\n'; cat "$cases"; printf ']==]\n'; cat tools/golden.lua; } | oracle > test/golden.txt.tmp
 want=$(grep -vc '^#' "$cases")
 rm -f "$cases"

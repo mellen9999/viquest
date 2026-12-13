@@ -1,5 +1,7 @@
 // undo: each change is kept as the rows it replaced. undoing swaps them back in and keeps
-// what it took out, so the same record serves redo. where the cursor lands is vim's rule (undo.c: u_undoredo).
+// what it took out, so the same record serves redo. beside that the record keeps what vim itself would
+// have saved, block by block (u_save): not to put the text back, but because where the cursor lands and
+// where the marks go is read off those blocks (undo.c: u_undoredo).
 #include "vi.h"
 #include <string.h>
 
@@ -26,6 +28,48 @@ void undo_open(Vi *v) {
   v->ucur = v->cur;
   v->uopen = true;
   v->uforce = false;
+  v->usaved_n = 0;
+  v->upend = -1;
+  memcpy(v->umark, v->mark, sizeof v->umark);
+}
+
+// the save still open learns how many rows it became (u_getbot)
+static void settle(Vi *v) {
+  if (v->upend < 0) return;
+  Saved *e = &v->usaved[v->upend];
+  int n = e->nold + v->buf.n - v->ulines;
+  e->nnew = (uint8_t)(n < 0 ? 0 : n);
+  v->upend = -1;
+}
+
+// u_savecommon. a single row saved a moment ago is not saved twice: its save is taken up again
+void undo_save(Vi *v, int top, int n, int after) {
+  if (!v->uopen) return;
+  int lines = v->buf.n, at = -1;
+  for (int i = v->usaved_n - 1; n == 1 && i >= 0 && i >= v->usaved_n - 10; i--) {
+    const Saved *e = &v->usaved[i];
+    bool stale = i == v->upend ? v->ulines != lines : e->nnew == SAVED_END ? e->top + e->nold != lines : e->nold != e->nnew;
+    if (stale || (e->nold > 1 && top >= e->top && top < e->top + e->nold)) break;
+    if (e->nold == 1 && e->top == top) {
+      at = i;
+      break;
+    }
+  }
+  if (at >= 0 && at < v->usaved_n - 1) { // it becomes the newest again
+    settle(v);
+    Saved e = v->usaved[at];
+    memmove(&v->usaved[at], &v->usaved[at + 1], (size_t)(v->usaved_n - 1 - at) * sizeof e);
+    v->usaved[at = v->usaved_n - 1] = e;
+  } else if (at < 0) {
+    settle(v);
+    if (v->usaved_n == SAVED_N) return;
+    at = v->usaved_n++;
+    v->usaved[at] = (Saved){(uint8_t)top, (uint8_t)n, 0};
+  }
+  if (after >= 0) v->usaved[at].nnew = (uint8_t)after;
+  else if (top + n >= lines) v->usaved[at].nnew = SAVED_END;
+  else v->upend = at, v->ulines = lines;
+  if (after >= 0 && v->upend == at) v->upend = -1;
 }
 
 void undo_close(Vi *v) {
@@ -42,6 +86,12 @@ void undo_close(Vi *v) {
     top = v->ucur.r < o->n ? v->ucur.r : o->n - 1;
     eo = en = top + 1;
   }
+  settle(v);
+  for (int i = v->usaved_n - 1, lines = n->n; i >= 0; i--) { // as u will meet them: newest first
+    Saved *e = &v->usaved[i];
+    if (e->nnew == SAVED_END) e->nnew = (uint8_t)(lines > e->top ? lines - e->top : 0);
+    lines += e->nold - e->nnew;
+  }
   uint8_t old[PACK_MAX];
   int len = pack_rows(o, top, eo - top, old);
   // what was undone can no longer be redone
@@ -50,7 +100,11 @@ void undo_close(Vi *v) {
   while (v->un_n && (v->un_n == UNDO_N || v->uused + len > UNDO_POOL)) forget_oldest(v);
   if (v->uused + len > UNDO_POOL) return; // too big to keep: this change cannot be undone
   memcpy(v->upool + v->uused, old, (size_t)len);
-  v->un[v->un_n++] = (Undo){(uint16_t)v->uused, (uint16_t)len, (uint8_t)top, (uint8_t)(eo - top), (uint8_t)(en - top), o->bare, n->bare, v->ucur};
+  Undo *e = &v->un[v->un_n++];
+  *e = (Undo){.off = (uint16_t)v->uused, .len = (uint16_t)len, .top = (uint8_t)top, .nold = (uint8_t)(eo - top), .nnew = (uint8_t)(en - top), .bare_old = o->bare, .bare_new = n->bare, .cur = v->ucur};
+  e->nsaved = (uint8_t)v->usaved_n;
+  memcpy(e->saved, v->usaved, sizeof e->saved);
+  memcpy(e->mark, v->umark, sizeof e->mark);
   v->uused += len;
   v->un_at = v->un_n;
   v->ufresh = true;
@@ -73,6 +127,8 @@ bool undo_step(Vi *v, bool redo) {
   int at = redo ? v->un_at : v->un_at - 1;
   Undo *e = &v->un[at];
   Buf *b = &v->buf;
+  const Buf before = *b;
+  int here0 = e->nnew; // rows that stand now and are about to go
   uint8_t now[PACK_MAX];
   int len = pack_rows(b, e->top, e->nnew, now);
 
@@ -85,6 +141,21 @@ bool undo_step(Vi *v, bool redo) {
     l->len = *s++;
     memcpy(l->c, s, (size_t)l->len * sizeof(Cell));
     s += (size_t)l->len * sizeof(Cell);
+  }
+  // u and ^R are jumps: '' leads back to where the cursor stood. then the marks move as vim's own saves
+  // say (u_undoredo), and a-z go back to where they stood before the change, those that stood anywhere.
+  // the record keeps where they stand now, for the way back
+  mark_jump(v);
+  Spot stood[MARK_LOW];
+  memcpy(stood, v->mark, sizeof stood);
+  for (int k = 0; k < e->nsaved; k++) {
+    const Saved *sv = &e->saved[redo ? k : e->nsaved - 1 - k];
+    int here = redo ? sv->nold : sv->nnew, then = redo ? sv->nnew : sv->nold;
+    if (here != then) mark_rows(v, sv->top, sv->top + here - 1, MARK_GONE, then - here);
+  }
+  for (int i = 0; i < MARK_LOW; i++) {
+    if (e->mark[i].r >= 0) v->mark[i] = e->mark[i];
+    e->mark[i] = stood[i];
   }
   int back = e->nold; // rows put back
   v->rewound = true;
@@ -108,17 +179,29 @@ bool undo_step(Vi *v, bool redo) {
     v->un_n = v->un_at = v->uused = 0; // no room to remember the other side: history ends here
   }
 
-  // the cursor returns to where the change began, if that is at the rows just swapped. else to the first of them
+  // the cursor goes back to where the change began, if that is at or beside a block that was put back.
+  // else to the first row of a block that reads differently now
   Pos was = e->cur;
-  int row = e->top;
-  bool there = was.r >= row - 1 && was.r <= row + back;
-  if (there) row = was.r;
-  if (row >= b->n) { // the rows it stood on are gone
-    row = b->n - 1;
-    there = false;
+  int row = v->cur.r, above = INT16_MAX, blocks = e->nsaved ? e->nsaved : 1;
+  for (int k = 0; k < blocks; k++) {
+    int top = e->top, here = here0, then = back; // a change the engine did not make itself has no saves: it is one block
+    if (e->nsaved) {
+      const Saved *sv = &e->saved[redo ? k : blocks - 1 - k];
+      top = sv->top;
+      here = redo ? sv->nold : sv->nnew;
+      then = redo ? sv->nnew : sv->nold;
+    }
+    if (top >= above) continue;
+    int i = 0;
+    while (i < then && i < here && top + i < b->n && top + i < before.n && same(&b->row[top + i], &before.row[top + i])) i++;
+    if (was.r >= top - 1 && was.r <= top + then) row = above = was.r;
+    else if (i == then && above == INT16_MAX && k == blocks - 1) row = above = top;
+    else if (i < then) row = above = top + i;
   }
+  if (row >= b->n) row = b->n - 1;        // below the text: onto its last row
+  if (was.r + 1 == row && row > 0) row--; // one row off: it was an o
   v->cur.r = row;
-  v->cur.c = there ? was.c : mot_first(b, row);
+  v->cur.c = was.r == row ? was.c : mot_first(b, row);
   int last = b->row[v->cur.r].len - 1;
   if (v->cur.c > last) v->cur.c = last < 0 ? 0 : last;
   v->want = v->cur.c;

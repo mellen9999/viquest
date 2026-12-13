@@ -94,6 +94,7 @@ static void test_golden(const char *path) {
     load_text(&v, fld[0]);
     v.cur = (Pos){r, c};
     v.want = c;
+    mark_reset(&v); // as the answer key does it: no marks, and '' leads to where the case begins
     for (const char *s = fld[2]; *s;) { // commands are split by spaces. a real space key is <Space>
       if (*s == ' ') {
         s++;
@@ -102,7 +103,7 @@ static void test_golden(const char *path) {
         if (v.mode != MODE_INSERT) s += strcspn(s, " ");
       } else {
         vi_key(&v, keys_next(&s));
-        if (v.miss == MISS_ODD) odd = true;
+        if (v.miss == MISS_ODD || v.miss == MISS_MARK_ODD) odd = true;
       }
     }
     if (v.full || v.wart || odd) { // outgrew the engine's buffer, or met a vim habit or a pattern left out on purpose: proves nothing
@@ -757,7 +758,7 @@ static void test_lode(void) {
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
-                             "//??nnNN**##\\+=\r\r";
+                             "//??nnNN**##\\+=\r\r" "mmmm''``";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -1224,10 +1225,30 @@ static void gen_cmd(int level) {
   }
 }
 
-// the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, the rest search too.
+// a mark set, a jump to one, an operator over the way to one, or anything else: marks show what they are
+// worth only when the text has been changed between the setting and the jump
+static void gen_mark(void) {
+  static const char names[] = "aabbAc'`";
+  uint32_t kind = rng() % 20;
+  if (kind < 5) {
+    printf("m%c", names[rng() % (sizeof names - 1)]);
+  } else if (kind < 10) {
+    printf("%c%c", "'`"[rng() % 2], names[rng() % (sizeof names - 1)]);
+  } else if (kind < 12) {
+    int op = "dcy"[rng() % 3];
+    gen_reg();
+    printf("%c%c%c", op, "'`"[rng() % 2], names[rng() % (sizeof names - 1)]);
+    if (op == 'c') gen_text();
+  } else {
+    gen_cmd(2);
+  }
+}
+
+// the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
+// `top` search too, and the rest are longer and full of marks.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1245,8 +1266,9 @@ static int cases(int n) {
     text[o] = 0;
     int r = (int)(rng() % (uint32_t)rows), c = len[r] ? (int)(rng() % (uint32_t)len[r]) : 0;
     printf("%s\t%d,%d\t", text, r, c);
-    for (int k = 1 + (int)(rng() % 4); k > 0; k--) {
-      gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
+    for (int k = i < top ? 1 + (int)(rng() % 4) : 3 + (int)(rng() % 6); k > 0; k--) {
+      if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
+      else gen_mark();
       if (k > 1) putchar(' ');
     }
     putchar('\n');

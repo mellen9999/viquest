@@ -47,7 +47,8 @@ int op_run(Vi *v, int op, Range g) {
   }
   int rows = z.r - a.r + 1;
   bool empty = !line && !incl && rows == 1 && a.c == z.c;
-  if (b->bare && op != 'y') { // nothing is here to cut
+  if (b->bare && op != 'y') { // nothing is here to cut. c still counts as a change, one that u takes back
+    if (op == 'c') v->uforce = true, undo_save(v, 0, 1, -1);
     rest(v);
     return 0;
   }
@@ -100,20 +101,27 @@ int op_run(Vi *v, int op, Range g) {
   bool changed = false;
   if (line && op == 'c') { // the rows go, one empty row stays to write on
     if (rows > 1) {
+      undo_save(v, a.r + 1, rows - 1, 0);
       buf_del_rows(b, a.r + 1, rows - 1);
-      v->ucur.r = a.r + 1; // where vim's cursor is when it first saves for undo
+      mark_rows(v, a.r + 1, a.r + rows - 1, MARK_GONE, 1 - rows);
+      int last = b->row[a.r].len - 1; // where vim's cursor is when it first saves for undo: a row down, in a column of the first row
+      v->ucur = (Pos){a.r + 1, a.c > last ? (last < 0 ? 0 : last) : a.c};
     }
+    undo_save(v, a.r, 1, -1);
     changed = rows > 1 || b->row[a.r].len > 0;
     b->row[a.r].len = 0;
     v->cur = (Pos){a.r, 0};
   } else if (line) {
+    undo_save(v, a.r, rows, rows == b->n);
     buf_del_rows(b, a.r, rows);
+    mark_rows(v, a.r, a.r + rows - 1, MARK_GONE, -rows);
     changed = true;
     v->cur.r = a.r < b->n ? a.r : b->n - 1;
     v->cur.c = mot_first(b, v->cur.r);
   } else {
     Line *la = &b->row[a.r], *lz = &b->row[z.r];
     if (rows == 1) {
+      undo_save(v, a.r, 1, -1);
       if (end > a.c) {
         buf_del(b, a.r, a.c, end - a.c);
         changed = true;
@@ -121,9 +129,15 @@ int op_run(Vi *v, int op, Range g) {
     } else {
       int tail = lz->len - end;
       if (a.c + tail > BUF_COLS) return v->full = true, EV_BELL; // the joined row would not fit: refuse, change nothing
+      undo_save(v, a.r, rows, -1);
       memmove(&la->c[a.c], &lz->c[end], (size_t)tail * sizeof(Cell));
       la->len = a.c + tail;
       buf_del_rows(b, a.r + 1, rows - 1);
+      // as vim does it: the rows between go, then the last row is joined on. its marks keep their columns
+      // and gain the length of the first row's stump, whatever was cut from its front
+      if (rows > 2) mark_rows(v, a.r + 1, a.r + rows - 2, MARK_GONE, 2 - rows);
+      mark_cols(v, a.r + 1, -1, a.c, 0);
+      mark_rows(v, a.r + 1, a.r + 1, MARK_GONE, -1);
       changed = true;
     }
     v->cur = a;
@@ -164,8 +178,11 @@ int op_put(Vi *v, bool above, int n) {
   if (g->line) {
     int at = above ? v->cur.r : v->cur.r + 1;
     if (b->n + rows * n > BUF_ROWS) return v->full = true, EV_BELL;
+    if (b->n == 1 && !b->row[0].len) undo_save(v, 0, 1, -1); // vim counts the one empty row in
+    else undo_save(v, at, 0, -1);
     buf_ins_rows(b, at, rows * n);
     for (int i = 0; i < rows * n; i++) put_cells(&b->row[at + i], 0, row_at(text, i % rows));
+    mark_rows(v, at, INT16_MAX, rows * n, 0);
     v->cur = (Pos){at, mot_first(b, at)};
     v->want = v->cur.c;
     return EV_CHANGED | moved(v, from);
@@ -173,6 +190,7 @@ int op_put(Vi *v, bool above, int n) {
 
   Line *l = &b->row[v->cur.r];
   int col = v->cur.c + (!above && l->len > 0);
+  undo_save(v, v->cur.r, 1, -1);
   if (rows == 1) {
     int len = text[0];
     if (l->len + len * n > BUF_COLS) return v->full = true, EV_BELL;
@@ -188,6 +206,7 @@ int op_put(Vi *v, bool above, int n) {
   int r = v->cur.r;
   buf_split(b, r, col);
   buf_ins_rows(b, r + 1, total - 1);
+  mark_rows(v, r + 1, INT16_MAX, total, 0);
   for (int k = 0; k < n; k++) {
     int base = r + k * (rows - 1);
     put_cells(&b->row[base], b->row[base].len, text);
@@ -212,6 +231,7 @@ int op_join(Vi *v, int n) {
   // unless it is empty, opens with ), or the text so far ends in a space
   Line out = b->row[r];
   int col = 0, e1 = out.len > 0 ? out.c[out.len - 1].ch : 0;
+  int moved_by[BUF_ROWS], lost[BUF_ROWS]; // for the marks of each row joined on (do_join): how far along its letters went, the blanks it lost
   for (int t = 1; t < n; t++) {
     const Line *l = &b->row[r + t];
     int s = 0, space = 0;
@@ -219,14 +239,19 @@ int op_join(Vi *v, int n) {
     if (s < l->len && l->c[s].ch != ')' && out.len != 0 && e1 != '\t' && e1 != ' ') space = 1;
     if (out.len + space + l->len - s > BUF_COLS) return v->full = true, EV_BELL;
     col = out.len;
+    lost[t] = s - space;
+    moved_by[t] = out.len - lost[t];
     if (space) out.c[out.len++] = (Cell){' ', 0, 0};
     memcpy(&out.c[out.len], &l->c[s], (size_t)(l->len - s) * sizeof(Cell));
     out.len += l->len - s;
     e1 = l->len - s > 0 ? l->c[l->len - 1].ch : 0;
   }
   v->uforce = true;
+  undo_save(v, r, n, -1);
   b->row[r] = out;
   if (n > 1) buf_del_rows(b, r + 1, n - 1);
+  for (int t = 1; t < n; t++) mark_cols(v, r + t, -t, moved_by[t], lost[t]);
+  if (n > 1) mark_rows(v, r + 1, r + n - 1, MARK_GONE, 1 - n);
   v->cur.c = col;
   rest(v);
   return (n > 1 ? EV_CHANGED : 0) | moved(v, from);
@@ -238,6 +263,7 @@ int op_tilde(Vi *v, int n) {
   if (!l->len) return EV_BELL;
   bool changed = false;
   v->uforce = true;
+  undo_save(v, v->cur.r, 1, -1);
   for (; n > 0 && v->cur.c < l->len; n--, v->cur.c++) {
     char *c = &l->c[v->cur.c].ch;
     if (*c >= 'a' && *c <= 'z') *c = (char)(*c - 32), changed = true;
@@ -255,14 +281,17 @@ int op_replace(Vi *v, int ch, int n) {
   if (ch == K_ENTER) { // the letters go and the row breaks there
     if (b->n >= BUF_ROWS) return v->full = true, EV_BELL;
     v->uforce = true;
+    undo_save(v, v->cur.r, 1, -1);
     buf_del(b, v->cur.r, v->cur.c, n);
     buf_split(b, v->cur.r, v->cur.c);
+    mark_rows(v, v->cur.r + 1, INT16_MAX, 1, 0);
     v->cur = (Pos){v->cur.r + 1, 0};
     v->want = 0;
     return EV_CHANGED | EV_MOVED;
   }
   if (ch < 32 || ch > 126) return EV_BELL;
   v->uforce = true;
+  undo_save(v, v->cur.r, 1, -1);
   bool changed = false;
   for (int i = 0; i < n; i++) {
     changed |= l->c[v->cur.c + i].ch != ch;

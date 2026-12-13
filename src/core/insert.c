@@ -3,22 +3,36 @@
 #include "vi.h"
 #include "cell.h"
 
+// the first key that changes the text saves its row for undo (stop_arrow)
+static void save(Vi *v) {
+  if (v->ins_save) undo_save(v, v->cur.r, 1, -1);
+  v->ins_save = false;
+}
+
 static int type(Vi *v, int k) {
   Buf *b = &v->buf;
   Pos *p = &v->cur;
   if (k >= 32 && k <= 126) {
+    save(v);
     if (!buf_ins(b, p->r, p->c, (Cell){(char)k, 0, 0})) return v->full = true, EV_BELL;
     p->c++;
   } else if (k == K_ENTER) {
+    save(v);
     if (!buf_split(b, p->r, p->c)) return v->full = true, EV_BELL;
+    mark_rows(v, p->r + 1, INT16_MAX, 1, 0); // the marks on the row stay on it, even those past the break
     *p = (Pos){p->r + 1, 0};
   } else if (k == K_BS) {
     if (p->c > 0) {
+      save(v);
       buf_del(b, p->r, --p->c, 1);
     } else {
       if (p->r == 0) return EV_BELL;
+      save(v);
+      if (p->r == v->ins_row) undo_save(v, --v->ins_row, 2, -1); // back over the row the writing began on
       int len = b->row[p->r - 1].len;
       if (!buf_join(b, p->r - 1)) return v->full = true, EV_BELL;
+      mark_cols(v, p->r, -1, len, 0);
+      mark_rows(v, p->r, p->r, MARK_GONE, -1);
       *p = (Pos){p->r - 1, len};
     }
   } else {
@@ -44,7 +58,9 @@ int ins_begin(Vi *v, int cmd, int n) {
     if (len > 0 && (b->row[v->cur.r].c[v->cur.c].ch == ' ' || b->row[v->cur.r].c[v->cur.c].ch == '\t')) v->cur.c = len; // a row of blanks
     break;
   case 'o': case 'O':
+    undo_save(v, v->cur.r + (cmd == 'o'), 0, -1);
     if (!buf_ins_rows(b, v->cur.r + (cmd == 'o'), 1)) return v->full = true, vi_finish(v, EV_BELL);
+    mark_rows(v, v->cur.r + (cmd == 'o'), INT16_MAX, 1, 0);
     v->cur = (Pos){v->cur.r + (cmd == 'o'), 0};
     v->uforce = true;
     ev = EV_CHANGED;
@@ -52,6 +68,8 @@ int ins_begin(Vi *v, int cmd, int n) {
   }
   if (cmd != 'o' && cmd != 'O' && cmd != 'c') v->ucur = v->cur;
   v->mode = MODE_INSERT;
+  v->ins_row = v->cur.r;
+  v->ins_save = true;
   v->ins_cmd = cmd;
   v->ins_n = cmd == 'c' ? 1 : n;
   v->rec.ins = v->rec.n;
@@ -69,11 +87,13 @@ int ins_key(Vi *v, int k) {
   // a count: the typed text goes in that many times in all
   int end = v->rec.n;
   for (int i = 1; i < v->ins_n && v->rec.ok; i++) {
-    if (v->ins_cmd == 'o' || v->ins_cmd == 'O') {
+    if (v->ins_cmd == 'o' || v->ins_cmd == 'O') { // vim types an enter at the end of the row, then the text again
+      save(v);
       if (!buf_ins_rows(&v->buf, v->cur.r + 1, 1)) {
         v->full = true;
         break;
       }
+      mark_rows(v, v->cur.r + 1, INT16_MAX, 1, 0);
       v->cur = (Pos){v->cur.r + 1, 0};
     }
     for (int j = v->rec.ins; j < end; j++) type(v, v->rec.key[j]);

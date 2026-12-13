@@ -21,6 +21,7 @@ void vi_init(Vi *v) {
   buf_clear(&v->buf);
   v->reg_last = REG_NONE;
   v->locked = -1;
+  mark_reset(v);
   vi_reset(v);
 }
 
@@ -28,6 +29,7 @@ void vi_fresh(Vi *v) {
   v->un_n = v->un_at = v->uused = 0;
   v->uopen = false;
   v->mode = MODE_NORMAL;
+  mark_reset(v);
   vi_reset(v);
 }
 
@@ -59,7 +61,7 @@ static void clamp(Vi *v) {
 }
 
 int vi_finish(Vi *v, int ev) {
-  if (v->mode == MODE_NORMAL) undo_close(v);
+  if (v->mode == MODE_NORMAL) undo_close(v), mark_check(v);
   vi_reset(v);
   return ev;
 }
@@ -195,6 +197,18 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
       if (!mot_match(b, p)) m.res = MO_FAIL;
     }
     break;
+  case '\'': case '`': { // ' is the mark's row, ` the very place
+    Spot s;
+    if (!mark_get(v, v->mark_ch, &s)) {
+      m.res = MO_FAIL;
+      break;
+    }
+    int end = b->row[s.r].len - 1;
+    *p = (Pos){s.r, cmd == '`' ? (s.c > end ? (end < 0 ? 0 : end) : s.c) : mot_first(b, s.r)};
+    m.line = cmd == '\'';
+    m.one = !m.line;
+    break;
+  }
   case '/': case '?': case 'n': case 'N': case '*': case '#': { // * and # look from where their word begins
     int len;
     m.one = true;
@@ -316,6 +330,7 @@ static int run(Vi *v, int k, int cmd) {
     if (cmd == 'u' || cmd == K_CTRL_R) {
       bool any = false;
       while (n-- > 0 && undo_step(v, cmd != 'u')) any = true;
+      v->want = v->cur.c; // even with nothing to take back, the column held for j and k is let go
       return vi_finish(v, any ? EV_CHANGED | EV_MOVED : EV_BELL);
     }
     undo_open(v);
@@ -327,12 +342,20 @@ static int run(Vi *v, int k, int cmd) {
 
   lock = gate(v, cmd);
   // a count or an operator followed by something that is not a move is thrown away, like vim
-  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~r\"", cmd) || cmd == K_CTRL_R) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
+  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rm\"", cmd) || cmd == K_CTRL_R) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
 
   if (in("*#", cmd) && !find_star(v, cmd)) return vi_finish(v, EV_BELL);
   Mo m = motion(v, cmd, n, counted, op);
   if (m.res == MO_FAIL && in("/?nN*#", cmd)) v->miss = v->pat[0] ? MISS_PAT : MISS_OLD;
+  if (m.res == MO_FAIL && in("'`", cmd)) {
+    Spot why;
+    mark_get(v, v->mark_ch, &why);
+    v->miss = why.r;
+    v->miss_mark = v->mark_ch;
+  }
+  if (m.res != MO_FAIL && (in("G{}%/?nN*#'`", cmd) || cmd == CMD_GG)) mark_jump(v); // these are jumps: '' leads back
+  if ((cmd & CMD_OBJ) && in("()b[]{}B<>", cmd & 0xff)) mark_jump(v); // and so is looking for a block, found or not (current_block)
   if (!op || m.res == MO_FAIL) return go(v, cmd, m); // an operator whose move fails is dropped: only the move's own effect stays
   return operate(v, op, m);
 }
@@ -370,6 +393,20 @@ static int normal(Vi *v, int k) {
       return vi_finish(v, ev);
     } else if (first == 'i' || first == 'a') {
       cmd = CMD_OBJ | first << 8 | k;
+    } else if (first == 'm') {
+      if (mark_index(k) >= 0) {
+        v->mark[mark_index(k)] = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
+      } else if (k == '\'' || k == '`') {
+        mark_jump(v);
+        v->pc_was = v->pc; // it holds even though the cursor has not moved
+      } else {
+        v->miss = MISS_MARK_ODD;
+        return vi_finish(v, EV_BELL);
+      }
+      return vi_finish(v, 0);
+    } else if (first == '\'' || first == '`') {
+      v->mark_ch = k;
+      cmd = first;
     } else {
       if (k < 32 || k > 126) return vi_finish(v, EV_BELL);
       v->find = first;
@@ -391,7 +428,7 @@ static int normal(Vi *v, int k) {
       v->wait = k;
       return pending(v, k);
     }
-    if (in("ftFTg", k) || (k == 'r' && !v->op) || (v->op && (k == 'i' || k == 'a'))) {
+    if (in("ftFTg'`", k) || (in("rm", k) && !v->op) || (v->op && (k == 'i' || k == 'a'))) {
       if (!(v->op && (k == 'i' || k == 'a')) && (lock = gate(v, k == 'g' ? CMD_GG : k)) > 0) return lock;
       v->wait = k;
       vi_rec(v, k);
@@ -433,7 +470,10 @@ static int line_key(Vi *v, int k) {
     v->mode = MODE_NORMAL;
     for (const char *s = v->line; *s; s++) vi_rec(v, *s); // . types the line as it stood, not the slips on the way
     vi_rec(v, k);
-    if (!find_set(v, v->line_dir, v->line)) return vi_finish(v, EV_BELL);
+    if (!find_set(v, v->line_dir, v->line)) {
+      v->want = v->cur.c; // a search that cannot even begin still lets go of the column held for j and k
+      return vi_finish(v, EV_BELL);
+    }
     return run(v, k, v->line_dir);
   }
   return EV_PENDING;

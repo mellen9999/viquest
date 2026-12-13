@@ -2,7 +2,8 @@
 // behaviour follows vim defaults and is checked against real vim's answers (test/golden.txt).
 // known gaps, on purpose: % does not pair /* */ or #if #else #endif, { } know nothing of nroff macros,
 // . after a change whose command now fails types nothing (vim would run the typed text as commands),
-// and a search pattern is read for the common part of vim's regex and refused for the rest (search.c).
+// a search pattern is read for the common part of vim's regex and refused for the rest (search.c),
+// and the marks are a-z, A-Z and the jump-back mark (' or `): the others vim keeps are refused (mark.c).
 #pragma once
 #include "buf.h"
 
@@ -20,8 +21,9 @@ enum { WANT_END = 1 << 20 }; // the aimed column after $: the end of whatever ro
 enum { MODE_NORMAL, MODE_INSERT, MODE_SEARCH }; // search: the line after / or ? is being typed
 enum { PAT_MAX = 48 };                           // the longest pattern, in characters
 // why a search failed: nothing matches, there is no pattern yet, no word is under the cursor,
-// or the pattern asks for something this engine does not read (see search.c)
-enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD };
+// or the pattern asks for something this engine does not read (see search.c).
+// and why a jump to a mark failed: it is not set (or its row is gone), or it is a mark this engine does not keep
+enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD, MISS_MARK, MISS_MARK_ODD };
 
 // registers: 0 holds the last yank, 1-9 the last big cuts, then the small cut ("-), then a-z
 enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3 }; // quote: "" typed out
@@ -29,7 +31,20 @@ enum { REG_POOL = 12288, UNDO_N = 64, UNDO_POOL = 16384, REC_MAX = 128 };
 enum { PACK_ROW = 1 + BUF_COLS * 3, PACK_MAX = BUF_ROWS * PACK_ROW }; // rows packed as: length byte, then the cells
 
 typedef struct { uint16_t off, len; uint8_t rows; bool line; } Reg;      // rows 0: empty. line: whole rows
-typedef struct { uint16_t off, len; uint8_t top, nold, nnew; bool bare_old, bare_new; Pos cur; } Undo; // nold rows are stored, nnew rows stand in the buffer from row top
+// a named place. r < 0: not set. a mark may stand past the end of its row, or of the text: a jump to it
+// then lands on the last character, or fails
+typedef struct { int16_t r, c; } Spot;
+enum { MARK_LOW = 26, MARK_N = 52, MARK_GONE = 1 << 20 }; // a-z, then A-Z
+// what vim saves for undo, as it saves it (undo.c: u_save): nold rows from row top, which the command left as nnew rows.
+// the text is not put back from these (see Undo), but the marks are moved by them when u or ^R runs
+typedef struct { uint8_t top, nold, nnew; } Saved;
+enum { SAVED_N = BUF_ROWS + 4, SAVED_END = 255 }; // nnew while the command runs: the save reached the last row, so whatever stands below its top in the end
+typedef struct {
+  uint16_t off, len; uint8_t top, nold, nnew; bool bare_old, bare_new; Pos cur; // nold rows are stored, nnew rows stand in the buffer from row top
+  Saved saved[SAVED_N]; // oldest first
+  uint8_t nsaved;
+  Spot mark[MARK_LOW];  // a-z as they stood before the command. after u, as they stood before the u
+} Undo;
 typedef struct { uint8_t key[REC_MAX]; int n, count, reg, ins; bool up, ok; } Rec; // one command as typed, less its count and register. ins: where its typed text starts, 0 none
 
 typedef struct {
@@ -45,7 +60,11 @@ typedef struct {
   int line_dir;
   char pat[PAT_MAX + 1];  // the last pattern looked for, and which way (/ or ?), for n and N. it outlives the room
   int pat_dir;
-  int miss;            // why a search just failed, MISS_*. whoever reads it clears it
+  int miss;            // why a search or a jump to a mark just failed, MISS_*. whoever reads it clears it
+  int miss_mark;       // and the mark that jump named
+  Spot mark[MARK_N];   // a-z die with their row and come back with u. A-Z only move
+  Spot pc, pc_was;     // where the last jump began, for '' and ``. and what that was before, should the jump go nowhere
+  int mark_ch;         // the letter typed after ' or `
   int via;             // the move that carried the cursor in the last command, 0 if it was not a plain move
   uint32_t keys;       // bit per SK_* the hero owns
   int locked;          // SK_* the last key needed and did not have
@@ -72,9 +91,15 @@ typedef struct {
   bool uopen, uforce;  // uforce: the command counts as a change even if the text came out the same
   bool ufresh;         // this key closed a command and its record is the newest: undo_amend may fold more into it
   Pos ucur;            // where undo puts the cursor back
+  Saved usaved[SAVED_N]; // what the command now running has saved, oldest first
+  int usaved_n;
+  int upend, ulines;   // the save whose nnew is not known yet, -1 none, and how many rows the text had when it was made
+  Spot umark[MARK_LOW]; // a-z as they stood when the command began
 
   Rec rec, dot;        // the command being typed, and the last change, for .
   int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
+  int ins_row;         // the row it began on: a backspace that joins that row to the one above saves both for undo
+  bool ins_save;       // nothing has been typed yet: the first key that changes the text saves its row
 } Vi;
 
 void vi_init(Vi *v);         // an empty buffer, no keys owned, no history
@@ -119,6 +144,15 @@ typedef struct { uint8_t end[BUF_ROWS][BUF_COLS + 1]; bool any[BUF_ROWS]; } Hits
 bool find_map(const Vi *v, Hits *h);                                   // false: no pattern, or one that is not read here
 bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back); // the nth match from p. false: none, p stays
 
+// marks (mark.c)
+int mark_index(int key);                                  // a-z: 0-25, A-Z: 26-51, else -1
+void mark_reset(Vi *v);                                   // no marks, and '' leads to where the cursor stands
+void mark_jump(Vi *v);                                    // a jump begins here: '' will lead back
+void mark_check(Vi *v);                                   // a command is over. a jump that went nowhere leaves '' as it was
+bool mark_get(const Vi *v, int key, Spot *at);            // where ' or ` and this key lead. false: nowhere, and why is in *at.r (MISS_*)
+void mark_rows(Vi *v, int r1, int r2, int by, int after); // rows r1..r2 moved by `by` (MARK_GONE: cut), every row below by `after`
+void mark_cols(Vi *v, int r, int rows, int cols, int gone); // row r became part of the row `rows` away: its marks move that far and `cols` along. gone: the blanks it lost in front
+
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
 typedef struct { Pos a, z; bool incl, line, one; } Range; // one: a move whose cut always goes to register 1
 int op_run(Vi *v, int op, Range g);           // d c y
@@ -140,6 +174,8 @@ bool pool_put(uint8_t *pool, int cap, int *used, int off, int old, const uint8_t
 
 // undo (undo.c)
 void undo_open(Vi *v);                        // a command that may change the text begins
+void undo_save(Vi *v, int top, int n, int after); // it is about to change n rows from row top, as vim's u_save is told.
+                                              // after: how many rows will stand there instead, -1 when only the end will tell
 void undo_close(Vi *v);                       // it is over: remember what it changed
 bool undo_step(Vi *v, bool redo);             // false: nothing to undo
 void undo_amend(Vi *v);                       // the world changed the text because of the command just over: its record takes that in

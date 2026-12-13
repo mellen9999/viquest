@@ -17,6 +17,7 @@ ITEM(LENS,   "lens",   "you can take a thing whole")
 ITEM(BOTTLE, "bottle", "you can carry text with you")
 ITEM(ECHO,   "echo",   "you can take back and redo")
 ITEM(STONE,  "lodestone", "you can fly to a name")
+ITEM(CHALK,  "chalk",  "you can fly back to a mark")
 
 // KEY(id, item that grants it, keys on the card, keys on the bar, commands it unlocks, one-line help)
 // commands: the exact keys, split by spaces. a count is no command: the engine asks for SK_COUNT itself
@@ -43,3 +44,6 @@ KEY(UNDO,   ECHO,   "u ^R",     "u",    "u ^R",        "u: take back a change. ^
 KEY(DOT,    ECHO,   ".",        ".",    ".",           "do the last change again, here")
 KEY(SEARCH, STONE,  "/ ? n N",  "/?nN", "/ ? n N",     "/name enter: fly to it. ?: back. n N: more")
 KEY(STAR,   STONE,  "* #",      "*#",   "* #",         "fly to the next word like this one. #: back")
+KEY(MARK,   CHALK,  "m ' `",    "m'`",  "m ' `",       "ma: mark here. 'a: fly to its row. `a: to it")
+KEY(BACK,   CHALK,  "'' ``",    "",     "",            "back to where your last leap began")
+KEY(WARP,   CHALK,  "mA 'A",    "",     "",            "mA lasts: 'A flies back from any room")

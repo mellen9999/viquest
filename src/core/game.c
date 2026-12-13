@@ -111,6 +111,11 @@ static void play_key(Game *g, int k) {
   case MISS_OLD: game_say(g, "no name to look for yet. type / and a name, then enter."); break;
   case MISS_WORD: game_say(g, "no word under you to look for."); break;
   case MISS_ODD: game_say(g, "the lodestone does not read that sign."); break;
+  case MISS_MARK:
+    if (g->vi.miss_mark == '\'' || g->vi.miss_mark == '`') game_say(g, "the place your last leap began is gone.");
+    else game_say(g, "no spot here is marked %c. m%c marks the one you stand on.", g->vi.miss_mark, g->vi.miss_mark);
+    break;
+  case MISS_MARK_ODD: game_say(g, "the chalk writes letters only: a to z, and A to Z."); break;
   }
   g->rewound = g->vi.rewound;
   g->wrote = (ev & EV_CHANGED) != 0;
