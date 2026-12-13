@@ -9,7 +9,7 @@ ragged
 say a chest, and three locks with the same wrong word. do the work once. the echo does it again.
 hint take the chest. 2j, then ci[ and open, esc. then j and a dot. and again.
 map
-|  #    [echo]
+|  #    [chest]
 |<                               >
 |  [shut]
 |  [shut]
@@ -17,7 +17,7 @@ map
 |
 |  v
 tag
-|  5    CCCCCC
+|  5    CCCCCCC
 |4                               2
 |  L    L
 |  L    L

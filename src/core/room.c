@@ -800,7 +800,7 @@ void room_tick(Game *g) {
   census(g);
   if (dies(g)) return; // the cut itself was the end: no door, no chest after that
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur);
-  bool fresh = !same(g->feet, g->vi.cur) || (now && (now->kind != g->ground.kind || now->id != g->ground.id));
+  bool fresh = g->knock || !same(g->feet, g->vi.cur) || (now && (now->kind != g->ground.kind || now->id != g->ground.id));
   if (now && now->kind == KD_DOOR && g->w.scr[g->scr].door[now->id].call && vi_called(&g->vi)) fresh = true; // called by name from its own step
   if (now && now->kind == KD_BEACON && vi_marked(&g->vi)) fresh = true; // and a beacon flown to from where it stands
   if (g->vi.mode == MODE_INSERT || g->vi.vis) fresh = false; // writing or lighting, not walking: the landing comes when it ends

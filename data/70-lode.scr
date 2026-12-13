@@ -11,14 +11,14 @@ ragged
 say a chest. and the way down is a word: a door that answers only to its name. / and the name, then enter: you fly to it.
 hint w is the chest. then /seam and enter.
 map
-|  #    [lodestone]
+|  #    [chest]
 |
 |  the old hands cut a name by every way down,
 |  so the next one in could ask the rock for it.
 |
 |seam
 tag
-|  5    CCCCCCCCCCC
+|  5    CCCCCCC
 |
 |
 |

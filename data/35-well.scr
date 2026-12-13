@@ -8,7 +8,7 @@ ragged
 say a long way down. the chest is near, the door is at the very bottom.
 hint take the chest. G drops to the last row and lands on its first thing: the door. gg is the first row.
 map
-|  <   [ladder]
+|  <   [chest]
 |
 |   ~~~~~~~~~~~~~~
 |  ~~~~~~~~~~~~~~~~
@@ -20,7 +20,7 @@ map
 |
 |      v
 tag
-|  4   CCCCCCCC
+|  4   CCCCCCC
 |
 |   VVVVVVVVVVVVVV
 |  VVVVVVVVVVVVVVVV

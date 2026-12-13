@@ -134,7 +134,13 @@ static void play_key(Game *g, int k) {
     g->feet = g->vi.cur;
     g->ground = at ? *at : (Cell){0};
   }
+  // standing in a wall door, the key that walks out through that wall goes through it, though vi cannot move there
+  const Cell *on = buf_at(&g->vi.buf, g->vi.cur);
+  bool out = vi_idle(&g->vi) && !g->vi.vis && on && on->kind == KD_DOOR && on->id >= DR_N && on->id <= DR_W &&
+             !g->w.scr[g->scr].door[on->id].hook && k == " kljh"[on->id];
+  Pos was = g->vi.cur;
   int ev = stroke(g, k);
+  g->knock = out && g->vi.cur.r == was.r && g->vi.cur.c == was.c && !(ev & EV_CHANGED);
   char host[sizeof g->vi.line] = ""; // the game's own word, at the end of a line
   if (ev & EV_HOST) memcpy(host, g->vi.line, sizeof host);
   if ((ev & EV_HOST) && !(ev & (EV_CHANGED | EV_MOVED))) {
@@ -194,6 +200,7 @@ static void play_key(Game *g, int k) {
     if (!typing || (ev & EV_CHANGED)) room_tick(g); // every key that vi took is one tick of the world, and a reel that changed the text and left a line open is one too
     shade_settle(g);
   }
+  g->knock = false;
   if (host[0]) run_cmd(g, host); // after what the line did before it: the room is mended first
 }
 

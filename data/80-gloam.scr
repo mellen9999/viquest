@@ -15,14 +15,14 @@ map
 |  murk  the sun is down behind the hill.
 |        no light reaches here but your own.
 |
-|  #    [lantern]
+|  #    [chest]
 tag
 |  1
 |
 |  FFFF
 |
 |
-|  5    CCCCCCCCC
+|  5    CCCCCCC
 door 5 pass10 5
 door 1 slay
 chest lantern

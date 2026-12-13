@@ -42,7 +42,7 @@ map
 |            ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
 |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 |
-|   [hook]                                                >
+|   [chest]                                               >
 |
 |                    coil                    beam
 |
@@ -50,7 +50,7 @@ tag
 |            VVVVVVVVVVVVVVVV1VVVVVVVVVVVVVV
 |            VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |
-|   CCCCCC                                                2
+|   CCCCCCC                                               2
 |
 |                    SSSS                    SSSS
 |

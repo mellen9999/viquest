@@ -34,7 +34,7 @@ ragged
 say heaps of nothing, bare rows between them. the chest holds a longer stride.
 hint take the chest. } leaps to the next bare row. 5} goes all the way to the door.
 map
-|  <   [stride]
+|  <   [chest]
 |
 |~~~~~~~~~~~~~~~~~~~
 |~~~~~~~~~~~~~~~~~~~
@@ -47,7 +47,7 @@ map
 |
 |>
 tag
-|  4   CCCCCCCC
+|  4   CCCCCCC
 |
 |VVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVV
@@ -73,7 +73,7 @@ map
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~([~~~~~~~~~~~~
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|<   [twin]   )~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|<   [chest]  )~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 |~~~~~~~~~~]{~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~}v~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -81,7 +81,7 @@ tag
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVSSVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
-|4   CCCCCC   SVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
+|4   CCCCCCC  SVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVSSVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVS3VVVVVVVVVVVVVVVVVVVVVVVVVVVVV

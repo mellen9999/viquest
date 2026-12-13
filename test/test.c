@@ -567,6 +567,12 @@ static void test_grid(void) {
   CHECK(g.scr == stair1, "grid: the sigil door did not open from the far side");
   feed("jk");
   CHECK(g.scr == past && g.sigils[z] == 0, "grid: an opened sigil door asked for a sigil again");
+  feed("j");
+  CHECK(g.scr == stair1, "grid: the key out through the door just come in by did not go back through it");
+  feed("k");
+  CHECK(g.scr == past, "grid: the key out through a door stood in did not take it");
+  feed("l");
+  CHECK(g.scr == past, "grid: a key along the wall took the door");
 
   in_room("stair3", "jb"); // b from the row below would wrap onto the chart, were the east pit not the last thing in its row
   CHECK(!g.picked[g.scr] && game_said(&g, "you fall"), "grid: the ledge's chart can be had by a wrap");

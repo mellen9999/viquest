@@ -9,7 +9,7 @@ ragged
 say a chest. and a lock with one wrong word, right under it.
 hint take the chest, then 4j: you stand in the middle of locked. ciw, open, esc. iw is the word you stand in, all of it.
 map
-|  #    [lens]
+|  #    [chest]
 |
 |  seen through glass, a word is one thing.
 |
@@ -17,7 +17,7 @@ map
 |
 |  v
 tag
-|  5    CCCCCC
+|  5    CCCCCCC
 |
 |
 |
