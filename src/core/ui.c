@@ -284,13 +284,13 @@ static void hud(const Game *g, Screen *s) {
   // the key bar: when the hero holds more than fits, the oldest keys make way. :keys still lists them all
   int from = 0, wide = 0;
   for (int i = 0; i < SK_N; i++)
-    if ((g->vi.keys & (1u << i)) && key_bar[i][0]) wide += (int)strlen(key_bar[i]) + 1;
+    if ((g->vi.keys & (1ull << i)) && key_bar[i][0]) wide += (int)strlen(key_bar[i]) + 1;
   for (; wide - 1 > room - (from ? 3 : 0) && from < SK_N; from++)
-    if ((g->vi.keys & (1u << from)) && key_bar[from][0]) wide -= (int)strlen(key_bar[from]) + 1;
+    if ((g->vi.keys & (1ull << from)) && key_bar[from][0]) wide -= (int)strlen(key_bar[from]) + 1;
   c = 2;
   if (from) c = text(s, 1, c, "..", C_WHITE, 0) + 1;
   for (int i = from; i < SK_N; i++)
-    if ((g->vi.keys & (1u << i)) && key_bar[i][0]) c = text(s, 1, c, key_bar[i], C_WHITE, A_BOLD) + 1;
+    if ((g->vi.keys & (1ull << i)) && key_bar[i][0]) c = text(s, 1, c, key_bar[i], C_WHITE, A_BOLD) + 1;
 
   if (g->cmd) {
     snprintf(buf, sizeof buf, " :%s_ ", g->cmdline);
@@ -353,7 +353,7 @@ static void codex(const Game *g, Screen *s) {
   text(s, 1, 2, "the keys you hold", C_YELLOW, A_BOLD);
   int r = 3, skip = g->card_arg, left = 0;
   for (int i = 0; i < SK_N; i++) {
-    if (!(g->vi.keys & (1u << i)) || skip-- > 0) continue;
+    if (!(g->vi.keys & (1ull << i)) || skip-- > 0) continue;
     if (r >= 3 + CODEX_ROWS) {
       left++;
       continue;

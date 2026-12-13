@@ -40,7 +40,7 @@ static uint32_t rng(void) {
 // "ab c\nde" with a literal backslash-n between rows
 static void load_text(Vi *v, const char *t) {
   vi_init(v);
-  v->keys = ~0u;
+  v->keys = ~0ull;
   buf_push(&v->buf, 0, (Cell){'a', 0, 0}); // as the answer key does it: every case starts with x as the last change
   vi_key(v, 'x');
   vi_fresh(v);
@@ -621,8 +621,8 @@ static bool tip_true(const Game *begun) {
   CHECK(ok, "shade: in %s it said %s (kind %d), and those keys do not do it: from %d,%d for %d,%d it comes to %d,%d", g.w.scr[begun->scr].name,
         g.shade.tip, g.shade.tip_kind, begun->vi.cur.r, begun->vi.cur.c, g.shade.tip_at.r, g.shade.tip_at.c, t.vi.cur.r, t.vi.cur.c);
   if (!ok) {
-    printf("begun: state %d card %d cmd %d mode %d count %d op %d wait %d reg %d keys %x now keys %x items %x/%x shade keys %d\n", begun->state, begun->card, begun->cmd,
-           begun->vi.mode, begun->vi.count, begun->vi.op, begun->vi.wait, begun->vi.reg, begun->vi.keys, g.vi.keys, begun->items, g.items, begun->shade.keys);
+    printf("begun: state %d card %d cmd %d mode %d count %d op %d wait %d reg %d keys %llx now keys %llx items %x/%x shade keys %d\n", begun->state, begun->card, begun->cmd,
+           begun->vi.mode, begun->vi.count, begun->vi.op, begun->vi.wait, begun->vi.reg, (unsigned long long)begun->vi.keys, (unsigned long long)g.vi.keys, begun->items, g.items, begun->shade.keys);
     Game now = g;
     g = *begun;
     show();
@@ -681,7 +681,7 @@ static void test_search(void) {
   CHECK(v.cur.r == 0 && v.cur.c == 4 && v.buf.n == 1 && v.buf.row[0].len == 7, "search: dn did not cut to the next match (%d rows)", v.buf.n);
 
   vi_init(&v);
-  v.keys = ~0u;
+  v.keys = ~0ull;
   v.buf.n = BUF_ROWS;
   for (int r = 0; r < BUF_ROWS; r++)
     for (int c = 0; c < BUF_COLS; c++) buf_push(&v.buf, r, (Cell){r == BUF_ROWS - 1 && c == BUF_COLS - 1 ? 'x' : 'a', 0, 0});
@@ -707,10 +707,10 @@ static void test_search(void) {
   CHECK(!game_said(&g, "no name"), "search: the pattern did not come along to the next place");
   in_room("page4", "n");
   CHECK(game_said(&g, "no name to look for yet"), "search: a new game kept the old pattern");
-  g.vi.keys &= ~(1u << SK_SEARCH);
+  g.vi.keys &= ~(1ull << SK_SEARCH);
   feed("/");
   CHECK(game_said(&g, "you need the lodestone") && g.vi.mode == MODE_NORMAL, "search: / worked without the lodestone");
-  g.vi.keys = ~0u;
+  g.vi.keys = ~0ull;
   feed("/the<CR>");
   CHECK(g.vi.cur.r == at.r && g.vi.cur.c == at.c && buf_ch(&g.vi.buf, at) == 't', "search: /the did not land on the");
 }

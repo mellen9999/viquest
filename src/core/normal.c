@@ -100,14 +100,14 @@ static int skill(int cmd) {
 
 static bool holds(const Vi *v, int cmd) {
   int sk = skill(cmd);
-  return sk >= 0 && (v->keys & (1u << sk));
+  return sk >= 0 && (v->keys & (1ull << sk));
 }
 
 // 0 when the hero may use the command, else the event to return. -1: no such command
 int vi_gate(Vi *v, int cmd) {
   int sk = skill(cmd);
   if (sk < 0) return -1;
-  if (v->keys & (1u << sk)) return 0;
+  if (v->keys & (1ull << sk)) return 0;
   v->locked = sk;
   return vi_finish(v, EV_LOCKED);
 }
@@ -247,7 +247,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
 bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
   char tok[3] = {(char)cmd, cmd == 'g' ? 'g' : 0, 0};
   int sk = key_skill(tok);
-  if (sk < 0 || !(v->keys & (1u << sk)) || (counted && !(v->keys & (1u << SK_COUNT)))) return false;
+  if (sk < 0 || !(v->keys & (1ull << sk)) || (counted && !(v->keys & (1ull << SK_COUNT)))) return false;
   int find = v->find, find_ch = v->find_ch, dir = v->pat_dir, miss = v->miss;
   char pat[sizeof v->pat];
   if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
@@ -491,7 +491,7 @@ static int normal(Vi *v, int k) {
     }
   } else {
     if ((k >= '1' && k <= '9') || (k == '0' && v->count > 0)) {
-      if (!(v->keys & (1u << SK_COUNT))) {
+      if (!(v->keys & (1ull << SK_COUNT))) {
         v->locked = SK_COUNT;
         return vi_finish(v, EV_LOCKED);
       }

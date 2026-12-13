@@ -35,7 +35,7 @@ typedef struct {
   Buf buf;       // the text when the stretch began
   Pos at;        // where the hero stood then
   int want;      // and the column j and k aimed for
-  uint32_t held; // and the keys they held
+  uint64_t held; // and the keys they held
   char pat[PAT_MAX + 1]; // and what n would have looked for, and which way
   int pat_dir;
   bool lined;    // a name was typed in this stretch. it serves n from here on, so only a shorter search is worth telling

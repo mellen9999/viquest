@@ -42,10 +42,13 @@ const uint8_t key_item[SK_N] = {
 #undef KEY
 #undef ITEM
 
-uint32_t item_keys(uint32_t items) {
-  uint32_t k = 0;
+_Static_assert(SK_N <= 64, "a hero's keys are one bit each in 64");
+_Static_assert(IT_N <= 32, "a hero's items are one bit each in 32");
+
+uint64_t item_keys(uint32_t items) {
+  uint64_t k = 0;
   for (int i = 0; i < SK_N; i++)
-    if (items & (1u << key_item[i])) k |= 1u << i;
+    if (items & (1u << key_item[i])) k |= 1ull << i;
   return k;
 }
 
