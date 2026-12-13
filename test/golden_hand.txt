@@ -4251,3 +4251,95 @@ x(_ [( )(,.\nbb  b a{	1,6	<C-v> gP gP
 x\n aab"(ac\na  " ' x'a ' \n<a    bb \nb " c" 	0,0	V 2gP 2gP
 c">a"a)a	0,4	v gP p
 b'   ' b)	0,4	<C-v> gP 1gp
+# R writes over the letters in its way: backspace puts back what it wrote over, what r wrote over before it, an enter, a count, . and gi after
+abcdef\nxyz	0,1	R<F5>XY<Esc>
+abcdef\nxyz	0,1	R<F5>XYZWVU<Esc>
+abcdef\nxyz	0,1	R<F5>XY<BS><Esc>
+abcdef\nxyz	0,1	R<F5>XY<BS><BS><BS><Esc>
+abcdef\nxyz	0,1	R<F5>X<CR>Y<Esc>
+abcdef\nxyz	0,1	R<F5>X<CR><BS>Y<Esc>
+abcdef\nxyz	0,1	R<F5>X<CR><BS><BS>Y<Esc>
+abcdef\nxyz	0,1	3R<F5>XY<Esc>
+abcdef\nxyz	0,1	3R<F5>XYZWVU<Esc>
+abcdef\nxyz	0,1	R<F5>XY<Esc> j.
+abcdef\nxyz	0,1	R<F5>XY<Esc> u
+abcdef\nxyz	0,1	R<F5>XY<Esc> `[
+abcdef\nxyz	0,1	R<F5>XY<Esc> `]
+abcdef\nxyz	0,1	2R<F5>X<CR>Y<Esc>
+abcdef\nxyz	0,1	R<F5><BS>X<Esc>
+abcdef\nxyz	0,1	R<F5><BS><BS>X<Esc>
+abcdef\nxyz	0,1	R<F5>XYZWVU<BS><BS><Esc>
+abcdef\nxyz	0,1	R<F5>XYZWVU<BS><BS><BS><BS><BS><BS><Esc>
+abcdef\nxyz	0,1	jR<F5>XYZW<BS><BS><BS><Esc>
+abcdef\nxyz	0,1	R<F5>XY<Esc> 3.
+abcdef\nxyz	0,1	R<F5>XY<Esc> gi<F5>Q<Esc>
+abcdef\nxyz	0,1	R<F5><CR><Esc>
+abcdef\nxyz	0,1	R<F5><CR><CR><BS><Esc>
+abcdef\nxyz	0,1	R<F5>X<CR>Y<BS><BS>Z<Esc>
+abcdef\nxyz	0,1	$R<F5>XY<Esc>
+abcdef\nxyz	0,1	jjR<F5>XY<BS><BS><BS><Esc>
+abcdef\nxyz	0,1	R<F5>X<Esc> u <C-r>
+abcdef\nxyz	0,1	R<F5>X<CR>Y<Esc> u
+abcdef\nxyz	0,1	R<F5>X<CR>Y<Esc> j.
+abcdef\nxyz	0,1	R<F5>XY<C-c>
+abcdef\nxyz	0,1	3R<F5>XY<C-c>
+abcdef\nxyz	0,1	R<F5>X<Esc> `^
+	0,0	R<F5>XY<Esc>
+	0,0	R<F5>XY<BS><BS><BS><Esc>
+abcdef\nxyz	0,1	jR<F5><BS>X<Esc>
+abcdef\nxyz	0,1	jR<F5><BS><BS>X<Esc>
+abcdef\nxyz	0,1	R<F5><BS>X<BS>Y<Esc>
+abcdef\nxyz	0,1	R<F5><BS>X<BS><BS>Y<Esc>
+abcdef\nxyz	0,1	R<F5><BS>X<Esc> `[
+abcdef\nxyz	0,1	R<F5><BS>XY<Esc> u
+abcdef\nxyz	0,1	R<F5><BS>XY<Esc> j.
+abcdef\nxyz	0,1	jR<F5><BS>X<Esc> `[
+abcdef\nxyz	0,1	R<F5>X<BS><BS>Y<Esc> `[
+abcdef\nxyz	0,1	R<F5><CR><BS><BS>X<Esc>
+abcdef\nxyz	0,1	jR<F5><CR>X<BS><BS><BS>Y<Esc>
+abcdef\nxyz	0,1	R<F5>X<CR><CR>Y<BS><BS><BS><BS>Z<Esc>
+abcdef\nxyz	0,1	R<F5>XYZWVU<CR>Q<BS><BS><BS>R<Esc>
+abcdef\nxyz	0,1	3R<F5>X<BS>Y<Esc>
+abcdef\nxyz	0,1	2R<F5><BS>X<Esc>
+abcdef\nxyz	0,1	A<F5><Esc> R<F5>XY<Esc>
+abcdef\nxyz	0,1	R<F5>XY<Esc> gv
+abcdef\nxyz	0,1	vlR<F5>X<Esc>
+abcdef\nxyz	1,0	R<F5><BS>X<Esc>
+abcdef\nxyz	1,0	R<F5><BS><BS>X<Esc>
+xy\nab	1,0	r<Space> R<F5><BS><Esc>
+xy\nab	1,0	r<Space> R<F5><BS><BS><Esc>
+xy\nab	1,0	r<Space> 2R<F5><BS><Esc>
+xy\nab	1,0	r<Space> 2R<F5><BS><BS><Esc>
+xyz\nab	1,0	r<Space> R<F5><BS><BS><Esc>
+xyz\nabc	1,1	r<Space> R<F5><BS><BS><BS><Esc>
+abc	0,2	r<Space> 0R<F5>x<Esc> $R<F5><BS><Esc>
+abc	0,2	r<Space> 0R<F5><Esc> $R<F5><BS><Esc>
+abcd	0,3	r<Space> r<Space> R<F5><BS><BS><BS><Esc>
+abcd	0,3	2r<Space> R<F5><BS><BS><BS><Esc>
+abcd	0,3	r<Space> i<F5><Esc> R<F5><BS><BS><BS><Esc>
+abcd	0,3	r<Space> x R<F5><BS><BS><BS><Esc>
+abcd	0,3	r<Space> u R<F5><BS><BS><BS><Esc>
+abcd	0,3	r<Space> . R<F5><BS><BS><BS><Esc>
+abcd	0,2	r<Space> R<F5>x<BS><BS><BS><Esc>
+abcd	0,2	r<Space> R<F5><CR><BS><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	R<F5>"<BS><BS><Esc> 1r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	R<F5>"<BS><BS><Esc> r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	R<F5>"<BS><Esc> 0 r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	R<F5><BS><BS><Esc> r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	R<F5>"<Esc> 0 r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	R<F5><Esc> 0 r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	i<F5><Esc> 0 r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	0 r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,2	R<F5>"<BS><BS><Esc> r<Space> R<F5><BS><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,0	r<Space> R<F5><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,0	r<Space> R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,0	r<Space> R<F5><BS><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,0	r<Space> 2R<F5><BS><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,0	r<Space> 2R<F5><BS><Esc>
+- .[.\n (-b a   _b\n\nab a { \n}-_. 	3,0	r<Space> 2R<F5><BS><BS><Esc> u
+# . writes the text down again as typed: a backspace that found nothing to take is left out
+, -_[.c}_1	0,4	R<F5><BS><Space><BS><BS><Esc> .
+, -_[.c}_1	0,4	R<F5><BS><Space><BS><BS><Esc> . 14|
+, -_[.c}_1	0,9	R<F5><BS><Space><BS><BS><Esc>
+, -_[.c}_1	0,4	R<F5><BS><Space><BS><BS><Esc> 14| .
+, -_[.c}_1	0,4	R<F5><BS><Space><BS><Esc> . 14| .

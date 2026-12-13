@@ -19,6 +19,8 @@ for line in cases:gmatch('[^\n]+') do
     -- no case leans on the one before it: a known last change (x), empty registers, no undo history
     vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'a' })
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
+    -- nothing on the replace stack: r leaves what it wrote over there, and only leaving insert mode empties it
+    feed('i<Esc>')
     feed('x')
     -- and a known last selection for a count before v to take again: one cell, by the letter, on an empty row
     feed('vy')

@@ -360,6 +360,7 @@ int op_replace(Vi *v, int ch, int n) {
     mark_rows(v, v->cur.r + 1, INT16_MAX, 1, 0);
     v->cur = (Pos){v->cur.r + 1, 0};
     v->want = 0;
+    v->rsp = 0; // the enter is typed in insert mode, and leaving it empties R's stack
     mark_span(v, from, v->cur); // vim types the enter in insert mode: '^ too
     v->stop = (Spot){(int16_t)v->cur.r, 0};
     return EV_CHANGED | EV_MOVED;
@@ -370,6 +371,7 @@ int op_replace(Vi *v, int ch, int n) {
   bool changed = false;
   for (int i = 0; i < n; i++) {
     changed |= l->c[v->cur.c + i].ch != ch;
+    ins_over(v, (uint8_t)l->c[v->cur.c + i].ch); // r writes in replace mode: R's backspace can put these back (nv_replace)
     l->c[v->cur.c + i].ch = (char)ch;
   }
   v->cur.c += n - 1;

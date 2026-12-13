@@ -34,6 +34,7 @@ void vi_fresh(Vi *v) {
   v->mode = MODE_NORMAL;
   v->vis = 0;
   v->bins.op = 0;
+  v->rsp = 0; // new text: nothing written over to put back
   vi_reset(v);
 }
 
@@ -366,7 +367,12 @@ static int again(Vi *v, int n, bool counted) {
   vi_finish(v, 0);
   bool took = v->dot.n != 0;
   int found = v->dot.count;
+  Rec typed = v->dot;
   v->dot = took ? d : was; // the new count and register stay only when the command ran, like vim
+  if (took && d.ins) { // and the text as typed this time: a backspace that found nothing to take is left out (ins_bs)
+    memcpy(v->dot.key, typed.key, (size_t)typed.n);
+    v->dot.n = typed.n;
+  }
   if (took && !d.vis) v->dot.count = found; // and a J that found fewer rows than it was asked for keeps the number it found
   v->locked = -1;
   return ev & (EV_MOVED | EV_CHANGED | EV_BELL);
@@ -404,7 +410,7 @@ static int run(Vi *v, int k, int cmd) {
     return operate(v, op, m);
   }
 
-  if (!op && (in("iaIAoOpPu.J~", cmd) || cmd == K_CTRL_R || cmd == CMD_GI || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP)) {
+  if (!op && (in("iaIAoOpPu.J~R", cmd) || cmd == K_CTRL_R || cmd == CMD_GI || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP)) {
     if ((lock = vi_gate(v, cmd)) > 0) return lock;
     if (cmd == '.') return again(v, n, counted);
     if (cmd == CMD_GI) { // gi: i, from where writing last stopped. . repeats it as i
@@ -425,7 +431,7 @@ static int run(Vi *v, int k, int cmd) {
       return vi_finish(v, any ? EV_CHANGED | EV_MOVED : EV_BELL);
     }
     undo_open(v);
-    if (in("iaIAoO", cmd)) return ins_begin(v, cmd, n);
+    if (in("iaIAoOR", cmd)) return ins_begin(v, cmd, n);
     bool put = in("pP", cmd) || cmd == CMD_GP || cmd == CMD_GPP;
     int ev = cmd == 'J' || cmd == CMD_GJ ? op_join(v, counted ? n : 2, cmd == 'J') : cmd == '~' ? op_tilde(v, n) : op_put(v, cmd == 'P' || cmd == CMD_GPP, n, cmd >> 8 == 'g');
     if (!(ev & EV_BELL) || put) vi_commit(v);
@@ -434,7 +440,7 @@ static int run(Vi *v, int k, int cmd) {
 
   lock = vi_gate(v, cmd);
   // a count or an operator followed by something that is not a move is thrown away, like vim
-  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rm\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
+  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
 
   if (in("*#", cmd) && !find_star(v, cmd)) return vi_finish(v, EV_BELL);

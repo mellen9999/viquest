@@ -715,6 +715,30 @@ static void test_search(void) {
   CHECK(g.vi.cur.r == at.r && g.vi.cur.c == at.c && buf_ch(&g.vi.buf, at) == 't', "search: /the did not land on the");
 }
 
+// R's stack keeps what r wrote over until insert mode is left, so a hero who never writes can fill it: the oldest
+// goes, and a backspace in R still puts back the newest
+static void test_over(void) {
+  static Vi v;
+  load_text(&v, "");
+  for (int c = 0; c < 100; c++) buf_push(&v.buf, 0, (Cell){'a', 0, 0});
+  char keys[16];
+  for (int i = 0; i < 40; i++) {
+    snprintf(keys, sizeof keys, "0100r%c", 'b' + i % 24);
+    for (const char *s_ = keys; *s_;) vi_key(&v, keys_next(&s_));
+  }
+  CHECK(v.rsp <= (int)sizeof v.rstack && v.buf.row[0].c[50].ch == 'b' + 39 % 24, "over: forty strokes of r over a row (%d on the stack)", v.rsp);
+  for (const char *s_ = "$R<BS><BS><Esc>"; *s_;) vi_key(&v, keys_next(&s_));
+  CHECK(v.buf.row[0].c[97].ch == 'b' + 38 % 24 && v.buf.row[0].c[98].ch == 'b' + 38 % 24 && v.buf.row[0].c[99].ch == 'b' + 39 % 24 && !v.rsp,
+        "over: R's backspace did not put back what the last r wrote over (%c%c%c, %d left)", v.buf.row[0].c[97].ch, v.buf.row[0].c[98].ch, v.buf.row[0].c[99].ch, v.rsp);
+  static Screen scr;
+  in_room("page4", "R");
+  game_draw(&g, &scr);
+  char bar[SCR_W + 1];
+  for (int c = 0; c < SCR_W; c++) bar[c] = scr.px[SCR_H - 1][c].ch < 127 ? (char)scr.px[SCR_H - 1][c].ch : '#';
+  bar[SCR_W] = 0;
+  CHECK(strstr(bar, " REPLACE "), "over: the bottom bar in R: %s", bar);
+}
+
 // the lode: a door spelled as a word answers only to a hero who came by its name
 static void test_lode(void) {
   static Screen scr;
@@ -955,7 +979,7 @@ static void test_pass(void) {
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
-                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-";
+                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -1684,14 +1708,46 @@ static void gen_gops(int *lit, bool *was, bool *sure) {
   }
 }
 
+// R, writing over the letters: a count, typed text heavy with <BS> (it gives back what was written over) and
+// <CR>, then a look at what it left: . again, gi, u, a flight to '[ '] '^, among everything before
+static void gen_over(int *lit, bool *was, bool *sure) {
+  static const char typed[] = "abxy_ ( ),\"";
+  uint32_t kind = rng() % 16;
+  if (*lit || kind >= 7) {
+    gen_gops(lit, was, sure);
+  } else if (kind < 4) {
+    gen_count(3);
+    printf("R<F5>");
+    for (int n = (int)(rng() % 8); n > 0; n--) {
+      uint32_t pick = rng() % 10;
+      if (pick == 0) printf("<CR>");
+      else if (pick < 4) printf("<BS>");
+      else gen_char(typed[rng() % (sizeof typed - 1)]);
+    }
+    printf("<Esc>");
+  } else if (kind < 5) {
+    gen_count(2);
+    putchar(rng() % 2 ? '.' : 'u');
+  } else if (kind < 6) {
+    printf("%c%c", "'`"[rng() % 2], "[]^"[rng() % 3]);
+  } else if (rng() % 2) { // r leaves what it wrote over for R's backspace to find
+    gen_count(2);
+    putchar('r');
+    gen_char(gen_alpha[rng() % (sizeof gen_alpha - 1)]);
+  } else {
+    gen_count(2);
+    fputs("gi", stdout), gen_text();
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
 // then up to `blk` full of blocks, then up to `aut` full of moves taken another way (dv dV d^V) among the blocks,
 // then up to `mov` full of the marks the engine keeps for itself, then up to `gop` full of moves by rows and columns,
-// and the rest full of g~ gu gU gJ gp gP.
+// then up to `gp` full of g~ gu gU gJ gp gP, and the rest full of R.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1716,6 +1772,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= gp) gen_over(&lit, &was, &sure);
       else if (i >= gop) gen_gops(&lit, &was, &sure);
       else if (i >= mov) gen_rows(&lit, &was, &sure);
       else if (i >= aut) gen_auto(&lit, &was, &sure);
@@ -1749,6 +1806,7 @@ int main(int argc, char **argv) {
     test_grid();
     test_waves();
     test_search();
+    test_over();
     test_lode();
     test_pass();
     test_gloam();

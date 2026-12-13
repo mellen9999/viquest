@@ -15,7 +15,7 @@ working title. written so far: the surface (three dungeons, four finds along the
 | blade | `d` + any move, `dd`, `D` |
 | stride | `{ }` |
 | twin | `%` |
-| quill | `i a I A` `o O` `c C s S` `r ~ J gJ`, `g~ gu gU` + any move |
+| quill | `i a I A` `o O` `c C s S` `R` `r ~ J gJ`, `g~ gu gU` + any move |
 | lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` |
 | bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1` |
 | echo | `.` `u` `^R` |

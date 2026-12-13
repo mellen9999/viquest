@@ -303,7 +303,7 @@ static void hud(const Game *g, Screen *s) {
     return;
   } else {
     bool writing = g->vi.mode == MODE_INSERT;
-    const char *mode = writing ? " INSERT " : g->vi.vis == 'V' ? " VISUAL LINE " : g->vi.vis == K_CTRL_V ? " VISUAL BLOCK " : g->vi.vis ? " VISUAL " : " NORMAL ";
+    const char *mode = writing ? (g->vi.ins_cmd == 'R' ? " REPLACE " : " INSERT ") : g->vi.vis == 'V' ? " VISUAL LINE " : g->vi.vis == K_CTRL_V ? " VISUAL BLOCK " : g->vi.vis ? " VISUAL " : " NORMAL ";
     c = text(s, LAST, 1, mode, writing ? C_GREEN : C_WHITE, A_BOLD | (g->vi.vis ? A_REV : 0));
     if (g->vi.show[0]) {
       c = text(s, LAST, c, g->vi.show, C_YELLOW, A_BOLD);

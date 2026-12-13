@@ -138,6 +138,8 @@ typedef struct {
   Rec rec, dot;        // the command being typed, and the last change, for .
   int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
   int ins_row;         // the row it began on: a backspace that joins that row to the one above saves both for undo
+  uint8_t rstack[2 * BUF_ROWS * (BUF_COLS + 1)]; // what R and r wrote over, for a backspace in R to put back (vim's replace stack)
+  int rsp;
   bool ins_save;       // nothing has been typed yet: the first key that changes the text saves its row
 } Vi;
 
@@ -217,6 +219,7 @@ int op_over(Vi *v, int op, int ch, Range g);  // r ~ u U over a selection. ch: t
 // insert mode (insert.c)
 int ins_begin(Vi *v, int cmd, int n);         // i a I A o O, or c once its cut is done (cmd 'c')
 int ins_key(Vi *v, int key);
+void ins_over(Vi *v, int was);                 // a letter written over in place, by R or r: was is what stood there, 0 none
 
 // registers (reg.c)
 void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line, int width); // width >= 0: a block that wide less one

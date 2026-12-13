@@ -1,5 +1,10 @@
 // insert mode: typed text goes into the buffer until <Esc>. what the keys do is vim's
 // (edit.c: edit, ins_bs, ins_eol, ins_esc), with 'backspace' set to cross everything.
+// R is insert mode that writes over the letters in its way, and a backspace puts back what it wrote over.
+// what it wrote over goes on vim's replace stack (edit.c, change.c): a 0 for each letter written, then the letter
+// that stood there, if one did. an enter puts two 0s. r puts its letters there too, and only leaving insert mode
+// empties it, so a backspace in R can put back what an r wrote over before it began
+#include <string.h>
 #include "vi.h"
 #include "cell.h"
 
@@ -9,34 +14,82 @@ static void save(Vi *v) {
   v->ins_save = false;
 }
 
+static void push(Vi *v, int c) {
+  if (v->rsp == (int)sizeof v->rstack) { // full: the oldest letter written goes, with what it wrote over
+    int k = 1;
+    while (k < v->rsp && v->rstack[k]) k++;
+    memmove(v->rstack, v->rstack + k, (size_t)(v->rsp - k));
+    v->rsp -= k;
+  }
+  v->rstack[v->rsp++] = (uint8_t)c;
+}
+
+void ins_over(Vi *v, int was) {
+  push(v, 0);
+  if (was) push(v, was);
+}
+
+// the top of the stack: -1 empty, 0 (taken off), or a letter (left on)
+static int peek(Vi *v) {
+  if (!v->rsp) return -1;
+  if (!v->rstack[v->rsp - 1]) return v->rsp--, 0;
+  return v->rstack[v->rsp - 1];
+}
+
+// the letters down to the next 0 go back in at the cursor, the cursor staying where it is (replace_pop_ins)
+static void put_back(Vi *v) {
+  while (peek(v) > 0) buf_ins(&v->buf, v->cur.r, v->cur.c, (Cell){(char)v->rstack[--v->rsp], 0, 0});
+}
+
 static int type(Vi *v, int k) {
   Buf *b = &v->buf;
   Pos *p = &v->cur;
+  bool over = v->ins_cmd == 'R';
   if (k >= 32 && k <= 126) {
     save(v);
-    if (!buf_ins(b, p->r, p->c, (Cell){(char)k, 0, 0})) return v->full = true, EV_BELL;
+    Line *l = &b->row[p->r];
+    if (over && p->c < l->len) { // the letter under the cursor gives way. what stood there stays, as r leaves it
+      ins_over(v, (uint8_t)l->c[p->c].ch);
+      l->c[p->c].ch = (char)k;
+    } else {
+      if (!buf_ins(b, p->r, p->c, (Cell){(char)k, 0, 0})) return v->full = true, EV_BELL;
+      if (over) ins_over(v, 0);
+    }
     p->c++;
   } else if (k == K_ENTER) {
     save(v);
     if (!buf_split(b, p->r, p->c)) return v->full = true, EV_BELL;
+    if (over) push(v, 0), push(v, 0); // R writes over no letter with an enter (ins_eol, open_line)
     mark_rows(v, p->r + 1, INT16_MAX, 1, 0); // the marks on the row stay on it, even those past the break
     *p = (Pos){p->r + 1, 0};
   } else if (k == K_BS) {
     if (p->c > 0) {
       save(v);
-      buf_del(b, p->r, --p->c, 1);
+      p->c--;
+      int was = over ? peek(v) : 0; // R with nothing written: the cursor only steps back (replace_do_bs)
+      if (was >= 0) buf_del(b, p->r, p->c, 1);
+      if (was > 0) put_back(v);
     } else {
       if (p->r == 0) return EV_BELL;
       save(v);
       int len = b->row[p->r - 1].len;
+      bool top = p->r <= v->ins_row; // R on the row the writing began on, or above it, only steps back
       if (p->r == v->ins_row) { // back over the row the writing began on: it begins at the end of the row above now
         undo_save(v, --v->ins_row, 2, -1);
         v->ins_from = (Pos){p->r - 1, len};
+      }
+      int was = over ? peek(v) : -1;
+      if (over && top) {
+        *p = (Pos){p->r - 1, len};
+        v->uforce = true;
+        return EV_CHANGED | EV_MOVED;
       }
       if (!buf_join(b, p->r - 1)) return v->full = true, EV_BELL;
       mark_cols(v, p->r, -1, len, 0);
       mark_rows(v, p->r, p->r, MARK_GONE, -1);
       *p = (Pos){p->r - 1, len};
+      for (; was > 0; was = peek(v)) buf_ins(b, p->r, p->c, (Cell){(char)v->rstack[--v->rsp], 0, 0}); // what the enter wrote over
+      if (over) put_back(v);
     }
   } else {
     return EV_NOKEY;
@@ -105,6 +158,7 @@ int ins_key(Vi *v, int k) {
   }
   vi_rec(v, K_ESC);
   vi_commit(v);
+  v->rsp = 0; // stop_insert
   mark_span(v, v->ins_from, v->cur); // '[ where the writing began, '] and '^ where it stopped (ins_esc)
   v->stop = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
   bool back = v->cur.c > 0;
