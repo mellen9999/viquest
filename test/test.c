@@ -844,6 +844,15 @@ static void test_reel(void) {
   bool whole = g.vi.buf.n == ROOM_H;
   for (int r = 0; whole && r < ROOM_H; r++) whole = g.vi.buf.row[r].len == ROOM_W;
   CHECK(whole, "reel: the hut lost its shape to a reel of dd");
+  in_room("hut", ":%d|w<CR>");
+  CHECK(whole_arena() && g.steps == 1 && game_said(&g, "saves itself"), "rules: a line that cut rows before a word of the game's own left the hut unmended (%d steps)", g.steps);
+  in_room("hut", ":w<CR>");
+  CHECK(g.steps == 0 && game_said(&g, "saves itself"), "rules: a word of the game's own alone cost a tick");
+  in_room("hut", "idd:<Esc>hh\"ay3l@a");
+  CHECK(whole_arena() && g.vi.mode == MODE_SEARCH, "rules: a reel that cut a row and left a line open left the hut unmended");
+  in_room("hut", "A<C-v>42");
+  game_key(&g, 179); // a key that is no key, ending the number
+  CHECK(whole_arena(), "rules: a letter written by ^V and a number, then a key that is none, left the hut unmended");
 }
 
 // the mill: spokes that lash back when cut one by one, and a reel that cuts them all in one stroke of the world

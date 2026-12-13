@@ -135,9 +135,11 @@ static void play_key(Game *g, int k) {
     g->ground = at ? *at : (Cell){0};
   }
   int ev = stroke(g, k);
-  if (ev & EV_HOST) {
-    run_cmd(g, g->vi.line);
-    return; // the game's own: no stroke of the world
+  char host[sizeof g->vi.line] = ""; // the game's own word, at the end of a line
+  if (ev & EV_HOST) memcpy(host, g->vi.line, sizeof host);
+  if ((ev & EV_HOST) && !(ev & (EV_CHANGED | EV_MOVED))) {
+    run_cmd(g, host);
+    return; // no stroke of the world
   }
   for (int i = 0; i < 26; i++) { // a capital chalked or moved in this room is remembered for every room
     Spot at = g->vi.mark[MARK_LOW + i];
@@ -187,11 +189,12 @@ static void play_key(Game *g, int k) {
   else if (ev & EV_NOKEY && k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
   // the world waits while a line is typed after / ? or :, and for one dropped. enter is the stroke
   bool typing = g->vi.mode == MODE_SEARCH || (lined && k != K_ENTER && k != K_NL);
-  if (!(ev & (EV_LOCKED | EV_NOKEY)) || (ev & EV_REEL)) { // a reel that met a key not yet held stops there, and what it did stands
+  if (!(ev & (EV_LOCKED | EV_NOKEY)) || (ev & (EV_REEL | EV_CHANGED))) { // a reel that met a key not yet held stops there, and what it did stands. so does a change a key made before it (^V42 and a key that is none)
     shade_typed(g, ev); // the shade counts every key, a line's letters too
-    if (!typing) room_tick(g); // every key that vi took is one tick of the world
+    if (!typing || (ev & EV_CHANGED)) room_tick(g); // every key that vi took is one tick of the world, and a reel that changed the text and left a line open is one too
     shade_settle(g);
   }
+  if (host[0]) run_cmd(g, host); // after what the line did before it: the room is mended first
 }
 
 // wake where the save says, or in the hut
