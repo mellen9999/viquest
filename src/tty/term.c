@@ -133,7 +133,7 @@ int term_key(void) {
     if (c == 8 || c == 127) return K_BS;
     if (c == 3) return K_CTRL_C;
     if (c == 12) return T_REDRAW;
-    if (c == K_CTRL_R || c == K_CTRL_V || c == K_CTRL_U || c == K_CTRL_A || c == K_CTRL_X) return c;
+    if (c == K_CTRL_R || c == K_CTRL_V || c == K_CTRL_U || c == K_CTRL_A || c == K_CTRL_X || c == K_CTRL_W) return c;
     if (c >= 32 && c < 127) return c;
     if (c >= 0xc0) { // a utf-8 character: not a vi key here, swallow all of it
       while ((c = byte(0)) >= 0x80 && c < 0xc0) {}

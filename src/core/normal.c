@@ -800,6 +800,12 @@ static int normal(Vi *v, int k) {
   return run(v, k, cmd);
 }
 
+// vim mb_get_class: 0 blank, 2 a word's letter, 1 anything else
+static int line_class(int c) {
+  if (c == ' ' || c == '\t' || !c) return 0;
+  return (c >= '0' && c <= '9') || ((c | 32) >= 'a' && (c | 32) <= 'z') || c == '_' ? 2 : 1;
+}
+
 // the line after / ? or :. enter runs a search as a move, so d/word and 3/word work like any other, and a line
 // after : as ex (ex.c). ^V and a key: that key goes in as it is
 static int line_key(Vi *v, int k) {
@@ -820,6 +826,16 @@ static int line_key(Vi *v, int k) {
     return EV_PENDING;
   } else if (k == K_CTRL_U) { // all of it goes, and the line stays open
     v->line[0] = 0;
+    return EV_PENDING;
+  } else if (k == K_CTRL_W) { // the word before goes, with the blanks after it. on an empty line nothing happens
+    if (n) {
+      size_t p = n - 1;
+      while (p > 0 && strchr(" \t\n\v\f\r", v->line[p])) p--;
+      int kind = line_class(v->line[p]);
+      while (p > 0 && line_class(v->line[p]) == kind) p--;
+      if (line_class(v->line[p]) != kind) p++;
+      v->line[p] = 0;
+    }
     return EV_PENDING;
   } else if (k == K_ENTER) {
     v->mode = MODE_NORMAL;

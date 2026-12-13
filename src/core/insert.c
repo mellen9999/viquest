@@ -1,5 +1,6 @@
 // insert mode: typed text goes into the buffer until <Esc>. what the keys do is vim's
-// (edit.c: edit, ins_bs, ins_eol, ins_esc), with 'backspace' set to cross everything.
+// (edit.c: edit, ins_bs, ins_eol, ins_esc), with 'backspace' set to cross everything. ^W cuts back a word, ^U to the
+// row's start, and both stop once where the writing began.
 // R is insert mode that writes over the letters in its way, and a backspace puts back what it wrote over.
 // what it wrote over goes on vim's replace stack (edit.c, change.c): a 0 for each letter written, then the letter
 // that stood there, if one did. an enter puts two 0s. r puts its letters there too, and only leaving insert mode
@@ -41,6 +42,9 @@ static void put_back(Vi *v) {
   while (peek(v) > 0) buf_ins(&v->buf, v->cur.r, v->cur.c, (Cell){(char)v->rstack[--v->rsp], 0, 0});
 }
 
+static bool space(int c) { return c == ' ' || (c >= '\t' && c <= '\r'); }
+static bool word(int c) { return (c >= '0' && c <= '9') || ((c | 32) >= 'a' && (c | 32) <= 'z') || c == '_'; } // 'iskeyword'
+
 static int type(Vi *v, int k) {
   Buf *b = &v->buf;
   Pos *p = &v->cur;
@@ -62,13 +66,22 @@ static int type(Vi *v, int k) {
     if (over) push(v, 0), push(v, 0); // R writes over no letter with an enter (ins_eol, open_line)
     mark_rows(v, p->r + 1, INT16_MAX, 1, 0); // the marks on the row stay on it, even those past the break
     *p = (Pos){p->r + 1, 0};
-  } else if (k == K_BS) {
-    if (p->c > 0) {
+  } else if (k == K_BS || k == K_CTRL_W || k == K_CTRL_U) {
+    if (p->c > 0) { // ^W back over a word, the blanks after it first. ^U to the row's start. both stop where the writing began
       save(v);
-      p->c--;
-      int was = over ? peek(v) : 0; // R with nothing written: the cursor only steps back (replace_do_bs)
-      if (was >= 0) buf_del(b, p->r, p->c, 1);
-      if (was > 0) put_back(v);
+      bool text = false, kind = false;
+      do {
+        int c = b->row[p->r].c[--p->c].ch;
+        if (k == K_CTRL_W && !text && !space(c)) {
+          text = true, kind = word(c);
+        } else if (k == K_CTRL_W && text && (space(c) || word(c) != kind)) {
+          p->c++;
+          break;
+        }
+        int was = over ? peek(v) : 0; // R with nothing written: the cursor only steps back (replace_do_bs)
+        if (was >= 0) buf_del(b, p->r, p->c, 1);
+        if (was > 0) put_back(v);
+      } while (k != K_BS && p->c > 0 && (p->r != v->ins_from.r || p->c != v->ins_from.c));
     } else {
       if (p->r == 0) return EV_BELL;
       save(v);
@@ -145,7 +158,7 @@ int ins_key(Vi *v, int k) {
     v->ins_lit = true;
     return EV_PENDING;
   }
-  if (k == K_CTRL_A || k == K_CTRL_X || k == K_CTRL_U) return v->gap = true, EV_NOKEY; // vim's, left out: the last text again, completion, cut back to the start
+  if (k == K_CTRL_A || k == K_CTRL_X) return v->gap = true, EV_NOKEY; // vim's, left out: the last text again, completion
   if (k != K_ESC && k != K_CTRL_C) {
     int ev = type(v, k);
     if (ev & EV_CHANGED) vi_rec(v, k);

@@ -8667,3 +8667,438 @@ x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0
 18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	"a<C-a>
 18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a>a<Esc>
 18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	vjl<C-a>
+# ^W ^U while writing, in R too, and ^W on the line after : and /
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	0,0	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,0	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	0,9	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,9	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	0,18	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	0,18	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	1,0	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,0	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	1,8	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,8	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	1,15	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	1,15	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	2,0	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	2,0	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	3,0	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,0	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	3,3	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,3	:s/t/T/g.,<C-w><CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	ix<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	axy<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	ab c<C-u>d<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	I<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	I<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	o<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	oa<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<C-w>x<Esc>.
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<C-w><Esc>u
+one two.three  four\nfive (six) seven\n\n  eight	3,6	3A<C-w>z<Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	R<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	Rxy<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	Rxyz<C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	Rab<CR>c<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	cwx<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<CR><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<CR>x<C-u><C-u><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	i<C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A  <C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A.,<C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	A<C-w><C-w><C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	:abc<Space>def<C-w><C-w><Esc>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	:s/e/<Space><Space><C-w>X/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	/fi<Space><C-w>se<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	:<C-w>s/o/O/<CR>
+one two.three  four\nfive (six) seven\n\n  eight	3,6	:s/t/T/g.,<C-w><CR>
+a\nb c	0,0	A<C-w><Esc>
+a\nb c	0,0	A<C-w><C-w><Esc>
+a\nb c	0,0	A<C-u><Esc>
+a\nb c	0,0	A<C-u><C-u><Esc>
+a\nb c	0,0	ix<C-w><Esc>
+a\nb c	0,0	axy<C-u><Esc>
+a\nb c	0,0	ab c<C-u>d<Esc>
+a\nb c	0,0	I<C-w><Esc>
+a\nb c	0,0	I<C-u><Esc>
+a\nb c	0,0	o<C-w><Esc>
+a\nb c	0,0	oa<C-w><C-w><Esc>
+a\nb c	0,0	A<C-w>x<Esc>.
+a\nb c	0,0	A<C-w><Esc>u
+a\nb c	0,0	3A<C-w>z<Esc>
+a\nb c	0,0	R<C-w><Esc>
+a\nb c	0,0	Rxy<C-w><Esc>
+a\nb c	0,0	Rxyz<C-u><Esc>
+a\nb c	0,0	Rab<CR>c<C-w><C-w><Esc>
+a\nb c	0,0	cwx<C-w><Esc>
+a\nb c	0,0	A<CR><C-w><Esc>
+a\nb c	0,0	A<CR>x<C-u><C-u><Esc>
+a\nb c	0,0	i<C-w><C-w><C-w><Esc>
+a\nb c	0,0	A  <C-w><Esc>
+a\nb c	0,0	A.,<C-w><Esc>
+a\nb c	0,0	A<C-w><C-w><C-w><C-w><Esc>
+a\nb c	0,0	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+a\nb c	0,0	:abc<Space>def<C-w><C-w><Esc>
+a\nb c	0,0	:s/e/<Space><Space><C-w>X/<CR>
+a\nb c	0,0	/fi<Space><C-w>se<CR>
+a\nb c	0,0	:<C-w>s/o/O/<CR>
+a\nb c	0,0	:s/t/T/g.,<C-w><CR>
+a\nb c	1,0	A<C-w><Esc>
+a\nb c	1,0	A<C-w><C-w><Esc>
+a\nb c	1,0	A<C-u><Esc>
+a\nb c	1,0	A<C-u><C-u><Esc>
+a\nb c	1,0	ix<C-w><Esc>
+a\nb c	1,0	axy<C-u><Esc>
+a\nb c	1,0	ab c<C-u>d<Esc>
+a\nb c	1,0	I<C-w><Esc>
+a\nb c	1,0	I<C-u><Esc>
+a\nb c	1,0	o<C-w><Esc>
+a\nb c	1,0	oa<C-w><C-w><Esc>
+a\nb c	1,0	A<C-w>x<Esc>.
+a\nb c	1,0	A<C-w><Esc>u
+a\nb c	1,0	3A<C-w>z<Esc>
+a\nb c	1,0	R<C-w><Esc>
+a\nb c	1,0	Rxy<C-w><Esc>
+a\nb c	1,0	Rxyz<C-u><Esc>
+a\nb c	1,0	Rab<CR>c<C-w><C-w><Esc>
+a\nb c	1,0	cwx<C-w><Esc>
+a\nb c	1,0	A<CR><C-w><Esc>
+a\nb c	1,0	A<CR>x<C-u><C-u><Esc>
+a\nb c	1,0	i<C-w><C-w><C-w><Esc>
+a\nb c	1,0	A  <C-w><Esc>
+a\nb c	1,0	A.,<C-w><Esc>
+a\nb c	1,0	A<C-w><C-w><C-w><C-w><Esc>
+a\nb c	1,0	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+a\nb c	1,0	:abc<Space>def<C-w><C-w><Esc>
+a\nb c	1,0	:s/e/<Space><Space><C-w>X/<CR>
+a\nb c	1,0	/fi<Space><C-w>se<CR>
+a\nb c	1,0	:<C-w>s/o/O/<CR>
+a\nb c	1,0	:s/t/T/g.,<C-w><CR>
+a\nb c	1,1	A<C-w><Esc>
+a\nb c	1,1	A<C-w><C-w><Esc>
+a\nb c	1,1	A<C-u><Esc>
+a\nb c	1,1	A<C-u><C-u><Esc>
+a\nb c	1,1	ix<C-w><Esc>
+a\nb c	1,1	axy<C-u><Esc>
+a\nb c	1,1	ab c<C-u>d<Esc>
+a\nb c	1,1	I<C-w><Esc>
+a\nb c	1,1	I<C-u><Esc>
+a\nb c	1,1	o<C-w><Esc>
+a\nb c	1,1	oa<C-w><C-w><Esc>
+a\nb c	1,1	A<C-w>x<Esc>.
+a\nb c	1,1	A<C-w><Esc>u
+a\nb c	1,1	3A<C-w>z<Esc>
+a\nb c	1,1	R<C-w><Esc>
+a\nb c	1,1	Rxy<C-w><Esc>
+a\nb c	1,1	Rxyz<C-u><Esc>
+a\nb c	1,1	Rab<CR>c<C-w><C-w><Esc>
+a\nb c	1,1	cwx<C-w><Esc>
+a\nb c	1,1	A<CR><C-w><Esc>
+a\nb c	1,1	A<CR>x<C-u><C-u><Esc>
+a\nb c	1,1	i<C-w><C-w><C-w><Esc>
+a\nb c	1,1	A  <C-w><Esc>
+a\nb c	1,1	A.,<C-w><Esc>
+a\nb c	1,1	A<C-w><C-w><C-w><C-w><Esc>
+a\nb c	1,1	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+a\nb c	1,1	:abc<Space>def<C-w><C-w><Esc>
+a\nb c	1,1	:s/e/<Space><Space><C-w>X/<CR>
+a\nb c	1,1	/fi<Space><C-w>se<CR>
+a\nb c	1,1	:<C-w>s/o/O/<CR>
+a\nb c	1,1	:s/t/T/g.,<C-w><CR>
+a\nb c	1,2	A<C-w><Esc>
+a\nb c	1,2	A<C-w><C-w><Esc>
+a\nb c	1,2	A<C-u><Esc>
+a\nb c	1,2	A<C-u><C-u><Esc>
+a\nb c	1,2	ix<C-w><Esc>
+a\nb c	1,2	axy<C-u><Esc>
+a\nb c	1,2	ab c<C-u>d<Esc>
+a\nb c	1,2	I<C-w><Esc>
+a\nb c	1,2	I<C-u><Esc>
+a\nb c	1,2	o<C-w><Esc>
+a\nb c	1,2	oa<C-w><C-w><Esc>
+a\nb c	1,2	A<C-w>x<Esc>.
+a\nb c	1,2	A<C-w><Esc>u
+a\nb c	1,2	3A<C-w>z<Esc>
+a\nb c	1,2	R<C-w><Esc>
+a\nb c	1,2	Rxy<C-w><Esc>
+a\nb c	1,2	Rxyz<C-u><Esc>
+a\nb c	1,2	Rab<CR>c<C-w><C-w><Esc>
+a\nb c	1,2	cwx<C-w><Esc>
+a\nb c	1,2	A<CR><C-w><Esc>
+a\nb c	1,2	A<CR>x<C-u><C-u><Esc>
+a\nb c	1,2	i<C-w><C-w><C-w><Esc>
+a\nb c	1,2	A  <C-w><Esc>
+a\nb c	1,2	A.,<C-w><Esc>
+a\nb c	1,2	A<C-w><C-w><C-w><C-w><Esc>
+a\nb c	1,2	:s/o/0/<Space><C-w><C-w>s/e/E/<CR>
+a\nb c	1,2	:abc<Space>def<C-w><C-w><Esc>
+a\nb c	1,2	:s/e/<Space><Space><C-w>X/<CR>
+a\nb c	1,2	/fi<Space><C-w>se<CR>
+a\nb c	1,2	:<C-w>s/o/O/<CR>
+a\nb c	1,2	:s/t/T/g.,<C-w><CR>

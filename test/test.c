@@ -2146,9 +2146,32 @@ static void gen_sent(int *lit, bool *was, bool *sure) {
   }
 }
 
-// numbers counted up and down, by hand and over selections, and letters turned by rot13
+// typed text that cuts back as it goes: ^W a word, ^U to where the writing began
+static void gen_wipe_text(void) {
+  static const char *const bits[] = {"x", "ab", "<Space>", ".", "<C-w>", "<C-w>", "<C-u>", "<BS>", "<CR>", "1"};
+  printf("<F5>");
+  for (int n = 1 + (int)(rng() % 5); n > 0; n--) fputs(bits[rng() % (sizeof bits / sizeof *bits)], stdout);
+  printf("<Esc>");
+}
+
+// numbers counted up and down, by hand and over selections, letters turned by rot13, and text cut back while typed,
+// in insert mode and on the line after : and /
 static void gen_num(int *lit, bool *was, bool *sure) {
-  uint32_t kind = rng() % 24;
+  uint32_t kind = rng() % 28;
+  if (kind >= 24 && !*lit) {
+    if (kind < 27) {
+      putchar("iaAIoOR"[rng() % 7]);
+      gen_wipe_text();
+    } else {
+      bool sub = rng() % 2;
+      fputs(sub ? ":s/" : "/", stdout);
+      gen_pat();
+      fputs(rng() % 2 ? "<Space>x<C-w>" : "y.<C-w><C-w>", stdout);
+      if (sub && rng() % 2) fputs("/Q/", stdout); // after a search, that would be an offset
+      fputs("<CR>", stdout);
+    }
+    return;
+  }
   if (kind < 8) {
     gen_count(rng() % 4 ? 3 : 200);
     if (*lit) {
