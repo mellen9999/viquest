@@ -87,6 +87,8 @@ typedef struct {
   int pat_dir;
   char spat[PAT_MAX + 1]; // the last pattern :s or :g used (vim's RE_SUBST)
   bool plast;          // and it was used after pat: a search with no pattern of its own takes it (vim's last_idx)
+  bool off_line, off_end; // what came after the last /pat/, kept for n and N too (vim's spats[0].off): +N rows, or eN from the end
+  int16_t off;         // and how far: rows, or letters (sN bN: from the start)
   char sub_old[EXL_MAX + 1]; // what the last :s wrote, as typed (old_sub), and whether there was one
   bool sub_had;
   char sub_prev[EXL_MAX + 1]; // and with its ~ filled in, for the next ~ (reg_prev_sub)
@@ -234,14 +236,20 @@ bool obj_sent(const Buf *b, Pos cur, bool around, int n, Pos *a, Pos *z, bool *i
 bool find_set(Vi *v, int dir, const char *typed);        // the line typed after / or ? becomes the pattern. false: nothing to look for
 bool find_star(Vi *v, int cmd);                           // * and #: the word under or after the cursor becomes the pattern. false: no word
 bool find_ident(const Buf *b, Pos p, int *at, int *n);    // that word: its first column and its length
-int find_go(const Vi *v, Pos *p, int n, bool rev);        // the nth match from p. rev: against the pattern's own way. 0: none, p stays. -1: not read here
+// the nth match from p, moved by the offset. rev: against the pattern's own way. again: n or N. *line: the offset
+// was rows. 0: none, p stays. -1: not read here
+int find_go(const Vi *v, Pos *p, int n, bool rev, bool again, bool *line);
 // the same in two steps, for whoever looks many times over one page: the matches on it, then the walk from one to the next.
 // end: 0 when the walk along the row meets no match at that column, else one more than where the one it meets ends.
 // any: the row holds one
 typedef struct { uint8_t end[BUF_ROWS][BUF_COLS + 1]; bool any[BUF_ROWS]; } Hits;
 bool find_map(const Vi *v, Hits *h);                                   // false: no pattern, one that is not read here, or one too slow to try
-// the nth match from p. past: the cursor may rest on a row's end, as it may with a selection open. false: none, p stays
-bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past);
+// the nth match from p. past: the cursor may rest on a row's end, as it may with a selection open. tail: on the last
+// letter of the match (the e offset). false: none, p stays
+bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past, bool tail);
+// the offset after a closing / or ? (do_search): +N -N N rows, and with opt (a search typed in normal mode) eN sN bN
+// letters from the end or the start. it is kept in v for n. returns what follows it
+const char *find_off(Vi *v, const char *p, bool opt);
 const char *find_pat(const Vi *v);                        // the pattern n would look for: the last one used, which may be :s's
 void find_last(Vi *v);                                     // a search with none of its own takes that one up: it is the search pattern now
 // the pattern typed after a sign (/ ? or the one :s and :g open with), up to that sign again, which a set may hold

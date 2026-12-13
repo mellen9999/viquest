@@ -36,8 +36,10 @@ typedef struct {
   Pos at;        // where the hero stood then
   int want;      // and the column j and k aimed for
   uint64_t held; // and the keys they held
-  char pat[PAT_MAX + 1]; // and what n would have looked for, and which way
+  char pat[PAT_MAX + 1]; // and what n would have looked for, and which way, and the offset it carried
   int pat_dir;
+  bool off_line, off_end;
+  int16_t off;
   bool lined;    // a name was typed in this stretch. it serves n from here on, so only a shorter search is worth telling
   int keys;      // keys typed since
   Pos rest;      // where the hero last stood between commands, the text still untouched

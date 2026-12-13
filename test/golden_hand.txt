@@ -11997,3 +11997,2972 @@ aaa\nabab\n\nba a	1,2	:s/b\zs\|ab/[&]/g<CR>
 aaa\nabab\n\nba a	1,2	:%s/b\zs\|ab/<\0>/g<CR>
 aaa\nabab\n\nba a	1,2	:g/b\zs\|ab/s//+/g<CR>
 aaa\nabab\n\nba a	1,2	v/b\zs\|ab<CR>d
+# search offsets: e s b letters and +N -N N rows after the closing / or ?, kept for n and N (which go one further when held in place), after d y and in a range after :
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e-3<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e-3<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/b+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?b+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/b-2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?b-2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/0<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?0<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?e+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?s-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/ex<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?ex<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/x<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/foo/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?foo?x<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/foo/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?foo?x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/ab/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e-3<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e-3<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/b+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?b+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/b-2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?b-2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/0<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?0<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?e+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?s-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/ex<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?ex<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/x<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/a/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?a?x<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?a?x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/b/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/oo/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/\<b/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a*/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?e+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?e-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?e+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e-3<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e-3<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?e-3<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?s<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?s+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?s-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/b+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?b+2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?b+2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/b-2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?b-2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?b-2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?+1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?-1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?-1<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?2<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?2<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/0<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?0<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?0<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e+<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?e+<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s-<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?s-<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?e+99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?e+99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?s-99<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?s-99<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/ex<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?ex<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?ex<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/x<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/$/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	2/$/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	?$?x<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/$/x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	y?$?x<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/e<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/e+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/e-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/e+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/e-3<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/s<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/s+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/s-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/b+2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/b-2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/+1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/-1<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/2<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/0<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/e+<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/s-<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/e+99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/s-99<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/ex<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/^/x<CR> N
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e<CR> /<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e<CR> //<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/foo/e<CR> //s+1<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e<CR> *
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e<CR> * n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e+1<CR> :s/b/x/<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+1<CR> :/b/d<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	:/a/+1d<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	:/a/-1d<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	:/a/2d<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	:/b/+9d<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	:?a?-9d<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/e<CR> :/<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/+1<CR> :/<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	v/a/e<CR>d
+foo bar foo\nbar foo baz\n\n  foo	0,0	v/a/+1<CR>d
+foo bar foo\nbar foo baz\n\n  foo	0,0	c/a/e<F5>X<Esc> .
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/a/e<CR> .
+foo bar foo\nbar foo baz\n\n  foo	0,0	d/b/+1<CR> u
+foo bar foo\nbar foo baz\n\n  foo	0,0	/a/b<CR> n
+foo bar foo\nbar foo baz\n\n  foo	0,0	:s/a/x/<CR> //e<CR>
+foo bar foo\nbar foo baz\n\n  foo	0,0	/x/e<CR> ?a<CR> n
+ab\nab\nab	0,0	/foo/e<CR>
+ab\nab\nab	0,0	/foo/e<CR> n
+ab\nab\nab	0,0	/foo/e<CR> N
+ab\nab\nab	0,0	2/foo/e<CR>
+ab\nab\nab	0,0	?foo?e<CR>
+ab\nab\nab	0,0	?foo?e<CR> n
+ab\nab\nab	0,0	d/foo/e<CR>
+ab\nab\nab	0,0	y?foo?e<CR>
+ab\nab\nab	0,0	/foo/e+1<CR>
+ab\nab\nab	0,0	/foo/e+1<CR> n
+ab\nab\nab	0,0	/foo/e+1<CR> N
+ab\nab\nab	0,0	2/foo/e+1<CR>
+ab\nab\nab	0,0	?foo?e+1<CR>
+ab\nab\nab	0,0	?foo?e+1<CR> n
+ab\nab\nab	0,0	d/foo/e+1<CR>
+ab\nab\nab	0,0	y?foo?e+1<CR>
+ab\nab\nab	0,0	/foo/e-1<CR>
+ab\nab\nab	0,0	/foo/e-1<CR> n
+ab\nab\nab	0,0	/foo/e-1<CR> N
+ab\nab\nab	0,0	2/foo/e-1<CR>
+ab\nab\nab	0,0	?foo?e-1<CR>
+ab\nab\nab	0,0	?foo?e-1<CR> n
+ab\nab\nab	0,0	d/foo/e-1<CR>
+ab\nab\nab	0,0	y?foo?e-1<CR>
+ab\nab\nab	0,0	/foo/e+2<CR>
+ab\nab\nab	0,0	/foo/e+2<CR> n
+ab\nab\nab	0,0	/foo/e+2<CR> N
+ab\nab\nab	0,0	2/foo/e+2<CR>
+ab\nab\nab	0,0	?foo?e+2<CR>
+ab\nab\nab	0,0	?foo?e+2<CR> n
+ab\nab\nab	0,0	d/foo/e+2<CR>
+ab\nab\nab	0,0	y?foo?e+2<CR>
+ab\nab\nab	0,0	/foo/e-3<CR>
+ab\nab\nab	0,0	/foo/e-3<CR> n
+ab\nab\nab	0,0	/foo/e-3<CR> N
+ab\nab\nab	0,0	2/foo/e-3<CR>
+ab\nab\nab	0,0	?foo?e-3<CR>
+ab\nab\nab	0,0	?foo?e-3<CR> n
+ab\nab\nab	0,0	d/foo/e-3<CR>
+ab\nab\nab	0,0	y?foo?e-3<CR>
+ab\nab\nab	0,0	/foo/s<CR>
+ab\nab\nab	0,0	/foo/s<CR> n
+ab\nab\nab	0,0	/foo/s<CR> N
+ab\nab\nab	0,0	2/foo/s<CR>
+ab\nab\nab	0,0	?foo?s<CR>
+ab\nab\nab	0,0	?foo?s<CR> n
+ab\nab\nab	0,0	d/foo/s<CR>
+ab\nab\nab	0,0	y?foo?s<CR>
+ab\nab\nab	0,0	/foo/s+1<CR>
+ab\nab\nab	0,0	/foo/s+1<CR> n
+ab\nab\nab	0,0	/foo/s+1<CR> N
+ab\nab\nab	0,0	2/foo/s+1<CR>
+ab\nab\nab	0,0	?foo?s+1<CR>
+ab\nab\nab	0,0	?foo?s+1<CR> n
+ab\nab\nab	0,0	d/foo/s+1<CR>
+ab\nab\nab	0,0	y?foo?s+1<CR>
+ab\nab\nab	0,0	/foo/s-1<CR>
+ab\nab\nab	0,0	/foo/s-1<CR> n
+ab\nab\nab	0,0	/foo/s-1<CR> N
+ab\nab\nab	0,0	2/foo/s-1<CR>
+ab\nab\nab	0,0	?foo?s-1<CR>
+ab\nab\nab	0,0	?foo?s-1<CR> n
+ab\nab\nab	0,0	d/foo/s-1<CR>
+ab\nab\nab	0,0	y?foo?s-1<CR>
+ab\nab\nab	0,0	/foo/b+2<CR>
+ab\nab\nab	0,0	/foo/b+2<CR> n
+ab\nab\nab	0,0	/foo/b+2<CR> N
+ab\nab\nab	0,0	2/foo/b+2<CR>
+ab\nab\nab	0,0	?foo?b+2<CR>
+ab\nab\nab	0,0	?foo?b+2<CR> n
+ab\nab\nab	0,0	d/foo/b+2<CR>
+ab\nab\nab	0,0	y?foo?b+2<CR>
+ab\nab\nab	0,0	/foo/b-2<CR>
+ab\nab\nab	0,0	/foo/b-2<CR> n
+ab\nab\nab	0,0	/foo/b-2<CR> N
+ab\nab\nab	0,0	2/foo/b-2<CR>
+ab\nab\nab	0,0	?foo?b-2<CR>
+ab\nab\nab	0,0	?foo?b-2<CR> n
+ab\nab\nab	0,0	d/foo/b-2<CR>
+ab\nab\nab	0,0	y?foo?b-2<CR>
+ab\nab\nab	0,0	/foo/+1<CR>
+ab\nab\nab	0,0	/foo/+1<CR> n
+ab\nab\nab	0,0	/foo/+1<CR> N
+ab\nab\nab	0,0	2/foo/+1<CR>
+ab\nab\nab	0,0	?foo?+1<CR>
+ab\nab\nab	0,0	?foo?+1<CR> n
+ab\nab\nab	0,0	d/foo/+1<CR>
+ab\nab\nab	0,0	y?foo?+1<CR>
+ab\nab\nab	0,0	/foo/-1<CR>
+ab\nab\nab	0,0	/foo/-1<CR> n
+ab\nab\nab	0,0	/foo/-1<CR> N
+ab\nab\nab	0,0	2/foo/-1<CR>
+ab\nab\nab	0,0	?foo?-1<CR>
+ab\nab\nab	0,0	?foo?-1<CR> n
+ab\nab\nab	0,0	d/foo/-1<CR>
+ab\nab\nab	0,0	y?foo?-1<CR>
+ab\nab\nab	0,0	/foo/2<CR>
+ab\nab\nab	0,0	/foo/2<CR> n
+ab\nab\nab	0,0	/foo/2<CR> N
+ab\nab\nab	0,0	2/foo/2<CR>
+ab\nab\nab	0,0	?foo?2<CR>
+ab\nab\nab	0,0	?foo?2<CR> n
+ab\nab\nab	0,0	d/foo/2<CR>
+ab\nab\nab	0,0	y?foo?2<CR>
+ab\nab\nab	0,0	/foo/0<CR>
+ab\nab\nab	0,0	/foo/0<CR> n
+ab\nab\nab	0,0	/foo/0<CR> N
+ab\nab\nab	0,0	2/foo/0<CR>
+ab\nab\nab	0,0	?foo?0<CR>
+ab\nab\nab	0,0	?foo?0<CR> n
+ab\nab\nab	0,0	d/foo/0<CR>
+ab\nab\nab	0,0	y?foo?0<CR>
+ab\nab\nab	0,0	/foo/+<CR>
+ab\nab\nab	0,0	/foo/+<CR> n
+ab\nab\nab	0,0	/foo/+<CR> N
+ab\nab\nab	0,0	2/foo/+<CR>
+ab\nab\nab	0,0	?foo?+<CR>
+ab\nab\nab	0,0	?foo?+<CR> n
+ab\nab\nab	0,0	d/foo/+<CR>
+ab\nab\nab	0,0	y?foo?+<CR>
+ab\nab\nab	0,0	/foo/-<CR>
+ab\nab\nab	0,0	/foo/-<CR> n
+ab\nab\nab	0,0	/foo/-<CR> N
+ab\nab\nab	0,0	2/foo/-<CR>
+ab\nab\nab	0,0	?foo?-<CR>
+ab\nab\nab	0,0	?foo?-<CR> n
+ab\nab\nab	0,0	d/foo/-<CR>
+ab\nab\nab	0,0	y?foo?-<CR>
+ab\nab\nab	0,0	/foo/e+<CR>
+ab\nab\nab	0,0	/foo/e+<CR> n
+ab\nab\nab	0,0	/foo/e+<CR> N
+ab\nab\nab	0,0	2/foo/e+<CR>
+ab\nab\nab	0,0	?foo?e+<CR>
+ab\nab\nab	0,0	?foo?e+<CR> n
+ab\nab\nab	0,0	d/foo/e+<CR>
+ab\nab\nab	0,0	y?foo?e+<CR>
+ab\nab\nab	0,0	/foo/s-<CR>
+ab\nab\nab	0,0	/foo/s-<CR> n
+ab\nab\nab	0,0	/foo/s-<CR> N
+ab\nab\nab	0,0	2/foo/s-<CR>
+ab\nab\nab	0,0	?foo?s-<CR>
+ab\nab\nab	0,0	?foo?s-<CR> n
+ab\nab\nab	0,0	d/foo/s-<CR>
+ab\nab\nab	0,0	y?foo?s-<CR>
+ab\nab\nab	0,0	/foo/+99<CR>
+ab\nab\nab	0,0	/foo/+99<CR> n
+ab\nab\nab	0,0	/foo/+99<CR> N
+ab\nab\nab	0,0	2/foo/+99<CR>
+ab\nab\nab	0,0	?foo?+99<CR>
+ab\nab\nab	0,0	?foo?+99<CR> n
+ab\nab\nab	0,0	d/foo/+99<CR>
+ab\nab\nab	0,0	y?foo?+99<CR>
+ab\nab\nab	0,0	/foo/-99<CR>
+ab\nab\nab	0,0	/foo/-99<CR> n
+ab\nab\nab	0,0	/foo/-99<CR> N
+ab\nab\nab	0,0	2/foo/-99<CR>
+ab\nab\nab	0,0	?foo?-99<CR>
+ab\nab\nab	0,0	?foo?-99<CR> n
+ab\nab\nab	0,0	d/foo/-99<CR>
+ab\nab\nab	0,0	y?foo?-99<CR>
+ab\nab\nab	0,0	/foo/e+99<CR>
+ab\nab\nab	0,0	/foo/e+99<CR> n
+ab\nab\nab	0,0	/foo/e+99<CR> N
+ab\nab\nab	0,0	2/foo/e+99<CR>
+ab\nab\nab	0,0	?foo?e+99<CR>
+ab\nab\nab	0,0	?foo?e+99<CR> n
+ab\nab\nab	0,0	d/foo/e+99<CR>
+ab\nab\nab	0,0	y?foo?e+99<CR>
+ab\nab\nab	0,0	/foo/s-99<CR>
+ab\nab\nab	0,0	/foo/s-99<CR> n
+ab\nab\nab	0,0	/foo/s-99<CR> N
+ab\nab\nab	0,0	2/foo/s-99<CR>
+ab\nab\nab	0,0	?foo?s-99<CR>
+ab\nab\nab	0,0	?foo?s-99<CR> n
+ab\nab\nab	0,0	d/foo/s-99<CR>
+ab\nab\nab	0,0	y?foo?s-99<CR>
+ab\nab\nab	0,0	/foo/ex<CR>
+ab\nab\nab	0,0	/foo/ex<CR> n
+ab\nab\nab	0,0	/foo/ex<CR> N
+ab\nab\nab	0,0	2/foo/ex<CR>
+ab\nab\nab	0,0	?foo?ex<CR>
+ab\nab\nab	0,0	?foo?ex<CR> n
+ab\nab\nab	0,0	d/foo/ex<CR>
+ab\nab\nab	0,0	y?foo?ex<CR>
+ab\nab\nab	0,0	/foo/x<CR>
+ab\nab\nab	0,0	/foo/x<CR> n
+ab\nab\nab	0,0	/foo/x<CR> N
+ab\nab\nab	0,0	2/foo/x<CR>
+ab\nab\nab	0,0	?foo?x<CR>
+ab\nab\nab	0,0	?foo?x<CR> n
+ab\nab\nab	0,0	d/foo/x<CR>
+ab\nab\nab	0,0	y?foo?x<CR>
+ab\nab\nab	0,0	/ab/e<CR> N
+ab\nab\nab	0,0	/ab/e+1<CR> N
+ab\nab\nab	0,0	/ab/e-1<CR> N
+ab\nab\nab	0,0	/ab/e+2<CR> N
+ab\nab\nab	0,0	/ab/e-3<CR> N
+ab\nab\nab	0,0	/ab/s<CR> N
+ab\nab\nab	0,0	/ab/s+1<CR> N
+ab\nab\nab	0,0	/ab/s-1<CR> N
+ab\nab\nab	0,0	/ab/b+2<CR> N
+ab\nab\nab	0,0	/ab/b-2<CR> N
+ab\nab\nab	0,0	/ab/+1<CR> N
+ab\nab\nab	0,0	/ab/-1<CR> N
+ab\nab\nab	0,0	/ab/2<CR> N
+ab\nab\nab	0,0	/ab/0<CR> N
+ab\nab\nab	0,0	/ab/+<CR> N
+ab\nab\nab	0,0	/ab/-<CR> N
+ab\nab\nab	0,0	/ab/e+<CR> N
+ab\nab\nab	0,0	/ab/s-<CR> N
+ab\nab\nab	0,0	/ab/+99<CR> N
+ab\nab\nab	0,0	/ab/-99<CR> N
+ab\nab\nab	0,0	/ab/e+99<CR> N
+ab\nab\nab	0,0	/ab/s-99<CR> N
+ab\nab\nab	0,0	/ab/ex<CR> N
+ab\nab\nab	0,0	/ab/x<CR> N
+ab\nab\nab	0,0	/a/e<CR>
+ab\nab\nab	0,0	/a/e<CR> n
+ab\nab\nab	0,0	/a/e<CR> N
+ab\nab\nab	0,0	2/a/e<CR>
+ab\nab\nab	0,0	?a?e<CR>
+ab\nab\nab	0,0	?a?e<CR> n
+ab\nab\nab	0,0	d/a/e<CR>
+ab\nab\nab	0,0	y?a?e<CR>
+ab\nab\nab	0,0	/a/e+1<CR>
+ab\nab\nab	0,0	/a/e+1<CR> n
+ab\nab\nab	0,0	/a/e+1<CR> N
+ab\nab\nab	0,0	2/a/e+1<CR>
+ab\nab\nab	0,0	?a?e+1<CR>
+ab\nab\nab	0,0	?a?e+1<CR> n
+ab\nab\nab	0,0	d/a/e+1<CR>
+ab\nab\nab	0,0	y?a?e+1<CR>
+ab\nab\nab	0,0	/a/e-1<CR>
+ab\nab\nab	0,0	/a/e-1<CR> n
+ab\nab\nab	0,0	/a/e-1<CR> N
+ab\nab\nab	0,0	2/a/e-1<CR>
+ab\nab\nab	0,0	?a?e-1<CR>
+ab\nab\nab	0,0	?a?e-1<CR> n
+ab\nab\nab	0,0	d/a/e-1<CR>
+ab\nab\nab	0,0	y?a?e-1<CR>
+ab\nab\nab	0,0	/a/e+2<CR>
+ab\nab\nab	0,0	/a/e+2<CR> n
+ab\nab\nab	0,0	/a/e+2<CR> N
+ab\nab\nab	0,0	2/a/e+2<CR>
+ab\nab\nab	0,0	?a?e+2<CR>
+ab\nab\nab	0,0	?a?e+2<CR> n
+ab\nab\nab	0,0	d/a/e+2<CR>
+ab\nab\nab	0,0	y?a?e+2<CR>
+ab\nab\nab	0,0	/a/e-3<CR>
+ab\nab\nab	0,0	/a/e-3<CR> n
+ab\nab\nab	0,0	/a/e-3<CR> N
+ab\nab\nab	0,0	2/a/e-3<CR>
+ab\nab\nab	0,0	?a?e-3<CR>
+ab\nab\nab	0,0	?a?e-3<CR> n
+ab\nab\nab	0,0	d/a/e-3<CR>
+ab\nab\nab	0,0	y?a?e-3<CR>
+ab\nab\nab	0,0	/a/s<CR>
+ab\nab\nab	0,0	/a/s<CR> n
+ab\nab\nab	0,0	/a/s<CR> N
+ab\nab\nab	0,0	2/a/s<CR>
+ab\nab\nab	0,0	?a?s<CR>
+ab\nab\nab	0,0	?a?s<CR> n
+ab\nab\nab	0,0	d/a/s<CR>
+ab\nab\nab	0,0	y?a?s<CR>
+ab\nab\nab	0,0	/a/s+1<CR>
+ab\nab\nab	0,0	/a/s+1<CR> n
+ab\nab\nab	0,0	/a/s+1<CR> N
+ab\nab\nab	0,0	2/a/s+1<CR>
+ab\nab\nab	0,0	?a?s+1<CR>
+ab\nab\nab	0,0	?a?s+1<CR> n
+ab\nab\nab	0,0	d/a/s+1<CR>
+ab\nab\nab	0,0	y?a?s+1<CR>
+ab\nab\nab	0,0	/a/s-1<CR>
+ab\nab\nab	0,0	/a/s-1<CR> n
+ab\nab\nab	0,0	/a/s-1<CR> N
+ab\nab\nab	0,0	2/a/s-1<CR>
+ab\nab\nab	0,0	?a?s-1<CR>
+ab\nab\nab	0,0	?a?s-1<CR> n
+ab\nab\nab	0,0	d/a/s-1<CR>
+ab\nab\nab	0,0	y?a?s-1<CR>
+ab\nab\nab	0,0	/a/b+2<CR>
+ab\nab\nab	0,0	/a/b+2<CR> n
+ab\nab\nab	0,0	/a/b+2<CR> N
+ab\nab\nab	0,0	2/a/b+2<CR>
+ab\nab\nab	0,0	?a?b+2<CR>
+ab\nab\nab	0,0	?a?b+2<CR> n
+ab\nab\nab	0,0	d/a/b+2<CR>
+ab\nab\nab	0,0	y?a?b+2<CR>
+ab\nab\nab	0,0	/a/b-2<CR>
+ab\nab\nab	0,0	/a/b-2<CR> n
+ab\nab\nab	0,0	/a/b-2<CR> N
+ab\nab\nab	0,0	2/a/b-2<CR>
+ab\nab\nab	0,0	?a?b-2<CR>
+ab\nab\nab	0,0	?a?b-2<CR> n
+ab\nab\nab	0,0	d/a/b-2<CR>
+ab\nab\nab	0,0	y?a?b-2<CR>
+ab\nab\nab	0,0	/a/+1<CR>
+ab\nab\nab	0,0	/a/+1<CR> n
+ab\nab\nab	0,0	/a/+1<CR> N
+ab\nab\nab	0,0	2/a/+1<CR>
+ab\nab\nab	0,0	?a?+1<CR>
+ab\nab\nab	0,0	?a?+1<CR> n
+ab\nab\nab	0,0	d/a/+1<CR>
+ab\nab\nab	0,0	y?a?+1<CR>
+ab\nab\nab	0,0	/a/-1<CR>
+ab\nab\nab	0,0	/a/-1<CR> n
+ab\nab\nab	0,0	/a/-1<CR> N
+ab\nab\nab	0,0	2/a/-1<CR>
+ab\nab\nab	0,0	?a?-1<CR>
+ab\nab\nab	0,0	?a?-1<CR> n
+ab\nab\nab	0,0	d/a/-1<CR>
+ab\nab\nab	0,0	y?a?-1<CR>
+ab\nab\nab	0,0	/a/2<CR>
+ab\nab\nab	0,0	/a/2<CR> n
+ab\nab\nab	0,0	/a/2<CR> N
+ab\nab\nab	0,0	2/a/2<CR>
+ab\nab\nab	0,0	?a?2<CR>
+ab\nab\nab	0,0	?a?2<CR> n
+ab\nab\nab	0,0	d/a/2<CR>
+ab\nab\nab	0,0	y?a?2<CR>
+ab\nab\nab	0,0	/a/0<CR>
+ab\nab\nab	0,0	/a/0<CR> n
+ab\nab\nab	0,0	/a/0<CR> N
+ab\nab\nab	0,0	2/a/0<CR>
+ab\nab\nab	0,0	?a?0<CR>
+ab\nab\nab	0,0	?a?0<CR> n
+ab\nab\nab	0,0	d/a/0<CR>
+ab\nab\nab	0,0	y?a?0<CR>
+ab\nab\nab	0,0	/a/+<CR>
+ab\nab\nab	0,0	/a/+<CR> n
+ab\nab\nab	0,0	/a/+<CR> N
+ab\nab\nab	0,0	2/a/+<CR>
+ab\nab\nab	0,0	?a?+<CR>
+ab\nab\nab	0,0	?a?+<CR> n
+ab\nab\nab	0,0	d/a/+<CR>
+ab\nab\nab	0,0	y?a?+<CR>
+ab\nab\nab	0,0	/a/-<CR>
+ab\nab\nab	0,0	/a/-<CR> n
+ab\nab\nab	0,0	/a/-<CR> N
+ab\nab\nab	0,0	2/a/-<CR>
+ab\nab\nab	0,0	?a?-<CR>
+ab\nab\nab	0,0	?a?-<CR> n
+ab\nab\nab	0,0	d/a/-<CR>
+ab\nab\nab	0,0	y?a?-<CR>
+ab\nab\nab	0,0	/a/e+<CR>
+ab\nab\nab	0,0	/a/e+<CR> n
+ab\nab\nab	0,0	/a/e+<CR> N
+ab\nab\nab	0,0	2/a/e+<CR>
+ab\nab\nab	0,0	?a?e+<CR>
+ab\nab\nab	0,0	?a?e+<CR> n
+ab\nab\nab	0,0	d/a/e+<CR>
+ab\nab\nab	0,0	y?a?e+<CR>
+ab\nab\nab	0,0	/a/s-<CR>
+ab\nab\nab	0,0	/a/s-<CR> n
+ab\nab\nab	0,0	/a/s-<CR> N
+ab\nab\nab	0,0	2/a/s-<CR>
+ab\nab\nab	0,0	?a?s-<CR>
+ab\nab\nab	0,0	?a?s-<CR> n
+ab\nab\nab	0,0	d/a/s-<CR>
+ab\nab\nab	0,0	y?a?s-<CR>
+ab\nab\nab	0,0	/a/+99<CR>
+ab\nab\nab	0,0	/a/+99<CR> n
+ab\nab\nab	0,0	/a/+99<CR> N
+ab\nab\nab	0,0	2/a/+99<CR>
+ab\nab\nab	0,0	?a?+99<CR>
+ab\nab\nab	0,0	?a?+99<CR> n
+ab\nab\nab	0,0	d/a/+99<CR>
+ab\nab\nab	0,0	y?a?+99<CR>
+ab\nab\nab	0,0	/a/-99<CR>
+ab\nab\nab	0,0	/a/-99<CR> n
+ab\nab\nab	0,0	/a/-99<CR> N
+ab\nab\nab	0,0	2/a/-99<CR>
+ab\nab\nab	0,0	?a?-99<CR>
+ab\nab\nab	0,0	?a?-99<CR> n
+ab\nab\nab	0,0	d/a/-99<CR>
+ab\nab\nab	0,0	y?a?-99<CR>
+ab\nab\nab	0,0	/a/e+99<CR>
+ab\nab\nab	0,0	/a/e+99<CR> n
+ab\nab\nab	0,0	/a/e+99<CR> N
+ab\nab\nab	0,0	2/a/e+99<CR>
+ab\nab\nab	0,0	?a?e+99<CR>
+ab\nab\nab	0,0	?a?e+99<CR> n
+ab\nab\nab	0,0	d/a/e+99<CR>
+ab\nab\nab	0,0	y?a?e+99<CR>
+ab\nab\nab	0,0	/a/s-99<CR>
+ab\nab\nab	0,0	/a/s-99<CR> n
+ab\nab\nab	0,0	/a/s-99<CR> N
+ab\nab\nab	0,0	2/a/s-99<CR>
+ab\nab\nab	0,0	?a?s-99<CR>
+ab\nab\nab	0,0	?a?s-99<CR> n
+ab\nab\nab	0,0	d/a/s-99<CR>
+ab\nab\nab	0,0	y?a?s-99<CR>
+ab\nab\nab	0,0	/a/ex<CR>
+ab\nab\nab	0,0	/a/ex<CR> n
+ab\nab\nab	0,0	/a/ex<CR> N
+ab\nab\nab	0,0	2/a/ex<CR>
+ab\nab\nab	0,0	?a?ex<CR>
+ab\nab\nab	0,0	?a?ex<CR> n
+ab\nab\nab	0,0	d/a/ex<CR>
+ab\nab\nab	0,0	y?a?ex<CR>
+ab\nab\nab	0,0	/a/x<CR>
+ab\nab\nab	0,0	/a/x<CR> n
+ab\nab\nab	0,0	/a/x<CR> N
+ab\nab\nab	0,0	2/a/x<CR>
+ab\nab\nab	0,0	?a?x<CR>
+ab\nab\nab	0,0	?a?x<CR> n
+ab\nab\nab	0,0	d/a/x<CR>
+ab\nab\nab	0,0	y?a?x<CR>
+ab\nab\nab	0,0	/b/e<CR> N
+ab\nab\nab	0,0	/b/e+1<CR> N
+ab\nab\nab	0,0	/b/e-1<CR> N
+ab\nab\nab	0,0	/b/e+2<CR> N
+ab\nab\nab	0,0	/b/e-3<CR> N
+ab\nab\nab	0,0	/b/s<CR> N
+ab\nab\nab	0,0	/b/s+1<CR> N
+ab\nab\nab	0,0	/b/s-1<CR> N
+ab\nab\nab	0,0	/b/b+2<CR> N
+ab\nab\nab	0,0	/b/b-2<CR> N
+ab\nab\nab	0,0	/b/+1<CR> N
+ab\nab\nab	0,0	/b/-1<CR> N
+ab\nab\nab	0,0	/b/2<CR> N
+ab\nab\nab	0,0	/b/0<CR> N
+ab\nab\nab	0,0	/b/+<CR> N
+ab\nab\nab	0,0	/b/-<CR> N
+ab\nab\nab	0,0	/b/e+<CR> N
+ab\nab\nab	0,0	/b/s-<CR> N
+ab\nab\nab	0,0	/b/+99<CR> N
+ab\nab\nab	0,0	/b/-99<CR> N
+ab\nab\nab	0,0	/b/e+99<CR> N
+ab\nab\nab	0,0	/b/s-99<CR> N
+ab\nab\nab	0,0	/b/ex<CR> N
+ab\nab\nab	0,0	/b/x<CR> N
+ab\nab\nab	0,0	/oo/e<CR> N
+ab\nab\nab	0,0	/oo/e+1<CR> N
+ab\nab\nab	0,0	/oo/e-1<CR> N
+ab\nab\nab	0,0	/oo/e+2<CR> N
+ab\nab\nab	0,0	/oo/e-3<CR> N
+ab\nab\nab	0,0	/oo/s<CR> N
+ab\nab\nab	0,0	/oo/s+1<CR> N
+ab\nab\nab	0,0	/oo/s-1<CR> N
+ab\nab\nab	0,0	/oo/b+2<CR> N
+ab\nab\nab	0,0	/oo/b-2<CR> N
+ab\nab\nab	0,0	/oo/+1<CR> N
+ab\nab\nab	0,0	/oo/-1<CR> N
+ab\nab\nab	0,0	/oo/2<CR> N
+ab\nab\nab	0,0	/oo/0<CR> N
+ab\nab\nab	0,0	/oo/+<CR> N
+ab\nab\nab	0,0	/oo/-<CR> N
+ab\nab\nab	0,0	/oo/e+<CR> N
+ab\nab\nab	0,0	/oo/s-<CR> N
+ab\nab\nab	0,0	/oo/+99<CR> N
+ab\nab\nab	0,0	/oo/-99<CR> N
+ab\nab\nab	0,0	/oo/e+99<CR> N
+ab\nab\nab	0,0	/oo/s-99<CR> N
+ab\nab\nab	0,0	/oo/ex<CR> N
+ab\nab\nab	0,0	/oo/x<CR> N
+ab\nab\nab	0,0	/\<b/e<CR> N
+ab\nab\nab	0,0	/\<b/e+1<CR> N
+ab\nab\nab	0,0	/\<b/e-1<CR> N
+ab\nab\nab	0,0	/\<b/e+2<CR> N
+ab\nab\nab	0,0	/\<b/e-3<CR> N
+ab\nab\nab	0,0	/\<b/s<CR> N
+ab\nab\nab	0,0	/\<b/s+1<CR> N
+ab\nab\nab	0,0	/\<b/s-1<CR> N
+ab\nab\nab	0,0	/\<b/b+2<CR> N
+ab\nab\nab	0,0	/\<b/b-2<CR> N
+ab\nab\nab	0,0	/\<b/+1<CR> N
+ab\nab\nab	0,0	/\<b/-1<CR> N
+ab\nab\nab	0,0	/\<b/2<CR> N
+ab\nab\nab	0,0	/\<b/0<CR> N
+ab\nab\nab	0,0	/\<b/+<CR> N
+ab\nab\nab	0,0	/\<b/-<CR> N
+ab\nab\nab	0,0	/\<b/e+<CR> N
+ab\nab\nab	0,0	/\<b/s-<CR> N
+ab\nab\nab	0,0	/\<b/+99<CR> N
+ab\nab\nab	0,0	/\<b/-99<CR> N
+ab\nab\nab	0,0	/\<b/e+99<CR> N
+ab\nab\nab	0,0	/\<b/s-99<CR> N
+ab\nab\nab	0,0	/\<b/ex<CR> N
+ab\nab\nab	0,0	/\<b/x<CR> N
+ab\nab\nab	0,0	/a*/e<CR> N
+ab\nab\nab	0,0	/a*/e+1<CR> N
+ab\nab\nab	0,0	/a*/e-1<CR> N
+ab\nab\nab	0,0	/a*/e+2<CR> N
+ab\nab\nab	0,0	/a*/e-3<CR> N
+ab\nab\nab	0,0	/a*/s<CR> N
+ab\nab\nab	0,0	/a*/s+1<CR> N
+ab\nab\nab	0,0	/a*/s-1<CR> N
+ab\nab\nab	0,0	/a*/b+2<CR> N
+ab\nab\nab	0,0	/a*/b-2<CR> N
+ab\nab\nab	0,0	/a*/+1<CR> N
+ab\nab\nab	0,0	/a*/-1<CR> N
+ab\nab\nab	0,0	/a*/2<CR> N
+ab\nab\nab	0,0	/a*/0<CR> N
+ab\nab\nab	0,0	/a*/+<CR> N
+ab\nab\nab	0,0	/a*/-<CR> N
+ab\nab\nab	0,0	/a*/e+<CR> N
+ab\nab\nab	0,0	/a*/s-<CR> N
+ab\nab\nab	0,0	/a*/+99<CR> N
+ab\nab\nab	0,0	/a*/-99<CR> N
+ab\nab\nab	0,0	/a*/e+99<CR> N
+ab\nab\nab	0,0	/a*/s-99<CR> N
+ab\nab\nab	0,0	/a*/ex<CR> N
+ab\nab\nab	0,0	/a*/x<CR> N
+ab\nab\nab	0,0	/$/e<CR>
+ab\nab\nab	0,0	/$/e<CR> n
+ab\nab\nab	0,0	/$/e<CR> N
+ab\nab\nab	0,0	2/$/e<CR>
+ab\nab\nab	0,0	?$?e<CR>
+ab\nab\nab	0,0	?$?e<CR> n
+ab\nab\nab	0,0	d/$/e<CR>
+ab\nab\nab	0,0	y?$?e<CR>
+ab\nab\nab	0,0	/$/e+1<CR>
+ab\nab\nab	0,0	/$/e+1<CR> n
+ab\nab\nab	0,0	/$/e+1<CR> N
+ab\nab\nab	0,0	2/$/e+1<CR>
+ab\nab\nab	0,0	?$?e+1<CR>
+ab\nab\nab	0,0	?$?e+1<CR> n
+ab\nab\nab	0,0	d/$/e+1<CR>
+ab\nab\nab	0,0	y?$?e+1<CR>
+ab\nab\nab	0,0	/$/e-1<CR>
+ab\nab\nab	0,0	/$/e-1<CR> n
+ab\nab\nab	0,0	/$/e-1<CR> N
+ab\nab\nab	0,0	2/$/e-1<CR>
+ab\nab\nab	0,0	?$?e-1<CR>
+ab\nab\nab	0,0	?$?e-1<CR> n
+ab\nab\nab	0,0	d/$/e-1<CR>
+ab\nab\nab	0,0	y?$?e-1<CR>
+ab\nab\nab	0,0	/$/e+2<CR>
+ab\nab\nab	0,0	/$/e+2<CR> n
+ab\nab\nab	0,0	/$/e+2<CR> N
+ab\nab\nab	0,0	2/$/e+2<CR>
+ab\nab\nab	0,0	?$?e+2<CR>
+ab\nab\nab	0,0	?$?e+2<CR> n
+ab\nab\nab	0,0	d/$/e+2<CR>
+ab\nab\nab	0,0	y?$?e+2<CR>
+ab\nab\nab	0,0	/$/e-3<CR>
+ab\nab\nab	0,0	/$/e-3<CR> n
+ab\nab\nab	0,0	/$/e-3<CR> N
+ab\nab\nab	0,0	2/$/e-3<CR>
+ab\nab\nab	0,0	?$?e-3<CR>
+ab\nab\nab	0,0	?$?e-3<CR> n
+ab\nab\nab	0,0	d/$/e-3<CR>
+ab\nab\nab	0,0	y?$?e-3<CR>
+ab\nab\nab	0,0	/$/s<CR>
+ab\nab\nab	0,0	/$/s<CR> n
+ab\nab\nab	0,0	/$/s<CR> N
+ab\nab\nab	0,0	2/$/s<CR>
+ab\nab\nab	0,0	?$?s<CR>
+ab\nab\nab	0,0	?$?s<CR> n
+ab\nab\nab	0,0	d/$/s<CR>
+ab\nab\nab	0,0	y?$?s<CR>
+ab\nab\nab	0,0	/$/s+1<CR>
+ab\nab\nab	0,0	/$/s+1<CR> n
+ab\nab\nab	0,0	/$/s+1<CR> N
+ab\nab\nab	0,0	2/$/s+1<CR>
+ab\nab\nab	0,0	?$?s+1<CR>
+ab\nab\nab	0,0	?$?s+1<CR> n
+ab\nab\nab	0,0	d/$/s+1<CR>
+ab\nab\nab	0,0	y?$?s+1<CR>
+ab\nab\nab	0,0	/$/s-1<CR>
+ab\nab\nab	0,0	/$/s-1<CR> n
+ab\nab\nab	0,0	/$/s-1<CR> N
+ab\nab\nab	0,0	2/$/s-1<CR>
+ab\nab\nab	0,0	?$?s-1<CR>
+ab\nab\nab	0,0	?$?s-1<CR> n
+ab\nab\nab	0,0	d/$/s-1<CR>
+ab\nab\nab	0,0	y?$?s-1<CR>
+ab\nab\nab	0,0	/$/b+2<CR>
+ab\nab\nab	0,0	/$/b+2<CR> n
+ab\nab\nab	0,0	/$/b+2<CR> N
+ab\nab\nab	0,0	2/$/b+2<CR>
+ab\nab\nab	0,0	?$?b+2<CR>
+ab\nab\nab	0,0	?$?b+2<CR> n
+ab\nab\nab	0,0	d/$/b+2<CR>
+ab\nab\nab	0,0	y?$?b+2<CR>
+ab\nab\nab	0,0	/$/b-2<CR>
+ab\nab\nab	0,0	/$/b-2<CR> n
+ab\nab\nab	0,0	/$/b-2<CR> N
+ab\nab\nab	0,0	2/$/b-2<CR>
+ab\nab\nab	0,0	?$?b-2<CR>
+ab\nab\nab	0,0	?$?b-2<CR> n
+ab\nab\nab	0,0	d/$/b-2<CR>
+ab\nab\nab	0,0	y?$?b-2<CR>
+ab\nab\nab	0,0	/$/+1<CR>
+ab\nab\nab	0,0	/$/+1<CR> n
+ab\nab\nab	0,0	/$/+1<CR> N
+ab\nab\nab	0,0	2/$/+1<CR>
+ab\nab\nab	0,0	?$?+1<CR>
+ab\nab\nab	0,0	?$?+1<CR> n
+ab\nab\nab	0,0	d/$/+1<CR>
+ab\nab\nab	0,0	y?$?+1<CR>
+ab\nab\nab	0,0	/$/-1<CR>
+ab\nab\nab	0,0	/$/-1<CR> n
+ab\nab\nab	0,0	/$/-1<CR> N
+ab\nab\nab	0,0	2/$/-1<CR>
+ab\nab\nab	0,0	?$?-1<CR>
+ab\nab\nab	0,0	?$?-1<CR> n
+ab\nab\nab	0,0	d/$/-1<CR>
+ab\nab\nab	0,0	y?$?-1<CR>
+ab\nab\nab	0,0	/$/2<CR>
+ab\nab\nab	0,0	/$/2<CR> n
+ab\nab\nab	0,0	/$/2<CR> N
+ab\nab\nab	0,0	2/$/2<CR>
+ab\nab\nab	0,0	?$?2<CR>
+ab\nab\nab	0,0	?$?2<CR> n
+ab\nab\nab	0,0	d/$/2<CR>
+ab\nab\nab	0,0	y?$?2<CR>
+ab\nab\nab	0,0	/$/0<CR>
+ab\nab\nab	0,0	/$/0<CR> n
+ab\nab\nab	0,0	/$/0<CR> N
+ab\nab\nab	0,0	2/$/0<CR>
+ab\nab\nab	0,0	?$?0<CR>
+ab\nab\nab	0,0	?$?0<CR> n
+ab\nab\nab	0,0	d/$/0<CR>
+ab\nab\nab	0,0	y?$?0<CR>
+ab\nab\nab	0,0	/$/+<CR>
+ab\nab\nab	0,0	/$/+<CR> n
+ab\nab\nab	0,0	/$/+<CR> N
+ab\nab\nab	0,0	2/$/+<CR>
+ab\nab\nab	0,0	?$?+<CR>
+ab\nab\nab	0,0	?$?+<CR> n
+ab\nab\nab	0,0	d/$/+<CR>
+ab\nab\nab	0,0	y?$?+<CR>
+ab\nab\nab	0,0	/$/-<CR>
+ab\nab\nab	0,0	/$/-<CR> n
+ab\nab\nab	0,0	/$/-<CR> N
+ab\nab\nab	0,0	2/$/-<CR>
+ab\nab\nab	0,0	?$?-<CR>
+ab\nab\nab	0,0	?$?-<CR> n
+ab\nab\nab	0,0	d/$/-<CR>
+ab\nab\nab	0,0	y?$?-<CR>
+ab\nab\nab	0,0	/$/e+<CR>
+ab\nab\nab	0,0	/$/e+<CR> n
+ab\nab\nab	0,0	/$/e+<CR> N
+ab\nab\nab	0,0	2/$/e+<CR>
+ab\nab\nab	0,0	?$?e+<CR>
+ab\nab\nab	0,0	?$?e+<CR> n
+ab\nab\nab	0,0	d/$/e+<CR>
+ab\nab\nab	0,0	y?$?e+<CR>
+ab\nab\nab	0,0	/$/s-<CR>
+ab\nab\nab	0,0	/$/s-<CR> n
+ab\nab\nab	0,0	/$/s-<CR> N
+ab\nab\nab	0,0	2/$/s-<CR>
+ab\nab\nab	0,0	?$?s-<CR>
+ab\nab\nab	0,0	?$?s-<CR> n
+ab\nab\nab	0,0	d/$/s-<CR>
+ab\nab\nab	0,0	y?$?s-<CR>
+ab\nab\nab	0,0	/$/+99<CR>
+ab\nab\nab	0,0	/$/+99<CR> n
+ab\nab\nab	0,0	/$/+99<CR> N
+ab\nab\nab	0,0	2/$/+99<CR>
+ab\nab\nab	0,0	?$?+99<CR>
+ab\nab\nab	0,0	?$?+99<CR> n
+ab\nab\nab	0,0	d/$/+99<CR>
+ab\nab\nab	0,0	y?$?+99<CR>
+ab\nab\nab	0,0	/$/-99<CR>
+ab\nab\nab	0,0	/$/-99<CR> n
+ab\nab\nab	0,0	/$/-99<CR> N
+ab\nab\nab	0,0	2/$/-99<CR>
+ab\nab\nab	0,0	?$?-99<CR>
+ab\nab\nab	0,0	?$?-99<CR> n
+ab\nab\nab	0,0	d/$/-99<CR>
+ab\nab\nab	0,0	y?$?-99<CR>
+ab\nab\nab	0,0	/$/e+99<CR>
+ab\nab\nab	0,0	/$/e+99<CR> n
+ab\nab\nab	0,0	/$/e+99<CR> N
+ab\nab\nab	0,0	2/$/e+99<CR>
+ab\nab\nab	0,0	?$?e+99<CR>
+ab\nab\nab	0,0	?$?e+99<CR> n
+ab\nab\nab	0,0	d/$/e+99<CR>
+ab\nab\nab	0,0	y?$?e+99<CR>
+ab\nab\nab	0,0	/$/s-99<CR>
+ab\nab\nab	0,0	/$/s-99<CR> n
+ab\nab\nab	0,0	/$/s-99<CR> N
+ab\nab\nab	0,0	2/$/s-99<CR>
+ab\nab\nab	0,0	?$?s-99<CR>
+ab\nab\nab	0,0	?$?s-99<CR> n
+ab\nab\nab	0,0	d/$/s-99<CR>
+ab\nab\nab	0,0	y?$?s-99<CR>
+ab\nab\nab	0,0	/$/ex<CR>
+ab\nab\nab	0,0	/$/ex<CR> n
+ab\nab\nab	0,0	/$/ex<CR> N
+ab\nab\nab	0,0	2/$/ex<CR>
+ab\nab\nab	0,0	?$?ex<CR>
+ab\nab\nab	0,0	?$?ex<CR> n
+ab\nab\nab	0,0	d/$/ex<CR>
+ab\nab\nab	0,0	y?$?ex<CR>
+ab\nab\nab	0,0	/$/x<CR>
+ab\nab\nab	0,0	/$/x<CR> n
+ab\nab\nab	0,0	/$/x<CR> N
+ab\nab\nab	0,0	2/$/x<CR>
+ab\nab\nab	0,0	?$?x<CR>
+ab\nab\nab	0,0	?$?x<CR> n
+ab\nab\nab	0,0	d/$/x<CR>
+ab\nab\nab	0,0	y?$?x<CR>
+ab\nab\nab	0,0	/^/e<CR> N
+ab\nab\nab	0,0	/^/e+1<CR> N
+ab\nab\nab	0,0	/^/e-1<CR> N
+ab\nab\nab	0,0	/^/e+2<CR> N
+ab\nab\nab	0,0	/^/e-3<CR> N
+ab\nab\nab	0,0	/^/s<CR> N
+ab\nab\nab	0,0	/^/s+1<CR> N
+ab\nab\nab	0,0	/^/s-1<CR> N
+ab\nab\nab	0,0	/^/b+2<CR> N
+ab\nab\nab	0,0	/^/b-2<CR> N
+ab\nab\nab	0,0	/^/+1<CR> N
+ab\nab\nab	0,0	/^/-1<CR> N
+ab\nab\nab	0,0	/^/2<CR> N
+ab\nab\nab	0,0	/^/0<CR> N
+ab\nab\nab	0,0	/^/+<CR> N
+ab\nab\nab	0,0	/^/-<CR> N
+ab\nab\nab	0,0	/^/e+<CR> N
+ab\nab\nab	0,0	/^/s-<CR> N
+ab\nab\nab	0,0	/^/+99<CR> N
+ab\nab\nab	0,0	/^/-99<CR> N
+ab\nab\nab	0,0	/^/e+99<CR> N
+ab\nab\nab	0,0	/^/s-99<CR> N
+ab\nab\nab	0,0	/^/ex<CR> N
+ab\nab\nab	0,0	/^/x<CR> N
+ab\nab\nab	0,0	/foo/e<CR> /<CR>
+ab\nab\nab	0,0	/foo/e<CR> //<CR>
+ab\nab\nab	0,0	/foo/e<CR> //s+1<CR> n
+ab\nab\nab	0,0	/a/e<CR> *
+ab\nab\nab	0,0	/a/e<CR> * n
+ab\nab\nab	0,0	/a/e+1<CR> :s/b/x/<CR> n
+ab\nab\nab	0,0	/a/+1<CR> :/b/d<CR> n
+ab\nab\nab	0,0	:/a/+1d<CR>
+ab\nab\nab	0,0	:/a/-1d<CR> n
+ab\nab\nab	0,0	:/a/2d<CR>
+ab\nab\nab	0,0	:/b/+9d<CR>
+ab\nab\nab	0,0	:?a?-9d<CR>
+ab\nab\nab	0,0	/a/e<CR> :/<CR>
+ab\nab\nab	0,0	/a/+1<CR> :/<CR>
+ab\nab\nab	0,0	v/a/e<CR>d
+ab\nab\nab	0,0	v/a/+1<CR>d
+ab\nab\nab	0,0	c/a/e<F5>X<Esc> .
+ab\nab\nab	0,0	d/a/e<CR> .
+ab\nab\nab	0,0	d/b/+1<CR> u
+ab\nab\nab	0,0	/a/b<CR> n
+ab\nab\nab	0,0	:s/a/x/<CR> //e<CR>
+ab\nab\nab	0,0	/x/e<CR> ?a<CR> n
+a b a b a\nb a\nxa	0,0	/foo/e<CR>
+a b a b a\nb a\nxa	0,0	/foo/e<CR> n
+a b a b a\nb a\nxa	0,0	/foo/e<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/e<CR>
+a b a b a\nb a\nxa	0,0	?foo?e<CR>
+a b a b a\nb a\nxa	0,0	?foo?e<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/e<CR>
+a b a b a\nb a\nxa	0,0	y?foo?e<CR>
+a b a b a\nb a\nxa	0,0	/foo/e+1<CR>
+a b a b a\nb a\nxa	0,0	/foo/e+1<CR> n
+a b a b a\nb a\nxa	0,0	/foo/e+1<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/e+1<CR>
+a b a b a\nb a\nxa	0,0	?foo?e+1<CR>
+a b a b a\nb a\nxa	0,0	?foo?e+1<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/e+1<CR>
+a b a b a\nb a\nxa	0,0	y?foo?e+1<CR>
+a b a b a\nb a\nxa	0,0	/foo/e-1<CR>
+a b a b a\nb a\nxa	0,0	/foo/e-1<CR> n
+a b a b a\nb a\nxa	0,0	/foo/e-1<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/e-1<CR>
+a b a b a\nb a\nxa	0,0	?foo?e-1<CR>
+a b a b a\nb a\nxa	0,0	?foo?e-1<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/e-1<CR>
+a b a b a\nb a\nxa	0,0	y?foo?e-1<CR>
+a b a b a\nb a\nxa	0,0	/foo/e+2<CR>
+a b a b a\nb a\nxa	0,0	/foo/e+2<CR> n
+a b a b a\nb a\nxa	0,0	/foo/e+2<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/e+2<CR>
+a b a b a\nb a\nxa	0,0	?foo?e+2<CR>
+a b a b a\nb a\nxa	0,0	?foo?e+2<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/e+2<CR>
+a b a b a\nb a\nxa	0,0	y?foo?e+2<CR>
+a b a b a\nb a\nxa	0,0	/foo/e-3<CR>
+a b a b a\nb a\nxa	0,0	/foo/e-3<CR> n
+a b a b a\nb a\nxa	0,0	/foo/e-3<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/e-3<CR>
+a b a b a\nb a\nxa	0,0	?foo?e-3<CR>
+a b a b a\nb a\nxa	0,0	?foo?e-3<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/e-3<CR>
+a b a b a\nb a\nxa	0,0	y?foo?e-3<CR>
+a b a b a\nb a\nxa	0,0	/foo/s<CR>
+a b a b a\nb a\nxa	0,0	/foo/s<CR> n
+a b a b a\nb a\nxa	0,0	/foo/s<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/s<CR>
+a b a b a\nb a\nxa	0,0	?foo?s<CR>
+a b a b a\nb a\nxa	0,0	?foo?s<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/s<CR>
+a b a b a\nb a\nxa	0,0	y?foo?s<CR>
+a b a b a\nb a\nxa	0,0	/foo/s+1<CR>
+a b a b a\nb a\nxa	0,0	/foo/s+1<CR> n
+a b a b a\nb a\nxa	0,0	/foo/s+1<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/s+1<CR>
+a b a b a\nb a\nxa	0,0	?foo?s+1<CR>
+a b a b a\nb a\nxa	0,0	?foo?s+1<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/s+1<CR>
+a b a b a\nb a\nxa	0,0	y?foo?s+1<CR>
+a b a b a\nb a\nxa	0,0	/foo/s-1<CR>
+a b a b a\nb a\nxa	0,0	/foo/s-1<CR> n
+a b a b a\nb a\nxa	0,0	/foo/s-1<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/s-1<CR>
+a b a b a\nb a\nxa	0,0	?foo?s-1<CR>
+a b a b a\nb a\nxa	0,0	?foo?s-1<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/s-1<CR>
+a b a b a\nb a\nxa	0,0	y?foo?s-1<CR>
+a b a b a\nb a\nxa	0,0	/foo/b+2<CR>
+a b a b a\nb a\nxa	0,0	/foo/b+2<CR> n
+a b a b a\nb a\nxa	0,0	/foo/b+2<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/b+2<CR>
+a b a b a\nb a\nxa	0,0	?foo?b+2<CR>
+a b a b a\nb a\nxa	0,0	?foo?b+2<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/b+2<CR>
+a b a b a\nb a\nxa	0,0	y?foo?b+2<CR>
+a b a b a\nb a\nxa	0,0	/foo/b-2<CR>
+a b a b a\nb a\nxa	0,0	/foo/b-2<CR> n
+a b a b a\nb a\nxa	0,0	/foo/b-2<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/b-2<CR>
+a b a b a\nb a\nxa	0,0	?foo?b-2<CR>
+a b a b a\nb a\nxa	0,0	?foo?b-2<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/b-2<CR>
+a b a b a\nb a\nxa	0,0	y?foo?b-2<CR>
+a b a b a\nb a\nxa	0,0	/foo/+1<CR>
+a b a b a\nb a\nxa	0,0	/foo/+1<CR> n
+a b a b a\nb a\nxa	0,0	/foo/+1<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/+1<CR>
+a b a b a\nb a\nxa	0,0	?foo?+1<CR>
+a b a b a\nb a\nxa	0,0	?foo?+1<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/+1<CR>
+a b a b a\nb a\nxa	0,0	y?foo?+1<CR>
+a b a b a\nb a\nxa	0,0	/foo/-1<CR>
+a b a b a\nb a\nxa	0,0	/foo/-1<CR> n
+a b a b a\nb a\nxa	0,0	/foo/-1<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/-1<CR>
+a b a b a\nb a\nxa	0,0	?foo?-1<CR>
+a b a b a\nb a\nxa	0,0	?foo?-1<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/-1<CR>
+a b a b a\nb a\nxa	0,0	y?foo?-1<CR>
+a b a b a\nb a\nxa	0,0	/foo/2<CR>
+a b a b a\nb a\nxa	0,0	/foo/2<CR> n
+a b a b a\nb a\nxa	0,0	/foo/2<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/2<CR>
+a b a b a\nb a\nxa	0,0	?foo?2<CR>
+a b a b a\nb a\nxa	0,0	?foo?2<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/2<CR>
+a b a b a\nb a\nxa	0,0	y?foo?2<CR>
+a b a b a\nb a\nxa	0,0	/foo/0<CR>
+a b a b a\nb a\nxa	0,0	/foo/0<CR> n
+a b a b a\nb a\nxa	0,0	/foo/0<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/0<CR>
+a b a b a\nb a\nxa	0,0	?foo?0<CR>
+a b a b a\nb a\nxa	0,0	?foo?0<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/0<CR>
+a b a b a\nb a\nxa	0,0	y?foo?0<CR>
+a b a b a\nb a\nxa	0,0	/foo/+<CR>
+a b a b a\nb a\nxa	0,0	/foo/+<CR> n
+a b a b a\nb a\nxa	0,0	/foo/+<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/+<CR>
+a b a b a\nb a\nxa	0,0	?foo?+<CR>
+a b a b a\nb a\nxa	0,0	?foo?+<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/+<CR>
+a b a b a\nb a\nxa	0,0	y?foo?+<CR>
+a b a b a\nb a\nxa	0,0	/foo/-<CR>
+a b a b a\nb a\nxa	0,0	/foo/-<CR> n
+a b a b a\nb a\nxa	0,0	/foo/-<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/-<CR>
+a b a b a\nb a\nxa	0,0	?foo?-<CR>
+a b a b a\nb a\nxa	0,0	?foo?-<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/-<CR>
+a b a b a\nb a\nxa	0,0	y?foo?-<CR>
+a b a b a\nb a\nxa	0,0	/foo/e+<CR>
+a b a b a\nb a\nxa	0,0	/foo/e+<CR> n
+a b a b a\nb a\nxa	0,0	/foo/e+<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/e+<CR>
+a b a b a\nb a\nxa	0,0	?foo?e+<CR>
+a b a b a\nb a\nxa	0,0	?foo?e+<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/e+<CR>
+a b a b a\nb a\nxa	0,0	y?foo?e+<CR>
+a b a b a\nb a\nxa	0,0	/foo/s-<CR>
+a b a b a\nb a\nxa	0,0	/foo/s-<CR> n
+a b a b a\nb a\nxa	0,0	/foo/s-<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/s-<CR>
+a b a b a\nb a\nxa	0,0	?foo?s-<CR>
+a b a b a\nb a\nxa	0,0	?foo?s-<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/s-<CR>
+a b a b a\nb a\nxa	0,0	y?foo?s-<CR>
+a b a b a\nb a\nxa	0,0	/foo/+99<CR>
+a b a b a\nb a\nxa	0,0	/foo/+99<CR> n
+a b a b a\nb a\nxa	0,0	/foo/+99<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/+99<CR>
+a b a b a\nb a\nxa	0,0	?foo?+99<CR>
+a b a b a\nb a\nxa	0,0	?foo?+99<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/+99<CR>
+a b a b a\nb a\nxa	0,0	y?foo?+99<CR>
+a b a b a\nb a\nxa	0,0	/foo/-99<CR>
+a b a b a\nb a\nxa	0,0	/foo/-99<CR> n
+a b a b a\nb a\nxa	0,0	/foo/-99<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/-99<CR>
+a b a b a\nb a\nxa	0,0	?foo?-99<CR>
+a b a b a\nb a\nxa	0,0	?foo?-99<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/-99<CR>
+a b a b a\nb a\nxa	0,0	y?foo?-99<CR>
+a b a b a\nb a\nxa	0,0	/foo/e+99<CR>
+a b a b a\nb a\nxa	0,0	/foo/e+99<CR> n
+a b a b a\nb a\nxa	0,0	/foo/e+99<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/e+99<CR>
+a b a b a\nb a\nxa	0,0	?foo?e+99<CR>
+a b a b a\nb a\nxa	0,0	?foo?e+99<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/e+99<CR>
+a b a b a\nb a\nxa	0,0	y?foo?e+99<CR>
+a b a b a\nb a\nxa	0,0	/foo/s-99<CR>
+a b a b a\nb a\nxa	0,0	/foo/s-99<CR> n
+a b a b a\nb a\nxa	0,0	/foo/s-99<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/s-99<CR>
+a b a b a\nb a\nxa	0,0	?foo?s-99<CR>
+a b a b a\nb a\nxa	0,0	?foo?s-99<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/s-99<CR>
+a b a b a\nb a\nxa	0,0	y?foo?s-99<CR>
+a b a b a\nb a\nxa	0,0	/foo/ex<CR>
+a b a b a\nb a\nxa	0,0	/foo/ex<CR> n
+a b a b a\nb a\nxa	0,0	/foo/ex<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/ex<CR>
+a b a b a\nb a\nxa	0,0	?foo?ex<CR>
+a b a b a\nb a\nxa	0,0	?foo?ex<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/ex<CR>
+a b a b a\nb a\nxa	0,0	y?foo?ex<CR>
+a b a b a\nb a\nxa	0,0	/foo/x<CR>
+a b a b a\nb a\nxa	0,0	/foo/x<CR> n
+a b a b a\nb a\nxa	0,0	/foo/x<CR> N
+a b a b a\nb a\nxa	0,0	2/foo/x<CR>
+a b a b a\nb a\nxa	0,0	?foo?x<CR>
+a b a b a\nb a\nxa	0,0	?foo?x<CR> n
+a b a b a\nb a\nxa	0,0	d/foo/x<CR>
+a b a b a\nb a\nxa	0,0	y?foo?x<CR>
+a b a b a\nb a\nxa	0,0	/ab/e<CR> N
+a b a b a\nb a\nxa	0,0	/ab/e+1<CR> N
+a b a b a\nb a\nxa	0,0	/ab/e-1<CR> N
+a b a b a\nb a\nxa	0,0	/ab/e+2<CR> N
+a b a b a\nb a\nxa	0,0	/ab/e-3<CR> N
+a b a b a\nb a\nxa	0,0	/ab/s<CR> N
+a b a b a\nb a\nxa	0,0	/ab/s+1<CR> N
+a b a b a\nb a\nxa	0,0	/ab/s-1<CR> N
+a b a b a\nb a\nxa	0,0	/ab/b+2<CR> N
+a b a b a\nb a\nxa	0,0	/ab/b-2<CR> N
+a b a b a\nb a\nxa	0,0	/ab/+1<CR> N
+a b a b a\nb a\nxa	0,0	/ab/-1<CR> N
+a b a b a\nb a\nxa	0,0	/ab/2<CR> N
+a b a b a\nb a\nxa	0,0	/ab/0<CR> N
+a b a b a\nb a\nxa	0,0	/ab/+<CR> N
+a b a b a\nb a\nxa	0,0	/ab/-<CR> N
+a b a b a\nb a\nxa	0,0	/ab/e+<CR> N
+a b a b a\nb a\nxa	0,0	/ab/s-<CR> N
+a b a b a\nb a\nxa	0,0	/ab/+99<CR> N
+a b a b a\nb a\nxa	0,0	/ab/-99<CR> N
+a b a b a\nb a\nxa	0,0	/ab/e+99<CR> N
+a b a b a\nb a\nxa	0,0	/ab/s-99<CR> N
+a b a b a\nb a\nxa	0,0	/ab/ex<CR> N
+a b a b a\nb a\nxa	0,0	/ab/x<CR> N
+a b a b a\nb a\nxa	0,0	/a/e<CR>
+a b a b a\nb a\nxa	0,0	/a/e<CR> n
+a b a b a\nb a\nxa	0,0	/a/e<CR> N
+a b a b a\nb a\nxa	0,0	2/a/e<CR>
+a b a b a\nb a\nxa	0,0	?a?e<CR>
+a b a b a\nb a\nxa	0,0	?a?e<CR> n
+a b a b a\nb a\nxa	0,0	d/a/e<CR>
+a b a b a\nb a\nxa	0,0	y?a?e<CR>
+a b a b a\nb a\nxa	0,0	/a/e+1<CR>
+a b a b a\nb a\nxa	0,0	/a/e+1<CR> n
+a b a b a\nb a\nxa	0,0	/a/e+1<CR> N
+a b a b a\nb a\nxa	0,0	2/a/e+1<CR>
+a b a b a\nb a\nxa	0,0	?a?e+1<CR>
+a b a b a\nb a\nxa	0,0	?a?e+1<CR> n
+a b a b a\nb a\nxa	0,0	d/a/e+1<CR>
+a b a b a\nb a\nxa	0,0	y?a?e+1<CR>
+a b a b a\nb a\nxa	0,0	/a/e-1<CR>
+a b a b a\nb a\nxa	0,0	/a/e-1<CR> n
+a b a b a\nb a\nxa	0,0	/a/e-1<CR> N
+a b a b a\nb a\nxa	0,0	2/a/e-1<CR>
+a b a b a\nb a\nxa	0,0	?a?e-1<CR>
+a b a b a\nb a\nxa	0,0	?a?e-1<CR> n
+a b a b a\nb a\nxa	0,0	d/a/e-1<CR>
+a b a b a\nb a\nxa	0,0	y?a?e-1<CR>
+a b a b a\nb a\nxa	0,0	/a/e+2<CR>
+a b a b a\nb a\nxa	0,0	/a/e+2<CR> n
+a b a b a\nb a\nxa	0,0	/a/e+2<CR> N
+a b a b a\nb a\nxa	0,0	2/a/e+2<CR>
+a b a b a\nb a\nxa	0,0	?a?e+2<CR>
+a b a b a\nb a\nxa	0,0	?a?e+2<CR> n
+a b a b a\nb a\nxa	0,0	d/a/e+2<CR>
+a b a b a\nb a\nxa	0,0	y?a?e+2<CR>
+a b a b a\nb a\nxa	0,0	/a/e-3<CR>
+a b a b a\nb a\nxa	0,0	/a/e-3<CR> n
+a b a b a\nb a\nxa	0,0	/a/e-3<CR> N
+a b a b a\nb a\nxa	0,0	2/a/e-3<CR>
+a b a b a\nb a\nxa	0,0	?a?e-3<CR>
+a b a b a\nb a\nxa	0,0	?a?e-3<CR> n
+a b a b a\nb a\nxa	0,0	d/a/e-3<CR>
+a b a b a\nb a\nxa	0,0	y?a?e-3<CR>
+a b a b a\nb a\nxa	0,0	/a/s<CR>
+a b a b a\nb a\nxa	0,0	/a/s<CR> n
+a b a b a\nb a\nxa	0,0	/a/s<CR> N
+a b a b a\nb a\nxa	0,0	2/a/s<CR>
+a b a b a\nb a\nxa	0,0	?a?s<CR>
+a b a b a\nb a\nxa	0,0	?a?s<CR> n
+a b a b a\nb a\nxa	0,0	d/a/s<CR>
+a b a b a\nb a\nxa	0,0	y?a?s<CR>
+a b a b a\nb a\nxa	0,0	/a/s+1<CR>
+a b a b a\nb a\nxa	0,0	/a/s+1<CR> n
+a b a b a\nb a\nxa	0,0	/a/s+1<CR> N
+a b a b a\nb a\nxa	0,0	2/a/s+1<CR>
+a b a b a\nb a\nxa	0,0	?a?s+1<CR>
+a b a b a\nb a\nxa	0,0	?a?s+1<CR> n
+a b a b a\nb a\nxa	0,0	d/a/s+1<CR>
+a b a b a\nb a\nxa	0,0	y?a?s+1<CR>
+a b a b a\nb a\nxa	0,0	/a/s-1<CR>
+a b a b a\nb a\nxa	0,0	/a/s-1<CR> n
+a b a b a\nb a\nxa	0,0	/a/s-1<CR> N
+a b a b a\nb a\nxa	0,0	2/a/s-1<CR>
+a b a b a\nb a\nxa	0,0	?a?s-1<CR>
+a b a b a\nb a\nxa	0,0	?a?s-1<CR> n
+a b a b a\nb a\nxa	0,0	d/a/s-1<CR>
+a b a b a\nb a\nxa	0,0	y?a?s-1<CR>
+a b a b a\nb a\nxa	0,0	/a/b+2<CR>
+a b a b a\nb a\nxa	0,0	/a/b+2<CR> n
+a b a b a\nb a\nxa	0,0	/a/b+2<CR> N
+a b a b a\nb a\nxa	0,0	2/a/b+2<CR>
+a b a b a\nb a\nxa	0,0	?a?b+2<CR>
+a b a b a\nb a\nxa	0,0	?a?b+2<CR> n
+a b a b a\nb a\nxa	0,0	d/a/b+2<CR>
+a b a b a\nb a\nxa	0,0	y?a?b+2<CR>
+a b a b a\nb a\nxa	0,0	/a/b-2<CR>
+a b a b a\nb a\nxa	0,0	/a/b-2<CR> n
+a b a b a\nb a\nxa	0,0	/a/b-2<CR> N
+a b a b a\nb a\nxa	0,0	2/a/b-2<CR>
+a b a b a\nb a\nxa	0,0	?a?b-2<CR>
+a b a b a\nb a\nxa	0,0	?a?b-2<CR> n
+a b a b a\nb a\nxa	0,0	d/a/b-2<CR>
+a b a b a\nb a\nxa	0,0	y?a?b-2<CR>
+a b a b a\nb a\nxa	0,0	/a/+1<CR>
+a b a b a\nb a\nxa	0,0	/a/+1<CR> n
+a b a b a\nb a\nxa	0,0	/a/+1<CR> N
+a b a b a\nb a\nxa	0,0	2/a/+1<CR>
+a b a b a\nb a\nxa	0,0	?a?+1<CR>
+a b a b a\nb a\nxa	0,0	?a?+1<CR> n
+a b a b a\nb a\nxa	0,0	d/a/+1<CR>
+a b a b a\nb a\nxa	0,0	y?a?+1<CR>
+a b a b a\nb a\nxa	0,0	/a/-1<CR>
+a b a b a\nb a\nxa	0,0	/a/-1<CR> n
+a b a b a\nb a\nxa	0,0	/a/-1<CR> N
+a b a b a\nb a\nxa	0,0	2/a/-1<CR>
+a b a b a\nb a\nxa	0,0	?a?-1<CR>
+a b a b a\nb a\nxa	0,0	?a?-1<CR> n
+a b a b a\nb a\nxa	0,0	d/a/-1<CR>
+a b a b a\nb a\nxa	0,0	y?a?-1<CR>
+a b a b a\nb a\nxa	0,0	/a/2<CR>
+a b a b a\nb a\nxa	0,0	/a/2<CR> n
+a b a b a\nb a\nxa	0,0	/a/2<CR> N
+a b a b a\nb a\nxa	0,0	2/a/2<CR>
+a b a b a\nb a\nxa	0,0	?a?2<CR>
+a b a b a\nb a\nxa	0,0	?a?2<CR> n
+a b a b a\nb a\nxa	0,0	d/a/2<CR>
+a b a b a\nb a\nxa	0,0	y?a?2<CR>
+a b a b a\nb a\nxa	0,0	/a/0<CR>
+a b a b a\nb a\nxa	0,0	/a/0<CR> n
+a b a b a\nb a\nxa	0,0	/a/0<CR> N
+a b a b a\nb a\nxa	0,0	2/a/0<CR>
+a b a b a\nb a\nxa	0,0	?a?0<CR>
+a b a b a\nb a\nxa	0,0	?a?0<CR> n
+a b a b a\nb a\nxa	0,0	d/a/0<CR>
+a b a b a\nb a\nxa	0,0	y?a?0<CR>
+a b a b a\nb a\nxa	0,0	/a/+<CR>
+a b a b a\nb a\nxa	0,0	/a/+<CR> n
+a b a b a\nb a\nxa	0,0	/a/+<CR> N
+a b a b a\nb a\nxa	0,0	2/a/+<CR>
+a b a b a\nb a\nxa	0,0	?a?+<CR>
+a b a b a\nb a\nxa	0,0	?a?+<CR> n
+a b a b a\nb a\nxa	0,0	d/a/+<CR>
+a b a b a\nb a\nxa	0,0	y?a?+<CR>
+a b a b a\nb a\nxa	0,0	/a/-<CR>
+a b a b a\nb a\nxa	0,0	/a/-<CR> n
+a b a b a\nb a\nxa	0,0	/a/-<CR> N
+a b a b a\nb a\nxa	0,0	2/a/-<CR>
+a b a b a\nb a\nxa	0,0	?a?-<CR>
+a b a b a\nb a\nxa	0,0	?a?-<CR> n
+a b a b a\nb a\nxa	0,0	d/a/-<CR>
+a b a b a\nb a\nxa	0,0	y?a?-<CR>
+a b a b a\nb a\nxa	0,0	/a/e+<CR>
+a b a b a\nb a\nxa	0,0	/a/e+<CR> n
+a b a b a\nb a\nxa	0,0	/a/e+<CR> N
+a b a b a\nb a\nxa	0,0	2/a/e+<CR>
+a b a b a\nb a\nxa	0,0	?a?e+<CR>
+a b a b a\nb a\nxa	0,0	?a?e+<CR> n
+a b a b a\nb a\nxa	0,0	d/a/e+<CR>
+a b a b a\nb a\nxa	0,0	y?a?e+<CR>
+a b a b a\nb a\nxa	0,0	/a/s-<CR>
+a b a b a\nb a\nxa	0,0	/a/s-<CR> n
+a b a b a\nb a\nxa	0,0	/a/s-<CR> N
+a b a b a\nb a\nxa	0,0	2/a/s-<CR>
+a b a b a\nb a\nxa	0,0	?a?s-<CR>
+a b a b a\nb a\nxa	0,0	?a?s-<CR> n
+a b a b a\nb a\nxa	0,0	d/a/s-<CR>
+a b a b a\nb a\nxa	0,0	y?a?s-<CR>
+a b a b a\nb a\nxa	0,0	/a/+99<CR>
+a b a b a\nb a\nxa	0,0	/a/+99<CR> n
+a b a b a\nb a\nxa	0,0	/a/+99<CR> N
+a b a b a\nb a\nxa	0,0	2/a/+99<CR>
+a b a b a\nb a\nxa	0,0	?a?+99<CR>
+a b a b a\nb a\nxa	0,0	?a?+99<CR> n
+a b a b a\nb a\nxa	0,0	d/a/+99<CR>
+a b a b a\nb a\nxa	0,0	y?a?+99<CR>
+a b a b a\nb a\nxa	0,0	/a/-99<CR>
+a b a b a\nb a\nxa	0,0	/a/-99<CR> n
+a b a b a\nb a\nxa	0,0	/a/-99<CR> N
+a b a b a\nb a\nxa	0,0	2/a/-99<CR>
+a b a b a\nb a\nxa	0,0	?a?-99<CR>
+a b a b a\nb a\nxa	0,0	?a?-99<CR> n
+a b a b a\nb a\nxa	0,0	d/a/-99<CR>
+a b a b a\nb a\nxa	0,0	y?a?-99<CR>
+a b a b a\nb a\nxa	0,0	/a/e+99<CR>
+a b a b a\nb a\nxa	0,0	/a/e+99<CR> n
+a b a b a\nb a\nxa	0,0	/a/e+99<CR> N
+a b a b a\nb a\nxa	0,0	2/a/e+99<CR>
+a b a b a\nb a\nxa	0,0	?a?e+99<CR>
+a b a b a\nb a\nxa	0,0	?a?e+99<CR> n
+a b a b a\nb a\nxa	0,0	d/a/e+99<CR>
+a b a b a\nb a\nxa	0,0	y?a?e+99<CR>
+a b a b a\nb a\nxa	0,0	/a/s-99<CR>
+a b a b a\nb a\nxa	0,0	/a/s-99<CR> n
+a b a b a\nb a\nxa	0,0	/a/s-99<CR> N
+a b a b a\nb a\nxa	0,0	2/a/s-99<CR>
+a b a b a\nb a\nxa	0,0	?a?s-99<CR>
+a b a b a\nb a\nxa	0,0	?a?s-99<CR> n
+a b a b a\nb a\nxa	0,0	d/a/s-99<CR>
+a b a b a\nb a\nxa	0,0	y?a?s-99<CR>
+a b a b a\nb a\nxa	0,0	/a/ex<CR>
+a b a b a\nb a\nxa	0,0	/a/ex<CR> n
+a b a b a\nb a\nxa	0,0	/a/ex<CR> N
+a b a b a\nb a\nxa	0,0	2/a/ex<CR>
+a b a b a\nb a\nxa	0,0	?a?ex<CR>
+a b a b a\nb a\nxa	0,0	?a?ex<CR> n
+a b a b a\nb a\nxa	0,0	d/a/ex<CR>
+a b a b a\nb a\nxa	0,0	y?a?ex<CR>
+a b a b a\nb a\nxa	0,0	/a/x<CR>
+a b a b a\nb a\nxa	0,0	/a/x<CR> n
+a b a b a\nb a\nxa	0,0	/a/x<CR> N
+a b a b a\nb a\nxa	0,0	2/a/x<CR>
+a b a b a\nb a\nxa	0,0	?a?x<CR>
+a b a b a\nb a\nxa	0,0	?a?x<CR> n
+a b a b a\nb a\nxa	0,0	d/a/x<CR>
+a b a b a\nb a\nxa	0,0	y?a?x<CR>
+a b a b a\nb a\nxa	0,0	/b/e<CR> N
+a b a b a\nb a\nxa	0,0	/b/e+1<CR> N
+a b a b a\nb a\nxa	0,0	/b/e-1<CR> N
+a b a b a\nb a\nxa	0,0	/b/e+2<CR> N
+a b a b a\nb a\nxa	0,0	/b/e-3<CR> N
+a b a b a\nb a\nxa	0,0	/b/s<CR> N
+a b a b a\nb a\nxa	0,0	/b/s+1<CR> N
+a b a b a\nb a\nxa	0,0	/b/s-1<CR> N
+a b a b a\nb a\nxa	0,0	/b/b+2<CR> N
+a b a b a\nb a\nxa	0,0	/b/b-2<CR> N
+a b a b a\nb a\nxa	0,0	/b/+1<CR> N
+a b a b a\nb a\nxa	0,0	/b/-1<CR> N
+a b a b a\nb a\nxa	0,0	/b/2<CR> N
+a b a b a\nb a\nxa	0,0	/b/0<CR> N
+a b a b a\nb a\nxa	0,0	/b/+<CR> N
+a b a b a\nb a\nxa	0,0	/b/-<CR> N
+a b a b a\nb a\nxa	0,0	/b/e+<CR> N
+a b a b a\nb a\nxa	0,0	/b/s-<CR> N
+a b a b a\nb a\nxa	0,0	/b/+99<CR> N
+a b a b a\nb a\nxa	0,0	/b/-99<CR> N
+a b a b a\nb a\nxa	0,0	/b/e+99<CR> N
+a b a b a\nb a\nxa	0,0	/b/s-99<CR> N
+a b a b a\nb a\nxa	0,0	/b/ex<CR> N
+a b a b a\nb a\nxa	0,0	/b/x<CR> N
+a b a b a\nb a\nxa	0,0	/oo/e<CR> N
+a b a b a\nb a\nxa	0,0	/oo/e+1<CR> N
+a b a b a\nb a\nxa	0,0	/oo/e-1<CR> N
+a b a b a\nb a\nxa	0,0	/oo/e+2<CR> N
+a b a b a\nb a\nxa	0,0	/oo/e-3<CR> N
+a b a b a\nb a\nxa	0,0	/oo/s<CR> N
+a b a b a\nb a\nxa	0,0	/oo/s+1<CR> N
+a b a b a\nb a\nxa	0,0	/oo/s-1<CR> N
+a b a b a\nb a\nxa	0,0	/oo/b+2<CR> N
+a b a b a\nb a\nxa	0,0	/oo/b-2<CR> N
+a b a b a\nb a\nxa	0,0	/oo/+1<CR> N
+a b a b a\nb a\nxa	0,0	/oo/-1<CR> N
+a b a b a\nb a\nxa	0,0	/oo/2<CR> N
+a b a b a\nb a\nxa	0,0	/oo/0<CR> N
+a b a b a\nb a\nxa	0,0	/oo/+<CR> N
+a b a b a\nb a\nxa	0,0	/oo/-<CR> N
+a b a b a\nb a\nxa	0,0	/oo/e+<CR> N
+a b a b a\nb a\nxa	0,0	/oo/s-<CR> N
+a b a b a\nb a\nxa	0,0	/oo/+99<CR> N
+a b a b a\nb a\nxa	0,0	/oo/-99<CR> N
+a b a b a\nb a\nxa	0,0	/oo/e+99<CR> N
+a b a b a\nb a\nxa	0,0	/oo/s-99<CR> N
+a b a b a\nb a\nxa	0,0	/oo/ex<CR> N
+a b a b a\nb a\nxa	0,0	/oo/x<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/e<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/e+1<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/e-1<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/e+2<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/e-3<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/s<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/s+1<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/s-1<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/b+2<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/b-2<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/+1<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/-1<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/2<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/0<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/+<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/-<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/e+<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/s-<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/+99<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/-99<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/e+99<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/s-99<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/ex<CR> N
+a b a b a\nb a\nxa	0,0	/\<b/x<CR> N
+a b a b a\nb a\nxa	0,0	/a*/e<CR> N
+a b a b a\nb a\nxa	0,0	/a*/e+1<CR> N
+a b a b a\nb a\nxa	0,0	/a*/e-1<CR> N
+a b a b a\nb a\nxa	0,0	/a*/e+2<CR> N
+a b a b a\nb a\nxa	0,0	/a*/e-3<CR> N
+a b a b a\nb a\nxa	0,0	/a*/s<CR> N
+a b a b a\nb a\nxa	0,0	/a*/s+1<CR> N
+a b a b a\nb a\nxa	0,0	/a*/s-1<CR> N
+a b a b a\nb a\nxa	0,0	/a*/b+2<CR> N
+a b a b a\nb a\nxa	0,0	/a*/b-2<CR> N
+a b a b a\nb a\nxa	0,0	/a*/+1<CR> N
+a b a b a\nb a\nxa	0,0	/a*/-1<CR> N
+a b a b a\nb a\nxa	0,0	/a*/2<CR> N
+a b a b a\nb a\nxa	0,0	/a*/0<CR> N
+a b a b a\nb a\nxa	0,0	/a*/+<CR> N
+a b a b a\nb a\nxa	0,0	/a*/-<CR> N
+a b a b a\nb a\nxa	0,0	/a*/e+<CR> N
+a b a b a\nb a\nxa	0,0	/a*/s-<CR> N
+a b a b a\nb a\nxa	0,0	/a*/+99<CR> N
+a b a b a\nb a\nxa	0,0	/a*/-99<CR> N
+a b a b a\nb a\nxa	0,0	/a*/e+99<CR> N
+a b a b a\nb a\nxa	0,0	/a*/s-99<CR> N
+a b a b a\nb a\nxa	0,0	/a*/ex<CR> N
+a b a b a\nb a\nxa	0,0	/a*/x<CR> N
+a b a b a\nb a\nxa	0,0	/$/e<CR>
+a b a b a\nb a\nxa	0,0	/$/e<CR> n
+a b a b a\nb a\nxa	0,0	/$/e<CR> N
+a b a b a\nb a\nxa	0,0	2/$/e<CR>
+a b a b a\nb a\nxa	0,0	?$?e<CR>
+a b a b a\nb a\nxa	0,0	?$?e<CR> n
+a b a b a\nb a\nxa	0,0	d/$/e<CR>
+a b a b a\nb a\nxa	0,0	y?$?e<CR>
+a b a b a\nb a\nxa	0,0	/$/e+1<CR>
+a b a b a\nb a\nxa	0,0	/$/e+1<CR> n
+a b a b a\nb a\nxa	0,0	/$/e+1<CR> N
+a b a b a\nb a\nxa	0,0	2/$/e+1<CR>
+a b a b a\nb a\nxa	0,0	?$?e+1<CR>
+a b a b a\nb a\nxa	0,0	?$?e+1<CR> n
+a b a b a\nb a\nxa	0,0	d/$/e+1<CR>
+a b a b a\nb a\nxa	0,0	y?$?e+1<CR>
+a b a b a\nb a\nxa	0,0	/$/e-1<CR>
+a b a b a\nb a\nxa	0,0	/$/e-1<CR> n
+a b a b a\nb a\nxa	0,0	/$/e-1<CR> N
+a b a b a\nb a\nxa	0,0	2/$/e-1<CR>
+a b a b a\nb a\nxa	0,0	?$?e-1<CR>
+a b a b a\nb a\nxa	0,0	?$?e-1<CR> n
+a b a b a\nb a\nxa	0,0	d/$/e-1<CR>
+a b a b a\nb a\nxa	0,0	y?$?e-1<CR>
+a b a b a\nb a\nxa	0,0	/$/e+2<CR>
+a b a b a\nb a\nxa	0,0	/$/e+2<CR> n
+a b a b a\nb a\nxa	0,0	/$/e+2<CR> N
+a b a b a\nb a\nxa	0,0	2/$/e+2<CR>
+a b a b a\nb a\nxa	0,0	?$?e+2<CR>
+a b a b a\nb a\nxa	0,0	?$?e+2<CR> n
+a b a b a\nb a\nxa	0,0	d/$/e+2<CR>
+a b a b a\nb a\nxa	0,0	y?$?e+2<CR>
+a b a b a\nb a\nxa	0,0	/$/e-3<CR>
+a b a b a\nb a\nxa	0,0	/$/e-3<CR> n
+a b a b a\nb a\nxa	0,0	/$/e-3<CR> N
+a b a b a\nb a\nxa	0,0	2/$/e-3<CR>
+a b a b a\nb a\nxa	0,0	?$?e-3<CR>
+a b a b a\nb a\nxa	0,0	?$?e-3<CR> n
+a b a b a\nb a\nxa	0,0	d/$/e-3<CR>
+a b a b a\nb a\nxa	0,0	y?$?e-3<CR>
+a b a b a\nb a\nxa	0,0	/$/s<CR>
+a b a b a\nb a\nxa	0,0	/$/s<CR> n
+a b a b a\nb a\nxa	0,0	/$/s<CR> N
+a b a b a\nb a\nxa	0,0	2/$/s<CR>
+a b a b a\nb a\nxa	0,0	?$?s<CR>
+a b a b a\nb a\nxa	0,0	?$?s<CR> n
+a b a b a\nb a\nxa	0,0	d/$/s<CR>
+a b a b a\nb a\nxa	0,0	y?$?s<CR>
+a b a b a\nb a\nxa	0,0	/$/s+1<CR>
+a b a b a\nb a\nxa	0,0	/$/s+1<CR> n
+a b a b a\nb a\nxa	0,0	/$/s+1<CR> N
+a b a b a\nb a\nxa	0,0	2/$/s+1<CR>
+a b a b a\nb a\nxa	0,0	?$?s+1<CR>
+a b a b a\nb a\nxa	0,0	?$?s+1<CR> n
+a b a b a\nb a\nxa	0,0	d/$/s+1<CR>
+a b a b a\nb a\nxa	0,0	y?$?s+1<CR>
+a b a b a\nb a\nxa	0,0	/$/s-1<CR>
+a b a b a\nb a\nxa	0,0	/$/s-1<CR> n
+a b a b a\nb a\nxa	0,0	/$/s-1<CR> N
+a b a b a\nb a\nxa	0,0	2/$/s-1<CR>
+a b a b a\nb a\nxa	0,0	?$?s-1<CR>
+a b a b a\nb a\nxa	0,0	?$?s-1<CR> n
+a b a b a\nb a\nxa	0,0	d/$/s-1<CR>
+a b a b a\nb a\nxa	0,0	y?$?s-1<CR>
+a b a b a\nb a\nxa	0,0	/$/b+2<CR>
+a b a b a\nb a\nxa	0,0	/$/b+2<CR> n
+a b a b a\nb a\nxa	0,0	/$/b+2<CR> N
+a b a b a\nb a\nxa	0,0	2/$/b+2<CR>
+a b a b a\nb a\nxa	0,0	?$?b+2<CR>
+a b a b a\nb a\nxa	0,0	?$?b+2<CR> n
+a b a b a\nb a\nxa	0,0	d/$/b+2<CR>
+a b a b a\nb a\nxa	0,0	y?$?b+2<CR>
+a b a b a\nb a\nxa	0,0	/$/b-2<CR>
+a b a b a\nb a\nxa	0,0	/$/b-2<CR> n
+a b a b a\nb a\nxa	0,0	/$/b-2<CR> N
+a b a b a\nb a\nxa	0,0	2/$/b-2<CR>
+a b a b a\nb a\nxa	0,0	?$?b-2<CR>
+a b a b a\nb a\nxa	0,0	?$?b-2<CR> n
+a b a b a\nb a\nxa	0,0	d/$/b-2<CR>
+a b a b a\nb a\nxa	0,0	y?$?b-2<CR>
+a b a b a\nb a\nxa	0,0	/$/+1<CR>
+a b a b a\nb a\nxa	0,0	/$/+1<CR> n
+a b a b a\nb a\nxa	0,0	/$/+1<CR> N
+a b a b a\nb a\nxa	0,0	2/$/+1<CR>
+a b a b a\nb a\nxa	0,0	?$?+1<CR>
+a b a b a\nb a\nxa	0,0	?$?+1<CR> n
+a b a b a\nb a\nxa	0,0	d/$/+1<CR>
+a b a b a\nb a\nxa	0,0	y?$?+1<CR>
+a b a b a\nb a\nxa	0,0	/$/-1<CR>
+a b a b a\nb a\nxa	0,0	/$/-1<CR> n
+a b a b a\nb a\nxa	0,0	/$/-1<CR> N
+a b a b a\nb a\nxa	0,0	2/$/-1<CR>
+a b a b a\nb a\nxa	0,0	?$?-1<CR>
+a b a b a\nb a\nxa	0,0	?$?-1<CR> n
+a b a b a\nb a\nxa	0,0	d/$/-1<CR>
+a b a b a\nb a\nxa	0,0	y?$?-1<CR>
+a b a b a\nb a\nxa	0,0	/$/2<CR>
+a b a b a\nb a\nxa	0,0	/$/2<CR> n
+a b a b a\nb a\nxa	0,0	/$/2<CR> N
+a b a b a\nb a\nxa	0,0	2/$/2<CR>
+a b a b a\nb a\nxa	0,0	?$?2<CR>
+a b a b a\nb a\nxa	0,0	?$?2<CR> n
+a b a b a\nb a\nxa	0,0	d/$/2<CR>
+a b a b a\nb a\nxa	0,0	y?$?2<CR>
+a b a b a\nb a\nxa	0,0	/$/0<CR>
+a b a b a\nb a\nxa	0,0	/$/0<CR> n
+a b a b a\nb a\nxa	0,0	/$/0<CR> N
+a b a b a\nb a\nxa	0,0	2/$/0<CR>
+a b a b a\nb a\nxa	0,0	?$?0<CR>
+a b a b a\nb a\nxa	0,0	?$?0<CR> n
+a b a b a\nb a\nxa	0,0	d/$/0<CR>
+a b a b a\nb a\nxa	0,0	y?$?0<CR>
+a b a b a\nb a\nxa	0,0	/$/+<CR>
+a b a b a\nb a\nxa	0,0	/$/+<CR> n
+a b a b a\nb a\nxa	0,0	/$/+<CR> N
+a b a b a\nb a\nxa	0,0	2/$/+<CR>
+a b a b a\nb a\nxa	0,0	?$?+<CR>
+a b a b a\nb a\nxa	0,0	?$?+<CR> n
+a b a b a\nb a\nxa	0,0	d/$/+<CR>
+a b a b a\nb a\nxa	0,0	y?$?+<CR>
+a b a b a\nb a\nxa	0,0	/$/-<CR>
+a b a b a\nb a\nxa	0,0	/$/-<CR> n
+a b a b a\nb a\nxa	0,0	/$/-<CR> N
+a b a b a\nb a\nxa	0,0	2/$/-<CR>
+a b a b a\nb a\nxa	0,0	?$?-<CR>
+a b a b a\nb a\nxa	0,0	?$?-<CR> n
+a b a b a\nb a\nxa	0,0	d/$/-<CR>
+a b a b a\nb a\nxa	0,0	y?$?-<CR>
+a b a b a\nb a\nxa	0,0	/$/e+<CR>
+a b a b a\nb a\nxa	0,0	/$/e+<CR> n
+a b a b a\nb a\nxa	0,0	/$/e+<CR> N
+a b a b a\nb a\nxa	0,0	2/$/e+<CR>
+a b a b a\nb a\nxa	0,0	?$?e+<CR>
+a b a b a\nb a\nxa	0,0	?$?e+<CR> n
+a b a b a\nb a\nxa	0,0	d/$/e+<CR>
+a b a b a\nb a\nxa	0,0	y?$?e+<CR>
+a b a b a\nb a\nxa	0,0	/$/s-<CR>
+a b a b a\nb a\nxa	0,0	/$/s-<CR> n
+a b a b a\nb a\nxa	0,0	/$/s-<CR> N
+a b a b a\nb a\nxa	0,0	2/$/s-<CR>
+a b a b a\nb a\nxa	0,0	?$?s-<CR>
+a b a b a\nb a\nxa	0,0	?$?s-<CR> n
+a b a b a\nb a\nxa	0,0	d/$/s-<CR>
+a b a b a\nb a\nxa	0,0	y?$?s-<CR>
+a b a b a\nb a\nxa	0,0	/$/+99<CR>
+a b a b a\nb a\nxa	0,0	/$/+99<CR> n
+a b a b a\nb a\nxa	0,0	/$/+99<CR> N
+a b a b a\nb a\nxa	0,0	2/$/+99<CR>
+a b a b a\nb a\nxa	0,0	?$?+99<CR>
+a b a b a\nb a\nxa	0,0	?$?+99<CR> n
+a b a b a\nb a\nxa	0,0	d/$/+99<CR>
+a b a b a\nb a\nxa	0,0	y?$?+99<CR>
+a b a b a\nb a\nxa	0,0	/$/-99<CR>
+a b a b a\nb a\nxa	0,0	/$/-99<CR> n
+a b a b a\nb a\nxa	0,0	/$/-99<CR> N
+a b a b a\nb a\nxa	0,0	2/$/-99<CR>
+a b a b a\nb a\nxa	0,0	?$?-99<CR>
+a b a b a\nb a\nxa	0,0	?$?-99<CR> n
+a b a b a\nb a\nxa	0,0	d/$/-99<CR>
+a b a b a\nb a\nxa	0,0	y?$?-99<CR>
+a b a b a\nb a\nxa	0,0	/$/e+99<CR>
+a b a b a\nb a\nxa	0,0	/$/e+99<CR> n
+a b a b a\nb a\nxa	0,0	/$/e+99<CR> N
+a b a b a\nb a\nxa	0,0	2/$/e+99<CR>
+a b a b a\nb a\nxa	0,0	?$?e+99<CR>
+a b a b a\nb a\nxa	0,0	?$?e+99<CR> n
+a b a b a\nb a\nxa	0,0	d/$/e+99<CR>
+a b a b a\nb a\nxa	0,0	y?$?e+99<CR>
+a b a b a\nb a\nxa	0,0	/$/s-99<CR>
+a b a b a\nb a\nxa	0,0	/$/s-99<CR> n
+a b a b a\nb a\nxa	0,0	/$/s-99<CR> N
+a b a b a\nb a\nxa	0,0	2/$/s-99<CR>
+a b a b a\nb a\nxa	0,0	?$?s-99<CR>
+a b a b a\nb a\nxa	0,0	?$?s-99<CR> n
+a b a b a\nb a\nxa	0,0	d/$/s-99<CR>
+a b a b a\nb a\nxa	0,0	y?$?s-99<CR>
+a b a b a\nb a\nxa	0,0	/$/ex<CR>
+a b a b a\nb a\nxa	0,0	/$/ex<CR> n
+a b a b a\nb a\nxa	0,0	/$/ex<CR> N
+a b a b a\nb a\nxa	0,0	2/$/ex<CR>
+a b a b a\nb a\nxa	0,0	?$?ex<CR>
+a b a b a\nb a\nxa	0,0	?$?ex<CR> n
+a b a b a\nb a\nxa	0,0	d/$/ex<CR>
+a b a b a\nb a\nxa	0,0	y?$?ex<CR>
+a b a b a\nb a\nxa	0,0	/$/x<CR>
+a b a b a\nb a\nxa	0,0	/$/x<CR> n
+a b a b a\nb a\nxa	0,0	/$/x<CR> N
+a b a b a\nb a\nxa	0,0	2/$/x<CR>
+a b a b a\nb a\nxa	0,0	?$?x<CR>
+a b a b a\nb a\nxa	0,0	?$?x<CR> n
+a b a b a\nb a\nxa	0,0	d/$/x<CR>
+a b a b a\nb a\nxa	0,0	y?$?x<CR>
+a b a b a\nb a\nxa	0,0	/^/e<CR> N
+a b a b a\nb a\nxa	0,0	/^/e+1<CR> N
+a b a b a\nb a\nxa	0,0	/^/e-1<CR> N
+a b a b a\nb a\nxa	0,0	/^/e+2<CR> N
+a b a b a\nb a\nxa	0,0	/^/e-3<CR> N
+a b a b a\nb a\nxa	0,0	/^/s<CR> N
+a b a b a\nb a\nxa	0,0	/^/s+1<CR> N
+a b a b a\nb a\nxa	0,0	/^/s-1<CR> N
+a b a b a\nb a\nxa	0,0	/^/b+2<CR> N
+a b a b a\nb a\nxa	0,0	/^/b-2<CR> N
+a b a b a\nb a\nxa	0,0	/^/+1<CR> N
+a b a b a\nb a\nxa	0,0	/^/-1<CR> N
+a b a b a\nb a\nxa	0,0	/^/2<CR> N
+a b a b a\nb a\nxa	0,0	/^/0<CR> N
+a b a b a\nb a\nxa	0,0	/^/+<CR> N
+a b a b a\nb a\nxa	0,0	/^/-<CR> N
+a b a b a\nb a\nxa	0,0	/^/e+<CR> N
+a b a b a\nb a\nxa	0,0	/^/s-<CR> N
+a b a b a\nb a\nxa	0,0	/^/+99<CR> N
+a b a b a\nb a\nxa	0,0	/^/-99<CR> N
+a b a b a\nb a\nxa	0,0	/^/e+99<CR> N
+a b a b a\nb a\nxa	0,0	/^/s-99<CR> N
+a b a b a\nb a\nxa	0,0	/^/ex<CR> N
+a b a b a\nb a\nxa	0,0	/^/x<CR> N
+a b a b a\nb a\nxa	0,0	/foo/e<CR> /<CR>
+a b a b a\nb a\nxa	0,0	/foo/e<CR> //<CR>
+a b a b a\nb a\nxa	0,0	/foo/e<CR> //s+1<CR> n
+a b a b a\nb a\nxa	0,0	/a/e<CR> *
+a b a b a\nb a\nxa	0,0	/a/e<CR> * n
+a b a b a\nb a\nxa	0,0	/a/e+1<CR> :s/b/x/<CR> n
+a b a b a\nb a\nxa	0,0	/a/+1<CR> :/b/d<CR> n
+a b a b a\nb a\nxa	0,0	:/a/+1d<CR>
+a b a b a\nb a\nxa	0,0	:/a/-1d<CR> n
+a b a b a\nb a\nxa	0,0	:/a/2d<CR>
+a b a b a\nb a\nxa	0,0	:/b/+9d<CR>
+a b a b a\nb a\nxa	0,0	:?a?-9d<CR>
+a b a b a\nb a\nxa	0,0	/a/e<CR> :/<CR>
+a b a b a\nb a\nxa	0,0	/a/+1<CR> :/<CR>
+a b a b a\nb a\nxa	0,0	v/a/e<CR>d
+a b a b a\nb a\nxa	0,0	v/a/+1<CR>d
+a b a b a\nb a\nxa	0,0	c/a/e<F5>X<Esc> .
+a b a b a\nb a\nxa	0,0	d/a/e<CR> .
+a b a b a\nb a\nxa	0,0	d/b/+1<CR> u
+a b a b a\nb a\nxa	0,0	/a/b<CR> n
+a b a b a\nb a\nxa	0,0	:s/a/x/<CR> //e<CR>
+a b a b a\nb a\nxa	0,0	/x/e<CR> ?a<CR> n
+aaa\nbab\n	0,0	/foo/e<CR>
+aaa\nbab\n	0,0	/foo/e<CR> n
+aaa\nbab\n	0,0	/foo/e<CR> N
+aaa\nbab\n	0,0	2/foo/e<CR>
+aaa\nbab\n	0,0	?foo?e<CR>
+aaa\nbab\n	0,0	?foo?e<CR> n
+aaa\nbab\n	0,0	d/foo/e<CR>
+aaa\nbab\n	0,0	y?foo?e<CR>
+aaa\nbab\n	0,0	/foo/e+1<CR>
+aaa\nbab\n	0,0	/foo/e+1<CR> n
+aaa\nbab\n	0,0	/foo/e+1<CR> N
+aaa\nbab\n	0,0	2/foo/e+1<CR>
+aaa\nbab\n	0,0	?foo?e+1<CR>
+aaa\nbab\n	0,0	?foo?e+1<CR> n
+aaa\nbab\n	0,0	d/foo/e+1<CR>
+aaa\nbab\n	0,0	y?foo?e+1<CR>
+aaa\nbab\n	0,0	/foo/e-1<CR>
+aaa\nbab\n	0,0	/foo/e-1<CR> n
+aaa\nbab\n	0,0	/foo/e-1<CR> N
+aaa\nbab\n	0,0	2/foo/e-1<CR>
+aaa\nbab\n	0,0	?foo?e-1<CR>
+aaa\nbab\n	0,0	?foo?e-1<CR> n
+aaa\nbab\n	0,0	d/foo/e-1<CR>
+aaa\nbab\n	0,0	y?foo?e-1<CR>
+aaa\nbab\n	0,0	/foo/e+2<CR>
+aaa\nbab\n	0,0	/foo/e+2<CR> n
+aaa\nbab\n	0,0	/foo/e+2<CR> N
+aaa\nbab\n	0,0	2/foo/e+2<CR>
+aaa\nbab\n	0,0	?foo?e+2<CR>
+aaa\nbab\n	0,0	?foo?e+2<CR> n
+aaa\nbab\n	0,0	d/foo/e+2<CR>
+aaa\nbab\n	0,0	y?foo?e+2<CR>
+aaa\nbab\n	0,0	/foo/e-3<CR>
+aaa\nbab\n	0,0	/foo/e-3<CR> n
+aaa\nbab\n	0,0	/foo/e-3<CR> N
+aaa\nbab\n	0,0	2/foo/e-3<CR>
+aaa\nbab\n	0,0	?foo?e-3<CR>
+aaa\nbab\n	0,0	?foo?e-3<CR> n
+aaa\nbab\n	0,0	d/foo/e-3<CR>
+aaa\nbab\n	0,0	y?foo?e-3<CR>
+aaa\nbab\n	0,0	/foo/s<CR>
+aaa\nbab\n	0,0	/foo/s<CR> n
+aaa\nbab\n	0,0	/foo/s<CR> N
+aaa\nbab\n	0,0	2/foo/s<CR>
+aaa\nbab\n	0,0	?foo?s<CR>
+aaa\nbab\n	0,0	?foo?s<CR> n
+aaa\nbab\n	0,0	d/foo/s<CR>
+aaa\nbab\n	0,0	y?foo?s<CR>
+aaa\nbab\n	0,0	/foo/s+1<CR>
+aaa\nbab\n	0,0	/foo/s+1<CR> n
+aaa\nbab\n	0,0	/foo/s+1<CR> N
+aaa\nbab\n	0,0	2/foo/s+1<CR>
+aaa\nbab\n	0,0	?foo?s+1<CR>
+aaa\nbab\n	0,0	?foo?s+1<CR> n
+aaa\nbab\n	0,0	d/foo/s+1<CR>
+aaa\nbab\n	0,0	y?foo?s+1<CR>
+aaa\nbab\n	0,0	/foo/s-1<CR>
+aaa\nbab\n	0,0	/foo/s-1<CR> n
+aaa\nbab\n	0,0	/foo/s-1<CR> N
+aaa\nbab\n	0,0	2/foo/s-1<CR>
+aaa\nbab\n	0,0	?foo?s-1<CR>
+aaa\nbab\n	0,0	?foo?s-1<CR> n
+aaa\nbab\n	0,0	d/foo/s-1<CR>
+aaa\nbab\n	0,0	y?foo?s-1<CR>
+aaa\nbab\n	0,0	/foo/b+2<CR>
+aaa\nbab\n	0,0	/foo/b+2<CR> n
+aaa\nbab\n	0,0	/foo/b+2<CR> N
+aaa\nbab\n	0,0	2/foo/b+2<CR>
+aaa\nbab\n	0,0	?foo?b+2<CR>
+aaa\nbab\n	0,0	?foo?b+2<CR> n
+aaa\nbab\n	0,0	d/foo/b+2<CR>
+aaa\nbab\n	0,0	y?foo?b+2<CR>
+aaa\nbab\n	0,0	/foo/b-2<CR>
+aaa\nbab\n	0,0	/foo/b-2<CR> n
+aaa\nbab\n	0,0	/foo/b-2<CR> N
+aaa\nbab\n	0,0	2/foo/b-2<CR>
+aaa\nbab\n	0,0	?foo?b-2<CR>
+aaa\nbab\n	0,0	?foo?b-2<CR> n
+aaa\nbab\n	0,0	d/foo/b-2<CR>
+aaa\nbab\n	0,0	y?foo?b-2<CR>
+aaa\nbab\n	0,0	/foo/+1<CR>
+aaa\nbab\n	0,0	/foo/+1<CR> n
+aaa\nbab\n	0,0	/foo/+1<CR> N
+aaa\nbab\n	0,0	2/foo/+1<CR>
+aaa\nbab\n	0,0	?foo?+1<CR>
+aaa\nbab\n	0,0	?foo?+1<CR> n
+aaa\nbab\n	0,0	d/foo/+1<CR>
+aaa\nbab\n	0,0	y?foo?+1<CR>
+aaa\nbab\n	0,0	/foo/-1<CR>
+aaa\nbab\n	0,0	/foo/-1<CR> n
+aaa\nbab\n	0,0	/foo/-1<CR> N
+aaa\nbab\n	0,0	2/foo/-1<CR>
+aaa\nbab\n	0,0	?foo?-1<CR>
+aaa\nbab\n	0,0	?foo?-1<CR> n
+aaa\nbab\n	0,0	d/foo/-1<CR>
+aaa\nbab\n	0,0	y?foo?-1<CR>
+aaa\nbab\n	0,0	/foo/2<CR>
+aaa\nbab\n	0,0	/foo/2<CR> n
+aaa\nbab\n	0,0	/foo/2<CR> N
+aaa\nbab\n	0,0	2/foo/2<CR>
+aaa\nbab\n	0,0	?foo?2<CR>
+aaa\nbab\n	0,0	?foo?2<CR> n
+aaa\nbab\n	0,0	d/foo/2<CR>
+aaa\nbab\n	0,0	y?foo?2<CR>
+aaa\nbab\n	0,0	/foo/0<CR>
+aaa\nbab\n	0,0	/foo/0<CR> n
+aaa\nbab\n	0,0	/foo/0<CR> N
+aaa\nbab\n	0,0	2/foo/0<CR>
+aaa\nbab\n	0,0	?foo?0<CR>
+aaa\nbab\n	0,0	?foo?0<CR> n
+aaa\nbab\n	0,0	d/foo/0<CR>
+aaa\nbab\n	0,0	y?foo?0<CR>
+aaa\nbab\n	0,0	/foo/+<CR>
+aaa\nbab\n	0,0	/foo/+<CR> n
+aaa\nbab\n	0,0	/foo/+<CR> N
+aaa\nbab\n	0,0	2/foo/+<CR>
+aaa\nbab\n	0,0	?foo?+<CR>
+aaa\nbab\n	0,0	?foo?+<CR> n
+aaa\nbab\n	0,0	d/foo/+<CR>
+aaa\nbab\n	0,0	y?foo?+<CR>
+aaa\nbab\n	0,0	/foo/-<CR>
+aaa\nbab\n	0,0	/foo/-<CR> n
+aaa\nbab\n	0,0	/foo/-<CR> N
+aaa\nbab\n	0,0	2/foo/-<CR>
+aaa\nbab\n	0,0	?foo?-<CR>
+aaa\nbab\n	0,0	?foo?-<CR> n
+aaa\nbab\n	0,0	d/foo/-<CR>
+aaa\nbab\n	0,0	y?foo?-<CR>
+aaa\nbab\n	0,0	/foo/e+<CR>
+aaa\nbab\n	0,0	/foo/e+<CR> n
+aaa\nbab\n	0,0	/foo/e+<CR> N
+aaa\nbab\n	0,0	2/foo/e+<CR>
+aaa\nbab\n	0,0	?foo?e+<CR>
+aaa\nbab\n	0,0	?foo?e+<CR> n
+aaa\nbab\n	0,0	d/foo/e+<CR>
+aaa\nbab\n	0,0	y?foo?e+<CR>
+aaa\nbab\n	0,0	/foo/s-<CR>
+aaa\nbab\n	0,0	/foo/s-<CR> n
+aaa\nbab\n	0,0	/foo/s-<CR> N
+aaa\nbab\n	0,0	2/foo/s-<CR>
+aaa\nbab\n	0,0	?foo?s-<CR>
+aaa\nbab\n	0,0	?foo?s-<CR> n
+aaa\nbab\n	0,0	d/foo/s-<CR>
+aaa\nbab\n	0,0	y?foo?s-<CR>
+aaa\nbab\n	0,0	/foo/+99<CR>
+aaa\nbab\n	0,0	/foo/+99<CR> n
+aaa\nbab\n	0,0	/foo/+99<CR> N
+aaa\nbab\n	0,0	2/foo/+99<CR>
+aaa\nbab\n	0,0	?foo?+99<CR>
+aaa\nbab\n	0,0	?foo?+99<CR> n
+aaa\nbab\n	0,0	d/foo/+99<CR>
+aaa\nbab\n	0,0	y?foo?+99<CR>
+aaa\nbab\n	0,0	/foo/-99<CR>
+aaa\nbab\n	0,0	/foo/-99<CR> n
+aaa\nbab\n	0,0	/foo/-99<CR> N
+aaa\nbab\n	0,0	2/foo/-99<CR>
+aaa\nbab\n	0,0	?foo?-99<CR>
+aaa\nbab\n	0,0	?foo?-99<CR> n
+aaa\nbab\n	0,0	d/foo/-99<CR>
+aaa\nbab\n	0,0	y?foo?-99<CR>
+aaa\nbab\n	0,0	/foo/e+99<CR>
+aaa\nbab\n	0,0	/foo/e+99<CR> n
+aaa\nbab\n	0,0	/foo/e+99<CR> N
+aaa\nbab\n	0,0	2/foo/e+99<CR>
+aaa\nbab\n	0,0	?foo?e+99<CR>
+aaa\nbab\n	0,0	?foo?e+99<CR> n
+aaa\nbab\n	0,0	d/foo/e+99<CR>
+aaa\nbab\n	0,0	y?foo?e+99<CR>
+aaa\nbab\n	0,0	/foo/s-99<CR>
+aaa\nbab\n	0,0	/foo/s-99<CR> n
+aaa\nbab\n	0,0	/foo/s-99<CR> N
+aaa\nbab\n	0,0	2/foo/s-99<CR>
+aaa\nbab\n	0,0	?foo?s-99<CR>
+aaa\nbab\n	0,0	?foo?s-99<CR> n
+aaa\nbab\n	0,0	d/foo/s-99<CR>
+aaa\nbab\n	0,0	y?foo?s-99<CR>
+aaa\nbab\n	0,0	/foo/ex<CR>
+aaa\nbab\n	0,0	/foo/ex<CR> n
+aaa\nbab\n	0,0	/foo/ex<CR> N
+aaa\nbab\n	0,0	2/foo/ex<CR>
+aaa\nbab\n	0,0	?foo?ex<CR>
+aaa\nbab\n	0,0	?foo?ex<CR> n
+aaa\nbab\n	0,0	d/foo/ex<CR>
+aaa\nbab\n	0,0	y?foo?ex<CR>
+aaa\nbab\n	0,0	/foo/x<CR>
+aaa\nbab\n	0,0	/foo/x<CR> n
+aaa\nbab\n	0,0	/foo/x<CR> N
+aaa\nbab\n	0,0	2/foo/x<CR>
+aaa\nbab\n	0,0	?foo?x<CR>
+aaa\nbab\n	0,0	?foo?x<CR> n
+aaa\nbab\n	0,0	d/foo/x<CR>
+aaa\nbab\n	0,0	y?foo?x<CR>
+aaa\nbab\n	0,0	/ab/e<CR> N
+aaa\nbab\n	0,0	/ab/e+1<CR> N
+aaa\nbab\n	0,0	/ab/e-1<CR> N
+aaa\nbab\n	0,0	/ab/e+2<CR> N
+aaa\nbab\n	0,0	/ab/e-3<CR> N
+aaa\nbab\n	0,0	/ab/s<CR> N
+aaa\nbab\n	0,0	/ab/s+1<CR> N
+aaa\nbab\n	0,0	/ab/s-1<CR> N
+aaa\nbab\n	0,0	/ab/b+2<CR> N
+aaa\nbab\n	0,0	/ab/b-2<CR> N
+aaa\nbab\n	0,0	/ab/+1<CR> N
+aaa\nbab\n	0,0	/ab/-1<CR> N
+aaa\nbab\n	0,0	/ab/2<CR> N
+aaa\nbab\n	0,0	/ab/0<CR> N
+aaa\nbab\n	0,0	/ab/+<CR> N
+aaa\nbab\n	0,0	/ab/-<CR> N
+aaa\nbab\n	0,0	/ab/e+<CR> N
+aaa\nbab\n	0,0	/ab/s-<CR> N
+aaa\nbab\n	0,0	/ab/+99<CR> N
+aaa\nbab\n	0,0	/ab/-99<CR> N
+aaa\nbab\n	0,0	/ab/e+99<CR> N
+aaa\nbab\n	0,0	/ab/s-99<CR> N
+aaa\nbab\n	0,0	/ab/ex<CR> N
+aaa\nbab\n	0,0	/ab/x<CR> N
+aaa\nbab\n	0,0	/a/e<CR>
+aaa\nbab\n	0,0	/a/e<CR> n
+aaa\nbab\n	0,0	/a/e<CR> N
+aaa\nbab\n	0,0	2/a/e<CR>
+aaa\nbab\n	0,0	?a?e<CR>
+aaa\nbab\n	0,0	?a?e<CR> n
+aaa\nbab\n	0,0	d/a/e<CR>
+aaa\nbab\n	0,0	y?a?e<CR>
+aaa\nbab\n	0,0	/a/e+1<CR>
+aaa\nbab\n	0,0	/a/e+1<CR> n
+aaa\nbab\n	0,0	/a/e+1<CR> N
+aaa\nbab\n	0,0	2/a/e+1<CR>
+aaa\nbab\n	0,0	?a?e+1<CR>
+aaa\nbab\n	0,0	?a?e+1<CR> n
+aaa\nbab\n	0,0	d/a/e+1<CR>
+aaa\nbab\n	0,0	y?a?e+1<CR>
+aaa\nbab\n	0,0	/a/e-1<CR>
+aaa\nbab\n	0,0	/a/e-1<CR> n
+aaa\nbab\n	0,0	/a/e-1<CR> N
+aaa\nbab\n	0,0	2/a/e-1<CR>
+aaa\nbab\n	0,0	?a?e-1<CR>
+aaa\nbab\n	0,0	?a?e-1<CR> n
+aaa\nbab\n	0,0	d/a/e-1<CR>
+aaa\nbab\n	0,0	y?a?e-1<CR>
+aaa\nbab\n	0,0	/a/e+2<CR>
+aaa\nbab\n	0,0	/a/e+2<CR> n
+aaa\nbab\n	0,0	/a/e+2<CR> N
+aaa\nbab\n	0,0	2/a/e+2<CR>
+aaa\nbab\n	0,0	?a?e+2<CR>
+aaa\nbab\n	0,0	?a?e+2<CR> n
+aaa\nbab\n	0,0	d/a/e+2<CR>
+aaa\nbab\n	0,0	y?a?e+2<CR>
+aaa\nbab\n	0,0	/a/e-3<CR>
+aaa\nbab\n	0,0	/a/e-3<CR> n
+aaa\nbab\n	0,0	/a/e-3<CR> N
+aaa\nbab\n	0,0	2/a/e-3<CR>
+aaa\nbab\n	0,0	?a?e-3<CR>
+aaa\nbab\n	0,0	?a?e-3<CR> n
+aaa\nbab\n	0,0	d/a/e-3<CR>
+aaa\nbab\n	0,0	y?a?e-3<CR>
+aaa\nbab\n	0,0	/a/s<CR>
+aaa\nbab\n	0,0	/a/s<CR> n
+aaa\nbab\n	0,0	/a/s<CR> N
+aaa\nbab\n	0,0	2/a/s<CR>
+aaa\nbab\n	0,0	?a?s<CR>
+aaa\nbab\n	0,0	?a?s<CR> n
+aaa\nbab\n	0,0	d/a/s<CR>
+aaa\nbab\n	0,0	y?a?s<CR>
+aaa\nbab\n	0,0	/a/s+1<CR>
+aaa\nbab\n	0,0	/a/s+1<CR> n
+aaa\nbab\n	0,0	/a/s+1<CR> N
+aaa\nbab\n	0,0	2/a/s+1<CR>
+aaa\nbab\n	0,0	?a?s+1<CR>
+aaa\nbab\n	0,0	?a?s+1<CR> n
+aaa\nbab\n	0,0	d/a/s+1<CR>
+aaa\nbab\n	0,0	y?a?s+1<CR>
+aaa\nbab\n	0,0	/a/s-1<CR>
+aaa\nbab\n	0,0	/a/s-1<CR> n
+aaa\nbab\n	0,0	/a/s-1<CR> N
+aaa\nbab\n	0,0	2/a/s-1<CR>
+aaa\nbab\n	0,0	?a?s-1<CR>
+aaa\nbab\n	0,0	?a?s-1<CR> n
+aaa\nbab\n	0,0	d/a/s-1<CR>
+aaa\nbab\n	0,0	y?a?s-1<CR>
+aaa\nbab\n	0,0	/a/b+2<CR>
+aaa\nbab\n	0,0	/a/b+2<CR> n
+aaa\nbab\n	0,0	/a/b+2<CR> N
+aaa\nbab\n	0,0	2/a/b+2<CR>
+aaa\nbab\n	0,0	?a?b+2<CR>
+aaa\nbab\n	0,0	?a?b+2<CR> n
+aaa\nbab\n	0,0	d/a/b+2<CR>
+aaa\nbab\n	0,0	y?a?b+2<CR>
+aaa\nbab\n	0,0	/a/b-2<CR>
+aaa\nbab\n	0,0	/a/b-2<CR> n
+aaa\nbab\n	0,0	/a/b-2<CR> N
+aaa\nbab\n	0,0	2/a/b-2<CR>
+aaa\nbab\n	0,0	?a?b-2<CR>
+aaa\nbab\n	0,0	?a?b-2<CR> n
+aaa\nbab\n	0,0	d/a/b-2<CR>
+aaa\nbab\n	0,0	y?a?b-2<CR>
+aaa\nbab\n	0,0	/a/+1<CR>
+aaa\nbab\n	0,0	/a/+1<CR> n
+aaa\nbab\n	0,0	/a/+1<CR> N
+aaa\nbab\n	0,0	2/a/+1<CR>
+aaa\nbab\n	0,0	?a?+1<CR>
+aaa\nbab\n	0,0	?a?+1<CR> n
+aaa\nbab\n	0,0	d/a/+1<CR>
+aaa\nbab\n	0,0	y?a?+1<CR>
+aaa\nbab\n	0,0	/a/-1<CR>
+aaa\nbab\n	0,0	/a/-1<CR> n
+aaa\nbab\n	0,0	/a/-1<CR> N
+aaa\nbab\n	0,0	2/a/-1<CR>
+aaa\nbab\n	0,0	?a?-1<CR>
+aaa\nbab\n	0,0	?a?-1<CR> n
+aaa\nbab\n	0,0	d/a/-1<CR>
+aaa\nbab\n	0,0	y?a?-1<CR>
+aaa\nbab\n	0,0	/a/2<CR>
+aaa\nbab\n	0,0	/a/2<CR> n
+aaa\nbab\n	0,0	/a/2<CR> N
+aaa\nbab\n	0,0	2/a/2<CR>
+aaa\nbab\n	0,0	?a?2<CR>
+aaa\nbab\n	0,0	?a?2<CR> n
+aaa\nbab\n	0,0	d/a/2<CR>
+aaa\nbab\n	0,0	y?a?2<CR>
+aaa\nbab\n	0,0	/a/0<CR>
+aaa\nbab\n	0,0	/a/0<CR> n
+aaa\nbab\n	0,0	/a/0<CR> N
+aaa\nbab\n	0,0	2/a/0<CR>
+aaa\nbab\n	0,0	?a?0<CR>
+aaa\nbab\n	0,0	?a?0<CR> n
+aaa\nbab\n	0,0	d/a/0<CR>
+aaa\nbab\n	0,0	y?a?0<CR>
+aaa\nbab\n	0,0	/a/+<CR>
+aaa\nbab\n	0,0	/a/+<CR> n
+aaa\nbab\n	0,0	/a/+<CR> N
+aaa\nbab\n	0,0	2/a/+<CR>
+aaa\nbab\n	0,0	?a?+<CR>
+aaa\nbab\n	0,0	?a?+<CR> n
+aaa\nbab\n	0,0	d/a/+<CR>
+aaa\nbab\n	0,0	y?a?+<CR>
+aaa\nbab\n	0,0	/a/-<CR>
+aaa\nbab\n	0,0	/a/-<CR> n
+aaa\nbab\n	0,0	/a/-<CR> N
+aaa\nbab\n	0,0	2/a/-<CR>
+aaa\nbab\n	0,0	?a?-<CR>
+aaa\nbab\n	0,0	?a?-<CR> n
+aaa\nbab\n	0,0	d/a/-<CR>
+aaa\nbab\n	0,0	y?a?-<CR>
+aaa\nbab\n	0,0	/a/e+<CR>
+aaa\nbab\n	0,0	/a/e+<CR> n
+aaa\nbab\n	0,0	/a/e+<CR> N
+aaa\nbab\n	0,0	2/a/e+<CR>
+aaa\nbab\n	0,0	?a?e+<CR>
+aaa\nbab\n	0,0	?a?e+<CR> n
+aaa\nbab\n	0,0	d/a/e+<CR>
+aaa\nbab\n	0,0	y?a?e+<CR>
+aaa\nbab\n	0,0	/a/s-<CR>
+aaa\nbab\n	0,0	/a/s-<CR> n
+aaa\nbab\n	0,0	/a/s-<CR> N
+aaa\nbab\n	0,0	2/a/s-<CR>
+aaa\nbab\n	0,0	?a?s-<CR>
+aaa\nbab\n	0,0	?a?s-<CR> n
+aaa\nbab\n	0,0	d/a/s-<CR>
+aaa\nbab\n	0,0	y?a?s-<CR>
+aaa\nbab\n	0,0	/a/+99<CR>
+aaa\nbab\n	0,0	/a/+99<CR> n
+aaa\nbab\n	0,0	/a/+99<CR> N
+aaa\nbab\n	0,0	2/a/+99<CR>
+aaa\nbab\n	0,0	?a?+99<CR>
+aaa\nbab\n	0,0	?a?+99<CR> n
+aaa\nbab\n	0,0	d/a/+99<CR>
+aaa\nbab\n	0,0	y?a?+99<CR>
+aaa\nbab\n	0,0	/a/-99<CR>
+aaa\nbab\n	0,0	/a/-99<CR> n
+aaa\nbab\n	0,0	/a/-99<CR> N
+aaa\nbab\n	0,0	2/a/-99<CR>
+aaa\nbab\n	0,0	?a?-99<CR>
+aaa\nbab\n	0,0	?a?-99<CR> n
+aaa\nbab\n	0,0	d/a/-99<CR>
+aaa\nbab\n	0,0	y?a?-99<CR>
+aaa\nbab\n	0,0	/a/e+99<CR>
+aaa\nbab\n	0,0	/a/e+99<CR> n
+aaa\nbab\n	0,0	/a/e+99<CR> N
+aaa\nbab\n	0,0	2/a/e+99<CR>
+aaa\nbab\n	0,0	?a?e+99<CR>
+aaa\nbab\n	0,0	?a?e+99<CR> n
+aaa\nbab\n	0,0	d/a/e+99<CR>
+aaa\nbab\n	0,0	y?a?e+99<CR>
+aaa\nbab\n	0,0	/a/s-99<CR>
+aaa\nbab\n	0,0	/a/s-99<CR> n
+aaa\nbab\n	0,0	/a/s-99<CR> N
+aaa\nbab\n	0,0	2/a/s-99<CR>
+aaa\nbab\n	0,0	?a?s-99<CR>
+aaa\nbab\n	0,0	?a?s-99<CR> n
+aaa\nbab\n	0,0	d/a/s-99<CR>
+aaa\nbab\n	0,0	y?a?s-99<CR>
+aaa\nbab\n	0,0	/a/ex<CR>
+aaa\nbab\n	0,0	/a/ex<CR> n
+aaa\nbab\n	0,0	/a/ex<CR> N
+aaa\nbab\n	0,0	2/a/ex<CR>
+aaa\nbab\n	0,0	?a?ex<CR>
+aaa\nbab\n	0,0	?a?ex<CR> n
+aaa\nbab\n	0,0	d/a/ex<CR>
+aaa\nbab\n	0,0	y?a?ex<CR>
+aaa\nbab\n	0,0	/a/x<CR>
+aaa\nbab\n	0,0	/a/x<CR> n
+aaa\nbab\n	0,0	/a/x<CR> N
+aaa\nbab\n	0,0	2/a/x<CR>
+aaa\nbab\n	0,0	?a?x<CR>
+aaa\nbab\n	0,0	?a?x<CR> n
+aaa\nbab\n	0,0	d/a/x<CR>
+aaa\nbab\n	0,0	y?a?x<CR>
+aaa\nbab\n	0,0	/b/e<CR> N
+aaa\nbab\n	0,0	/b/e+1<CR> N
+aaa\nbab\n	0,0	/b/e-1<CR> N
+aaa\nbab\n	0,0	/b/e+2<CR> N
+aaa\nbab\n	0,0	/b/e-3<CR> N
+aaa\nbab\n	0,0	/b/s<CR> N
+aaa\nbab\n	0,0	/b/s+1<CR> N
+aaa\nbab\n	0,0	/b/s-1<CR> N
+aaa\nbab\n	0,0	/b/b+2<CR> N
+aaa\nbab\n	0,0	/b/b-2<CR> N
+aaa\nbab\n	0,0	/b/+1<CR> N
+aaa\nbab\n	0,0	/b/-1<CR> N
+aaa\nbab\n	0,0	/b/2<CR> N
+aaa\nbab\n	0,0	/b/0<CR> N
+aaa\nbab\n	0,0	/b/+<CR> N
+aaa\nbab\n	0,0	/b/-<CR> N
+aaa\nbab\n	0,0	/b/e+<CR> N
+aaa\nbab\n	0,0	/b/s-<CR> N
+aaa\nbab\n	0,0	/b/+99<CR> N
+aaa\nbab\n	0,0	/b/-99<CR> N
+aaa\nbab\n	0,0	/b/e+99<CR> N
+aaa\nbab\n	0,0	/b/s-99<CR> N
+aaa\nbab\n	0,0	/b/ex<CR> N
+aaa\nbab\n	0,0	/b/x<CR> N
+aaa\nbab\n	0,0	/oo/e<CR> N
+aaa\nbab\n	0,0	/oo/e+1<CR> N
+aaa\nbab\n	0,0	/oo/e-1<CR> N
+aaa\nbab\n	0,0	/oo/e+2<CR> N
+aaa\nbab\n	0,0	/oo/e-3<CR> N
+aaa\nbab\n	0,0	/oo/s<CR> N
+aaa\nbab\n	0,0	/oo/s+1<CR> N
+aaa\nbab\n	0,0	/oo/s-1<CR> N
+aaa\nbab\n	0,0	/oo/b+2<CR> N
+aaa\nbab\n	0,0	/oo/b-2<CR> N
+aaa\nbab\n	0,0	/oo/+1<CR> N
+aaa\nbab\n	0,0	/oo/-1<CR> N
+aaa\nbab\n	0,0	/oo/2<CR> N
+aaa\nbab\n	0,0	/oo/0<CR> N
+aaa\nbab\n	0,0	/oo/+<CR> N
+aaa\nbab\n	0,0	/oo/-<CR> N
+aaa\nbab\n	0,0	/oo/e+<CR> N
+aaa\nbab\n	0,0	/oo/s-<CR> N
+aaa\nbab\n	0,0	/oo/+99<CR> N
+aaa\nbab\n	0,0	/oo/-99<CR> N
+aaa\nbab\n	0,0	/oo/e+99<CR> N
+aaa\nbab\n	0,0	/oo/s-99<CR> N
+aaa\nbab\n	0,0	/oo/ex<CR> N
+aaa\nbab\n	0,0	/oo/x<CR> N
+aaa\nbab\n	0,0	/\<b/e<CR> N
+aaa\nbab\n	0,0	/\<b/e+1<CR> N
+aaa\nbab\n	0,0	/\<b/e-1<CR> N
+aaa\nbab\n	0,0	/\<b/e+2<CR> N
+aaa\nbab\n	0,0	/\<b/e-3<CR> N
+aaa\nbab\n	0,0	/\<b/s<CR> N
+aaa\nbab\n	0,0	/\<b/s+1<CR> N
+aaa\nbab\n	0,0	/\<b/s-1<CR> N
+aaa\nbab\n	0,0	/\<b/b+2<CR> N
+aaa\nbab\n	0,0	/\<b/b-2<CR> N
+aaa\nbab\n	0,0	/\<b/+1<CR> N
+aaa\nbab\n	0,0	/\<b/-1<CR> N
+aaa\nbab\n	0,0	/\<b/2<CR> N
+aaa\nbab\n	0,0	/\<b/0<CR> N
+aaa\nbab\n	0,0	/\<b/+<CR> N
+aaa\nbab\n	0,0	/\<b/-<CR> N
+aaa\nbab\n	0,0	/\<b/e+<CR> N
+aaa\nbab\n	0,0	/\<b/s-<CR> N
+aaa\nbab\n	0,0	/\<b/+99<CR> N
+aaa\nbab\n	0,0	/\<b/-99<CR> N
+aaa\nbab\n	0,0	/\<b/e+99<CR> N
+aaa\nbab\n	0,0	/\<b/s-99<CR> N
+aaa\nbab\n	0,0	/\<b/ex<CR> N
+aaa\nbab\n	0,0	/\<b/x<CR> N
+aaa\nbab\n	0,0	/a*/e<CR> N
+aaa\nbab\n	0,0	/a*/e+1<CR> N
+aaa\nbab\n	0,0	/a*/e-1<CR> N
+aaa\nbab\n	0,0	/a*/e+2<CR> N
+aaa\nbab\n	0,0	/a*/e-3<CR> N
+aaa\nbab\n	0,0	/a*/s<CR> N
+aaa\nbab\n	0,0	/a*/s+1<CR> N
+aaa\nbab\n	0,0	/a*/s-1<CR> N
+aaa\nbab\n	0,0	/a*/b+2<CR> N
+aaa\nbab\n	0,0	/a*/b-2<CR> N
+aaa\nbab\n	0,0	/a*/+1<CR> N
+aaa\nbab\n	0,0	/a*/-1<CR> N
+aaa\nbab\n	0,0	/a*/2<CR> N
+aaa\nbab\n	0,0	/a*/0<CR> N
+aaa\nbab\n	0,0	/a*/+<CR> N
+aaa\nbab\n	0,0	/a*/-<CR> N
+aaa\nbab\n	0,0	/a*/e+<CR> N
+aaa\nbab\n	0,0	/a*/s-<CR> N
+aaa\nbab\n	0,0	/a*/+99<CR> N
+aaa\nbab\n	0,0	/a*/-99<CR> N
+aaa\nbab\n	0,0	/a*/e+99<CR> N
+aaa\nbab\n	0,0	/a*/s-99<CR> N
+aaa\nbab\n	0,0	/a*/ex<CR> N
+aaa\nbab\n	0,0	/a*/x<CR> N
+aaa\nbab\n	0,0	/$/e<CR>
+aaa\nbab\n	0,0	/$/e<CR> n
+aaa\nbab\n	0,0	/$/e<CR> N
+aaa\nbab\n	0,0	2/$/e<CR>
+aaa\nbab\n	0,0	?$?e<CR>
+aaa\nbab\n	0,0	?$?e<CR> n
+aaa\nbab\n	0,0	d/$/e<CR>
+aaa\nbab\n	0,0	y?$?e<CR>
+aaa\nbab\n	0,0	/$/e+1<CR>
+aaa\nbab\n	0,0	/$/e+1<CR> n
+aaa\nbab\n	0,0	/$/e+1<CR> N
+aaa\nbab\n	0,0	2/$/e+1<CR>
+aaa\nbab\n	0,0	?$?e+1<CR>
+aaa\nbab\n	0,0	?$?e+1<CR> n
+aaa\nbab\n	0,0	d/$/e+1<CR>
+aaa\nbab\n	0,0	y?$?e+1<CR>
+aaa\nbab\n	0,0	/$/e-1<CR>
+aaa\nbab\n	0,0	/$/e-1<CR> n
+aaa\nbab\n	0,0	/$/e-1<CR> N
+aaa\nbab\n	0,0	2/$/e-1<CR>
+aaa\nbab\n	0,0	?$?e-1<CR>
+aaa\nbab\n	0,0	?$?e-1<CR> n
+aaa\nbab\n	0,0	d/$/e-1<CR>
+aaa\nbab\n	0,0	y?$?e-1<CR>
+aaa\nbab\n	0,0	/$/e+2<CR>
+aaa\nbab\n	0,0	/$/e+2<CR> n
+aaa\nbab\n	0,0	/$/e+2<CR> N
+aaa\nbab\n	0,0	2/$/e+2<CR>
+aaa\nbab\n	0,0	?$?e+2<CR>
+aaa\nbab\n	0,0	?$?e+2<CR> n
+aaa\nbab\n	0,0	d/$/e+2<CR>
+aaa\nbab\n	0,0	y?$?e+2<CR>
+aaa\nbab\n	0,0	/$/e-3<CR>
+aaa\nbab\n	0,0	/$/e-3<CR> n
+aaa\nbab\n	0,0	/$/e-3<CR> N
+aaa\nbab\n	0,0	2/$/e-3<CR>
+aaa\nbab\n	0,0	?$?e-3<CR>
+aaa\nbab\n	0,0	?$?e-3<CR> n
+aaa\nbab\n	0,0	d/$/e-3<CR>
+aaa\nbab\n	0,0	y?$?e-3<CR>
+aaa\nbab\n	0,0	/$/s<CR>
+aaa\nbab\n	0,0	/$/s<CR> n
+aaa\nbab\n	0,0	/$/s<CR> N
+aaa\nbab\n	0,0	2/$/s<CR>
+aaa\nbab\n	0,0	?$?s<CR>
+aaa\nbab\n	0,0	?$?s<CR> n
+aaa\nbab\n	0,0	d/$/s<CR>
+aaa\nbab\n	0,0	y?$?s<CR>
+aaa\nbab\n	0,0	/$/s+1<CR>
+aaa\nbab\n	0,0	/$/s+1<CR> n
+aaa\nbab\n	0,0	/$/s+1<CR> N
+aaa\nbab\n	0,0	2/$/s+1<CR>
+aaa\nbab\n	0,0	?$?s+1<CR>
+aaa\nbab\n	0,0	?$?s+1<CR> n
+aaa\nbab\n	0,0	d/$/s+1<CR>
+aaa\nbab\n	0,0	y?$?s+1<CR>
+aaa\nbab\n	0,0	/$/s-1<CR>
+aaa\nbab\n	0,0	/$/s-1<CR> n
+aaa\nbab\n	0,0	/$/s-1<CR> N
+aaa\nbab\n	0,0	2/$/s-1<CR>
+aaa\nbab\n	0,0	?$?s-1<CR>
+aaa\nbab\n	0,0	?$?s-1<CR> n
+aaa\nbab\n	0,0	d/$/s-1<CR>
+aaa\nbab\n	0,0	y?$?s-1<CR>
+aaa\nbab\n	0,0	/$/b+2<CR>
+aaa\nbab\n	0,0	/$/b+2<CR> n
+aaa\nbab\n	0,0	/$/b+2<CR> N
+aaa\nbab\n	0,0	2/$/b+2<CR>
+aaa\nbab\n	0,0	?$?b+2<CR>
+aaa\nbab\n	0,0	?$?b+2<CR> n
+aaa\nbab\n	0,0	d/$/b+2<CR>
+aaa\nbab\n	0,0	y?$?b+2<CR>
+aaa\nbab\n	0,0	/$/b-2<CR>
+aaa\nbab\n	0,0	/$/b-2<CR> n
+aaa\nbab\n	0,0	/$/b-2<CR> N
+aaa\nbab\n	0,0	2/$/b-2<CR>
+aaa\nbab\n	0,0	?$?b-2<CR>
+aaa\nbab\n	0,0	?$?b-2<CR> n
+aaa\nbab\n	0,0	d/$/b-2<CR>
+aaa\nbab\n	0,0	y?$?b-2<CR>
+aaa\nbab\n	0,0	/$/+1<CR>
+aaa\nbab\n	0,0	/$/+1<CR> n
+aaa\nbab\n	0,0	/$/+1<CR> N
+aaa\nbab\n	0,0	2/$/+1<CR>
+aaa\nbab\n	0,0	?$?+1<CR>
+aaa\nbab\n	0,0	?$?+1<CR> n
+aaa\nbab\n	0,0	d/$/+1<CR>
+aaa\nbab\n	0,0	y?$?+1<CR>
+aaa\nbab\n	0,0	/$/-1<CR>
+aaa\nbab\n	0,0	/$/-1<CR> n
+aaa\nbab\n	0,0	/$/-1<CR> N
+aaa\nbab\n	0,0	2/$/-1<CR>
+aaa\nbab\n	0,0	?$?-1<CR>
+aaa\nbab\n	0,0	?$?-1<CR> n
+aaa\nbab\n	0,0	d/$/-1<CR>
+aaa\nbab\n	0,0	y?$?-1<CR>
+aaa\nbab\n	0,0	/$/2<CR>
+aaa\nbab\n	0,0	/$/2<CR> n
+aaa\nbab\n	0,0	/$/2<CR> N
+aaa\nbab\n	0,0	2/$/2<CR>
+aaa\nbab\n	0,0	?$?2<CR>
+aaa\nbab\n	0,0	?$?2<CR> n
+aaa\nbab\n	0,0	d/$/2<CR>
+aaa\nbab\n	0,0	y?$?2<CR>
+aaa\nbab\n	0,0	/$/0<CR>
+aaa\nbab\n	0,0	/$/0<CR> n
+aaa\nbab\n	0,0	/$/0<CR> N
+aaa\nbab\n	0,0	2/$/0<CR>
+aaa\nbab\n	0,0	?$?0<CR>
+aaa\nbab\n	0,0	?$?0<CR> n
+aaa\nbab\n	0,0	d/$/0<CR>
+aaa\nbab\n	0,0	y?$?0<CR>
+aaa\nbab\n	0,0	/$/+<CR>
+aaa\nbab\n	0,0	/$/+<CR> n
+aaa\nbab\n	0,0	/$/+<CR> N
+aaa\nbab\n	0,0	2/$/+<CR>
+aaa\nbab\n	0,0	?$?+<CR>
+aaa\nbab\n	0,0	?$?+<CR> n
+aaa\nbab\n	0,0	d/$/+<CR>
+aaa\nbab\n	0,0	y?$?+<CR>
+aaa\nbab\n	0,0	/$/-<CR>
+aaa\nbab\n	0,0	/$/-<CR> n
+aaa\nbab\n	0,0	/$/-<CR> N
+aaa\nbab\n	0,0	2/$/-<CR>
+aaa\nbab\n	0,0	?$?-<CR>
+aaa\nbab\n	0,0	?$?-<CR> n
+aaa\nbab\n	0,0	d/$/-<CR>
+aaa\nbab\n	0,0	y?$?-<CR>
+aaa\nbab\n	0,0	/$/e+<CR>
+aaa\nbab\n	0,0	/$/e+<CR> n
+aaa\nbab\n	0,0	/$/e+<CR> N
+aaa\nbab\n	0,0	2/$/e+<CR>
+aaa\nbab\n	0,0	?$?e+<CR>
+aaa\nbab\n	0,0	?$?e+<CR> n
+aaa\nbab\n	0,0	d/$/e+<CR>
+aaa\nbab\n	0,0	y?$?e+<CR>
+aaa\nbab\n	0,0	/$/s-<CR>
+aaa\nbab\n	0,0	/$/s-<CR> n
+aaa\nbab\n	0,0	/$/s-<CR> N
+aaa\nbab\n	0,0	2/$/s-<CR>
+aaa\nbab\n	0,0	?$?s-<CR>
+aaa\nbab\n	0,0	?$?s-<CR> n
+aaa\nbab\n	0,0	d/$/s-<CR>
+aaa\nbab\n	0,0	y?$?s-<CR>
+aaa\nbab\n	0,0	/$/+99<CR>
+aaa\nbab\n	0,0	/$/+99<CR> n
+aaa\nbab\n	0,0	/$/+99<CR> N
+aaa\nbab\n	0,0	2/$/+99<CR>
+aaa\nbab\n	0,0	?$?+99<CR>
+aaa\nbab\n	0,0	?$?+99<CR> n
+aaa\nbab\n	0,0	d/$/+99<CR>
+aaa\nbab\n	0,0	y?$?+99<CR>
+aaa\nbab\n	0,0	/$/-99<CR>
+aaa\nbab\n	0,0	/$/-99<CR> n
+aaa\nbab\n	0,0	/$/-99<CR> N
+aaa\nbab\n	0,0	2/$/-99<CR>
+aaa\nbab\n	0,0	?$?-99<CR>
+aaa\nbab\n	0,0	?$?-99<CR> n
+aaa\nbab\n	0,0	d/$/-99<CR>
+aaa\nbab\n	0,0	y?$?-99<CR>
+aaa\nbab\n	0,0	/$/e+99<CR>
+aaa\nbab\n	0,0	/$/e+99<CR> n
+aaa\nbab\n	0,0	/$/e+99<CR> N
+aaa\nbab\n	0,0	2/$/e+99<CR>
+aaa\nbab\n	0,0	?$?e+99<CR>
+aaa\nbab\n	0,0	?$?e+99<CR> n
+aaa\nbab\n	0,0	d/$/e+99<CR>
+aaa\nbab\n	0,0	y?$?e+99<CR>
+aaa\nbab\n	0,0	/$/s-99<CR>
+aaa\nbab\n	0,0	/$/s-99<CR> n
+aaa\nbab\n	0,0	/$/s-99<CR> N
+aaa\nbab\n	0,0	2/$/s-99<CR>
+aaa\nbab\n	0,0	?$?s-99<CR>
+aaa\nbab\n	0,0	?$?s-99<CR> n
+aaa\nbab\n	0,0	d/$/s-99<CR>
+aaa\nbab\n	0,0	y?$?s-99<CR>
+aaa\nbab\n	0,0	/$/ex<CR>
+aaa\nbab\n	0,0	/$/ex<CR> n
+aaa\nbab\n	0,0	/$/ex<CR> N
+aaa\nbab\n	0,0	2/$/ex<CR>
+aaa\nbab\n	0,0	?$?ex<CR>
+aaa\nbab\n	0,0	?$?ex<CR> n
+aaa\nbab\n	0,0	d/$/ex<CR>
+aaa\nbab\n	0,0	y?$?ex<CR>
+aaa\nbab\n	0,0	/$/x<CR>
+aaa\nbab\n	0,0	/$/x<CR> n
+aaa\nbab\n	0,0	/$/x<CR> N
+aaa\nbab\n	0,0	2/$/x<CR>
+aaa\nbab\n	0,0	?$?x<CR>
+aaa\nbab\n	0,0	?$?x<CR> n
+aaa\nbab\n	0,0	d/$/x<CR>
+aaa\nbab\n	0,0	y?$?x<CR>
+aaa\nbab\n	0,0	/^/e<CR> N
+aaa\nbab\n	0,0	/^/e+1<CR> N
+aaa\nbab\n	0,0	/^/e-1<CR> N
+aaa\nbab\n	0,0	/^/e+2<CR> N
+aaa\nbab\n	0,0	/^/e-3<CR> N
+aaa\nbab\n	0,0	/^/s<CR> N
+aaa\nbab\n	0,0	/^/s+1<CR> N
+aaa\nbab\n	0,0	/^/s-1<CR> N
+aaa\nbab\n	0,0	/^/b+2<CR> N
+aaa\nbab\n	0,0	/^/b-2<CR> N
+aaa\nbab\n	0,0	/^/+1<CR> N
+aaa\nbab\n	0,0	/^/-1<CR> N
+aaa\nbab\n	0,0	/^/2<CR> N
+aaa\nbab\n	0,0	/^/0<CR> N
+aaa\nbab\n	0,0	/^/+<CR> N
+aaa\nbab\n	0,0	/^/-<CR> N
+aaa\nbab\n	0,0	/^/e+<CR> N
+aaa\nbab\n	0,0	/^/s-<CR> N
+aaa\nbab\n	0,0	/^/+99<CR> N
+aaa\nbab\n	0,0	/^/-99<CR> N
+aaa\nbab\n	0,0	/^/e+99<CR> N
+aaa\nbab\n	0,0	/^/s-99<CR> N
+aaa\nbab\n	0,0	/^/ex<CR> N
+aaa\nbab\n	0,0	/^/x<CR> N
+aaa\nbab\n	0,0	/foo/e<CR> /<CR>
+aaa\nbab\n	0,0	/foo/e<CR> //<CR>
+aaa\nbab\n	0,0	/foo/e<CR> //s+1<CR> n
+aaa\nbab\n	0,0	/a/e<CR> *
+aaa\nbab\n	0,0	/a/e<CR> * n
+aaa\nbab\n	0,0	/a/e+1<CR> :s/b/x/<CR> n
+aaa\nbab\n	0,0	/a/+1<CR> :/b/d<CR> n
+aaa\nbab\n	0,0	:/a/+1d<CR>
+aaa\nbab\n	0,0	:/a/-1d<CR> n
+aaa\nbab\n	0,0	:/a/2d<CR>
+aaa\nbab\n	0,0	:/b/+9d<CR>
+aaa\nbab\n	0,0	:?a?-9d<CR>
+aaa\nbab\n	0,0	/a/e<CR> :/<CR>
+aaa\nbab\n	0,0	/a/+1<CR> :/<CR>
+aaa\nbab\n	0,0	v/a/e<CR>d
+aaa\nbab\n	0,0	v/a/+1<CR>d
+aaa\nbab\n	0,0	c/a/e<F5>X<Esc> .
+aaa\nbab\n	0,0	d/a/e<CR> .
+aaa\nbab\n	0,0	d/b/+1<CR> u
+aaa\nbab\n	0,0	/a/b<CR> n
+aaa\nbab\n	0,0	:s/a/x/<CR> //e<CR>
+aaa\nbab\n	0,0	/x/e<CR> ?a<CR> n

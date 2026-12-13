@@ -5,7 +5,7 @@
 // a name vi does not know at all is the host's to read, when the line was typed by hand (EV_HOST).
 // left out, refused out loud (vi.gap): > < ! a i c and the rest of vim's that change text, a range given backwards
 // (vim asks whether to swap it), a pattern this engine does not read or finds too much to try (where vim's NFA engine
-// gives up and its backtracking one takes over), a search offset, the c and i flags of :s,
+// gives up and its backtracking one takes over), a lone / in a range with a letter offset kept from a search, the c and i flags of :s,
 // \n \t \b and \= in what :s writes, and the registers * + # / . % : = after :d :y :pu.
 #include "vi.h"
 #include "cell.h"
@@ -150,7 +150,7 @@ static bool seek_row(Vi *v, const char *pat, bool back, int line, int *found) {
   if (line > b->n) line = b->n;
   // from row 0, before the first: every row is looked at whole, the first one first (or, going back, the last)
   Pos p = line >= 1 ? (Pos){line - 1, back ? 0 : MAXL} : back ? (Pos){0, 0} : (Pos){b->n - 1, MAXL};
-  if (!find_step(&v->buf, &h, &p, 1, back, true)) return v->ex_err = EXE_PAT, false;
+  if (!find_step(&v->buf, &h, &p, 1, back, true, false)) return v->ex_err = EXE_PAT, false;
   *found = p.r + 1;
   return true;
 }
@@ -185,10 +185,12 @@ static bool address(Addr *x, char **pp, bool look, int *out) {
         if (*p == c) p++;
       } else {
         if (k < 0) return gap(v), false;
+        bool fresh = *p != 0; // anything after the / at all: do_search reads the offset afresh, rows only here
         p += k;
-        if (*p == c && (p[1] == '+' || p[1] == '-' || digit(p[1]))) return gap(v), false; // a search offset
         bool closed = *p == c;
         if (closed) p++;
+        if (fresh) p = (char *)find_off(v, p, false);
+        else if (v->off_end || (!v->off_line && v->off)) return gap(v), false; // a letter offset kept from a search: left out
         if (pat[0]) keep(v, false, pat); // do_search: the pattern and its way are kept before it is looked for
         else if (!find_pat(v)[0]) return v->ex_err = EXE_NOPAT, false;
         else {
@@ -197,6 +199,7 @@ static bool address(Addr *x, char **pp, bool look, int *out) {
         }
         v->pat_dir = c;
         if (!seek_row(v, v->pat, c == '?', lnum != MAXL && lnum > 0 ? lnum : x->cl, &lnum)) return false;
+        if (v->off_line) lnum = lnum + v->off < 1 ? 1 : lnum + v->off > v->buf.n ? v->buf.n : lnum + v->off; // and its rows, kept for n
       }
     } else if (*p == '\\') { // \/ \? \&: the search or the :s pattern again, from here
       int c = *++p;

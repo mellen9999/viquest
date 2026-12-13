@@ -619,8 +619,10 @@ static int after(const Hits *h, int r, int m, int len) {
 
 // one search from *p, as vim's searchit walks it: on the row it starts from a match must begin past the
 // cursor (before it, going back). then row by row, round the end of the buffer, and the second time
-// round anything on the starting row will do
-static bool seek(const Buf *b, const Hits *h, Pos *p, bool back) {
+// round anything on the starting row will do. *p may stand on the row before the first or after the last.
+// tail: it lands on the match's last letter, and tells one past the cursor by that letter too (going forward,
+// only on the first of a count: searchit's first_match)
+static bool seek(const Buf *b, const Hits *h, Pos *p, bool back, bool tail, bool once, bool *wrapped) {
   Pos from = *p;
   int r = from.r;
   bool home = true;
@@ -629,19 +631,21 @@ static bool seek(const Buf *b, const Hits *h, Pos *p, bool back) {
     for (; r >= 0 && r < b->n; r += back ? -1 : 1, home = false) {
       int len = b->row[r].len, m = h->any[r] ? first(h, r, 0, len) : -1, at = -1;
       if (!back) { // a match on the row's end counts as one column less, so /$ does not stick there
-        while (home && m >= 0 && m - (m >= len) < from.c + 1) m = after(h, r, m, len);
+        while (home && m >= 0 && (tail && once ? h->end[r][m] - 2 : m - (m >= len)) < from.c + 1) m = after(h, r, m, len);
         at = m;
       } else { // the last one on the row, or the last before the cursor
-        for (; m >= 0 && (lap || r < from.r || m < from.c); m = after(h, r, m, len)) at = m;
+        for (; m >= 0 && (lap || r < from.r || (tail ? h->end[r][m] - 2 : m) < from.c); m = after(h, r, m, len)) at = m;
       }
       if (at >= 0) {
-        *p = (Pos){r, at};
+        int e = h->end[r][at] - 1;
+        *p = (Pos){r, tail && e > at ? e - 1 : at}; // an empty match: its end is its start
         return true;
       }
       if (lap && r == from.r) break;
     }
     r = back ? b->n - 1 : 0;
     home = false;
+    if (!lap) *wrapped = true;
   }
   return false;
 }
@@ -688,20 +692,74 @@ bool find_map(const Vi *v, Hits *h) {
   return true;
 }
 
-bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past) {
+static bool step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past, bool tail, bool *wrapped) {
   Pos to = *p;
-  while (n-- > 0)
-    if (!seek(b, h, &to, back)) return false;
+  for (int k = 0; k < n; k++)
+    if (!seek(b, h, &to, back, tail, k == 0, wrapped)) return false;
   int last = b->row[to.r].len - 1; // a match on a row's end: normal mode rests on the last character
   if (!past && to.c > last) to.c = last < 0 ? 0 : last;
   *p = to;
   return true;
 }
 
-int find_go(const Vi *v, Pos *p, int n, bool rev) {
+bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past, bool tail) {
+  bool wrapped = false;
+  return step(b, h, p, n, back, past, tail, &wrapped);
+}
+
+const char *find_off(Vi *v, const char *p, bool opt) {
+  v->off_line = v->off_end = false, v->off = 0;
+  if (*p == '+' || *p == '-' || digit(*p)) v->off_line = true;
+  else if (opt && (*p == 'e' || *p == 's' || *p == 'b')) v->off_end = *p++ == 'e';
+  if (digit(*p) || *p == '+' || *p == '-') {
+    if (digit(*p) || digit(p[1])) { // a number, its sign first if it has one. past the buffer's size it is no further
+      int sign = *p == '-' ? -1 : 1, x = 0;
+      for (const char *d = p + !digit(*p); digit(*d); d++) x = x < 9999 ? x * 10 + *d - '0' : 9999;
+      v->off = (int16_t)(sign * (x > 9999 ? 9999 : x));
+    } else {
+      v->off = *p == '-' ? -1 : 1; // a lone sign is one
+    }
+    p++;
+    while (digit(*p)) p++;
+  }
+  return p;
+}
+
+// do_search: a letter offset first steps the start back by as much, so the search is not stuck where it landed
+// (from before the first row or after the last when it runs out). then the match, and the offset from it
+static bool go_once(const Vi *v, const Hits *h, Pos *p, int n, bool rev, bool *line, bool *wrapped) {
+  const Buf *b = &v->buf;
+  Pos at = *p;
+  int k = v->off_line ? 0 : v->off;
+  while (k > 0 && mot_decl(b, &at) != -1) k--;
+  while (k < 0 && mot_incl(b, &at) != -1) k++;
+  if (k) at = (Pos){k > 0 ? -1 : b->n, 0};
+  if (!step(b, h, &at, n, (v->pat_dir == '?') != rev, true, v->off_end, wrapped)) return false;
+  *line = v->off_line;
+  if (v->off_line) {
+    int r = at.r + v->off;
+    at = (Pos){r < 0 ? 0 : r >= b->n ? b->n - 1 : r, 0};
+  } else {
+    for (k = v->off; k > 0 && mot_incl(b, &at) != -1;) k--;
+    for (k = v->off; k < 0 && mot_decl(b, &at) != -1;) k++;
+  }
+  int last = b->row[at.r].len - 1; // on a row's end: normal mode rests on the last character
+  if (!v->vis && at.c > last) at.c = last < 0 ? 0 : last;
+  *p = at;
+  return true;
+}
+
+// n and N that land where they began, by letters and with no wrap, go one further (nv_next): an offset could hold
+// them there for ever
+int find_go(const Vi *v, Pos *p, int n, bool rev, bool again, bool *line) {
   Hits h;
   if (!find_map(v, &h)) return -1;
-  return find_step(&v->buf, &h, p, n, (v->pat_dir == '?') != rev, v->vis);
+  Pos from = *p;
+  bool wrapped = false;
+  *line = false;
+  if (!go_once(v, &h, p, n, rev, line, &wrapped)) return 0;
+  if (again && !*line && !wrapped && p->r == from.r && p->c == from.c) go_once(v, &h, p, n + 1, rev, line, &wrapped);
+  return 1;
 }
 
 int find_scan(const char *s, int dir, char *out) {
@@ -730,8 +788,9 @@ bool find_set(Vi *v, int dir, const char *typed) {
   char pat[PAT_MAX + 1];
   int i = find_scan(typed, dir, pat);
   if (i < 0) return v->miss = MISS_ODD, false;
-  if (typed[i] && typed[i + 1]) return v->miss = MISS_ODD, false; // more after the closing sign: an offset
   v->pat_dir = dir;
+  // a pattern or a closing sign: what follows is the offset, nothing being none. / alone keeps the last
+  if (typed[0] && *find_off(v, typed + i + !!typed[i], true) == ';') return v->miss = MISS_ODD, false; // ;/ another search from there
   if (pat[0]) memcpy(v->pat, pat, strlen(pat) + 1), v->plast = false;
   else if (!find_pat(v)[0]) return v->miss = MISS_OLD, false; // nothing typed, nothing remembered
   else {

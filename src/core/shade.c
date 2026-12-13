@@ -35,6 +35,7 @@ void shade_begin(Game *g) {
   const char *pat = find_pat(&g->vi); // what n looks for, which may be the pattern :s used
   memcpy(s->pat, pat, strlen(pat) + 1);
   s->pat_dir = g->vi.pat_dir;
+  s->off_line = g->vi.off_line, s->off_end = g->vi.off_end, s->off = g->vi.off;
   s->keys = s->rest_keys = 0;
   s->cut = s->cut_now = s->over = s->live = s->lined = false;
   s->dim = g->vi.vis != 0;
@@ -55,6 +56,7 @@ static void scratch(const Game *g, Vi *v) {
   v->keys = g->shade.held;
   memcpy(v->pat, g->shade.pat, sizeof v->pat);
   v->pat_dir = g->shade.pat_dir;
+  v->off_line = g->shade.off_line, v->off_end = g->shade.off_end, v->off = g->shade.off;
 }
 
 typedef struct {
@@ -77,7 +79,7 @@ static void relax(Search *q, Pos from, int d, Step s) {
   q->v->cur = from;
   q->v->want = from.r * BUF_COLS + from.c == q->start ? q->want : from.c;
   if (s.cmd == 'n' || s.cmd == 'N') { // the page's matches are worked out once, not once a cell
-    if (!find_step(&q->v->buf, &q->hits, &to, s.n ? s.n : 1, (q->v->pat_dir == '?') != (s.cmd == 'N'), false) || same(to, from)) return;
+    if (!find_step(&q->v->buf, &q->hits, &to, s.n ? s.n : 1, (q->v->pat_dir == '?') != (s.cmd == 'N'), false, false) || same(to, from)) return;
   } else if (!vi_peek(q->v, s.cmd, s.n ? s.n : 1, s.n != 0, s.ch, &to)) {
     return;
   }
@@ -149,7 +151,7 @@ static int route(Search *q, Pos from, int max, char *raw, char *show, Pos *to) {
   q->want = v->want;
   q->best = -1;
   q->max = max;
-  q->seek = (v->keys >> SK_SEARCH & 1) && find_map(v, &q->hits);
+  q->seek = (v->keys >> SK_SEARCH & 1) && !v->off_line && !v->off_end && !v->off && find_map(v, &q->hits); // n with an offset: not reckoned
   memset(q->dist, 255, sizeof q->dist);
   q->dist[q->start] = 0;
   for (int d = 0; d < max && (q->best < 0 || q->dist[q->best] > d + 1); d++)

@@ -397,13 +397,16 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   }
   case '/': case '?': case 'n': case 'N': case '*': case '#': { // * and # look from where their word begins
     int len;
+    bool rows = false;
     m.one = true;
-    int got = in("*#", cmd) && !find_ident(b, *p, &p->c, &len) ? 0 : find_go(v, p, n, cmd == 'N');
+    int got = in("*#", cmd) && !find_ident(b, *p, &p->c, &len) ? 0 : find_go(v, p, n, cmd == 'N', in("nN", cmd), &rows);
     if (got <= 0) {
       m.res = MO_FAIL;
       m.odd = got < 0;
       *p = v->cur;
     }
+    m.line = rows;          // /pat/+N goes by rows
+    m.incl = v->off_end;    // and /pat/e takes the letter it lands on
     break;
   }
   }

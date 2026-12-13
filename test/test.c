@@ -675,8 +675,11 @@ static void test_search(void) {
   CHECK(v.miss == MISS_PAT && vi_idle(&v) && v.buf.row[0].len == 7, "search: a pattern that is nowhere (miss %d)", v.miss);
   TYPE("/t\\(wo<CR>");
   CHECK(v.miss == MISS_ODD && v.cur.c == 0, "search: a group was not refused (miss %d)", v.miss);
+  TYPE("/two/;/one<CR>");
+  CHECK(v.miss == MISS_ODD && v.cur.c == 0, "search: a ; after the offset was not refused (miss %d)", v.miss);
   TYPE("/two/e<CR>");
-  CHECK(v.miss == MISS_ODD && v.cur.c == 0, "search: an offset was not refused (miss %d)", v.miss);
+  CHECK(v.cur.r == 0 && v.cur.c == 6 && v.off_end, "search: /two/e landed at %d,%d", v.cur.r, v.cur.c);
+  TYPE("0");
   TYPE("j*");
   CHECK(v.miss == MISS_WORD && v.cur.r == 1, "search: * on an empty row (miss %d)", v.miss);
   v.miss = 0;
@@ -1512,14 +1515,24 @@ static void gen_pat(void) {
   }
 }
 
+static bool gen_offs; // and offsets after the closing sign
+
+static void gen_off(bool rows) {
+  static const char *const off[] = {"+1", "-1", "2", "+", "-", "0", "+9", "e", "e+1", "e-1", "e2", "e-", "s", "s+1", "s-1", "s-3", "b+2", "b-1", "", "x"};
+  fputs(off[rng() % (rows ? 6 : sizeof off / sizeof *off)], stdout);
+}
+
 static void gen_search(void) {
   uint32_t pick = rng() % 10;
   gen_count(3);
   if (pick < 4) {
     int dir = "/?"[rng() % 2];
     putchar(dir);
-    if (rng() % 8) gen_pat(); // an empty line: the last pattern again
-    if (rng() % 10 == 0) putchar(dir);
+    if (rng() % (gen_offs ? 16 : 8)) gen_pat(); // an empty line: the last pattern again
+    if (gen_offs ? rng() % 3 != 0 : rng() % 10 == 0) {
+      putchar(dir);
+      if (gen_offs) gen_off(false);
+    }
     printf("<CR>");
   } else {
     putchar((pick < 7 ? "nN" : "*#")[rng() % 2]);
@@ -2119,6 +2132,37 @@ static void gen_ex_line(bool lit) {
   fputs(rng() % 32 ? "<CR>" : "<Esc>", stdout);
 }
 
+// searches with offsets after them: rows, or letters from the end or the start, kept for n and N, after an
+// operator, over selections, and in a range after :
+static void gen_offset(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 24;
+  if (kind < 10) {
+    int op = *lit || rng() % 2 ? 0 : "dcy"[rng() % 3];
+    if (op) {
+      gen_reg();
+      gen_count(3);
+      putchar(op);
+    }
+    gen_search();
+    if (op == 'c') gen_text();
+  } else if (kind < 12 && !*lit) {
+    int dir = "/?"[rng() % 2];
+    printf(":%c", dir);
+    gen_pat();
+    putchar(dir);
+    if (rng() % 2) gen_off(true);
+    fputs((const char *const[]){"d", "y", "", "s/a/X/", "norm<Space>x"}[rng() % 5], stdout);
+    printf("<CR>");
+  } else if (kind < 14) {
+    gen_move();
+  } else if (kind < 16 && !*lit) {
+    gen_count(2);
+    putchar("u.p"[rng() % 3]);
+  } else {
+    gen_visual(lit, was, sure);
+  }
+}
+
 // ex among everything else: :s and the rest, & g& @: and the selection's range, n after :s, u and . after
 static void gen_ex(int *lit, bool *was, bool *sure) {
   uint32_t kind = rng() % 32;
@@ -2411,10 +2455,11 @@ static void gen_br(int *lit, bool *was, bool *sure) {
 // then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, then up to `mac` full of q and @, then up to `ex`
 // full of the line after :, then up to `sen` full of sentences, over prose with a row of nroff now and then, then up
 // to `num` full of numbers for ^A ^X and letters for g?, then up to `rx` full of patterns with groups and counts,
-// then up to `zs` full of brackets left open and rows that open with { or }, and the rest full of patterns with \zs \ze.
+// then up to `zs` full of brackets left open and rows that open with { or }, then up to `off` full of patterns with
+// \zs \ze, and the rest full of searches with offsets.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000, off = n < 180000 ? n : 180000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -2423,7 +2468,8 @@ static int cases(int n) {
     const char *alpha = i >= old && rng() % 4 == 0 ? gen_quoted : gen_alpha;
     if (i >= far && rng() % 3 == 0) alpha = gen_nested;
     if (i >= ex) alpha = i >= zs ? gen_rxtext : i >= rx ? gen_brtext : i >= num ? gen_rxtext : i >= sen ? gen_numbers : gen_prose;
-    gen_rx_z = i >= zs;
+    gen_rx_z = i >= zs && i < off;
+    gen_offs = i >= off;
     size_t na = strlen(alpha);
     for (int r = 0; r < rows; r++) {
       if (r) text[o++] = '\\', text[o++] = 'n';
@@ -2450,6 +2496,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= off) gen_offset(&lit, &was, &sure);
       else if (i >= zs) gen_rx(&lit, &was, &sure);
       else if (i >= rx) gen_br(&lit, &was, &sure);
       else if (i >= num) gen_rx(&lit, &was, &sure);
