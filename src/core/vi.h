@@ -8,6 +8,7 @@
 // refused: r and enter over v or V (vim writes a ^M into every cell). a block reads every cell as one column
 // wide: no tab gets into the text. q records the keys as typed and @ plays them; @: @. @= @/ and the clipboard are
 // refused, and a key kept as text is poured as its byte (vim writes F5 and the arrows as three).
+// the line after : is read in ex.c, which says what of vim's ex is kept and what is left out.
 #pragma once
 #include "buf.h"
 
@@ -20,12 +21,16 @@ enum {
   EV_PENDING = 32, // waiting for the rest of the command
   EV_YANKED = 64,  // text was copied into a register, and the page is as it was
   EV_MARKED = 128, // a mark was set
-  EV_REEL = 256    // keys were kept in a register or played from one: what one key did, many strokes did
+  EV_REEL = 256,   // keys were kept in a register or played from one: what one key did, many strokes did
+  EV_HOST = 512    // a line typed after : names no command vi knows: it is the host's to read in vi.line
 };
 
 enum { WANT_END = 1 << 20 }; // the aimed column after $: the end of whatever row comes next
-enum { MODE_NORMAL, MODE_INSERT, MODE_SEARCH }; // search: the line after / or ? is being typed
-enum { PAT_MAX = 48 };                           // the longest pattern, in characters
+enum { MODE_NORMAL, MODE_INSERT, MODE_SEARCH }; // search: the line after / ? or : is being typed
+enum { PAT_MAX = 48, EXL_MAX = 100 };            // the longest pattern, and the longest line after :, in characters
+// why a line after : failed, for whoever tells the hero: vim's own words (ex.c: ex_why)
+enum { EXE_RANGE = 1, EXE_PAT, EXE_NOPAT, EXE_NOSUB, EXE_MARK, EXE_NAME, EXE_TRAIL, EXE_ARG, EXE_BANG, EXE_NORANGE, EXE_SELF, EXE_DEEP, EXE_REG, EXE_NOCMD, EXE_DELIM, EXE_NESTED, EXE_ZERO,
+       EXE_GLOBAL, EXE_SLASH, EXE_MARKARG, EXE_EMPTY };
 // why a search failed: nothing matches, there is no pattern yet, no word is under the cursor,
 // or the pattern asks for something this engine does not read (see search.c).
 // and why a jump to a mark failed: it is not set (or its row is gone), or it is a mark this engine does not keep
@@ -75,10 +80,22 @@ typedef struct {
   bool force_one;      // and after d^V, the move was one whose cut always goes to register 1 (% / } and the like)
   int wait;            // a key waiting for one more key (f t F T g r " and i a after an operator), 0 none
   int find, find_ch;   // the last f t F T and its letter, for ; and ,
-  char line[PAT_MAX + 1]; // the search line as typed so far, and the key that opened it (/ or ?)
+  char line[EXL_MAX + 1]; // the line after / ? or : as typed so far, and the key that opened it
   int line_dir;
+  bool line_typed, line_lit; // a key of it came from the hand (not a register, not :normal). lit: ^V, the next key goes in as it is
   char pat[PAT_MAX + 1];  // the last pattern looked for, and which way (/ or ?), for n and N. it outlives the room
   int pat_dir;
+  char spat[PAT_MAX + 1]; // the last pattern :s or :g used (vim's RE_SUBST)
+  bool plast;          // and it was used after pat: a search with no pattern of its own takes it (vim's last_idx)
+  char sub_old[EXL_MAX + 1]; // what the last :s wrote, as typed (old_sub), and whether there was one
+  bool sub_had;
+  char sub_prev[EXL_MAX + 1]; // and with its ~ filled in, for the next ~ (reg_prev_sub)
+  bool sub_all, sub_err, sub_count; // the flags of the last :s, which & keeps: g, not e, n
+  char cmd_last[EXL_MAX + 1]; // the last line typed after :, for @: (last_cmdline). cmd_new: the one now running is to become it
+  bool cmd_new;
+  int ex_err;          // why the last line after : failed, EXE_*. whoever reads it clears it
+  int norm_depth;      // :normal running inside :normal, so many deep
+  bool gbusy, gline;   // :g is running its command on each row it marked. gline: a :s in it means the cursor ends on a first thing
   int miss;            // why a search or a jump to a mark just failed, MISS_*. whoever reads it clears it
   int miss_mark;       // and the mark that jump named
   int miss_by;         // and the key that asked, ' or `, when it was a plain move. 0 when an operator was waiting on it
@@ -113,7 +130,9 @@ typedef struct {
                        // command failed (vim would run the typed text as commands, this types nothing), or a block's
                        // c was written onto rows that a backspace had pulled up (vim's u then misses the last of them,
                        // this one puts them all back), or a . of ~ p P played with keys still to come (nvim then drops
-                       // them). whoever reads it clears it
+                       // them), or // ?? with only :s's pattern held (vim looks for that one, but keeps an empty
+                       // pattern that n then finds everywhere, do_search), or g& after an operator (the :s runs, and
+                       // the operator takes the jump by the kind of whatever move came last). whoever reads it clears it
 
   bool gap;            // a command vim has and this engine leaves out on purpose was asked for. whoever reads it clears it
   bool rewound;        // u or ^R just put rows back, back_rows of them from row back_top. whoever reads it clears it
@@ -143,6 +162,7 @@ typedef struct {
 
   Rec rec, dot;        // the command being typed, and the last change, for .
   int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
+  bool ins_lit;        // ^V was typed while writing: the next key goes in as it is
   int ins_row;         // the row it began on: a backspace that joins that row to the one above saves both for undo
   uint8_t rstack[2 * BUF_ROWS * (BUF_COLS + 1)]; // what R and r wrote over, for a backspace in R to put back (vim's replace stack)
   int rsp;
@@ -170,6 +190,7 @@ int vi_key(Vi *v, int key);  // returns EV_* bits
 bool vi_hooked(const Vi *v); // the last command was a find (f t F T ; ,) that moved the cursor
 bool vi_called(const Vi *v); // the last command was a search (/ ? n N * #) that found its match, be it right where the cursor stood
 bool vi_marked(const Vi *v); // the last command was a jump to a mark (' or `) that got there, be it right where the cursor stood
+const char *ex_why(int err);  // EXE_* in vim's words
 // the cells a selection covers on row r: from column *a up to, not with, column *z. z one past the row's
 // length: the row's end is taken too. false: no selection is open, or it does not reach that row
 bool vi_lit(const Vi *v, int r, int *a, int *z);
@@ -212,6 +233,15 @@ typedef struct { uint8_t end[BUF_ROWS][BUF_COLS + 1]; bool any[BUF_ROWS]; } Hits
 bool find_map(const Vi *v, Hits *h);                                   // false: no pattern, or one that is not read here
 // the nth match from p. past: the cursor may rest on a row's end, as it may with a selection open. false: none, p stays
 bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past);
+const char *find_pat(const Vi *v);                        // the pattern n would look for: the last one used, which may be :s's
+void find_last(Vi *v);                                     // a search with none of its own takes that one up: it is the search pattern now
+// the pattern typed after a sign (/ ? or the one :s and :g open with), up to that sign again, which a set may hold
+// (vim: skip_regexp). after ?, \? is a plain ?. out gets the pattern (NULL: not wanted). returns how far it ran. -1: too long, or a set not read here
+int find_scan(const char *s, int dir, char *out);
+bool find_read(const char *pat);                           // false: the pattern holds something this engine does not read
+// every match on one row, for :s and :g: end[c] is 0 when none begins at column c, else one more than where it ends.
+// false: none at all
+bool find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]);
 
 // marks (mark.c)
 int mark_index(int key);                                  // a-z: 0-25, A-Z: 26-51, else -1
@@ -284,3 +314,12 @@ int vi_gate(Vi *v, int cmd);                  // 0 when the hero may use the com
 void vi_rec(Vi *v, int key);
 void vi_commit(Vi *v);                        // the command just typed is now what . repeats
 int vi_finish(Vi *v, int ev);
+int vi_step(Vi *v, int key);                  // one key as normal, insert or the line takes it, with nothing played after it
+int vi_undo(Vi *v, int n, bool redo);         // u and ^R, n times. EV_* bits
+bool vi_setmark(Vi *v, int key);              // m and a key: the cursor's place becomes that mark. false: no such mark here
+int vi_norm(Vi *v, const char *keys);         // :normal: the keys typed as commands, then esc for one left half typed. EV_* bits
+
+// ex (ex.c): the line after :
+int ex_enter(Vi *v);                          // enter was typed on it. EV_* bits, the command over
+int ex_do(Vi *v, const char *line);           // a line run as & and g& run theirs: not typed, so never the host's
+int vis_colon(Vi *v);                         // : with a selection open: it closes, and the line begins '<,'>

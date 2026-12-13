@@ -32,7 +32,8 @@ void shade_begin(Game *g) {
   s->at = s->rest = g->vi.cur;
   s->want = g->vi.want;
   s->held = g->vi.keys;
-  memcpy(s->pat, g->vi.pat, sizeof s->pat);
+  const char *pat = find_pat(&g->vi); // what n looks for, which may be the pattern :s used
+  memcpy(s->pat, pat, strlen(pat) + 1);
   s->pat_dir = g->vi.pat_dir;
   s->keys = s->rest_keys = 0;
   s->cut = s->cut_now = s->over = s->live = s->lined = false;

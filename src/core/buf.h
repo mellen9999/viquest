@@ -6,7 +6,7 @@
 enum { BUF_ROWS = 24, BUF_COLS = 120 };
 
 typedef struct { char ch; uint8_t kind, id; } Cell;
-typedef struct { Cell c[BUF_COLS]; int len; } Line;
+typedef struct { Cell c[BUF_COLS]; int len; bool hit; } Line; // hit: :g marked it, and has not run on it yet
 // bare: the last row there was has been cut. the one empty row left is a stand-in, and vim cuts nothing from it
 typedef struct { Line row[BUF_ROWS]; int n; bool bare; } Buf;
 typedef struct { int r, c; } Pos;

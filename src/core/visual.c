@@ -161,6 +161,21 @@ static Blk take_blk(Vi *v) {
   return k;
 }
 
+int vis_colon(Vi *v) {
+  Pos from = v->cur;
+  if (v->vis == K_CTRL_V) take_blk(v); // closed as y closes it, and remembered as y remembers it (op_colon)
+  else take(v, v->vis, false);
+  int last = v->buf.row[v->cur.r].len - 1;
+  if (v->cur.c > last) v->cur.c = last < 0 ? 0 : last;
+  v->want = v->cur.c;
+  vi_reset(v);
+  v->mode = MODE_SEARCH;
+  v->line_dir = ':';
+  v->line_typed = v->line_lit = false;
+  memcpy(v->line, "'<,'>", 6);
+  return EV_PENDING | moved(v, from);
+}
+
 // whatever came of it, the cursor is back under normal mode's rule
 static int land(Vi *v, int ev, Pos from) {
   int last = v->buf.row[v->cur.r].len - 1;

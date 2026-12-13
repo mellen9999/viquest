@@ -294,12 +294,16 @@ static void hud(const Game *g, Screen *s) {
   for (int i = from; i < SK_N; i++)
     if ((g->vi.keys & (1ull << i)) && key_bar[i][0]) c = text(s, 1, c, key_bar[i], C_WHITE, A_BOLD) + 1;
 
-  if (g->cmd) {
-    snprintf(buf, sizeof buf, " :%s_ ", g->cmdline);
-    text(s, LAST, 1, buf, C_WHITE, A_BOLD);
-  } else if (g->vi.mode == MODE_SEARCH) { // the stroke so far and the line being typed. a long line shows its end
-    char typed[sizeof g->vi.show + PAT_MAX + 8];
-    int n = snprintf(typed, sizeof typed, " %s%c%s_ ", g->vi.show, g->vi.line_dir, g->vi.line), fit = SCR_W - 2 - 23;
+  if (g->vi.mode == MODE_SEARCH) { // the stroke so far and the line being typed. a long line shows its end
+    char typed[sizeof g->vi.show + 2 * EXL_MAX + 8], line[2 * EXL_MAX + 2];
+    int o = 0;
+    for (const char *l = g->vi.line; *l; l++) { // a key put in after ^V shows as vim shows it: ^ and its letter
+      unsigned char ch = (unsigned char)*l;
+      if (ch < 32 || ch > 126) line[o++] = '^', line[o++] = ch == 127 ? '?' : ch > 127 ? '?' : (char)(ch + 64);
+      else line[o++] = (char)ch;
+    }
+    line[o] = 0;
+    int n = snprintf(typed, sizeof typed, " %s%c%s%s ", g->vi.show, g->vi.line_dir, line, g->vi.line_lit ? "^" : "_"), fit = SCR_W - 2 - 23;
     text(s, LAST, 1, n > fit ? typed + n - fit : typed, C_WHITE, A_BOLD);
     text(s, LAST, SCR_W - 2 - 22, " enter: go  esc: drop ", C_WHITE, 0);
     return;

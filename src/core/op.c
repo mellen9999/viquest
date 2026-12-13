@@ -220,7 +220,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
   mark_span(v, v->cur, v->cur); // do_put sets '[ and '] here before it looks in the register
   v->uforce = true; // and saves for undo before it looks: nothing, below the cursor's row. u finds its '[ and '] by it
   undo_save(v, v->cur.r + 1, 0, 0);
-  if (!g) return EV_BELL;
+  if (!g) return v->ex_err = EXE_REG, EV_BELL;
   if (g->block && how != PUT_ROWS) {
     int ev = blk_put(v, g, text, above, n, first, last);
     if (past && !(ev & EV_BELL)) v->cur = (Pos){last->r, last->c + 1}, rest(v);

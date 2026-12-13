@@ -1,4 +1,4 @@
-// the flow around the rooms: title, cards, the : line, and where each key goes.
+// the flow around the rooms: title, cards, the : commands that are the game's own, and where each key goes.
 #include "game.h"
 #include "item.h"
 #include <stdio.h>
@@ -89,8 +89,9 @@ static int stroke(Game *g, int k) {
   return EV_BELL;
 }
 
-static void run_cmd(Game *g) {
-  const char *c = g->cmdline;
+// a line after : that vi does not know: the game's own words, or none at all
+static void run_cmd(Game *g, const char *c) {
+  while (*c == ' ' || *c == ':') c++;
   static const char *const quit[] = {"q", "q!", "wq", "x", "qa", "qa!"};
   for (unsigned i = 0; i < sizeof quit / sizeof *quit; i++)
     if (!strcmp(c, quit[i])) {
@@ -113,36 +114,13 @@ static void run_cmd(Game *g) {
     marks(g);
   } else if (!strcmp(c, "w")) {
     game_say(g, "the game saves itself as you go.");
-  } else if (*c) {
-    game_say(g, "E492: not an editor command: %s", c);
-  }
-}
-
-static void cmd_key(Game *g, int k) {
-  size_t n = strlen(g->cmdline);
-  if (k == K_ENTER) {
-    g->cmd = false;
-    run_cmd(g);
-  } else if (k == K_ESC || k == K_CTRL_C || (k == K_BS && n == 0)) {
-    g->cmd = false;
-  } else if (k == K_BS) {
-    g->cmdline[n - 1] = 0;
-  } else if (k >= 32 && k < 127 && n + 1 < sizeof g->cmdline) {
-    g->cmdline[n] = (char)k;
-    g->cmdline[n + 1] = 0;
+  } else {
+    game_say(g, "E492: not an editor command: %.40s", c);
   }
 }
 
 static void play_key(Game *g, int k) {
-  if (g->cmd) {
-    cmd_key(g, k);
-    return;
-  }
-  if (vi_idle(&g->vi) && k == ':') {
-    g->cmd = true;
-    g->cmdline[0] = 0;
-    return;
-  }
+  bool lined = g->vi.mode == MODE_SEARCH; // a line after / ? or : was being typed
   if (vi_idle(&g->vi) && k == 'K') {
     look(g);
     return;
@@ -157,6 +135,10 @@ static void play_key(Game *g, int k) {
     g->ground = at ? *at : (Cell){0};
   }
   int ev = stroke(g, k);
+  if (ev & EV_HOST) {
+    run_cmd(g, g->vi.line);
+    return; // the game's own: no stroke of the world
+  }
   for (int i = 0; i < 26; i++) { // a capital chalked or moved in this room is remembered for every room
     Spot at = g->vi.mark[MARK_LOW + i];
     if (at.r >= 0) g->warp[i] = (Warp){(int16_t)g->scr, at.r, at.c};
@@ -199,11 +181,15 @@ static void play_key(Game *g, int k) {
   g->wrote = (ev & EV_CHANGED) != 0;
   g->vi.full = g->vi.wart = g->vi.rewound = g->vi.gap = false;
   g->vi.miss = 0;
+  if (g->vi.ex_err) game_say(g, "%s", ex_why(g->vi.ex_err));
+  g->vi.ex_err = 0;
   if (ev & EV_LOCKED) game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);
   else if (ev & EV_NOKEY && k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
+  // the world waits while a line is typed after / ? or :, and for one dropped. enter is the stroke
+  bool typing = g->vi.mode == MODE_SEARCH || (lined && k != K_ENTER && k != K_NL);
   if (!(ev & (EV_LOCKED | EV_NOKEY)) || (ev & EV_REEL)) { // a reel that met a key not yet held stops there, and what it did stands
-    shade_typed(g, ev);
-    room_tick(g); // every key that vi took is one tick of the world
+    shade_typed(g, ev); // the shade counts every key, a line's letters too
+    if (!typing) room_tick(g); // every key that vi took is one tick of the world
     shade_settle(g);
   }
 }

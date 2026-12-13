@@ -4659,3 +4659,466 @@ ab\n .\nxy	2,0	qE x
  ,{\n{ [ b \n()  -c  ) a\n     ]_a , 	1,4	qq v } y u 2B p q d<BS> 2@a guap k
  ,{\n{ [ b \n()  -c  ) a\n     ]_a , 	1,4	qq v } y u 2B p q d<BS> 2@a guap gUk
  ,{\n{ [ b \n()  -c  ) a\n     ]_a , 	1,4	qq v } y u 2B p q d<BS> 2@a guap
+# the line after : (ex): ranges, :s & g& :g :v :norm and the rest, @:, what a range left unread does, an esc that runs a line, ^V
+  abc def\nxyz abc\n  abc abc\nend	1,2	vjl :y<CR>
+  abc def\nxyz abc\n  abc abc\nend	1,2	Vj :y<CR>
+  abc def\nxyz abc\n  abc abc\nend	1,2	<C-v>jl :y<CR>
+  abc def\nxyz abc\n  abc abc\nend	1,2	vj :d<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	3:y<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	3:d<CR>
+  abc def\nxyz abc\n  abc abc\nend	1,0	:s/abc/Q/<CR>
+  abc def\nxyz abc\n  abc abc\nend	1,0	:%s/abc/Q/g<CR>
+  abc def\nxyz abc\n  abc abc\nend	1,0	:%s/abc/Q/g<CR> u
+  abc def\nxyz abc\n  abc abc\nend	3,1	:%s/abc/Q/<CR> u
+  abc def\nxyz abc\n  abc abc\nend	3,1	:%s/abc/Q/<CR> u <C-r>
+abc\nx	0,1	:s/x*/-/g<CR>
+abc\nx	0,1	:s/b*/-/g<CR>
+abc\nx	0,1	:s/$/!/<CR>
+abc\nx	0,1	:s/^/!/g<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:3<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:$<CR>
+  abc def\nxyz abc\n  abc abc\nend	2,5	:0<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:+2<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:/abc/<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:/abc/<CR> n
+  abc def\nxyz abc\n  abc abc\nend	2,5	:?abc?<CR> n
+  abc def\nxyz abc\n  abc abc\nend	0,5	:5<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:3<CR> ''
+  abc def\nxyz abc\n  abc abc\nend	0,5	:d<CR> ''
+  abc def\nxyz abc\n  abc abc\nend	0,5	:2,3d<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:d<Space>2<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:d<Space>a<Space>2<CR> "ap
+  abc def\nxyz abc\n  abc abc\nend	2,5	:m0<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:m$<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:t.<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:2,3m0<CR> u
+  abc def\nxyz abc\n  abc abc\nend	0,5	:2,3t0<CR> u
+  abc def\nxyz abc\n  abc abc\nend	0,5	:m1<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:j<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:j!<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:2,3j<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:g/abc/d<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:v/abc/d<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:g/^/m0<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:g/^/m0<CR> u
+  abc def\nxyz abc\n  abc abc\nend	0,5	:g/a/s/b/Q/<CR>
+  abc def\nxyz abc\n  abc abc\nend	3,2	:g/x/<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:norm<Space>Ax<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:%norm<Space>Ax<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:%norm<Space>Ax<CR> u
+  abc def\nxyz abc\n  abc abc\nend	0,5	:%norm<Space>Ax<CR> .
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/abc/Q/<CR> j&
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/abc/Q/<CR> g&
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/abc/Q/g<CR> j:&&<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/abc/Q/g<CR> j:&<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	yy :pu<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	yy :pu!<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	yw :2pu<CR>
+  abc def\nxyz abc\n  abc abc\nend	1,5	:k<Space>a<CR> G 'a
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/abc/Q/<CR> n
+  abc def\nxyz abc\n  abc abc\nend	0,5	/def<CR> :s/abc/Q/<CR> gg n
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/abc/Q/n<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	$ :s/abc/Q/<CR> j& 
+  abc def\nxyz abc\n  abc abc\nend	0,5	$ :s/abc/Q/<CR> j$&
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/abc/\u&-~-\U&x\Ey/<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/b/1\r2/g<CR>
+  abc def\nxyz abc\n  abc abc\nend	0,5	:s/b/1\r2/g<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2;+1d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:0;/abc/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:/abc/,/end/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:$-1d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:.+1,$d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:,+1d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:;+1d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3d|d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/zzz/y/|d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/zzz/y/e|d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d|d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3|<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:|<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3,2d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3,2s/a/Q/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:9d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,9d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:0d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<Space>x<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<Space>/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:y<Space>A<CR> "Ap
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2y<Space>a|3y<Space>A<CR> "ap
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:y<Space>3<CR> p
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/g2<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<Space>2<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/0<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/e0<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/x<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<Space>|<Space>s/def/R/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/abc/Q/n<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/abc/Q/gn<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/a\|e/Q/g<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s#abc#Q#<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:sa<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:~<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	/xyz<CR> :s//Q/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	/xyz<CR> :%~<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> /xyz<CR> :%~<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> /xyz<CR> :%&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> /xyz<CR> :%&r<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> /xyz<CR> :%s<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> j:s\/X/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	/xyz<CR> :s\&X&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/X/<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/X/<CR> 2G:s/z/\r/<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/\(a\)/X/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/\n/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/\t/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/x\\y/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/x\/y/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/x\&y&/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/b/\0\0/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/b/\1/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/\U&\E-\l\UXYZ/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/s/c/X/g<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g!/abc/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/zzz/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:v/./d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/normal<Space>Ax<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/g/a/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/2,3g/a/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/s/zzz/Q/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/s/abc/Q/|s/def/R/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/a/m$<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/a/t.<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/j<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g\/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:gx<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3g/a/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/-1j<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/.,+1d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>dw<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>ihey<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>v$<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>/xyz<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>3x<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3norm<Space>0x<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%norm<Space>dd<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>99jx<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%norm<Space>fzx<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm!<Space>x<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>qaxq<CR> @a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>:s/abc/Q/<C-v><CR><CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	yy :pu<Space>a<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	yj :pu<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	yj :0pu<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	yj :$pu<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	<C-v>jly :pu<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	yw :pu!<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:pu<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	"ayy :pu<Space>a<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	"ayy :pu<Space>A<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2k<Space>b<CR> :'bd<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:kc<CR> G :'c<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:mark<Space>d<CR> :'d,.d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:k<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:k<Space>ab<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:p<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3p<CR> ''
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3p<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:p<Space>2<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:x<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:dd<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	x :u<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	x :u<CR> :red<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	xx :u<Space>2<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	x :undo<CR> :redo<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:noh<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3<CR> :d<CR> @:
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<CR> 2@:
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<CR> @: @@
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> j@:
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	@:
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3<CR> j@:
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	vj :d<CR> @:
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	vj :s/a/Q/<CR> j:<C-u>s<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	Vj :<Esc> j
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	vj :<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	vjl :<CR> j
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	vj :<BS><BS><BS><BS><BS>d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	vj :'<<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:'<<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	v :s/c/X/<CR> gv
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	2:d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	9:d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	d:<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	":d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	"a:d<CR> "ap
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<Space>_<CR> p
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<Space>-<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3d<Space>A<CR> "Ap
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:m-2<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:m+1<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3m1<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3m2<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3m3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,4m0<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:m'a<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:t$<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:t0<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3t$<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:co1<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:t<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:m<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:m<Space>9<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:m0<CR> `[
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:m$<CR> `]
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:t.<CR> `[
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	ma :m$<CR> `a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	jma :m0<CR> `a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	jjma :1,2m$<CR> `a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:j3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2j3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,2j<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:$j<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:j0<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,4j!<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:j<Space>99<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:/xyz/<CR> N
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:?end?<CR> n
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:/zz/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:/abc/+1<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:/abc//def/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:/abc/;/abc/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:\/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	/xyz<CR> gg:\/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	/abc<CR> G:\?<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:\&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/xyz/Q/e<CR> gg:\&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:'zd<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:'<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:.,'zd<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:*d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:>3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:a<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:sort<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/b/c<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/b/i<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:sc<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:si<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:sg<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:sr<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:&&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> :&&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/g<CR> j&
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> 2&
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> j3&
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> vj&
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> d&
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> g&
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> j& u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/Q/<CR> j& .
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/~~/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/X/<CR> :s/def/~Y/<CR> :s/~/Z/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/a\~b/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<Space>a<CR> :pu<Space>a<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	qa:s/abc/Q/<CR>q j@a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	qa:d<CR>q @a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	qa:<Esc>xq @a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	qa:s/zzz/Q/<CR>xq @a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	qajxq :norm<Space>@a<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<CR> :norm<Space>@:<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>Ax<C-v><Esc>Iy<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>Ax<C-v><C-v><CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<Space>"x<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d|<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d\|<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:k<Space>a<Space><CR> G'a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:k<Space>a|d<CR> 'a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/b/x|y/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/b/x\|y/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/a/s/b/x|y/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>Ax|y<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/norm<Space>Ax|y<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/d|d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2;+1g/a/d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:d<Space><Space><CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:<Space>3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	::3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3<Space>d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3:d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2;3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:,<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:;<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:2,<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:,3d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3,<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:.5<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3-<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3--<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:3+-1<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:+<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:-<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:-3<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:0-1<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:$+1<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:$+1d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%d<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:1,%d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%,3d<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/a/<C-v>|<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>i<C-v><CR>z<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/<C-v><CR>/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/\<C-v><CR>/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/X<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s<Space>/abc/X/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/X/&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/X/g&<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/c/X/g|%s/X/Y/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/zzz/X/|%s/abc/Y/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/s/b/B/|s/c/C/<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/s/b/B/<CR> u <C-r>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/./norm<Space>x<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%norm<Space>x<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:v/abc/norm<Space>dd<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/xyz/norm<Space>kdd<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/a/norm<Space>j:s/z/Z/<C-v><CR><CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/abc/m0|s/a/Q/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/b/s/c/\r/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/ /\r/g<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/ /\r/g<CR> u
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/ /\r\r/g<CR> u <C-r>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	ma :s/b/\r/<CR> `a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	jma :1s/b/\r/<CR> `a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	jjma :1s/b/\r/<CR> `a
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/\<abc/X/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc$/X/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/^\s*/>/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/x*/-/g<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/\s\+$//e<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/[a-c]/\u&/g<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/a\(b\)/x/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/.*/\U&/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/b.*e/[&]/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:%s/c\>/C/g<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:5s/(x)/[\0]/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:5s/./-/g<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:5s/_/\\/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:5s/x/a\/b/<CR>
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/^\s/d<CR>
+abc\n  def\nxyz	0,1	:2<CR> j@:
+abc\n  def\nxyz	0,1	:2<CR> j2@:
+abc\n  def\nxyz	0,1	:2<CR> & j@:
+abc\n  def\nxyz	0,1	:2<CR> qE j@:
+abc\n  def\nxyz	0,1	:2<CR> qe j@:
+abc\n  def\nxyz	0,1	:2<CR> qeq j@:
+abc\n  def\nxyz	0,1	V :\&norm<Space>x<CR>
+abc\n  def\nxyz	0,1	V :norm<Space>x<CR>
+abc\n  def\nxyz	0,1	jV :<Esc>
+abc\n  def\nxyz	0,1	jV :<CR>
+abc\n  def\nxyz	0,1	jV :p<CR>
+abc\n  def\nxyz	0,1	jv :y<CR>
+abc\n  def\nxyz	0,1	<C-v> :d<CR>
+abc\n  def\nxyz	0,1	<C-v>j :d<CR>
+abc\n  def\nxyz	0,1	jv :t.<CR>
+abc\n  def\nxyz	0,1	:3norm<Space>~<CR> :2norm<Space>.<CR>
+abc\n  def\nxyz	0,1	:norm<Space>~<CR> j:norm<Space>.<CR>
+abc\n  def\nxyz	0,1	j~ k:norm<Space>.<CR>
+abc\n  def\nxyz	0,1	:g/a/norm<Space>n<CR>
+abc\n  def\nxyz	0,1	/x<CR> gg:g/a/norm<Space>n<CR>
+abc\n  def\nxyz	0,1	g&
+abc\n  def\nxyz	0,1	1g&
+abc\n  def\nxyz	0,1	qe:s/b/X/<CR>q j@:
+abc\n  def\nxyz	0,1	:s/b/X/<CR> qe j@: q
+abc\n  def\nxyz	0,1	V :\&<CR>
+abc\n  def\nxyz	0,1	:\&norm<Space>x<CR>
+abc\n  def\nxyz	0,1	:1,1\&norm<Space>x<CR>
+abc\n  def\nxyz	0,1	jV :<C-u>1,1\&norm<Space>x<CR>
+abc\n  def\nxyz	0,1	:1\&<CR>
+abc\n  def\nxyz	0,1	:1\/<CR>
+abc\n  def\nxyz	0,1	/def<CR> gg:1\/d<CR>
+abc\n  def\nxyz	0,1	V :xyz<CR>
+abc\n  def\nxyz	0,1	V :\<CR>
+abc\n  def\nxyz	0,1	V :\|<CR>
+abc\n  def\nxyz	0,1	V :<C-u>\&<CR>
+   "c ) (	0,4	1g&
+   "c ) (	0,4	??<CR> 1g&
+   "c ) (	0,4	??<CR>
+   "c ) (	0,4	& 1g&
+   "c ) (	0,4	qw ??<CR> 1g&
+   "c ) (	0,4	qw & 1g&
+   "c ) (	0,4	qw ??<CR> & 1g&
+   "c ) (	0,4	??<CR> & 1g&
+   "c ) (	0,4	??<CR> & n
+   "c ) (	0,4	??<CR> n
+   "c ) (	0,4	3guu ??<CR> & 1g&
+   }x  b  bc 	0,7	<C-v> 2| :'<lt>,'>v/<lt>a>/s/)"/&<Space>\&/g<BS><CR>
+   }x  b  bc 	0,7	<C-v> 2| :v/<lt>a>/s/)"/&<Space>\&/<CR>
+   }x  b  bc 	0,7	2| :v/<lt>a>/s/)"/&<Space>\&/<CR>
+   }x  b  bc 	0,7	2| :v/<lt>a>/s/)"/x/<CR>
+   }x  b  bc 	0,7	2| :v/<lt>a>/s/Q/x/<CR>
+   }x  b  bc 	0,7	2| :v/<lt>a>/d<CR>
+   }x  b  bc 	0,7	2| :v/<lt>a>/s/b/x/<CR>
+   }x  b  bc 	0,7	2| :v/Q/s/)"/x/<CR>
+   }x  b  bc 	0,7	2| :g/b/s/)"/x/<CR>
+   }x  b  bc 	0,7	2| :g/b/s/Q/x/<CR>
+   }x  b  bc 	0,7	<C-v> 2| :'<lt>,'>v/<lt>a>/s/b/x/<CR>
+   }x  b  bc 	0,7	<C-v> 2| :'<lt>,'>v/Q/s/b/x/<CR>
+   }x  b  bc 	0,7	<C-v> 2| :'<lt>,'>v/Q/d<CR>
+   }x  b  bc 	0,7	<C-v> 2| :'<lt>,'>d<CR>
+   }x  b  bc 	0,7	<C-v> 2| :1v/Q/s/b/x/<CR>
+   }x  b  bc 	0,7	2| :1,11,1v/Q/s/b/x/<CR>
+   }x  b  bc 	0,7	2| :1,11v/Q/s/b/x/<CR>
+   }x  b  bc 	0,7	2| :11v/Q/s/b/x/<CR>
+   }x  b  bc 	0,7	2| :1'av/Q/s/b/x/<CR>
+   }x  b  bc 	0,7	2| :1.v/Q/s/b/x/<CR>
+   }x  b  bc 	0,7	2| :1.d<CR>
+   }x  b  bc 	0,7	2| :1.s/b/x/<CR>
+   }x  b  bc 	0,7	2| :.,..s/b/x/<CR>
+   }x  b  bc 	0,7	2| :.,..g/b/s/b/x/<CR>
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.,+0norm<Space>f(x<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.,+0norm<Space>f(<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.,+0norm<Space>x<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:u<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.,+0norm<Space>f(x<CR> :u<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.,+0norm<Space>f(x<CR> qe 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:norm<Space>f(<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.,+0norm<Space>l<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.norm<Space>l<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.<CR> 8k
+} c \n}a] ][ 11x-\n}  ]-[ [[]-	1,7	:.,.d<Space>x<CR> 8k
+abc b\nxb yb\nzz	0,2	vlg&
+abc b\nxb yb\nzz	0,2	Vg&
+abc b\nxb yb\nzz	0,2	vl&
+abc b\nxb yb\nzz	0,2	dg&
+abc b\nxb yb\nzz	0,2	d&
+abc b\nxb yb\nzz	0,2	ylg& p
+abc b\nxb yb\nzz	0,2	/b<CR> dg&
+abc b\nxb yb\nzz	0,2	/b<CR> vjg&
+abc b\nxb yb\nzz	0,2	/b<CR> <C-v>jlg&
+abc b\nxb yb\nzz	0,2	/b<CR> jdg&
+abc b\nxb yb\nzz	0,2	/b<CR> 2dg&
+abc b\nxb yb\nzz	0,2	/b<CR> vjg& d
+abc b\nxb yb\nzz	0,2	/b<CR> yg&
+abc b\nxb yb\nzz	0,2	/b<CR> cg&x<Esc>
+abc b\nxb yb\nzz	0,2	/b<CR> vjg& <Esc> u
+abc b\nxb yb\nzz	0,2	/b<CR> dg& u
+abc b\nxb yb\nzz	0,2	/b<CR> vjg& u
+abc\nxyz	0,1	I-<C-v><Esc>j
+abc\nxyz	0,1	A<C-v><Esc>
+abc\nxyz	0,1	Ax<C-v>y<Esc>
+abc\nxyz	0,1	Ax<C-v><Esc>
+abc\nxyz	0,1	qa I-<C-v><Esc>j q
+abc\nxyz	0,1	Ax<C-v>y<Esc> j.
+abc\nxyz	0,1	3Ax<C-v>y<Esc>
+abc\nxyz	0,1	R<C-v>q<Esc>
+abc\nxyz	0,1	i<C-v><Space><Esc>
+abc\nxyz	0,1	qa a<C-v>z<Esc> q j@a
+abc\nxyz	0,1	cw<C-v>k<Esc> u

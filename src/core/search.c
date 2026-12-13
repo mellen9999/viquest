@@ -206,10 +206,33 @@ static bool seek(const Buf *b, const Hits *h, Pos *p, bool back) {
   return false;
 }
 
+const char *find_pat(const Vi *v) { return (v->plast || !v->pat[0]) && v->spat[0] ? v->spat : v->pat; }
+
+void find_last(Vi *v) {
+  const char *p = find_pat(v);
+  if (p != v->pat) memcpy(v->pat, p, strlen(p) + 1);
+  v->plast = false;
+}
+
+bool find_read(const char *pat) {
+  Prog g;
+  return compile(pat, &g);
+}
+
+bool find_row(const char *pat, const Line *l, uint8_t end[BUF_COLS + 1]) {
+  Prog g;
+  bool any = false;
+  if (!compile(pat, &g)) return false;
+  Try t = {&g, l, {{0}}};
+  for (int c = 0; c <= l->len; c++) any |= (end[c] = (uint8_t)(match_here(&t, 0, c) + 1)) != 0;
+  return any;
+}
+
 bool find_map(const Vi *v, Hits *h) {
   const Buf *b = &v->buf;
+  const char *pat = find_pat(v);
   Prog g;
-  if (!v->pat[0] || !compile(v->pat, &g)) return false;
+  if (!pat[0] || !compile(pat, &g)) return false;
   for (int r = 0; r < b->n; r++) {
     Try t = {&g, &b->row[r], {{0}}};
     h->any[r] = false;
@@ -233,30 +256,40 @@ bool find_go(const Vi *v, Pos *p, int n, bool rev) {
   return find_map(v, &h) && find_step(&v->buf, &h, p, n, (v->pat_dir == '?') != rev, v->vis);
 }
 
-bool find_set(Vi *v, int dir, const char *typed) {
-  char pat[PAT_MAX + 1];
-  size_t len = strlen(typed);
-  if (len > PAT_MAX) return v->miss = MISS_ODD, false;
-  memcpy(pat, typed, len + 1);
-  int i = 0;
-  while (pat[i] && pat[i] != dir) { // the pattern runs to the first bare / (or ?), which a set may hold (vim: skip_regexp)
-    if (pat[i] == '[') {
-      i = set_end(pat, i + 1);
-      if (i == ODD) return v->miss = MISS_ODD, false;
-      if (pat[i]) i++;
-    } else if (pat[i] == '\\' && pat[i + 1]) {
-      if (dir == '?' && pat[i + 1] == '?') memmove(pat + i, pat + i + 1, strlen(pat + i)); // \? is a plain ? after ?
-      else i++;
-      i++;
+int find_scan(const char *s, int dir, char *out) {
+  int i = 0, o = 0;
+  while (s[i] && s[i] != dir) {
+    int from = i;
+    if (s[i] == '[') {
+      int e = set_end(s, i + 1);
+      if (e == ODD) return -1; // a set this engine does not read: where it ends is not known
+      i = s[e] ? e + 1 : e;
+    } else if (s[i] == '\\' && s[i + 1]) {
+      if (dir == '?' && s[i + 1] == '?') from++; // \? is a plain ? after ?
+      i += 2;
     } else {
       i++;
     }
+    if (o + i - from > PAT_MAX) return -1;
+    if (out) memcpy(out + o, s + from, (size_t)(i - from));
+    o += i - from;
   }
-  if (pat[i] && pat[i + 1]) return v->miss = MISS_ODD, false; // more after the closing sign: an offset
-  pat[i] = 0;
+  if (out) out[o] = 0;
+  return i;
+}
+
+bool find_set(Vi *v, int dir, const char *typed) {
+  char pat[PAT_MAX + 1];
+  int i = find_scan(typed, dir, pat);
+  if (i < 0) return v->miss = MISS_ODD, false;
+  if (typed[i] && typed[i + 1]) return v->miss = MISS_ODD, false; // more after the closing sign: an offset
   v->pat_dir = dir;
-  if (pat[0]) memcpy(v->pat, pat, strlen(pat) + 1);
-  else if (!v->pat[0]) return v->miss = MISS_OLD, false; // nothing typed, nothing remembered
+  if (pat[0]) memcpy(v->pat, pat, strlen(pat) + 1), v->plast = false;
+  else if (!find_pat(v)[0]) return v->miss = MISS_OLD, false; // nothing typed, nothing remembered
+  else {
+    if (typed[i] && !v->pat[0]) v->wart = true; // vim's slip, see wart
+    find_last(v);
+  }
   Prog g;
   if (!compile(v->pat, &g)) return v->miss = MISS_ODD, false;
   return true;

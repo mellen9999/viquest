@@ -1,0 +1,941 @@
+// the line after :, read as vim reads it (ex_docmd.c: do_one_cmd, parse_cmd_address, get_address, ex_operators,
+// ex_copymove, ex_join, ex_put, ex_mark, ex_normal. ex_cmds.c: do_sub, ex_global, global_exe, do_move, ex_copy).
+// kept: a range of rows (. $ % N 'x /pat/ ?pat? \/ \? \& +N -N and , ; between), a range alone, which goes to its
+// last row, and the commands that edit by the row: s & && ~ g v d y m t co j pu norm k mark p u red noh, with | between.
+// a name vi does not know at all is the host's to read, when the line was typed by hand (EV_HOST).
+// left out, refused out loud (vi.gap): > < ! a i c and the rest of vim's that change text, a range given backwards
+// (vim asks whether to swap it), a pattern this engine does not read, a search offset, the c and i flags of :s,
+// \n \t \b and \= in what :s writes, and the registers * + # / . % : = after :d :y :pu.
+#include "vi.h"
+#include "cell.h"
+#include <string.h>
+
+enum { MAXL = 1 << 24 }; // no address was given (MAXLNUM)
+enum { NORM_DEEP = 20 };  // :normal inside :normal, no deeper (vim's 'maxmapdepth' is 1000)
+enum { W_SEARCH, W_SUBST, W_LAST }; // which pattern a command with none of its own takes (RE_SEARCH, RE_SUBST, RE_LAST)
+
+enum { X_NONE, X_HOST, X_GAP, X_GOTO, X_S, X_AMP, X_TILDE, X_G, X_V, X_D, X_Y, X_M, X_T, X_J, X_PU, X_NORM, X_K, X_P, X_U, X_RED, X_NOH, X_N };
+
+// what each takes (ex_cmds.lua): a range, !, a register, a count, p l # after, | and " after it, row 0, any text,
+// the whole text when no range is given, text it must have
+enum { F_RANGE = 1, F_BANG = 2, F_REG = 4, F_COUNT = 8, F_FLAGS = 16, F_BAR = 32, F_ZERO = 64, F_EXTRA = 128, F_ALL = 256, F_NEED = 512 };
+static const uint16_t takes[X_N] = {
+  [X_S] = F_RANGE | F_EXTRA, [X_AMP] = F_RANGE | F_EXTRA, [X_TILDE] = F_RANGE | F_EXTRA,
+  [X_G] = F_RANGE | F_BANG | F_EXTRA | F_ALL, [X_V] = F_RANGE | F_EXTRA | F_ALL,
+  [X_D] = F_RANGE | F_REG | F_COUNT | F_FLAGS | F_BAR, [X_Y] = F_RANGE | F_REG | F_COUNT | F_BAR,
+  [X_M] = F_RANGE | F_EXTRA | F_BAR, [X_T] = F_RANGE | F_EXTRA | F_BAR,
+  [X_J] = F_RANGE | F_BANG | F_COUNT | F_FLAGS | F_BAR, [X_PU] = F_RANGE | F_BANG | F_REG | F_BAR | F_ZERO,
+  [X_NORM] = F_RANGE | F_BANG | F_EXTRA | F_NEED, [X_K] = F_RANGE | F_EXTRA | F_BAR, [X_P] = F_RANGE | F_COUNT | F_FLAGS | F_BAR,
+  [X_U] = F_RANGE | F_BANG | F_COUNT | F_ZERO | F_BAR, [X_RED] = F_BAR, [X_NOH] = F_BAR,
+};
+
+typedef struct { const char *name; uint8_t min, id; } Name;
+static const Name names[] = {
+  {"delete", 1, X_D}, {"yank", 1, X_Y}, {"move", 1, X_M}, {"mark", 2, X_K}, {"t", 1, X_T}, {"copy", 2, X_T},
+  {"join", 1, X_J}, {"put", 2, X_PU}, {"print", 1, X_P}, {"Print", 1, X_P}, {"global", 1, X_G}, {"vglobal", 1, X_V},
+  {"normal", 4, X_NORM}, {"substitute", 1, X_S}, {"undo", 1, X_U}, {"redo", 3, X_RED}, {"nohlsearch", 3, X_NOH},
+  // vim's, left out
+  {"append", 1, X_GAP}, {"insert", 1, X_GAP}, {"change", 1, X_GAP}, {"left", 2, X_GAP}, {"right", 2, X_GAP},
+  {"center", 2, X_GAP}, {"sort", 3, X_GAP}, {"retab", 3, X_GAP}, {"number", 2, X_GAP}, {"list", 1, X_GAP}, {"z", 1, X_GAP},
+};
+
+typedef struct {
+  int id, l1, l2, n; // the command, its rows counted from 1 as vim counts them, how many addresses were given
+  bool bang, up;     // up: the register was named in capitals
+  bool stray;        // text that looks like a range was left unread before the name: :s and :g read their own
+                     // letter there (eap->cmd), and find none
+  int reg;           // REG_NONE: none named
+  char *arg;
+} Cmd;
+
+const char *ex_why(int err) {
+  switch (err) {
+  case EXE_RANGE: return "E16: invalid range";
+  case EXE_PAT: return "E486: pattern not found";
+  case EXE_NOPAT: return "E35: no previous regular expression";
+  case EXE_NOSUB: return "E33: no previous substitute regular expression";
+  case EXE_MARK: return "E20: mark not set";
+  case EXE_NAME: return "E492: not an editor command";
+  case EXE_TRAIL: return "E488: trailing characters";
+  case EXE_ARG: return "E471: argument required";
+  case EXE_BANG: return "E477: no ! allowed";
+  case EXE_NORANGE: return "E481: no range allowed";
+  case EXE_SELF: return "E134: cannot move a range of lines into itself";
+  case EXE_DEEP: return "E192: recursive use of :normal too deep";
+  case EXE_REG: return "E353: nothing in register";
+  case EXE_NOCMD: return "E30: no previous command line";
+  case EXE_DELIM: return "E146: regular expressions can't be delimited by letters";
+  case EXE_NESTED: return "E147: cannot do :global recursive with a range";
+  case EXE_ZERO: return "E939: positive count required";
+  case EXE_GLOBAL: return "E148: regular expression missing from :global";
+  case EXE_SLASH: return "E10: \\ should be followed by /, ? or &";
+  case EXE_MARKARG: return "E191: argument must be a letter or forward/backward quote";
+  case EXE_EMPTY: return "E749: empty buffer";
+  }
+  return "";
+}
+
+static bool digit(int c) { return c >= '0' && c <= '9'; }
+static bool alpha(int c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
+static char *white(char *p) {
+  while (*p == ' ' || *p == '\t') p++;
+  return p;
+}
+static int digits(char **pp) {
+  int n = 0;
+  for (; digit(**pp); (*pp)++) n = n < MAXL / 10 ? n * 10 + **pp - '0' : MAXL;
+  return n;
+}
+
+static int fail(Vi *v, int err) {
+  v->ex_err = err;
+  return EV_BELL;
+}
+static int gap(Vi *v) {
+  v->gap = true;
+  return EV_BELL;
+}
+
+// beginline: the cursor onto a row's first thing, and the column held for j and k let go
+static void begin(Vi *v, int line) {
+  v->cur.r = line - 1;
+  v->cur.c = mot_first(&v->buf, v->cur.r);
+  v->want = v->cur.c;
+}
+
+// check_cursor: on a row that is there, not past its last letter (with a selection open: its end)
+static void fit(Vi *v) {
+  if (v->cur.r >= v->buf.n) v->cur.r = v->buf.n - 1;
+  if (v->cur.r < 0) v->cur.r = 0;
+  int last = v->buf.row[v->cur.r].len - !v->vis;
+  if (v->cur.c > last) v->cur.c = last < 0 ? 0 : last;
+}
+
+// a change made: if it is the first while keys play on, u will put the cursor back where it put the cursor for it
+static void held(Vi *v) {
+  if (v->uopen && !v->uheld && (v->usaved_n || v->uforce)) v->uheld = true, v->uhold_cur = v->ucur;
+}
+
+// a search pattern is kept as vim keeps it (save_re_pat): copied in, unless it came from that very place
+static void keep(Vi *v, bool subst, const char *pat) {
+  char *to = subst ? v->spat : v->pat;
+  if (pat == to) return;
+  memmove(to, pat, strlen(pat) + 1);
+  v->plast = subst;
+}
+
+// the pattern a command with none of its own takes. NULL: there is none
+static const char *last(const Vi *v, int which) {
+  const char *p = which == W_SEARCH ? v->pat : which == W_SUBST ? v->spat : v->plast ? v->spat : v->pat;
+  return p[0] ? p : NULL;
+}
+
+// every match of a pattern over the text
+static bool map(const Buf *b, const char *pat, Hits *h) {
+  if (!find_read(pat)) return false;
+  for (int r = 0; r < b->n; r++) h->any[r] = find_row(pat, &b->row[r], h->end[r]);
+  return true;
+}
+
+// one search for an address, from a row (counted from 1; 0: before the first) the way do_search walks:
+// forward from the row's end, backward from its start, round the end of the text
+static bool seek_row(Vi *v, const char *pat, bool back, int line, int *found) {
+  Hits h;
+  if (!map(&v->buf, pat, &h)) return v->gap = true, false;
+  const Buf *b = &v->buf;
+  if (line > b->n) line = b->n;
+  // from row 0, before the first: every row is looked at whole, the first one first (or, going back, the last)
+  Pos p = line >= 1 ? (Pos){line - 1, back ? 0 : MAXL} : back ? (Pos){0, 0} : (Pos){b->n - 1, MAXL};
+  if (!find_step(&v->buf, &h, &p, 1, back, true)) return v->ex_err = EXE_PAT, false;
+  *found = p.r + 1;
+  return true;
+}
+
+typedef struct { Vi *v; int cl; bool moved; } Addr; // the cursor's row as the range moves it (; does), counted from 1
+
+// one address (get_address). *out: the row it names, MAXL when none was given. look: only read past it, nothing done.
+// false: it failed, and vi.ex_err says why (or nothing does, as vim says nothing for a lone ')
+static bool address(Addr *x, char **pp, bool look, int *out) {
+  Vi *v = x->v;
+  char *p = white(*pp);
+  int lnum = MAXL;
+  do {
+    if (*p == '.') {
+      p++, lnum = x->cl;
+    } else if (*p == '$') {
+      p++, lnum = v->buf.n;
+    } else if (*p == '\'') {
+      if (!*++p) return false; // a lone ': vim says nothing, and does nothing
+      if (!look) {
+        Spot s;
+        if (!mark_get(v, (unsigned char)*p, &s)) return s.r == MISS_MARK_ODD ? gap(v), false : (v->ex_err = EXE_MARK, false);
+        lnum = s.r + 1;
+      }
+      p++;
+    } else if (*p == '/' || *p == '?') {
+      int c = *p++;
+      char pat[PAT_MAX + 1];
+      int k = find_scan(p, c, pat);
+      if (look) {
+        p += k < 0 ? (int)strlen(p) : k;
+        if (*p == c) p++;
+      } else {
+        if (k < 0) return gap(v), false;
+        p += k;
+        if (*p == c && (p[1] == '+' || p[1] == '-' || digit(p[1]))) return gap(v), false; // a search offset
+        bool closed = *p == c;
+        if (closed) p++;
+        if (pat[0]) keep(v, false, pat); // do_search: the pattern and its way are kept before it is looked for
+        else if (!find_pat(v)[0]) return v->ex_err = EXE_NOPAT, false;
+        else {
+          if (closed && !v->pat[0]) v->wart = true; // vim's slip with // and only :s's pattern held, as a search makes it
+          find_last(v);
+        }
+        v->pat_dir = c;
+        if (!seek_row(v, v->pat, c == '?', lnum != MAXL && lnum > 0 ? lnum : x->cl, &lnum)) return false;
+      }
+    } else if (*p == '\\') { // \/ \? \&: the search or the :s pattern again, from here
+      int c = *++p;
+      if (!c || !strchr("/?&", c)) return v->ex_err = EXE_SLASH, false;
+      p++;
+      if (!look) {
+        const char *pat = last(v, c == '&' ? W_SUBST : W_SEARCH);
+        if (!pat) return v->ex_err = c == '&' ? EXE_NOSUB : EXE_NOPAT, false;
+        keep(v, false, pat);
+        if (!seek_row(v, v->pat, c == '?', lnum != MAXL ? lnum : x->cl, &lnum)) return false;
+      }
+    } else if (digit(*p)) {
+      lnum = digits(&p);
+    }
+    for (;;) { // + - and bare numbers: that many rows on, or back
+      p = white(p);
+      if (*p != '-' && *p != '+' && !digit(*p)) break;
+      if (lnum == MAXL) lnum = x->cl;
+      int sign = digit(*p) ? '+' : *p++, n = digit(*p) ? digits(&p) : 1;
+      lnum = sign == '-' ? lnum - n : lnum + n > MAXL ? MAXL - 1 : lnum + n;
+    }
+  } while (*p == '/' || *p == '?');
+  *pp = p;
+  *out = lnum;
+  return true;
+}
+
+// the range before a command (parse_cmd_address)
+static bool range(Addr *x, char **pp, bool look, Cmd *c) {
+  Vi *v = x->v;
+  char *p = *pp;
+  int lnum = MAXL;
+  c->l2 = x->cl;
+  for (;;) {
+    c->l1 = c->l2;
+    c->l2 = x->cl;
+    p = white(p);
+    if (!address(x, &p, look, &lnum)) return false;
+    if (lnum == MAXL) {
+      if (*p == '%') p++, c->l1 = 1, c->l2 = v->buf.n, c->n++;
+      else if (*p == '*') return gap(v), false; // the last selection, as vim reads * without cpo-*: left out
+    } else {
+      c->l2 = lnum;
+    }
+    c->n++;
+    if (*p == ';') { // the cursor goes to that row before the next address is read
+      if (!look) {
+        x->cl = c->l2 > v->buf.n ? v->buf.n : c->l2;
+        x->moved = true;
+      }
+    } else if (*p != ',') {
+      break;
+    }
+    p++;
+  }
+  if (c->n == 1) {
+    c->l1 = c->l2;
+    if (lnum == MAXL) c->n = 0;
+  }
+  *pp = p;
+  return true;
+}
+
+// past all that looks like a range: vim finds the name there, whatever the range itself reads up to (skip_range)
+static char *skip_range(char *p) {
+  while (*p && strchr(" \t0123456789.$%'/?-+,;\\", *p)) {
+    if (*p == '\\') {
+      if (!p[1] || !strchr("?/&", p[1])) break;
+      p++;
+    } else if (*p == '\'') {
+      p++;
+    } else if (*p == '/' || *p == '?') {
+      int d = *p++;
+      while (*p && *p != d)
+        if (*p++ == '\\' && *p) p++;
+    }
+    if (*p) p++;
+  }
+  while (*p == ' ' || *p == '\t' || *p == ':') p++;
+  return p;
+}
+
+// the command's name (find_ex_command). *pp: past it
+static int name(char **pp, bool *print) {
+  char *p = *pp, *e = p;
+  if (p[0] == 'k' && p[1] != 'e') return *pp = p + 1, X_K; // k and its letter, with nothing between
+  if (p[0] == 's' && (p[1] == 'g' || p[1] == 'I' || (p[1] == 'r' && p[2] != 'e'))) return *pp = p + 1, X_S; // :sg is :s g
+  bool scip = p[0] == 's' && p[1] == 'c' && p[2] && p[3] == 'i' && p[4] == 'p'; // :scriptnames and the like are not :s
+  if (p[0] == 's' && ((p[1] == 'c' && p[2] != 's' && p[2] != 'r' && !scip) || (p[1] == 'i' && p[2] != 'm' && p[2] != 'l' && p[2] != 'g')))
+    return X_GAP; // :sc :si: :s that asks at each match, or does not mind case
+  while (alpha(*e)) e++;
+  if (e == p) {
+    if (*p == '&' || *p == '~') return *pp = p + 1, *p == '&' ? X_AMP : X_TILDE;
+    return *p && strchr("<>!=@*#", *p) ? X_GAP : X_HOST;
+  }
+  int len = (int)(e - p);
+  if (*p == 'd' && (e[-1] == 'l' || e[-1] == 'p')) { // :dl :dp: delete, and show the row after
+    int i = 0;
+    while (i < len && p[i] == "delete"[i]) i++;
+    if (i == len - 1) len--, *print = true;
+  }
+  *pp = e;
+  for (unsigned i = 0; i < sizeof names / sizeof *names; i++)
+    if (len >= names[i].min && len <= (int)strlen(names[i].name) && !strncmp(p, names[i].name, (size_t)len)) return names[i].id;
+  return X_HOST;
+}
+
+// | ends a command that takes no text of its own, " begins a remark, and a \ before either keeps it as it is.
+// ^V before anything keeps that too, and goes. the blanks that end what is left go (separate_nextcmd)
+static char *bar(char *arg) {
+  char *p = arg, *next = NULL;
+  for (; *p; p++) {
+    if (*p == K_CTRL_V) {
+      memmove(p, p + 1, strlen(p));
+      if (!*p) break;
+    } else if (*p == '"' || *p == '|') {
+      if (p[-1] == '\\') { // arg follows the command's name, so there is always a p[-1]
+        memmove(p - 1, p, strlen(p) + 1);
+        p--;
+        continue;
+      }
+      if (*p == '|') next = p + 1;
+      *p = 0;
+      break;
+    }
+  }
+  for (char *q = arg + strlen(arg); q > arg && (q[-1] == ' ' || q[-1] == '\t') && (q - 1 == arg || (q[-2] != '\\' && q[-2] != K_CTRL_V)); q--) q[-1] = 0;
+  return next;
+}
+
+static int run_line(Vi *v, char *line);
+
+// ---- the commands ----
+
+// :d and :y take whole rows (ex_operators). :d is a jump, and the cursor goes to the first row's first thing first
+static int cut(Vi *v, Cmd *c) {
+  Pos keep_cur = v->cur;
+  int keep_want = v->want, ev;
+  v->reg = c->reg;
+  v->reg_up = c->up;
+  Range g = {(Pos){c->l1 - 1, 0}, (Pos){c->l2 - 1, 0}, false, true, false, false, false};
+  if (c->id == X_Y) {
+    ev = op_run(v, 'y', g);
+    v->cur = keep_cur;
+    v->want = keep_want;
+  } else {
+    mark_jump(v);
+    begin(v, c->l1);
+    Pos at = v->cur;
+    undo_open(v);
+    ev = op_run(v, 'd', g);
+    v->ucur = at; // where vim's cursor stood when it saved for undo
+    held(v);
+  }
+  v->reg = REG_NONE;
+  v->reg_up = false;
+  return ev & (EV_CHANGED | EV_YANKED | EV_BELL);
+}
+
+// the rows of a move or a copy, held aside
+static Line aside[BUF_ROWS];
+
+// :m (do_move). vim puts copies below the target and then cuts the rows: the marks go as that makes them go
+static int move(Vi *v, int l1, int l2, int dest) {
+  Buf *b = &v->buf;
+  int num = l2 - l1 + 1;
+  if (dest >= l1 && dest < l2) return fail(v, EXE_SELF);
+  if (dest == l1 - 1 || dest == l2) { // they stand there already
+    v->cur.r = (dest >= l1 ? dest : dest + num) - 1;
+    return 0;
+  }
+  int extra = dest < l1 ? num : 0, last = b->n + num; // the rows vim has once the copies are in
+  undo_open(v);
+  v->uforce = true; // a change for u even when the rows come round to where they were (:g/./m$ over two rows)
+  undo_save(v, dest, 0, num);
+  memcpy(aside, &b->row[l1 - 1], (size_t)num * sizeof(Line));
+  if (dest > l2) memmove(&b->row[l1 - 1], &b->row[l2], (size_t)(dest - l2) * sizeof(Line));
+  else memmove(&b->row[dest + num], &b->row[dest], (size_t)(l1 - 1 - dest) * sizeof(Line));
+  int at = dest > l2 ? dest - num : dest;
+  memcpy(&b->row[at], aside, (size_t)num * sizeof(Line));
+  for (int i = 0; i < num; i++) b->row[at + i].hit = false; // new rows to vim: :g does not run on them
+  mark_rows(v, l1 - 1, l2 - 1, last - l2, 0);
+  if (dest >= l2) {
+    mark_rows(v, l2, dest - 1, -num, 0);
+    mark_span(v, (Pos){dest - num, 0}, (Pos){dest - 1, 0});
+  } else {
+    mark_rows(v, dest, l1 - 2, num, 0);
+    mark_span(v, (Pos){dest, 0}, (Pos){dest + num - 1, 0});
+  }
+  mark_rows(v, last - num, last - 1, -(last - dest - extra), 0);
+  undo_save(v, l1 + extra - 1, num, 0);
+  v->cur.r = (dest >= l1 ? dest : dest + num) - 1;
+  held(v);
+  return EV_CHANGED;
+}
+
+// :t and :co (ex_copy): the rows again below the target, as plain text, as a register pours it
+static int copy(Vi *v, int l1, int l2, int dest) {
+  Buf *b = &v->buf;
+  int num = l2 - l1 + 1;
+  if (b->n + num > BUF_ROWS) return v->full = true, EV_BELL;
+  mark_span(v, (Pos){dest, 0}, (Pos){dest + num - 1, 0});
+  undo_open(v);
+  undo_save(v, dest, 0, num);
+  memcpy(aside, &b->row[l1 - 1], (size_t)num * sizeof(Line));
+  buf_ins_rows(b, dest, num);
+  for (int i = 0; i < num; i++) {
+    Line *l = &b->row[dest + i];
+    l->len = aside[i].len;
+    for (int k = 0; k < l->len; k++) l->c[k] = (Cell){aside[i].c[k].ch, 0, 0};
+  }
+  b->bare = false;
+  mark_rows(v, dest, INT16_MAX, num, 0);
+  v->cur.r = dest + num - 1;
+  held(v);
+  return EV_CHANGED;
+}
+
+static int copymove(Vi *v, Cmd *c) {
+  Addr x = {v, v->cur.r + 1, false};
+  char *p = c->arg;
+  int dest;
+  if (!address(&x, &p, false, &dest)) return EV_BELL;
+  if (dest == MAXL || dest < 0 || dest > v->buf.n) return fail(v, EXE_RANGE);
+  int ev = c->id == X_M ? move(v, c->l1, c->l2, dest) : copy(v, c->l1, c->l2, dest);
+  if (!(ev & EV_BELL)) begin(v, v->cur.r + 1);
+  return ev;
+}
+
+static int join(Vi *v, Cmd *c) {
+  int l2 = c->l2;
+  v->cur.r = c->l1 - 1;
+  if (c->l1 == l2) {
+    if (c->n >= 2) return 0; // :2,2j does nothing
+    if (l2 == v->buf.n) return EV_BELL;
+    l2++;
+  }
+  undo_open(v);
+  int ev = op_join(v, l2 - c->l1 + 1, !c->bang);
+  held(v);
+  if (!(ev & EV_BELL)) begin(v, v->cur.r + 1);
+  return ev & (EV_CHANGED | EV_BELL);
+}
+
+// :pu: the register as whole rows below the row (above it, with !, or for row 0), the cursor on the last
+static int put(Vi *v, Cmd *c) {
+  int line = c->l2;
+  bool above = c->bang;
+  if (line == 0) line = 1, above = true;
+  v->cur.r = line - 1;
+  fit(v);
+  v->reg = c->reg;
+  v->reg_up = false;
+  Reg g;
+  static uint8_t text[REG_POOL];
+  bool have = reg_read(v, &g, text);
+  v->reg = REG_NONE;
+  undo_open(v);
+  Pos first, end;
+  int ev = op_pour(v, have ? &g : NULL, text, above, 1, PUT_ROWS, &first, &end);
+  held(v);
+  if (!have) return fail(v, EXE_REG);
+  if (!(ev & EV_BELL)) begin(v, end.r + 1);
+  return ev & (EV_CHANGED | EV_BELL);
+}
+
+static int mark(Vi *v, Cmd *c) {
+  char *a = c->arg;
+  if (!*a) return fail(v, EXE_ARG);
+  if (a[1]) return fail(v, EXE_TRAIL);
+  Pos keep_cur = v->cur;
+  v->cur = (Pos){c->l2 - 1, mot_first(&v->buf, c->l2 - 1)};
+  bool ok = vi_setmark(v, (unsigned char)*a);
+  v->cur = keep_cur;
+  if (!ok) return *a == '"' || digit(*a) ? gap(v) : fail(v, EXE_MARKARG);
+  return 0;
+}
+
+// :normal: the keys run on each row of the range from its start, or once where the cursor is
+static int normal(Vi *v, Cmd *c) {
+  if (v->norm_depth >= NORM_DEEP) return v->gap = true, fail(v, EXE_DEEP);
+  v->norm_depth++;
+  int ev = 0;
+  for (int line = c->l1;;) {
+    if (c->n) v->cur = (Pos){line++ - 1, 0}, fit(v);
+    ev |= vi_norm(v, c->arg);
+    if (!c->n || line > c->l2) break;
+  }
+  v->norm_depth--;
+  fit(v);
+  return ev & (EV_CHANGED | EV_YANKED | EV_LOCKED);
+}
+
+// the text :s writes for one match, cell by cell (vim_regsub, then do_sub's pass that takes the backslashes out).
+// & and \0: what matched. \1 to \9: nothing, as no pattern here has groups. \u \l: the next letter's case,
+// \U \L: every letter's after, \e \E: no more. \r, or a ^M as it is, breaks the row: -1 in out.
+// 1: done, into out[*n]. 0: left out (\n \t \b, or another key that is no letter). -1: too long
+enum { OUT_MAX = 3 * BUF_COLS };
+static int writes(const char *sub, const Line *l, int m, int e, int *out, int *n) {
+  int one = 0, all = 0, k = 0;
+  for (const char *s = sub; *s;) {
+    int c = (unsigned char)*s++, no = -1;
+    if (c == '&') no = 0;
+    else if (c == '\\' && *s) {
+      if (digit(*s)) no = *s++ - '0';
+      else if (strchr("uUlLeE", *s)) {
+        int f = *s++;
+        if (f == 'u' || f == 'l') one = f;
+        else if (f == 'U' || f == 'L') all = f;
+        else one = all = 0;
+        continue;
+      }
+    }
+    int from = 0, to = 1;
+    if (no == 0) from = m, to = e;
+    else if (no > 0) to = 0;
+    else if (c == '\\' && *s) {
+      c = (unsigned char)*s++;
+      if (c == 'r') c = K_ENTER;
+      else if (c == 'n' || c == 't' || c == 'b' || c < 32 || c > 126) return 0; // a ^@ ^I ^H or the like in the text
+    } else if (c != K_ENTER && (c < 32 || c > 126)) {
+      return 0;
+    }
+    for (int i = from; i < to; i++) {
+      int ch = no >= 0 ? (unsigned char)l->c[i].ch : c, f = one ? one : all;
+      if ((f == 'u' || f == 'U') && ch >= 'a' && ch <= 'z') ch -= 32;
+      else if ((f == 'l' || f == 'L') && ch >= 'A' && ch <= 'Z') ch += 32;
+      one = 0;
+      if (k == OUT_MAX) return -1;
+      out[k++] = ch == K_ENTER ? -1 : ch;
+    }
+  }
+  *n = k;
+  return 1;
+}
+
+// ~ in what :s writes is what the last :s wrote, as written then. \~ is a plain ~ (regtilde)
+static bool tilde(Vi *v, const char *sub, char *out) {
+  int o = 0, prev = (int)strlen(v->sub_prev);
+  for (const char *p = sub; *p; p++) {
+    if (*p == '~') {
+      if (o + prev > EXL_MAX) return false;
+      memcpy(out + o, v->sub_prev, (size_t)prev);
+      o += prev;
+      continue;
+    }
+    if (o + 2 > EXL_MAX) return false;
+    if (*p == '\\' && p[1]) out[o++] = *p++;
+    out[o++] = *p;
+  }
+  out[o] = 0;
+  memcpy(v->sub_prev, out, (size_t)o + 1);
+  return true;
+}
+
+static int first_at(const uint8_t *end, int from, int len) {
+  for (int c = from; c <= len; c++)
+    if (end[c]) return c;
+  return -1;
+}
+
+// :s & && ~ (do_sub)
+static int sub(Vi *v, Cmd *c, char **next) {
+  Buf *b = &v->buf;
+  char *cmd = c->arg, pat[PAT_MAX + 1] = "", typed[EXL_MAX + 1], text[EXL_MAX + 1];
+  int which = c->id == X_TILDE ? W_LAST : W_SUBST;
+  bool endcol = false, own = false;
+  if (c->id == X_S && !c->stray && *cmd && *cmd != ' ' && *cmd != '\t' && !strchr("0123456789cegriIp|\"", *cmd)) {
+    if (alpha(*cmd)) return fail(v, EXE_DELIM);
+    int delim;
+    if (*cmd == '\\') {
+      cmd++;
+      if (!*cmd || !strchr("/?&", *cmd)) return fail(v, EXE_SLASH);
+      if (*cmd != '&') which = W_SEARCH;
+      delim = (unsigned char)*cmd++;
+    } else {
+      which = W_LAST;
+      delim = (unsigned char)*cmd++;
+      int k = find_scan(cmd, delim, pat);
+      if (k < 0) return gap(v);
+      cmd += k;
+      if (*cmd == delim) cmd++;
+      own = pat[0] != 0;
+    }
+    char *s = cmd;
+    while (*cmd && *cmd != delim) cmd += cmd[0] == '\\' && cmd[1] ? 2 : 1;
+    int len = (int)(cmd - s);
+    if (*cmd) cmd++;
+    memcpy(v->sub_old, s, (size_t)len);
+    v->sub_old[len] = 0;
+    v->sub_had = true;
+  } else if (!v->sub_had) {
+    return fail(v, EXE_NOSUB);
+  } else {
+    endcol = v->want == WANT_END;
+  }
+  memcpy(typed, v->sub_old, sizeof typed);
+  if (*cmd == '&') { // the flags of the last :s, and more after them
+    cmd++;
+  } else {
+    v->sub_all = v->sub_count = false;
+    v->sub_err = true;
+  }
+  for (; *cmd; cmd++) {
+    if (*cmd == 'g') v->sub_all = !v->sub_all;
+    else if (*cmd == 'n') v->sub_count = true;
+    else if (*cmd == 'e') v->sub_err = !v->sub_err;
+    else if (*cmd == 'r') which = W_LAST;
+    else if (*cmd == 'c' || *cmd == 'i') return gap(v); // ask at each match, ignore case: left out
+    else if (!strchr("p#lI", *cmd)) break;            // show the row: nothing to show it on. I: case counts, as it does
+  }
+  cmd = white(cmd);
+  int l1 = c->l1, l2 = c->l2;
+  if (digit(*cmd)) { // a count: that many rows from the last one
+    int n = digits(&cmd);
+    if (n <= 0 && v->sub_err) return fail(v, EXE_ZERO);
+    l1 = l2;
+    l2 += n - 1;
+    if (l2 > b->n) l2 = b->n;
+  }
+  cmd = white(cmd);
+  if (*cmd && *cmd != '"') {
+    if (*cmd != '|') return fail(v, EXE_TRAIL);
+    *next = cmd + 1;
+  }
+  // the pattern (search_regcomp): its own, or the last one, which becomes :s's
+  if (own) {
+    keep(v, true, pat);
+  } else {
+    const char *p = last(v, which);
+    if (!p) return fail(v, which == W_SUBST ? EXE_NOSUB : EXE_NOPAT);
+    keep(v, true, p);
+  }
+  if (!find_read(v->spat)) return gap(v);
+  if (typed[0] == '\\' && typed[1] == '=') return gap(v); // an expression
+  if (!tilde(v, typed, text)) return v->full = true, EV_BELL;
+
+  int dummy, chk = writes(text, &(Line){0}, 0, 0, (int[OUT_MAX]){0}, &dummy);
+  if (!chk) return gap(v);
+
+  Pos was = v->cur;
+  bool got = false, saved = false;
+  int subs = 0, ev = 0;
+  static Line orig;
+  static int out[OUT_MAX];
+  static struct { int m, e; } at[BUF_COLS + 1];
+  for (int line = l1; line <= l2 && line <= b->n; line++) {
+    uint8_t end[BUF_COLS + 1];
+    int r = line - 1;
+    if (!find_row(v->spat, &b->row[r], end)) continue;
+    if (!got) mark_jump(v), got = true;
+    orig = b->row[r];
+    // the matches it takes. an empty one just where the last one ended counts for nothing: the looking goes on
+    // one letter further, and at the row's end it stops (vi's own way)
+    int len = orig.len, ns = 0, matchcol = 0, prev = -1;
+    for (int m = first_at(end, 0, len); m >= 0; m = first_at(end, matchcol, len)) {
+      int e = end[m] - 1;
+      if (matchcol == prev && e == matchcol) {
+        if (matchcol >= len) break;
+        matchcol++;
+      } else {
+        matchcol = prev = e;
+        at[ns].m = m, at[ns++].e = e;
+      }
+      if (!v->sub_all || matchcol >= len) break;
+    }
+    subs += ns;
+    v->cur.r = r;
+    if (v->sub_count) continue;
+    // what it will read: no row too long, and room for the rows \r makes, or the row is left as it is
+    int rows = 1, width = 0, copied = 0;
+    for (int i = 0; i < ns; i++) {
+      int n;
+      if (writes(text, &orig, at[i].m, at[i].e, out, &n) < 0) return v->full = true, ev | EV_BELL;
+      width += at[i].m - copied;
+      for (int k = 0; k < n; k++) {
+        if (out[k] >= 0) width++;
+        else if (width > BUF_COLS) return v->full = true, ev | EV_BELL;
+        else rows++, width = 0;
+      }
+      copied = at[i].e;
+    }
+    if (width + len - copied > BUF_COLS || b->n + rows - 1 > BUF_ROWS) return v->full = true, ev | EV_BELL;
+    Line now = {.hit = orig.hit};
+    copied = 0;
+    for (int i = 0; i < ns; i++) {
+      int n, m = at[i].m;
+      writes(text, &orig, m, at[i].e, out, &n);
+      memcpy(&now.c[now.len], &orig.c[copied], (size_t)(m - copied) * sizeof(Cell));
+      now.len += m - copied;
+      v->cur.c = 0;
+      undo_open(v); // the first time: u brings the cursor back here, to this row's first column
+      for (int k = 0; k < n; k++) {
+        if (out[k] >= 0) {
+          now.c[now.len++] = (Cell){(char)out[k], 0, 0}; // what :s writes is plain text, as a register pours it
+          continue;
+        }
+        undo_save(v, r, 0, 1); // a break: what is written so far becomes a row of its own above (u_inssub)
+        buf_ins_rows(b, r, 1);
+        b->row[r] = now;
+        b->row[r].hit = false;
+        mark_rows(v, r + 1, INT16_MAX, 1, 0);
+        now.len = 0;
+        r++, l2++, v->cur.r++;
+      }
+      if (!saved) undo_save(v, v->cur.r, 1, -1), saved = true; // u_save_cursor
+      copied = at[i].e;
+    }
+    memcpy(&now.c[now.len], &orig.c[copied], (size_t)(len - copied) * sizeof(Cell));
+    now.len += len - copied;
+    undo_save(v, r, 1, 1); // u_savesub
+    b->row[r] = now;
+    b->bare = false;
+    ev |= EV_CHANGED;
+    line = r + 1;
+  }
+  if (v->sub_count) v->cur = was;
+  if (subs) {
+    if (!v->sub_count) v->uforce = true; // a change even when it wrote what was there
+    mark_span(v, (Pos){l1 - 1, 0}, (Pos){l2 - 1, 0});
+    if (v->gbusy) v->gline = true;
+    else if (!endcol) begin(v, v->cur.r + 1);
+    else v->cur.c = b->row[v->cur.r].len > 0 ? b->row[v->cur.r].len - 1 : 0; // after $, :s again stays at the end (vi)
+    held(v);
+    return ev;
+  }
+  if (!v->gbusy && v->sub_err) return fail(v, EXE_PAT);
+  return ev;
+}
+
+// :g :v :g! (ex_global, global_exe)
+// vim gave an error message, which ends a :g (emsg counts global_busy up): a line's, or a search's or a mark's that failed
+static bool erred(const Vi *v) { return v->ex_err || v->miss == MISS_PAT || v->miss == MISS_OLD || v->miss == MISS_WORD || v->miss == MISS_MARK; }
+
+static int global(Vi *v, Cmd *c) {
+  Buf *b = &v->buf;
+  if (v->gbusy && (c->l1 != 1 || c->l2 != b->n)) return fail(v, EXE_NESTED);
+  bool not = c->bang || (c->id == X_V && !c->stray), any = c->bang || !c->stray; // any: g or v was read
+  char *cmd = c->arg, pat[PAT_MAX + 1] = "";
+  int which = W_LAST;
+  if (*cmd == '\\') {
+    cmd++;
+    if (!*cmd || !strchr("/?&", *cmd)) return fail(v, EXE_SLASH);
+    which = *cmd == '&' ? W_SUBST : W_SEARCH;
+    cmd++;
+  } else if (!*cmd) {
+    return fail(v, EXE_GLOBAL);
+  } else if (alpha(*cmd)) {
+    return fail(v, EXE_DELIM);
+  } else {
+    int delim = (unsigned char)*cmd++, k = find_scan(cmd, delim, pat);
+    if (k < 0) return gap(v);
+    cmd += k;
+    if (*cmd == delim) cmd++;
+  }
+  // the pattern becomes both the search pattern and :s's (RE_BOTH)
+  const char *use = pat[0] ? pat : last(v, which);
+  if (!use) return fail(v, EXE_NOPAT);
+  char held_pat[PAT_MAX + 1];
+  memcpy(held_pat, use, strlen(use) + 1);
+  keep(v, false, use);
+  keep(v, true, use == v->spat ? v->spat : v->pat);
+  if (!find_read(held_pat)) return gap(v);
+  uint8_t end[BUF_COLS + 1];
+  if (v->gbusy) { // inside another :g: this row only
+    int r = v->cur.r;
+    if (any && find_row(held_pat, &b->row[r], end) != not) {
+      v->cur = (Pos){r, 0};
+      return run_line(v, *cmd ? cmd : (char[]){"p"});
+    }
+    return 0;
+  }
+  int done = 0;
+  for (int r = c->l1 - 1; r < c->l2 && any; r++) done += b->row[r].hit = find_row(held_pat, &b->row[r], end) != not;
+  if (!done) return 0; // vim says so, and it is no error
+  mark_jump(v);
+  v->gline = false;
+  v->gbusy = true;
+  int ev = 0, was = v->ex_err, miss = v->miss;
+  v->ex_err = v->miss = 0;
+  for (;;) {
+    int r = 0;
+    while (r < b->n && !b->row[r].hit) r++;
+    if (r == b->n) break;
+    b->row[r].hit = false;
+    v->cur = (Pos){r, 0};
+    char line[EXL_MAX + 1];
+    memcpy(line, *cmd ? cmd : "p", strlen(*cmd ? cmd : "p") + 1);
+    ev |= run_line(v, line);
+    if (erred(v)) break; // an error stops it
+  }
+  if (!v->miss) v->miss = miss;
+  v->gbusy = false;
+  for (int r = 0; r < b->n; r++) b->row[r].hit = false;
+  if (v->gline) begin(v, v->cur.r + 1);
+  else fit(v);
+  if (!v->ex_err) v->ex_err = was;
+  return ev;
+}
+
+// one command of a line. *next: the one after a |, NULL none. look: only find out what the first one is, into *id
+static int one(Vi *v, char *p, char **next, int *id) {
+  *next = NULL;
+  while (*p == ' ' || *p == '\t' || *p == ':') p++;
+  if (!*p || *p == '"') return id ? (*id = X_NONE, 0) : 0;
+  Addr x = {v, v->cur.r + 1, false};
+  Cmd c = {.reg = REG_NONE};
+  bool print = false;
+  char *named = skip_range(p); // the name is read past all that looks like a range, so what the range stops short of is passed over
+  if (!range(&x, &p, id != NULL, &c)) {
+    if (id) *id = X_GOTO;
+    return v->ex_err || v->gap ? EV_BELL : 0;
+  }
+  if (x.moved) v->cur.r = x.cl < 1 ? 0 : x.cl - 1, fit(v);
+  while (*p == ' ' || *p == '\t' || *p == ':') p++;
+  int k = X_GOTO;
+  if (*p && *p != '"' && *p != '|') c.stray = p != named, p = named, k = *p ? name(&p, &print) : X_NONE;
+  if (id) return *id = k == X_NONE ? X_HOST : k, 0;
+  if (k == X_NONE) return fail(v, EXE_NAME); // a range that runs into nothing
+  c.id = k;
+  Buf *b = &v->buf;
+  if (k == X_GOTO) { // a range alone: its last row. before a |: shown, which goes there too
+    if (*p == '|') {
+      *next = p + 1;
+      if (c.l1 < 0 || c.l2 < 0 || c.l1 > c.l2 || c.l2 > b->n) return fail(v, EXE_RANGE);
+      mark_jump(v);
+      begin(v, c.l2 < 1 ? 1 : c.l2);
+      return 0;
+    }
+    if (!c.n) return 0;
+    if (c.l2 > b->n) c.l2 = b->n;
+    if (c.l2 < 0) return fail(v, EXE_RANGE);
+    begin(v, c.l2 < 1 ? 1 : c.l2);
+    return 0;
+  }
+  if (k == X_HOST && (v->playing || v->norm_depth)) return fail(v, EXE_NAME);
+  if (k == X_HOST) { // typed by hand: the host reads it, from its name on (the range has done what it does)
+    memmove(v->line, named, strlen(named) + 1);
+    return EV_HOST;
+  }
+  if (k == X_GAP) return gap(v);
+  int t = takes[k];
+  if (*p == '!' && k != X_S) c.bang = true, p++;
+  if (c.bang && !(t & F_BANG)) return fail(v, EXE_BANG);
+  if (!(t & F_RANGE) && c.n > 0) return fail(v, EXE_NORANGE);
+  if (t & F_RANGE) {
+    if (!v->gbusy && c.l1 > c.l2) return gap(v); // vim asks whether to swap them
+    if (c.l1 < 0 || c.l2 < 0 || c.l1 > c.l2 || c.l2 > b->n) return fail(v, EXE_RANGE);
+  }
+  if (!(t & F_ZERO)) {
+    if (c.l1 == 0) c.l1 = 1;
+    if (c.l2 == 0) c.l2 = 1;
+  }
+  c.arg = white(p);
+  if (t & F_BAR) *next = bar(c.arg);
+  if ((t & F_ALL) && !c.n) c.l1 = 1, c.l2 = b->n;
+  if ((t & F_REG) && *c.arg && !((t & F_COUNT) && digit(*c.arg))) { // a register
+    int r = (unsigned char)*c.arg;
+    if (alpha(r) || digit(r) || r == '"' || r == '-' || r == '_') {
+      c.reg = reg_name(r);
+      c.up = r >= 'A' && r <= 'Z';
+      c.arg = white(c.arg + 1);
+    } else if (strchr("*+#", r) || (k == X_PU && strchr("/.%:=", r))) {
+      return gap(v); // the clipboard, the other file, and what vim reads out of the line, the search and the rest
+    }
+    if (k == X_PU && r == '_') return gap(v); // vim puts an empty row
+  }
+  if ((t & F_COUNT) && digit(*c.arg)) { // a count: that many rows from the last one
+    int n = digits(&c.arg);
+    c.arg = white(c.arg);
+    if (n <= 0 && !(t & F_ZERO)) return fail(v, EXE_ZERO);
+    if (k == X_U) return gap(v); // :u N goes to a change by its number
+    c.l1 = c.l2;
+    c.l2 = c.l2 + n - 1 > b->n ? b->n : c.l2 + n - 1;
+    c.n++;
+  }
+  if (t & F_FLAGS)
+    while (*c.arg && strchr("lp#", *c.arg)) c.arg = white(c.arg + 1);
+  if (!(t & F_EXTRA) && *c.arg && *c.arg != '"' && !(*c.arg == '|' && (t & F_BAR))) return fail(v, EXE_TRAIL); // a | or " kept by a \ ends it all the same
+  if ((t & F_NEED) && !*c.arg) return fail(v, EXE_ARG);
+  switch (k) {
+  case X_S: case X_AMP: case X_TILDE: return sub(v, &c, next);
+  case X_G: case X_V: return global(v, &c);
+  case X_D: case X_Y: return cut(v, &c);
+  case X_M: case X_T: return copymove(v, &c);
+  case X_J: return join(v, &c);
+  case X_PU: return put(v, &c);
+  case X_NORM: return normal(v, &c);
+  case X_K: return mark(v, &c);
+  case X_P:
+    if (b->bare) return fail(v, EXE_EMPTY);
+    mark_jump(v);
+    begin(v, c.l2);
+    return 0;
+  case X_U: case X_RED:
+    if (k == X_U && (c.bang || c.n)) return gap(v); // :u! forgets, :u N goes to a change by its number
+    return vi_undo(v, 1, k == X_RED) & (EV_CHANGED | EV_BELL);
+  }
+  return 0; // :noh: nothing is lit to put out
+}
+
+// a whole line, its commands one after another. after an error the rest is passed over (do_cmdline)
+static int run_line(Vi *v, char *line) {
+  int ev = 0, was = v->ex_err;
+  v->ex_err = 0;
+  for (char *p = line, *next; p; p = next) {
+    ev |= one(v, p, &next, NULL);
+    if (v->ex_err) break;
+  }
+  if (!v->ex_err) v->ex_err = was;
+  return ev;
+}
+
+int ex_do(Vi *v, const char *src) {
+  char line[EXL_MAX + 1];
+  size_t n = strlen(src);
+  memcpy(line, src, n + 1);
+  bool hold = v->uhold;
+  Pos from = v->cur;
+  if (!hold) v->uhold = true, v->uheld = false; // one change for u, however many the line makes (no u_sync)
+  int ev = run_line(v, line);
+  if (!hold) {
+    v->uhold = false;
+    if (v->uheld) v->ucur = v->uhold_cur;
+    undo_close(v);
+  }
+  if (v->mode == MODE_NORMAL) fit(v);
+  if (from.r != v->cur.r || from.c != v->cur.c) ev |= EV_MOVED;
+  return vi_finish(v, ev);
+}
+
+int ex_enter(Vi *v) {
+  char line[EXL_MAX + 1], look[EXL_MAX + 1], *next;
+  memcpy(line, v->line, sizeof line); // a :normal in it may type lines of its own over v->line
+  memcpy(look, line, sizeof look);
+  bool keep = v->line_typed && line[0];
+  int id, ev, lock;
+  one(v, look, &next, &id);
+  if (keep) v->cmd_new = true;
+  if (id == X_NONE) ev = vi_finish(v, 0);
+  else if (id != X_HOST && (lock = vi_gate(v, ':')) > 0) ev = lock; // the host's own words need no crown
+  else ev = ex_do(v, line);
+  if (keep && v->cmd_new) memcpy(v->cmd_last, line, sizeof line); // after it has run, so @: in it plays the one before
+  if (keep) v->cmd_new = false; // a line a :normal in it types is not kept, and leaves the typed one be
+  return ev;
+}

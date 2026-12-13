@@ -70,13 +70,11 @@ typedef struct {
   int steps;                // keys spent on this visit
   int wave;                 // waves that have risen on this visit
   long seq;                 // keys pressed in all, for telling new messages from old
-  bool cmd;                 // typing a : line
   bool rewound;             // this key was a u or a ^R that put rows back
   bool wrote;               // this key changed the text
   bool warned;              // told once that a door or a lock's post was cut away
   int in_lock;              // the lock the hero stands in, 0 none: stepping into one makes it speak
   bool resumed;             // this game came from a save
-  char cmdline[20];
   Msg msg[MSG_N];           // the log, newest last. wrapped when drawn
   bool opened[MAX_SCR], chest_taken[MAX_SCR], heart_taken[MAX_SCR];
   bool picked[MAX_SCR], seen[MAX_SCR]; // the pick here was taken; the hero has been here

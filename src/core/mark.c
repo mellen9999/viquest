@@ -31,6 +31,7 @@ Pos mark_dec(const Buf *b, Pos p) {
 static bool earlier(Spot a, Spot b) { return a.r < b.r || (a.r == b.r && a.c < b.c); }
 
 void mark_jump(Vi *v) {
+  if (v->gbusy) return; // :g made the one jump, before it began (global_exe)
   v->pc_was = v->pc;
   v->pc = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
 }

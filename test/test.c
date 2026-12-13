@@ -44,6 +44,11 @@ static void load_text(Vi *v, const char *t) {
   buf_push(&v->buf, 0, (Cell){'a', 0, 0}); // as the answer key does it: every case starts with x as the last change
   vi_key(v, 'x');
   vi_fresh(v);
+  memcpy(v->spat, "QZQ", 4); // and the :s the answer key made before, which found nothing, and the line it typed
+  memcpy(v->sub_old, "ZQZ", 4);
+  memcpy(v->sub_prev, "ZQZ", 4);
+  v->sub_had = v->sub_err = true;
+  memcpy(v->cmd_last, "\"", 2);
   v->reg_last = REG_NONE;
   memset(v->regs, 0, sizeof v->regs);
   v->rused = 0;
@@ -107,12 +112,14 @@ static void test_golden(const char *path) {
         s += 4;
         if (v.mode != MODE_INSERT) s += strcspn(s, " ");
       } else {
-        vi_key(&v, keys_next(&s));
+        int ev = vi_key(&v, keys_next(&s));
         if (v.miss == MISS_ODD || v.miss == MISS_MARK_ODD) odd = true;
+        if (ev & EV_HOST) odd = true; // a line the game reads (vim's :read, say, saves for u before it fails): vim's answer is no key to it
       }
     }
     if (v.mode != MODE_NORMAL || !vi_idle(&v)) vi_key(&v, K_ESC);
     if (v.full || v.wart || v.gap || odd) { // outgrew the engine's buffer, or met a vim habit or a pattern left out on purpose: proves nothing
+      if (getenv("ASIDE")) printf("ASIDE %c%c%c%c %s\n", v.full ? 'f' : '-', v.wart ? 'w' : '-', v.gap ? 'g' : '-', odd ? 'o' : '-', fld[2]);
       full++;
       continue;
     }
@@ -621,7 +628,7 @@ static bool tip_true(const Game *begun) {
   CHECK(ok, "shade: in %s it said %s (kind %d), and those keys do not do it: from %d,%d for %d,%d it comes to %d,%d", g.w.scr[begun->scr].name,
         g.shade.tip, g.shade.tip_kind, begun->vi.cur.r, begun->vi.cur.c, g.shade.tip_at.r, g.shade.tip_at.c, t.vi.cur.r, t.vi.cur.c);
   if (!ok) {
-    printf("begun: state %d card %d cmd %d mode %d count %d op %d wait %d reg %d keys %llx now keys %llx items %x/%x shade keys %d\n", begun->state, begun->card, begun->cmd,
+    printf("begun: state %d card %d mode %d count %d op %d wait %d reg %d keys %llx now keys %llx items %x/%x shade keys %d\n", begun->state, begun->card,
            begun->vi.mode, begun->vi.count, begun->vi.op, begun->vi.wait, begun->vi.reg, (unsigned long long)begun->vi.keys, (unsigned long long)g.vi.keys, begun->items, g.items, begun->shade.keys);
     Game now = g;
     g = *begun;
@@ -659,6 +666,7 @@ static void test_search(void) {
   static Vi v;
   static Screen scr;
   load_text(&v, "one two\\n\\nthree two");
+  v.spat[0] = 0; // no pattern at all, not even the answer key's :s
 #define TYPE(keys) for (const char *s_ = keys; *s_;) vi_key(&v, keys_next(&s_))
   TYPE("n");
   CHECK(v.miss == MISS_OLD && v.cur.r == 0 && v.cur.c == 0, "search: n with no pattern yet (miss %d)", v.miss);
@@ -674,7 +682,7 @@ static void test_search(void) {
   v.miss = 0;
   TYPE("/");
   for (int i = 0; i < 3 * PAT_MAX; i++) vi_key(&v, 'o');
-  CHECK(v.mode == MODE_SEARCH && strlen(v.line) == PAT_MAX, "search: the line grew past its cap (%zu)", strlen(v.line));
+  CHECK(v.mode == MODE_SEARCH && strlen(v.line) == EXL_MAX, "search: the line grew past its cap (%zu)", strlen(v.line));
   TYPE("<Esc>");
   CHECK(v.mode == MODE_NORMAL && vi_idle(&v) && !v.miss, "search: esc did not drop the line");
   TYPE("/two<CR>dn");
@@ -697,7 +705,7 @@ static void test_search(void) {
   for (int c = 0; c < SCR_W; c++) bar[c] = scr.px[SCR_H - 1][c].ch < 127 ? (char)scr.px[SCR_H - 1][c].ch : '#';
   bar[SCR_W] = 0;
   CHECK(strstr(bar, " d2/th_ ") && strstr(bar, " enter: go  esc: drop "), "search: the bottom bar while typing: %s", bar);
-  CHECK(g.steps == 5, "search: five keys of a search line were %d ticks", g.steps);
+  CHECK(g.steps == 2, "search: the world did not wait while a line was typed (%d ticks)", g.steps);
   feed("<Esc>/zzz<CR>");
   CHECK(game_said(&g, "nothing here is named zzz"), "search: a miss was not said");
   feed("/the<CR>");
@@ -1405,12 +1413,17 @@ static void gen_reg(void) {
 
 // a pattern: one or two pieces, out of the signs the rows are made of and the forms the engine reads.
 // two pieces now and then make one vim refuses (a** and the like): those cases are set aside by the test
+static bool gen_plain_sets; // no [x: a set left open, which the engine leaves out after : (where it ends is not known)
+
 static void gen_pat(void) {
   static const char *const piece[] = {
     "a", "b", "ab", "x", "c1", "_", "1", "a", "b", "ab", ",", "(", ")", "]", "{", "}", "-", "<Space>", "<Space><Space>", "\"", "'", "<lt>a>",
     "\\.", ".", "a*", "b\\+", "x\\=", "_\\?", "*", "^", "$", "^a", "b$", "^<Space>*", "\\<lt>", "\\>", "\\<lt>a", "b\\>",
     "[ab]", "[^ab<Space>]", "[a-c]", "[]x]", "[x", "[_-]", "\\[", "\\s", "\\S", "\\w", "\\W", "\\d", "\\a", "\\l", "\\U", "\\s\\+", "\\w*", "\\/", "\\\\"};
-  for (int n = 1 + (int)(rng() % 3 == 0); n > 0; n--) fputs(piece[rng() % (sizeof piece / sizeof *piece)], stdout);
+  for (int n = 1 + (int)(rng() % 3 == 0); n > 0; n--) {
+    const char *p = piece[rng() % (sizeof piece / sizeof *piece)];
+    fputs(gen_plain_sets && !strcmp(p, "[x") ? "[x]" : p, stdout);
+  }
 }
 
 static void gen_search(void) {
@@ -1871,14 +1884,184 @@ static void gen_macro(int *lit, bool *was, bool *sure) {
   }
 }
 
+// the line after :, as a hero types it: a range, a command, and what it takes, closed by enter. ranges never run
+// backwards (vim would ask whether to swap them), and a mark or a search is an address alone
+static bool gen_counted; // a count before : made the range already
+
+static void gen_line_range(bool lit) {
+  uint32_t pick = rng() % 24;
+  if (gen_counted) return;
+  if (lit && pick < 8) fputs("'<lt>,'>", stdout);
+  else if (pick < 6) return;
+  else if (pick < 8) putchar('%');
+  else if (pick < 10) printf("%d", (int)(rng() % 6));
+  else if (pick < 12) { int a = 1 + (int)(rng() % 4); printf("%d,%d", a, a + (int)(rng() % 3)); }
+  else if (pick < 14) printf(".,+%d", (int)(rng() % 3));
+  else if (pick < 15) fputs(".,$", stdout);
+  else if (pick < 16) printf("%d;+%d", 1 + (int)(rng() % 3), (int)(rng() % 3));
+  else if (pick < 17) printf("%c%d", "+-"[rng() % 2], 1 + (int)(rng() % 2));
+  else if (pick < 18) printf("'%c", "ab"[rng() % 2]);
+  else if (pick < 20) putchar('/'), gen_pat(), putchar('/');
+  else if (pick < 21) putchar('?'), gen_pat(), putchar('?');
+  else if (pick < 22) fputs(rng() % 2 ? "\\/" : "\\&", stdout);
+  else if (pick < 23) putchar('$');
+  else putchar('.');
+}
+
+// what :s writes: letters, what matched, case turned, the last one written, breaks
+static void gen_sub_text(void) {
+  static const char *const piece[] = {"Q", "x", "&", "&", "\\0", "\\u", "\\U", "\\l", "\\L", "\\e", "~", "\\r", "\\\\", "\\&", "\\/", "<Space>", "-", "\\1", "ab"};
+  for (int n = (int)(rng() % 4); n > 0; n--) fputs(piece[rng() % (sizeof piece / sizeof *piece)], stdout);
+}
+
+static void gen_sub(bool lit) {
+  uint32_t pick = rng() % 16;
+  gen_line_range(lit);
+  if (pick < 10) {
+    putchar('s');
+    putchar('/');
+    if (rng() % 6) gen_pat();
+    putchar('/');
+    gen_sub_text();
+    if (rng() % 4) putchar('/');
+  } else if (pick < 12) { // flags right after s make another name (:sn is :snext): only g r I, and no &
+    putchar('s');
+    if (rng() % 2) putchar("grI"[rng() % 3]);
+    return;
+  } else if (pick < 14) {
+    putchar('&');
+  } else {
+    putchar('~');
+  }
+  if (rng() % 4 == 0) putchar('&');
+  for (int n = (int)(rng() % 3); n > 0; n--) putchar("gneeg"[rng() % 5]);
+  if (rng() % 8 == 0) printf("<Space>%d", (int)(rng() % 3));
+}
+
+static void gen_reg_ex(bool put) {
+  static const char regs[] = "aAb01-\"_";
+  if (rng() % 3 == 0) {
+    int r = regs[rng() % (sizeof regs - (put ? 2 : 1))];
+    printf("<Space>%c", r);
+  }
+}
+
+static void gen_dest(void) {
+  static const char *const dest[] = {"0", "$", ".", "1", "2", "3", "-1", "+1", "'a", "-2"};
+  fputs(dest[rng() % (sizeof dest / sizeof *dest)], stdout);
+}
+
+// the keys of a :normal: whole commands, the last one left open now and then (vim gives it an esc)
+static void gen_norm_keys(void) {
+  static const char *const keys[] = {"x", "dw", "Ax", "I-<C-v><Esc>j", "~", "J", "dd", "3x", "f(x", "j", "p", "yyp", "0D", "$x", "A<C-v><Esc>", "ix", "@a", "u", ".", "n", "v", "&", ":s/a/Q/<C-v><CR>", "ct<Space>x"};
+  if (rng() % 16 == 0) { // one left half typed
+    putchar('d');
+    return;
+  }
+  for (int n = 1 + (int)(rng() % 2 == 0); n > 0; n--) fputs(keys[rng() % (sizeof keys / sizeof *keys)], stdout);
+}
+
+static void gen_global_cmd(void) {
+  uint32_t pick = rng() % 14;
+  if (pick < 3) putchar('d');
+  else if (pick < 6) fputs("s/", stdout), gen_pat(), putchar('/'), gen_sub_text(), putchar('/'), rng() % 2 ? putchar('g') : 0;
+  else if (pick < 7) putchar('j');
+  else if (pick < 8) fputs(rng() % 2 ? "m0" : "m$", stdout);
+  else if (pick < 9) fputs("t.", stdout);
+  else if (pick < 11) fputs("norm<Space>", stdout), gen_norm_keys();
+  else if (pick < 12) fputs("s//X/", stdout);
+  else if (pick < 13) putchar('p');
+}
+
+static void gen_ex_line(bool lit) {
+  uint32_t pick = rng() % 40;
+  putchar(':');
+  if (pick < 12) {
+    gen_sub(lit);
+  } else if (pick < 18) {
+    gen_line_range(lit);
+    putchar("gvg"[rng() % 3]);
+    if (rng() % 6 == 0) putchar('!');
+    putchar('/');
+    gen_pat();
+    putchar('/');
+    gen_global_cmd();
+  } else if (pick < 22) {
+    gen_line_range(lit);
+    putchar("dy"[rng() % 2]);
+    gen_reg_ex(false);
+    if (rng() % 4 == 0) printf("<Space>%d", 1 + (int)(rng() % 3));
+  } else if (pick < 25) {
+    gen_line_range(lit);
+    fputs((const char *const[]){"m", "t", "co", "m"}[rng() % 4], stdout);
+    gen_dest();
+  } else if (pick < 27) {
+    gen_line_range(lit);
+    putchar('j');
+    if (rng() % 3 == 0) putchar('!');
+    if (rng() % 4 == 0) printf("<Space>%d", 1 + (int)(rng() % 3));
+  } else if (pick < 29) {
+    if (rng() % 2) printf("%d", (int)(rng() % 5));
+    fputs("pu", stdout);
+    if (rng() % 3 == 0) putchar('!');
+    gen_reg_ex(true);
+  } else if (pick < 31) {
+    gen_line_range(lit);
+    fputs("norm", stdout);
+    if (rng() % 4 == 0) putchar('!');
+    fputs("<Space>", stdout);
+    gen_norm_keys();
+  } else if (pick < 33) {
+    gen_line_range(lit);
+    printf("k%c", "abA"[rng() % 3]);
+  } else if (pick < 35) {
+    gen_line_range(lit);
+    if (rng() % 3 == 0) putchar('p');
+    if (rng() % 3 == 0) putchar('|');
+  } else if (pick < 37) {
+    fputs(gen_counted ? "p" : rng() % 2 ? "u" : "red", stdout);
+  } else if (pick < 38) {
+    gen_line_range(lit);
+    fputs("d|", stdout), gen_line_range(false), fputs(rng() % 2 ? "d" : "s//-/", stdout);
+  } else {
+    gen_sub(lit);
+    fputs("|", stdout);
+    gen_counted = false;
+    gen_sub(false);
+  }
+  if (rng() % 24 == 0) fputs("<BS>", stdout);
+  fputs(rng() % 32 ? "<CR>" : "<Esc>", stdout);
+}
+
+// ex among everything else: :s and the rest, & g& @: and the selection's range, n after :s, u and . after
+static void gen_ex(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 32;
+  gen_plain_sets = true;
+  if (kind < 12 || (*lit && kind < 16)) {
+    if (*lit) gen_ex_line(true), *lit = 0;
+    else if (rng() % 6) gen_ex_line(false);
+    else printf("%d", 1 + (int)(rng() % 3)), gen_counted = true, gen_ex_line(false), gen_counted = false;
+  } else if (kind < 15) {
+    gen_count(2);
+    fputs((const char *const[]){"&", "&", "g&", "@:", "@@"}[rng() % (gen_taping ? 4 : 5)], stdout); // @@ kept in a recording would play it for ever
+  } else if (kind < 17) {
+    gen_count(2);
+    putchar("nNu."[rng() % 4]);
+  } else if (kind < 18) {
+    printf("m%c", "ab"[rng() % 2]);
+  } else {
+    gen_macro(lit, was, sure);
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
 // then up to `blk` full of blocks, then up to `aut` full of moves taken another way (dv dV d^V) among the blocks,
 // then up to `mov` full of the marks the engine keeps for itself, then up to `gop` full of moves by rows and columns,
-// then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, and the rest full of q and @.
+// then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, then up to `mac` full of q and @, and the rest full of the line after :.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1904,6 +2087,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= mac) gen_ex(&lit, &was, &sure);
       else if (i >= gm) gen_macro(&lit, &was, &sure);
       else if (i >= gp) gen_over(&lit, &was, &sure);
       else if (i >= gop) gen_gops(&lit, &was, &sure);

@@ -216,7 +216,6 @@ void room_enter(Game *g, int scr, int door) {
   g->steps = 0;
   g->wave = 0;
   g->nth = 0;
-  g->cmd = false;
   g->warned = false;
   g->in_lock = 0;
   memset(g->th, 0, sizeof g->th);

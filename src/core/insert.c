@@ -129,6 +129,7 @@ int ins_begin(Vi *v, int cmd, int n) {
   v->ins_from = v->cur;
   v->ins_save = true;
   v->ins_cmd = cmd;
+  v->ins_lit = false;
   v->ins_n = cmd == 'c' ? 1 : n;
   v->rec.ins = v->rec.n;
   v->count = v->opcount = v->op = v->wait = 0;
@@ -137,6 +138,13 @@ int ins_begin(Vi *v, int cmd, int n) {
 }
 
 int ins_key(Vi *v, int k) {
+  if (v->ins_lit) { // ^V: a letter goes in as typed. after a digit, x, o or u vim reads a number, and any other key goes in as a sign
+    v->ins_lit = false;
+    if (k < 32 || k > 126 || strchr("0123456789xXoOuU", k)) return v->gap = true, EV_BELL;
+  } else if (k == K_CTRL_V) {
+    v->ins_lit = true;
+    return EV_PENDING;
+  }
   if (k != K_ESC && k != K_CTRL_C) {
     int ev = type(v, k);
     if (ev & EV_CHANGED) vi_rec(v, k);

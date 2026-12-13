@@ -61,7 +61,7 @@ bool buf_ins(Buf *b, int r, int c, Cell x) {
 bool buf_ins_rows(Buf *b, int r, int n) {
   if (r < 0 || r > b->n || n < 0 || b->n + n > BUF_ROWS) return false;
   memmove(&b->row[r + n], &b->row[r], (size_t)(b->n - r) * sizeof(Line));
-  for (int i = 0; i < n; i++) b->row[r + i].len = 0;
+  for (int i = 0; i < n; i++) b->row[r + i].len = 0, b->row[r + i].hit = false;
   b->n += n;
   if (n) b->bare = false;
   return true;

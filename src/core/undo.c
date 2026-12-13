@@ -144,6 +144,7 @@ bool undo_step(Vi *v, bool redo) {
   const uint8_t *s = v->upool + e->off;
   for (int i = 0; i < e->nold; i++) {
     Line *l = &b->row[e->top + i];
+    l->hit = false;
     l->len = *s++;
     memcpy(l->c, s, (size_t)l->len * sizeof(Cell));
     s += (size_t)l->len * sizeof(Cell);
@@ -236,6 +237,6 @@ bool undo_step(Vi *v, bool redo) {
   v->cur.c = was.r == row ? was.c : mot_first(b, row);
   int last = b->row[v->cur.r].len - 1;
   if (v->cur.c > last) v->cur.c = last < 0 ? 0 : last;
-  v->want = v->cur.c;
+  if (was.r != row) v->want = v->cur.c; // beginline lets go of the column held for j and k. back where it began keeps it
   return true;
 }
