@@ -41,6 +41,7 @@ enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD, MISS_MARK, MISS_MARK_ODD };
 // which vim fills itself and only lets be read
 enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3, REG_BAD = -4, REG_COLON = -5, REG_SLASH = -6 };
 enum { REG_POOL = 12288, UNDO_N = 64, UNDO_POOL = 16384, REC_MAX = 128 };
+enum { JUMPS_KEEP = 16, JL_N = 100 }; // the jumps an object keeps note of. the jump list's length (JUMPLISTSIZE)
 // q and @: the most keys one recording keeps (a register's row), the most a register may have waiting to play,
 // and the most it may play for one key typed: a register that plays itself without failing stops there
 enum { TAPE_MAX = BUF_COLS, AHEAD_MAX = 4096, PLAY_MAX = 1 << 16 };
@@ -105,6 +106,9 @@ typedef struct {
   int miss_by;         // and the key that asked, ' or `, when it was a plain move. 0 when an operator was waiting on it
   Spot mark[MARK_N];   // a-z die with their row and come back with u. A-Z only move
   Spot pc, pc_was;     // where the last jump began, for '' and ``. and what that was before, should the jump go nowhere
+  Spot jl[JL_N];       // the jump list: where each jump began, the latest last. ^O walks back along it, ^I on again
+  int jl_n, jl_at;     // how many, and where ^O ^I stand in it (jl_n: past the end, at the newest)
+  bool jl_lost;        // an object made more jumps than it kept note of: the list is not vim's now
   Spot span[2];        // '[ and ']: where the text the last command changed or copied begins and ends. they stay put as the text moves
   Spot stop;           // '^: where insert mode was last left. it moves with the rows, as a-z do
   Pos ins_from;        // where the writing now going on began (Insstart): '[ once it is over
@@ -235,7 +239,7 @@ bool mot_pair(const Buf *b, Pos *p, int init, int find, bool back, bool smart, b
 // s: a selection is open, from s->at to cur, of kind s->mode. the object stretches it, or takes its place:
 // *z is then where the cursor goes, and s says where the other end and the kind end up. NULL: none is open
 typedef struct { Pos at; int mode; } Sel;
-typedef struct { Pos at[2]; int n; } Jumps; // the jumps an object made on its way, n of them: the last two kept, the latest last
+typedef struct { Pos at[JUMPS_KEEP]; int n; } Jumps; // the jumps an object made on its way, n of them: the last JUMPS_KEEP kept, the latest last
 bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl, bool *line, Sel *s, Jumps *j);
 bool obj_sent(const Buf *b, Pos cur, bool around, int n, Pos *a, Pos *z, bool *incl, Sel *s, Jumps *j);
 
@@ -280,6 +284,7 @@ int mark_index(int key);                                  // a-z: 0-25, A-Z: 26-
 void mark_reset(Vi *v);                                   // no marks, and '' leads to where the cursor stands
 void mark_jump(Vi *v);                                    // a jump begins here: '' will lead back
 void mark_jumps(Vi *v, const Jumps *j);                   // the jumps an object made, as if made one by one
+bool mark_jumplist(Vi *v, int n, Spot *to);               // ^O ^I: n along the jump list (back when < 0). false: it runs out
 void mark_check(Vi *v);                                   // a command is over. a jump that went nowhere leaves '' as it was
 bool mark_get(const Vi *v, int key, Spot *at);            // where ' or ` and this key lead. false: nowhere, and why is in *at.r (MISS_*)
 void mark_rows(Vi *v, int r1, int r2, int by, int after); // rows r1..r2 moved by `by` (MARK_GONE: cut), every row below by `after`

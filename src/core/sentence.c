@@ -2,6 +2,7 @@
 // find_first_blank, findsent_forward), kept step for step. a sentence ends at . ! or ? with any ) ] " ' after
 // it and then a blank or the row's end. a paragraph's first row (see mot_parabreak) ends one too.
 #include "vi.h"
+#include <string.h>
 
 static bool white(int c) { return c == ' ' || c == '\t'; }
 static bool any(const char *set, int c) {
@@ -83,12 +84,12 @@ bool mot_sent(const Buf *b, Pos *p, int count, bool fwd) {
   return true;
 }
 
-// a findsent that worked is a jump (setpcmark): it is kept, with the one before it
+// a findsent that worked is a jump (setpcmark): it is kept, with the ones before it
 static void sent(const Buf *b, Pos *w, bool fwd, Jumps *j) {
   Pos was = *w;
   if (!mot_sent(b, w, 1, fwd) || !j) return;
-  j->at[0] = j->at[1];
-  j->at[1] = was;
+  if (j->n >= JUMPS_KEEP) memmove(j->at, j->at + 1, (JUMPS_KEEP - 1) * sizeof *j->at);
+  j->at[j->n < JUMPS_KEEP ? j->n : JUMPS_KEEP - 1] = was;
   j->n++;
 }
 

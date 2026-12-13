@@ -1,6 +1,7 @@
 // insert mode: typed text goes into the buffer until <Esc>. what the keys do is vim's
 // (edit.c: edit, ins_bs, ins_eol, ins_esc), with 'backspace' set to cross everything. ^W cuts back a word, ^U to the
-// row's start, and both stop once where the writing began. ^T and ^D push the row's indent out or pull it in.
+// row's start, and both stop once where the writing began. ^T and ^D push the row's indent out or pull it in, and a tab
+// writes blanks to the next multiple of 8, as vim does with 'expandtab'.
 // R is insert mode that writes over the letters in its way, and a backspace puts back what it wrote over.
 // what it wrote over goes on vim's replace stack (edit.c, change.c): a 0 for each letter written, then the letter
 // that stood there, if one did. an enter puts two 0s. r puts its letters there too, and only leaving insert mode
@@ -103,6 +104,18 @@ static int type(Vi *v, int k) {
       if (over) ins_over(v, 0);
     }
     p->c++;
+  } else if (k == K_TAB) { // 'expandtab': blanks to the next multiple of 8 (ins_tab). in R the first writes over a letter
+    Line *l = &b->row[p->r];
+    for (int c = 0; c < p->c; c++)
+      if (l->c[c].ch == '\t') return v->gap = true, EV_BELL;
+    int n = 8 - p->c % 8;
+    if (l->len + n - (over && p->c < l->len) > BUF_COLS) return v->full = true, EV_BELL;
+    save(v);
+    if (over && p->c < l->len) ins_over(v, (uint8_t)l->c[p->c].ch), l->c[p->c++].ch = ' ', n--;
+    for (; n > 0; n--) {
+      buf_ins(b, p->r, p->c++, (Cell){' ', 0, 0});
+      if (over) ins_over(v, 0);
+    }
   } else if (k == K_ENTER) {
     save(v);
     if (!buf_split(b, p->r, p->c)) return v->full = true, EV_BELL;
@@ -242,7 +255,7 @@ int ins_key(Vi *v, int k) {
     v->ins_lit = true;
     return EV_PENDING;
   }
-  if (k == K_CTRL_A || k == K_CTRL_X) return v->gap = true, EV_NOKEY; // vim's, left out: the last text again, completion
+  if (k == K_CTRL_A || k == K_CTRL_X || k == K_CTRL_O) return v->gap = true, EV_NOKEY; // vim's, left out: the last text again, completion, one command
   if ((k == K_CTRL_T || k == K_CTRL_D) && !(v->keys & (1ull << SK_SHIFT))) {
     v->locked = SK_SHIFT;
     return EV_LOCKED;

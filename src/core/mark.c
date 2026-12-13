@@ -1,11 +1,22 @@
 // marks: named places that move with the text. the rules are vim's (mark.c: setmark, getmark,
-// mark_adjust, mark_col_adjust, setpcmark, checkpcmark). a-z are cut with their row. A-Z, which vim keeps
+// mark_adjust, mark_col_adjust, setpcmark, checkpcmark, cleanup_jumplist, get_jumplist). a-z are cut with their row. A-Z, which vim keeps
 // across files, stay on the row that takes its place. kept here: a-z, A-Z, the place the last jump
 // began (' or `), the two ends of the last selection (< >, which move as A-Z do), the last change or copy
-// ([ ], which never move: the next command sets them again) and where writing last stopped (^, as a-z).
+// ([ ], which never move: the next command sets them again), where writing last stopped (^, as a-z) and the
+// jump list (^O ^I, as A-Z).
 // not kept: . (vim's answer hangs on how fast the keys came: typed in one go, a run of letters is one change),
 // " 0-9 (they belong to files) and ( ) { }
 #include "vi.h"
+#include <string.h>
+
+static Spot spot(Pos p) { return (Spot){(int16_t)p.r, (int16_t)p.c}; }
+
+// a jump began here: it goes on the end of the list, the oldest falling off a full one (setpcmark)
+static void jl_push(Vi *v, Spot s) {
+  if (v->jl_n == JL_N) memmove(v->jl, v->jl + 1, (JL_N - 1) * sizeof *v->jl), v->jl_n--;
+  v->jl[v->jl_n++] = s;
+  v->jl_at = v->jl_n;
+}
 
 int mark_index(int k) { return k >= 'a' && k <= 'z' ? k - 'a' : k >= 'A' && k <= 'Z' ? MARK_LOW + k - 'A' : -1; }
 
@@ -15,6 +26,8 @@ void mark_reset(Vi *v) {
   v->pc = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
   v->pc_was.r = -1;
   v->span[0].r = v->span[1].r = v->stop.r = -1;
+  v->jl_n = 0, v->jl_lost = false;
+  jl_push(v, v->pc); // the list begins where the hero stands, as after m'
 }
 
 void mark_span(Vi *v, Pos a, Pos z) {
@@ -33,14 +46,46 @@ static bool earlier(Spot a, Spot b) { return a.r < b.r || (a.r == b.r && a.c < b
 void mark_jump(Vi *v) {
   if (v->gbusy) return; // :g made the one jump, before it began (global_exe)
   v->pc_was = v->pc;
-  v->pc = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
+  v->pc = spot(v->cur);
+  jl_push(v, v->pc);
 }
 
-// the jumps an object made, one by one: only the last two can still be seen
+// the jumps an object made, one by one
 void mark_jumps(Vi *v, const Jumps *j) {
   if (!j->n || v->gbusy) return;
-  v->pc_was = j->n > 1 ? (Spot){(int16_t)j->at[0].r, (int16_t)j->at[0].c} : v->pc;
-  v->pc = (Spot){(int16_t)j->at[1].r, (int16_t)j->at[1].c};
+  if (j->n > JUMPS_KEEP) v->jl_lost = true;
+  for (int i = 0; i < j->n && i < JUMPS_KEEP; i++) {
+    v->pc_was = v->pc;
+    v->pc = spot(j->at[i]);
+    jl_push(v, v->pc);
+  }
+}
+
+// the list loses each entry a later one shares a row with, and the newest if the cursor is on its row and ^O ^I
+// stand past the end (cleanup_jumplist)
+static void jl_clean(Vi *v) {
+  int to = 0, n = v->jl_n;
+  for (int from = 0; from < n; from++) {
+    if (v->jl_at == from) v->jl_at = to;
+    int i = from + 1;
+    while (i < n && v->jl[i].r != v->jl[from].r) i++;
+    if (i == n) v->jl[to++] = v->jl[from];
+  }
+  if (v->jl_at == n) v->jl_at = to;
+  v->jl_n = to;
+  if (to && v->jl_at == to && v->jl[to - 1].r == v->cur.r) v->jl_n--, v->jl_at--;
+}
+
+bool mark_jumplist(Vi *v, int n, Spot *to) {
+  jl_clean(v);
+  if (!v->jl_n || v->jl_at + n < 0 || v->jl_at + n >= v->jl_n) return false;
+  if (v->jl_at == v->jl_n) { // the first ^O after a jump: where the hero stands goes on the list first
+    mark_jump(v);
+    if (--v->jl_at + n < 0) return false;
+  }
+  v->jl_at += n;
+  *to = v->jl[v->jl_at];
+  return true;
 }
 
 void mark_check(Vi *v) {
@@ -77,6 +122,7 @@ void mark_rows(Vi *v, int r1, int r2, int by, int after) {
   rows(&v->pc_was, r1, r2, by, after, false);
   rows(&v->stop, r1, r2, by, after, false);
   for (int i = 0; i < 2; i++) rows(&v->was[i], r1, r2, by, after, true);
+  for (int i = 0; i < v->jl_n; i++) rows(&v->jl[i], r1, r2, by, after, true);
 }
 
 static void cols(Spot *s, int r, int by, int along, int gone) {
@@ -92,4 +138,5 @@ void mark_cols(Vi *v, int r, int by, int along, int gone) {
   cols(&v->pc_was, r, by, along, gone);
   cols(&v->stop, r, by, along, gone);
   for (int i = 0; i < 2; i++) cols(&v->was[i], r, by, along, gone);
+  for (int i = 0; i < v->jl_n; i++) cols(&v->jl[i], r, by, along, gone);
 }

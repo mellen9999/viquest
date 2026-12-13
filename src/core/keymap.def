@@ -62,6 +62,7 @@ KEY(SEARCH, STONE,  "/ ? n N",  "/?nN", "/ ? n N gn gN", "/name enter: fly to it
 KEY(STAR,   STONE,  "* #",      "*#",   "* # g* g#",   "fly to the next word like this one. #: back")
 KEY(MARK,   CHALK,  "m ' `",    "m'`",  "m ' `",       "ma: mark here. 'a: fly to its row. `a: to it")
 KEY(BACK,   CHALK,  "'' `` gi", "",     "gi",          "back from a leap. gi: back to your writing")
+KEY(JUMPS,  CHALK,  "^O ^I",    "",     "^O ^I",       "^O: back along your leaps. ^I (tab): on")
 KEY(WARP,   CHALK,  "mA 'A",    "",     "",            "mA lasts: 'A flies back from any room")
 KEY(LIGHT,  LANTERN, "v V ^V",  "vV",   "v V ^V",      "v: light, then move. V: rows. ^V: a block")
 KEY(RELIT,  LANTERN, "o gv",    "",     "gv",          "o: swap ends. gv: light the last one again")

@@ -2382,6 +2382,33 @@ static void gen_shift(int *lit, bool *was, bool *sure) {
   }
 }
 
+// the jump list: jumps of every kind, rows cut, opened, moved and joined under them, ^O and ^I (and tab) with counts
+// back and on along it, with a selection open too (it beeps and stays). and tabs typed while writing and in R
+static void gen_jumps(int *lit, bool *was, bool *sure) {
+  static const char *const jump[] = {"G", "gg", "2G", "/a<CR>", "?b<CR>", "n", "N", "%", "''", "``", "{", "}", "(", ")", "H", "L", "M", "*", "#", ":2<CR>", ":$<CR>", "'a", "`a", "u", "<C-r>"};
+  static const char *const edit[] = {"dd", "x", "J", "3J", "p", "P", "dG", ":2,3d<CR>", ":m0<CR>", "ma", "2>>", "das", "yis"};
+  uint32_t kind = rng() % 24;
+  if (kind < 8) {
+    gen_count(rng() % 3 ? 1 : 3);
+    fputs((const char *const[]){"<C-o>", "<C-o>", "<C-i>", "<Tab>"}[rng() % 4], stdout);
+  } else if (*lit) {
+    gen_block(lit, was, sure, true);
+  } else if (kind < 14) {
+    fputs(jump[rng() % (sizeof jump / sizeof *jump)], stdout);
+  } else if (kind < 18) {
+    fputs(edit[rng() % (sizeof edit / sizeof *edit)], stdout);
+  } else if (kind < 20) {
+    static const char *const bits[] = {"x", "ab", "<Tab>", "<Tab>", "<BS>", "<Space>", "<C-w>"};
+    gen_count(2);
+    fputs((const char *const[]){"i", "a", "A", "I", "o", "R", "cw"}[rng() % 7], stdout);
+    printf("<F5>");
+    for (int n = 1 + (int)(rng() % 4); n > 0; n--) fputs(bits[rng() % (sizeof bits / sizeof *bits)], stdout);
+    printf("<Esc>");
+  } else {
+    gen_block(lit, was, sure, true);
+  }
+}
+
 // typed text that cuts back as it goes, ^W a word, ^U to where the writing began, and pours registers with ^R
 static void gen_wipe_text(void) {
   static const char *const bits[] = {"x", "ab", "<Space>", ".", "<C-w>", "<C-w>", "<C-u>", "<BS>", "<CR>", "1", "<C-r>\"", "<C-r>0", "<C-r>a", "<C-r><C-r>0"};
@@ -2615,10 +2642,10 @@ static void gen_br(int *lit, bool *was, bool *sure) {
 // to `num` full of numbers for ^A ^X and letters for g?, then up to `rx` full of patterns with groups and counts,
 // then up to `zs` full of brackets left open and rows that open with { or }, then up to `off` full of patterns with
 // \zs \ze, then up to `srt` full of searches with offsets, then up to `gk` full of :sort, then up to `sh` full of g_ gI g* g#
-// gn gN, and the rest full of > < :> :< and ^T ^D while writing.
+// gn gN, then up to `jl` full of > < :> :< and ^T ^D while writing, and the rest full of ^O ^I and tabs.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000, off = n < 180000 ? n : 180000, srt = n < 190000 ? n : 190000, gk = n < 200000 ? n : 200000, sh = n < 210000 ? n : 210000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000, off = n < 180000 ? n : 180000, srt = n < 190000 ? n : 190000, gk = n < 200000 ? n : 200000, sh = n < 210000 ? n : 210000, jl = n < 220000 ? n : 220000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -2655,6 +2682,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= jl) gen_jumps(&lit, &was, &sure);
       else if (i >= sh) gen_shift(&lit, &was, &sure);
       else if (i >= gk) gen_gk(&lit, &was, &sure);
       else if (i >= srt) gen_sort(&lit, &was, &sure);

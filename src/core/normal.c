@@ -184,9 +184,7 @@ static int skill(int cmd) {
   if (cmd == ' ') tok[0] = 'l';     // space is l, and backspace h, that run on over a row's end
   if (cmd == K_BS) tok[0] = 'h';
   if (cmd & CMD_OBJ) tok[0] = (char)(cmd >> 8), tok[1] = (char)cmd;
-  if (cmd == K_CTRL_R) tok[0] = '^', tok[1] = 'R';
-  if (cmd == K_CTRL_V) tok[0] = '^', tok[1] = 'V';
-  if (cmd == K_CTRL_A || cmd == K_CTRL_X) tok[0] = '^', tok[1] = (char)(cmd + '@');
+  if (cmd > 0 && cmd < 32 && cmd != K_ENTER) tok[0] = '^', tok[1] = (char)(cmd + '@'); // ^R ^V ^A ^X ^O ^I
   if (cmd == CMD_GCA || cmd == CMD_GCX) tok[0] = 'g', tok[1] = '^', tok[2] = (char)((cmd & 0xff) + '@');
   return key_skill(tok);
 }
@@ -600,6 +598,18 @@ static int run(Vi *v, int k, int cmd) {
     if (v->op || v->vis) return vi_finish(v, ev | EV_BELL);
     undo_open(v);
     return ins_begin(v, 'i', n) | ev;
+  }
+  if (cmd == K_CTRL_O || cmd == K_TAB) { // ^O ^I (tab): back along the jump list, or on (nv_pcmark)
+    if ((lock = vi_gate(v, cmd)) > 0) return lock;
+    if (v->op || v->vis) return vi_finish(v, EV_BELL); // and a selection stays open (checkclearopq)
+    if (v->jl_lost) return v->gap = true, vi_finish(v, EV_BELL);
+    Spot to;
+    Pos was = v->cur;
+    if (!mark_jumplist(v, cmd == K_CTRL_O ? -n : n, &to) || to.r >= v->buf.n) return vi_finish(v, EV_BELL); // past the text's end: E19
+    v->cur = (Pos){to.r, to.c};
+    clamp(v);
+    v->want = v->cur.c;
+    return vi_finish(v, was.r != v->cur.r || was.c != v->cur.c ? EV_MOVED : 0);
   }
   if (cmd == CMD_GN || cmd == CMD_GNN) { // gn gN: the match lit, and an operator takes it as it takes a selection (current_search)
     if ((lock = vi_gate(v, cmd)) > 0) return lock;
