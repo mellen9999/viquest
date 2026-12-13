@@ -2811,3 +2811,213 @@ abc\ndef	1,1	O<F5><BS>"<CR><Esc> u <C-r>
 ab\n\nc dc	2,2	dG u
 ab\n\nc dc	0,0	x j J u
 ab\n\nc dc	0,0	x j dd . u
+# visual: v lights from where the cursor is, V whole rows. a selection left open is part of the answer
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	V
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v l
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v $
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v $ j
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	V j
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v v
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	V V
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v V
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	V v
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v <Esc>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	V <Esc> l
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v w <Esc> gv
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v w o
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v w o o
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	V j o
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v j O
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,4	v 3l <Esc> gv <Esc> gv o
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e x
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e X
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e D
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e c<F5>X<Esc>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e s<F5>X<Esc>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e C<F5>X<Esc>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e S<F5>X<Esc>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e y P
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e Y P
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	V d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	V j d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	V y p
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	V c<F5>X<Esc>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v $ d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v $ y p
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v $ h d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v j J
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	V j J
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v J
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	V 2j J
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e r_
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	V r_
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e ~
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e u
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v e U
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	V ~
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,6	v $ r_
+# visual: a row's end can be stood on, and the break after it is lit with the row
+one two\nthree four\nfive six	0,4	v $
+one two\nthree four\nfive six	0,4	v $ j
+one two\nthree four\nfive six	0,4	v $ j d
+one two\nthree four\nfive six	0,4	v $ o
+one two\nthree four\nfive six	0,4	v $ <Esc>
+one two\nthree four\nfive six	0,4	v $ k
+one two\nthree four\nfive six	0,4	v l l l l
+one two\nthree four\nfive six	0,4	v l l l l d
+one two\nthree four\nfive six	0,4	v $ y $ p
+one two\nthree four\nfive six	0,4	v j $ d
+one two\nthree four\nfive six	0,4	v G $ d
+one two\nthree four\nfive six	0,4	v G $ c<F5>X<Esc>
+one two\nthree four\nfive six	0,4	V G d
+one two\nthree four\nfive six	0,4	V G c<F5>X<Esc>
+one two\nthree four\nfive six	0,4	V G d u
+one two\nthree four\nfive six	0,4	v G $ d u <C-r>
+# visual: things are taken whole, and grow when asked again
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v iw
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v aw
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v iw iw
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v aw aw
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v i(
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v a(
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v i( i(
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v ib d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v ab d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v iw o iw
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v h iw
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v h aw
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v ip
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v ap
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v ap ap
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	V ip
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v ip d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v 2iw d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,13	v 2aw y P
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,8	v i"
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,8	v a"
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,8	v i" i"
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,8	v i" d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,8	v a" d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,8	v a" c<F5>X<Esc>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,8	v l i"
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,8	v i" o i"
+a (b (c d) e) f\n[x {y} z]	0,7	v i(
+a (b (c d) e) f\n[x {y} z]	0,7	v i( i(
+a (b (c d) e) f\n[x {y} z]	0,7	v a(
+a (b (c d) e) f\n[x {y} z]	0,7	v a( a(
+a (b (c d) e) f\n[x {y} z]	0,7	v a( a( a(
+a (b (c d) e) f\n[x {y} z]	0,7	v i( o i(
+a (b (c d) e) f\n[x {y} z]	0,7	v i( d
+a (b (c d) e) f\n[x {y} z]	0,7	v 2i( d
+a (b (c d) e) f\n[x {y} z]	0,7	v 2a( d
+a (b (c d) e) f\n[x {y} z]	0,7	v l a(
+a (b (c d) e) f\n[x {y} z]	0,7	v ib ab ib
+# visual: . runs the last one over as much again, from where the cursor is
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v e d w .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v e d j .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	V d .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	V j d .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v j d .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v $ d j .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v $ d l l .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v e ~ w .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v e r_ w .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	V j J .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v e c<F5>X<Esc> w .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v e d 3.
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v e d u .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v e y w .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	v iw d w .
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	0,0	V d j . u u
+# visual: p and P put the register where the selection was. p keeps the cut, P throws it away
+one two\nthree four\nfive six	0,4	yiw j v e p
+one two\nthree four\nfive six	0,4	yiw j v e p p
+one two\nthree four\nfive six	0,4	yiw j v e P P
+one two\nthree four\nfive six	0,4	yiw j v e p u
+one two\nthree four\nfive six	0,4	yy j v e p
+one two\nthree four\nfive six	0,4	yy j V p
+one two\nthree four\nfive six	0,4	yiw j V p
+one two\nthree four\nfive six	0,4	yiw j V P
+one two\nthree four\nfive six	0,4	yy j v $ p
+one two\nthree four\nfive six	0,4	yiw v $ p
+one two\nthree four\nfive six	0,4	yy G V p
+one two\nthree four\nfive six	0,4	yy G v $ p
+one two\nthree four\nfive six	0,4	yiw j v e p gv
+one two\nthree four\nfive six	0,4	yy j V p gv
+one two\nthree four\nfive six	0,4	"ayiw j v e "ap
+one two\nthree four\nfive six	0,4	yiw j v e 2p
+one two\nthree four\nfive six	0,4	yy j V 2p
+one two\nthree four\nfive six	0,4	yiw j v e p .
+one two\nthree four\nfive six	0,4	yiw j v e "_p
+one two\nthree four\nfive six	0,4	yy j V "_p
+one two\nthree four\nfive six	0,4	V G p
+one two\nthree four\nfive six	0,4	yy V G p
+one two\nthree four\nfive six	0,4	yiw V G p
+# visual: gv comes back after a change, and u brings the old one back with the text
+one two\nthree four\nfive six	0,4	v e d gv
+one two\nthree four\nfive six	0,4	V d gv
+one two\nthree four\nfive six	0,4	v e d u gv
+one two\nthree four\nfive six	0,4	v e <Esc> j v e d u gv
+one two\nthree four\nfive six	0,4	v e <Esc> dd gv
+one two\nthree four\nfive six	0,4	v e <Esc> j dd gv
+one two\nthree four\nfive six	0,4	v j <Esc> ggdd gv
+one two\nthree four\nfive six	0,4	v e <Esc> O<F5>x<Esc> gv
+one two\nthree four\nfive six	0,4	v e <Esc> 0 i<F5>xx<Esc> gv
+one two\nthree four\nfive six	0,4	v e <Esc> 0 x gv
+one two\nthree four\nfive six	0,4	V <Esc> v gv
+one two\nthree four\nfive six	0,4	v e <Esc> V gv <Esc> gv
+# visual: moves that fail, searches, marks, counts and esc
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v /lazy<CR>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v /lazy<CR> d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v ?quick<CR> d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v * d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v ma j `a
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v j ma <Esc> v `a d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v } d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v { d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v 3 <Esc>
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v f" ; d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v t" d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v G d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v gg d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	V gg d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v % d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v 2j k d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v j j <Esc> gv k d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v fz l d
+the quick (brown fox) jumps\nover "the lazy" dog\n\n  and so on\nlast row	1,0	v } } } k
+# visual: slips the answer key caught. an emptied page, a J that found one row, a put of nothing
+        	0,5	"2da[ /<CR> V d 3J v "aY gv 3P
+        \n ._{	0,6	2D 1D 4J v p
+            	0,11	dd 3J mb v r_ v p
+            	0,11	dd v p
+            	0,11	dd 3J v p
+            	0,11	dd 3J dd p
+            	0,11	dd V p
+            	0,11	dd "_P v p
+   ab \n    \n'\naa "  \n( (' "	2,0	3J yap ma mb V <Esc> Y mb 3. .
+   ab \n    \n'\naa "  \n( (' "	2,0	3J k 3. .
+   ab \n    \n'\naa "  \n( (' "	2,0	3J k 3. . u
+} ]\n         \n]	0,1	3d1d "_1P v 1F( 1p
+} ]\n         \n]	0,1	3d1d v p
+} ]\n         \n]	0,1	3d1d V p
+} ]\n         \n]	0,1	3d1d v P
+ > (""()y)a<\n{ )>]\n y )\n\n]( 	1,1	b '` r<Space> v X v $ 3{ k
+ > (""()y)a<\n{ )>]\n y )\n\n]( 	1,1	$ 3{ k
+ > (""()y)a<\n{ )>]\n y )\n\n]( 	1,1	$ 3} j
+ > (""()y)a<\n{ )>]\n y )\n\n]( 	1,1	v $ 3{ k
+(<)( "  \n             \n ")((	2,1	d4k "a1ye 3d$ dgg 1d1E v "aP V 1p P
+(<)( "  \n             \n ")((	2,1	d4k "ayy v "aP P
+ab cd\nef	1,1	v $ $ "bp gv
+ab cd\nef	1,1	$ v $ p
+ab cd\nef	1,1	v $ o $ p gv
+ (c(b ))\n\n)a\n\n)\n	4,0	cj<F5><BS><BS><Esc> u
+ (c(b ))\n\n)a\n\n)\n	4,0	cj<F5><BS><Esc> u
+ (c(b ))\n\n)a\n\n)\n	4,0	Vj S<F5><BS><BS>_<BS><Esc> u
+ (c(b ))\n\n)a\n\n)\n	4,0	cj<F5><BS><BS><BS><Esc> u
+ (c(b ))\n\n)a\n\n)\n	4,0	cj<F5><BS><BS><Esc> u <C-r>
+ (c(b ))\n\n)a\n\n)\n	4,0	cj<F5><BS><BS><Esc> u <C-r> u
+(<)( "  \n             \n ")((	2,1	d4k "a1ye 3d$ dgg 1d1E v "aP V 1p "11P

@@ -55,7 +55,7 @@ int op_run(Vi *v, int op, Range g) {
 
   // a move that stops in the first column of a later row does not take that row:
   // it ends on the row before, and takes whole rows if it began in the indent
-  if (!line && !incl && z.c == 0 && rows > 1) {
+  if (!g.vis && !line && !incl && z.c == 0 && rows > 1) {
     rows--;
     z.r--;
     if (in_indent(b, a)) {
@@ -69,7 +69,7 @@ int op_run(Vi *v, int op, Range g) {
     }
   }
   // vi's old habit: a cut over several rows that would leave only blanks takes the rows whole
-  if (op == 'd' && !line && rows > 1) {
+  if (op == 'd' && !g.vis && !line && rows > 1) {
     const Line *l = &b->row[z.r];
     int c = z.c;
     if (c < l->len) c += incl;
@@ -105,7 +105,7 @@ int op_run(Vi *v, int op, Range g) {
       buf_del_rows(b, a.r + 1, rows - 1);
       mark_rows(v, a.r + 1, a.r + rows - 1, MARK_GONE, 1 - rows);
       int last = b->row[a.r].len - 1; // where vim's cursor is when it first saves for undo: a row down, in a column of the first row
-      v->ucur = (Pos){a.r + 1, a.c > last ? (last < 0 ? 0 : last) : a.c};
+      v->ucur = (Pos){a.r + 1, g.vis || a.c <= last ? a.c : last < 0 ? 0 : last}; // a selection's cursor may stand one further
     }
     undo_save(v, a.r, 1, -1);
     changed = rows > 1 || b->row[a.r].len > 0;
@@ -165,44 +165,55 @@ static void put_cells(Line *l, int c, const uint8_t *row) {
   l->len += n;
 }
 
-int op_put(Vi *v, bool above, int n) {
-  const Reg *g = reg_get(v);
-  v->uforce = true; // vim saves for undo before it looks in the register
-  if (!g) return EV_BELL;
+// the text of a register goes in at the cursor (do_put). how: PUT_ROWS, it goes in as whole rows whatever
+// it was. PUT_SPLIT: whole rows go in where the cursor's row is broken in two. first, last: where what came
+// in begins and ends, vim's '[ and ']
+int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how, Pos *first, Pos *last) {
   Buf *b = &v->buf;
   Pos from = v->cur;
-  uint8_t text[REG_POOL];
-  memcpy(text, v->rpool + g->off, g->len);
-  int rows = g->rows;
+  *first = *last = v->cur;
+  v->uforce = true; // vim saves for undo before it looks in the register
+  if (!g) return EV_BELL;
+  int rows = g->rows, split = 0;
 
-  if (g->line) {
-    int at = above ? v->cur.r : v->cur.r + 1;
-    if (b->n + rows * n > BUF_ROWS) return v->full = true, EV_BELL;
+  if (g->line || how == PUT_ROWS) {
+    if (b->n + rows * n + (how == PUT_SPLIT) > BUF_ROWS) return v->full = true, EV_BELL;
+    if (how == PUT_SPLIT) { // the row breaks at the cursor, or after it, and the rows go in between
+      undo_save(v, v->cur.r, 1, -1);
+      buf_split(b, v->cur.r, v->cur.c + (!above && v->cur.c < b->row[v->cur.r].len));
+      split = 1;
+      above = false;
+    }
+    int at = above ? v->cur.r : v->cur.r + 1, end = row_at(text, rows - 1)[0];
     if (b->n == 1 && !b->row[0].len) undo_save(v, 0, 1, -1); // vim counts the one empty row in
     else undo_save(v, at, 0, -1);
     buf_ins_rows(b, at, rows * n);
     for (int i = 0; i < rows * n; i++) put_cells(&b->row[at + i], 0, row_at(text, i % rows));
-    mark_rows(v, at, INT16_MAX, rows * n, 0);
+    mark_rows(v, at, INT16_MAX, rows * n + split, 0);
+    *first = (Pos){at, 0};
+    *last = (Pos){at + rows * n - 1, end > 1 ? end - 1 : 0};
     v->cur = (Pos){at, mot_first(b, at)};
     v->want = v->cur.c;
     return EV_CHANGED | moved(v, from);
   }
 
   Line *l = &b->row[v->cur.r];
-  int col = v->cur.c + (!above && l->len > 0);
+  int col = v->cur.c + (!above && v->cur.c < l->len);
   undo_save(v, v->cur.r, 1, -1);
+  if (text[0]) first->c = col;
   if (rows == 1) {
     int len = text[0];
     if (l->len + len * n > BUF_COLS) return v->full = true, EV_BELL;
     for (int i = 0; i < n; i++) put_cells(l, col, text);
-    b->bare = false;
+    if (len) b->bare = false; // nothing put in leaves an empty buffer as empty as it was
     if (len) v->cur.c = col + len * n - 1;
+    *last = v->cur;
     rest(v);
     return (len ? EV_CHANGED : 0) | moved(v, from);
   }
   // text with row ends in it: the row splits around it. several copies run on, each from the end of the one before
-  int total = (rows - 1) * n, first = text[0], last = row_at(text, rows - 1)[0];
-  if (b->n + total > BUF_ROWS || col + first > BUF_COLS || last + first > BUF_COLS || last + (l->len - col) > BUF_COLS) return v->full = true, EV_BELL;
+  int total = (rows - 1) * n, head = text[0], tail = row_at(text, rows - 1)[0];
+  if (b->n + total > BUF_ROWS || col + head > BUF_COLS || tail + head > BUF_COLS || tail + (l->len - col) > BUF_COLS) return v->full = true, EV_BELL;
   int r = v->cur.r;
   buf_split(b, r, col);
   buf_ins_rows(b, r + 1, total - 1);
@@ -212,9 +223,17 @@ int op_put(Vi *v, bool above, int n) {
     put_cells(&b->row[base], b->row[base].len, text);
     for (int i = 1; i < rows; i++) put_cells(&b->row[base + i], 0, row_at(text, i));
   }
+  *last = (Pos){r + total, tail > 1 ? tail - 1 : 0};
   v->cur = (Pos){r, col};
   rest(v);
   return EV_CHANGED | moved(v, from);
+}
+
+int op_put(Vi *v, bool above, int n) {
+  Reg g;
+  uint8_t text[REG_POOL];
+  Pos first, last;
+  return op_pour(v, reg_read(v, &g, text) ? &g : NULL, text, above, n, PUT_PLAIN, &first, &last);
 }
 
 int op_join(Vi *v, int n) {
@@ -249,6 +268,7 @@ int op_join(Vi *v, int n) {
   v->uforce = true;
   undo_save(v, r, n, -1);
   b->row[r] = out;
+  b->bare = false; // a row written back, even as it was: the buffer no longer counts as empty (ml_replace)
   if (n > 1) buf_del_rows(b, r + 1, n - 1);
   for (int t = 1; t < n; t++) mark_cols(v, r + t, -t, moved_by[t], lost[t]);
   if (n > 1) mark_rows(v, r + 1, r + n - 1, MARK_GONE, 1 - n);
@@ -299,5 +319,32 @@ int op_replace(Vi *v, int ch, int n) {
   }
   v->cur.c += n - 1;
   v->want = v->cur.c;
+  return (changed ? EV_CHANGED : 0) | moved(v, from);
+}
+
+// r ~ u U over a selection: every letter from a to z (op_replace, op_tilde). the cursor is left where the caller put it
+int op_over(Vi *v, int op, int ch, Range g) {
+  Buf *b = &v->buf;
+  Pos from = v->cur, a = g.a, z = g.z;
+  bool empty = !g.line && !g.incl && a.r == z.r && a.c == z.c;
+  if (op == 'r' && (b->bare || empty)) return rest(v), 0; // nothing to do, and nothing for u to take back
+  v->uforce = true;
+  undo_save(v, a.r, z.r - a.r + 1, z.r - a.r + 1);
+  bool changed = false;
+  for (int r = a.r; r <= z.r; r++) {
+    Line *l = &b->row[r];
+    int c0 = g.line || r > a.r ? 0 : a.c, c1 = g.line || r < z.r ? l->len : z.c + g.incl;
+    for (int c = c0; c < c1 && c < l->len; c++) {
+      char was = l->c[c].ch, now = was;
+      bool low = was >= 'a' && was <= 'z', up = was >= 'A' && was <= 'Z';
+      if (op == 'r') now = (char)ch;
+      else if (low && op != 'u') now = (char)(was - 32);
+      else if (up && op != 'U') now = (char)(was + 32);
+      changed |= now != was;
+      l->c[c].ch = now;
+    }
+  }
+  if (op == 'r' && g.line) v->cur.c = 0;
+  rest(v);
   return (changed ? EV_CHANGED : 0) | moved(v, from);
 }

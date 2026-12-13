@@ -104,6 +104,19 @@ void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, 
   }
 }
 
+bool reg_read(const Vi *v, Reg *g, uint8_t *text) {
+  if (v->reg == REG_HOLE) { // the black hole pours one empty run of text, as vim's does
+    *g = (Reg){0, 1, 1, false};
+    text[0] = 0;
+    return true;
+  }
+  const Reg *have = reg_get(v);
+  if (!have) return false;
+  *g = *have;
+  memcpy(text, v->rpool + g->off, g->len);
+  return true;
+}
+
 const Reg *reg_get(const Vi *v) {
   int i = v->reg == REG_NONE || v->reg == REG_QUOTE ? v->reg_last : v->reg;
   if (i < 0 || i >= REG_N || !v->regs[i].rows) return NULL;

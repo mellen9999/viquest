@@ -31,6 +31,9 @@ void undo_open(Vi *v) {
   v->usaved_n = 0;
   v->upend = -1;
   memcpy(v->umark, v->mark, sizeof v->umark);
+  memcpy(v->uwas, v->was, sizeof v->uwas);
+  v->uwas_mode = v->was_mode;
+  v->uwas_want = v->was_want;
 }
 
 // the save still open learns how many rows it became (u_getbot)
@@ -105,6 +108,9 @@ void undo_close(Vi *v) {
   e->nsaved = (uint8_t)v->usaved_n;
   memcpy(e->saved, v->usaved, sizeof e->saved);
   memcpy(e->mark, v->umark, sizeof e->mark);
+  memcpy(e->was, v->uwas, sizeof e->was);
+  e->was_mode = (uint8_t)v->uwas_mode;
+  e->was_want = v->uwas_want;
   v->uused += len;
   v->un_at = v->un_n;
   v->ufresh = true;
@@ -148,6 +154,7 @@ bool undo_step(Vi *v, bool redo) {
   mark_jump(v);
   Spot stood[MARK_LOW];
   memcpy(stood, v->mark, sizeof stood);
+  Spot lit[2] = {v->was[0], v->was[1]};
   for (int k = 0; k < e->nsaved; k++) {
     const Saved *sv = &e->saved[redo ? k : e->nsaved - 1 - k];
     int here = redo ? sv->nold : sv->nnew, then = redo ? sv->nnew : sv->nold;
@@ -156,6 +163,15 @@ bool undo_step(Vi *v, bool redo) {
   for (int i = 0; i < MARK_LOW; i++) {
     if (e->mark[i].r >= 0) v->mark[i] = e->mark[i];
     e->mark[i] = stood[i];
+  }
+  if (e->was[0].r >= 0) { // and the last selection changes places with the one the record kept
+    int mode = v->was_mode, want = v->was_want;
+    memcpy(v->was, e->was, sizeof v->was);
+    v->was_mode = e->was_mode;
+    v->was_want = e->was_want;
+    memcpy(e->was, lit, sizeof e->was);
+    e->was_mode = (uint8_t)mode;
+    e->was_want = want;
   }
   int back = e->nold; // rows put back
   v->rewound = true;
@@ -191,11 +207,14 @@ bool undo_step(Vi *v, bool redo) {
       here = redo ? sv->nold : sv->nnew;
       then = redo ? sv->nnew : sv->nold;
     }
+    if (was.r >= top - 1 && was.r <= top + then) { // and no block after this one has a say
+      row = was.r;
+      above = -1;
+    }
     if (top >= above) continue;
     int i = 0;
     while (i < then && i < here && top + i < b->n && top + i < before.n && same(&b->row[top + i], &before.row[top + i])) i++;
-    if (was.r >= top - 1 && was.r <= top + then) row = above = was.r;
-    else if (i == then && above == INT16_MAX && k == blocks - 1) row = above = top;
+    if (i == then && above == INT16_MAX && k == blocks - 1) row = above = top;
     else if (i < then) row = above = top + i;
   }
   if (row >= b->n) row = b->n - 1;        // below the text: onto its last row

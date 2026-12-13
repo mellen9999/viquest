@@ -4,6 +4,8 @@
 // . after a change whose command now fails types nothing (vim would run the typed text as commands),
 // a search pattern is read for the common part of vim's regex and refused for the rest (search.c),
 // and the marks are a-z, A-Z and the jump-back mark (' or `): the others vim keeps are refused (mark.c).
+// visual mode is v and V, not the block. refused in it: a count before v or V, I and A, r and enter,
+// and . and ^R typed while a selection is open. dv and dV are refused too.
 #pragma once
 #include "buf.h"
 
@@ -45,8 +47,14 @@ typedef struct {
   Saved saved[SAVED_N]; // oldest first
   uint8_t nsaved;
   Spot mark[MARK_LOW];  // a-z as they stood before the command. after u, as they stood before the u
+  Spot was[2];          // and the last selection, the same way (vim: uh_visual)
+  uint8_t was_mode;
+  int was_want;
 } Undo;
-typedef struct { uint8_t key[REC_MAX]; int n, count, reg, ins; bool up, ok; } Rec; // one command as typed, less its count and register. ins: where its typed text starts, 0 none
+// one command as typed, less its count and register. ins: where its typed text starts, 0 none.
+// vis: it was typed over a selection, v or V, and . runs it over one as big: rows of them, and cols along
+// (on one row: that many cells. on more: up to that column. WANT_END: up to the row's end)
+typedef struct { uint8_t key[REC_MAX]; int n, count, reg, ins; bool up, ok; int vis, rows, cols; } Rec;
 
 typedef struct {
   Buf buf;
@@ -68,6 +76,12 @@ typedef struct {
   Spot pc, pc_was;     // where the last jump began, for '' and ``. and what that was before, should the jump go nowhere
   int mark_ch;         // the letter typed after ' or `
   int via;             // the move that carried the cursor in the last command, 0 if it was not a plain move
+  int vis;             // a selection is open: v by the letter, V by the row. 0: none
+  Pos vis_at;          // its other end, where it began. o swaps the two
+  bool vis_redo;       // . is running a command over a selection it has just laid out
+  Spot was[2];         // the last selection, for gv: where it began and where the cursor stood. was[0].r < 0: none yet
+  int was_mode, was_want; // and its kind, and the column it aimed for
+  int lit;             // the kind of selection the last command worked on, 0 if it worked on none
   uint32_t keys;       // bit per SK_* the hero owns
   int locked;          // SK_* the last key needed and did not have
   char show[12];       // pending keys, for the status line
@@ -75,6 +89,7 @@ typedef struct {
   bool wart;           // . repeated a change whose command failed this time. vim would then run the typed text
                        // as commands. this engine types nothing, on purpose. whoever reads it clears it
 
+  bool gap;            // a command vim has and this engine leaves out on purpose was asked for. whoever reads it clears it
   bool rewound;        // u or ^R just put rows back, back_rows of them from row back_top. whoever reads it clears it
   int back_top, back_rows;
 
@@ -97,6 +112,8 @@ typedef struct {
   int usaved_n;
   int upend, ulines;   // the save whose nnew is not known yet, -1 none, and how many rows the text had when it was made
   Spot umark[MARK_LOW]; // a-z as they stood when the command began
+  Spot uwas[2];         // and the last selection, as it stood when the command first saved for undo
+  int uwas_mode, uwas_want;
 
   Rec rec, dot;        // the command being typed, and the last change, for .
   int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
@@ -112,6 +129,9 @@ int vi_key(Vi *v, int key);  // returns EV_* bits
 bool vi_hooked(const Vi *v); // the last command was a find (f t F T ; ,) that moved the cursor
 bool vi_called(const Vi *v); // the last command was a search (/ ? n N * #) that found its match, be it right where the cursor stood
 bool vi_marked(const Vi *v); // the last command was a jump to a mark (' or `) that got there, be it right where the cursor stood
+// the cells a selection covers on row r: from column *a up to, not with, column *z. z one past the row's
+// length: the row's end is taken too. false: no selection is open, or it does not reach that row
+bool vi_lit(const Vi *v, int r, int *a, int *z);
 // where one move would take the cursor from where it stands, without making it. cmd g: gg. ch: the letter
 // for f t F T. false: the hero does not hold the key, or the move fails, or it goes nowhere
 bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to);
@@ -133,8 +153,11 @@ bool mot_match(const Buf *b, Pos *p);
 bool mot_pair(const Buf *b, Pos *p, int init, int find, bool back, bool smart, bool esc);
 
 // text objects (textobj.c): iw a( i" ap and the rest. which: i or a. false: there is none here,
-// and *z is where the failed search leaves the cursor
-bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl, bool *line);
+// and *z is where the failed search leaves the cursor.
+// s: a selection is open, from s->at to cur, of kind s->mode. the object stretches it, or takes its place:
+// *z is then where the cursor goes, and s says where the other end and the kind end up. NULL: none is open
+typedef struct { Pos at; int mode; } Sel;
+bool obj_find(const Buf *b, Pos cur, int which, int kind, int n, Pos *a, Pos *z, bool *incl, bool *line, Sel *s);
 
 // search (search.c). the pattern is the one last set
 bool find_set(Vi *v, int dir, const char *typed);        // the line typed after / or ? becomes the pattern. false: nothing to look for
@@ -145,7 +168,8 @@ bool find_go(const Vi *v, Pos *p, int n, bool rev);       // the nth match from 
 // end: 0 when no match begins at that column, else one more than where it ends. any: the row holds one
 typedef struct { uint8_t end[BUF_ROWS][BUF_COLS + 1]; bool any[BUF_ROWS]; } Hits;
 bool find_map(const Vi *v, Hits *h);                                   // false: no pattern, or one that is not read here
-bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back); // the nth match from p. false: none, p stays
+// the nth match from p. past: the cursor may rest on a row's end, as it may with a selection open. false: none, p stays
+bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past);
 
 // marks (mark.c)
 int mark_index(int key);                                  // a-z: 0-25, A-Z: 26-51, else -1
@@ -157,12 +181,15 @@ void mark_rows(Vi *v, int r1, int r2, int by, int after); // rows r1..r2 moved b
 void mark_cols(Vi *v, int r, int rows, int cols, int gone); // row r became part of the row `rows` away: its marks move that far and `cols` along. gone: the blanks it lost in front
 
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
-typedef struct { Pos a, z; bool incl, line, one; } Range; // one: a move whose cut always goes to register 1
+typedef struct { Pos a, z; bool incl, line, one, vis; } Range; // one: a move whose cut always goes to register 1. vis: it was a selection
 int op_run(Vi *v, int op, Range g);           // d c y
 int op_put(Vi *v, bool before, int n);        // p P
+enum { PUT_PLAIN, PUT_ROWS, PUT_SPLIT };
+int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool before, int n, int how, Pos *first, Pos *last); // p P with a register read earlier
 int op_join(Vi *v, int n);                    // J
 int op_tilde(Vi *v, int n);                   // ~
 int op_replace(Vi *v, int ch, int n);         // r
+int op_over(Vi *v, int op, int ch, Range g);  // r ~ u U over a selection. ch: the letter for r
 
 // insert mode (insert.c)
 int ins_begin(Vi *v, int cmd, int n);         // i a I A o O, or c once its cut is done (cmd 'c')
@@ -171,6 +198,7 @@ int ins_key(Vi *v, int key);
 // registers (reg.c)
 void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line);
 const Reg *reg_get(const Vi *v);              // what p would put, NULL when nothing
+bool reg_read(const Vi *v, Reg *g, uint8_t *text); // the same, copied out into text (REG_POOL bytes), for whoever changes the registers before putting. false: nothing
 int reg_name(int key);                        // the register a key names after ", less than REG_QUOTE when none
 int pack_cells(const Cell *c, int n, uint8_t *out);
 bool pool_put(uint8_t *pool, int cap, int *used, int off, int old, const uint8_t *data, int n);
@@ -183,7 +211,17 @@ void undo_close(Vi *v);                       // it is over: remember what it ch
 bool undo_step(Vi *v, bool redo);             // false: nothing to undo
 void undo_amend(Vi *v);                       // the world changed the text because of the command just over: its record takes that in
 
+// visual mode (visual.c)
+enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_OBJ = 1 << 16 }; // an object is CMD_OBJ | i or a << 8 | its key
+enum { VIS_MOVE = -1 };
+// a whole command typed while a selection is open, or v V gv typed when none is. key: its last key (the letter for r).
+// n: its count.
+// returns EV_* bits, or VIS_MOVE: it is a move like any other, for normal.c to make
+int vis_key(Vi *v, int cmd, int key, int n, bool counted);
+void vis_redo(Vi *v, const Rec *d);           // . lays out a selection as big as the one the command was typed over
+
 // normal.c, for the other modes
+int vi_gate(Vi *v, int cmd);                  // 0 when the hero may use the command, else the event to return. -1: no such command
 void vi_rec(Vi *v, int key);
 void vi_commit(Vi *v);                        // the command just typed is now what . repeats
 int vi_finish(Vi *v, int ev);

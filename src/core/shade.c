@@ -75,7 +75,7 @@ static void relax(Search *q, Pos from, int d, Step s) {
   q->v->cur = from;
   q->v->want = from.r * BUF_COLS + from.c == q->start ? q->want : from.c;
   if (s.cmd == 'n' || s.cmd == 'N') { // the page's matches are worked out once, not once a cell
-    if (!find_step(&q->v->buf, &q->hits, &to, s.n ? s.n : 1, (q->v->pat_dir == '?') != (s.cmd == 'N')) || same(to, from)) return;
+    if (!find_step(&q->v->buf, &q->hits, &to, s.n ? s.n : 1, (q->v->pat_dir == '?') != (s.cmd == 'N'), false) || same(to, from)) return;
   } else if (!vi_peek(q->v, s.cmd, s.n ? s.n : 1, s.n != 0, s.ch, &to)) {
     return;
   }

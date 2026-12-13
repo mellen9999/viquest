@@ -6,7 +6,7 @@ pcall(vim.cmd, 'mapclear!')
 -- <F5> stands before typed text: when the command did not start insert mode, the text is thrown away
 -- instead of running as commands. in insert mode it does nothing
 vim.keymap.set('i', '<F5>', '<Nop>')
-vim.keymap.set('n', '<F5>', function() repeat local c = vim.fn.getchar(0) until c == 0 or c == 27 end) -- text always ends in <Esc>
+vim.keymap.set({ 'n', 'x' }, '<F5>', function() repeat local c = vim.fn.getchar(0) until c == 0 or c == 27 end) -- text always ends in <Esc>
 -- typed as one :normal, silently: a message on screen makes vim pause a second before the next insert.
 -- setting undolevels closes the undo block, as typing the next command by hand would
 local feed = function(keys)
@@ -20,12 +20,17 @@ for line in cases:gmatch('[^\n]+') do
     vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'a' })
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
     feed('x')
-    for reg in ('"0123456789abcdefghijklmnopqrstuvwxyz-'):gmatch('.') do vim.fn.setreg(reg, {}) end
+    -- an emptied register still knows whether it last held rows, and a selection replaced from it (vp) breaks
+    -- the row in two if it did. so each is first made to hold plain text: empty the way a new vim's are
+    for reg in ('"0123456789abcdefghijklmnopqrstuvwxyz-'):gmatch('.') do
+      vim.fn.setreg(reg, 'x', 'c')
+      vim.fn.setreg(reg, {})
+    end
     vim.o.undolevels = -1
     vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(text, '\\n', { plain = true }))
     vim.o.undolevels = 1000
     vim.api.nvim_win_set_cursor(0, { tonumber(r) + 1, tonumber(c) })
-    vim.cmd('delmarks a-zA-Z') -- no marks, and '' leads back to where the case began
+    vim.cmd('delmarks a-zA-Z<>') -- no marks, no last selection, and '' leads back to where the case began
     vim.cmd("normal! m'")
     vim.fn.setcharsearch({ char = '' })
     vim.fn.setreg('/', '') -- no last pattern, and the next n goes forward
@@ -34,6 +39,14 @@ for line in cases:gmatch('[^\n]+') do
     for cmd in keys:gmatch('%S+') do feed(cmd) end
     local cur = vim.api.nvim_win_get_cursor(0)
     local out = table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\\n')
-    io.write(line, '\t', out, '\t', cur[1] - 1, ',', cur[2], '\n')
+    io.write(line, '\t', out, '\t', cur[1] - 1, ',', cur[2])
+    -- a selection left open is part of the answer: its kind and where it began. then it is closed, for the next case
+    local mode = vim.fn.mode()
+    if mode == 'v' or mode == 'V' then
+      local at = vim.fn.getpos('v')
+      io.write(',', mode, ',', at[2] - 1, ',', at[3] - 1)
+      vim.cmd('silent! execute "normal! \\<Esc>"')
+    end
+    io.write('\n')
   end
 end

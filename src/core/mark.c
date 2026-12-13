@@ -1,13 +1,15 @@
 // marks: named places that move with the text. the rules are vim's (mark.c: setmark, getmark,
 // mark_adjust, mark_col_adjust, setpcmark, checkpcmark). a-z are cut with their row. A-Z, which vim keeps
 // across files, stay on the row that takes its place. kept here: a-z, A-Z, and the place the last jump
-// began (' or `). not kept: [ ] < > . ^ " 0-9 ( ) { }
+// began (' or `). the two ends of the last selection move as A-Z do, for gv, though no ' leads to them.
+// not kept: [ ] < > . ^ " 0-9 ( ) { }
 #include "vi.h"
 
 int mark_index(int k) { return k >= 'a' && k <= 'z' ? k - 'a' : k >= 'A' && k <= 'Z' ? MARK_LOW + k - 'A' : -1; }
 
 void mark_reset(Vi *v) {
   for (int i = 0; i < MARK_N; i++) v->mark[i].r = -1;
+  v->was[0].r = v->was[1].r = -1;
   v->pc = (Spot){(int16_t)v->cur.r, (int16_t)v->cur.c};
   v->pc_was.r = -1;
 }
@@ -41,6 +43,7 @@ void mark_rows(Vi *v, int r1, int r2, int by, int after) {
   for (int i = 0; i < MARK_N; i++) rows(&v->mark[i], r1, r2, by, after, i >= MARK_LOW);
   rows(&v->pc, r1, r2, by, after, false);
   rows(&v->pc_was, r1, r2, by, after, false);
+  for (int i = 0; i < 2; i++) rows(&v->was[i], r1, r2, by, after, true);
 }
 
 static void cols(Spot *s, int r, int by, int along, int gone) {
@@ -54,4 +57,5 @@ void mark_cols(Vi *v, int r, int by, int along, int gone) {
   for (int i = 0; i < MARK_N; i++) cols(&v->mark[i], r, by, along, gone);
   cols(&v->pc, r, by, along, gone);
   cols(&v->pc_was, r, by, along, gone);
+  for (int i = 0; i < 2; i++) cols(&v->was[i], r, by, along, gone);
 }

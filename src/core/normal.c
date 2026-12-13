@@ -6,7 +6,6 @@
 #include "item.h"
 #include <string.h>
 
-enum { CMD_GG = 'g' << 8 | 'g', CMD_OBJ = 1 << 16 }; // an object is CMD_OBJ | i or a << 8 | its key
 enum { MO_OK, MO_SOFT, MO_FAIL };                    // soft: a plain move beeps, an operator still runs
 enum { W_KEEP, W_SET, W_OK, W_END };                 // what the move does to the aimed column
 
@@ -29,6 +28,7 @@ void vi_fresh(Vi *v) {
   v->un_n = v->un_at = v->uused = 0;
   v->uopen = false;
   v->mode = MODE_NORMAL;
+  v->vis = 0;
   vi_reset(v);
 }
 
@@ -36,7 +36,7 @@ void vi_reset(Vi *v) {
   v->count = v->opcount = v->op = v->wait = 0;
   v->reg = REG_NONE;
   v->reg_up = false;
-  v->rec.n = v->rec.ins = 0;
+  v->rec.n = v->rec.ins = v->rec.vis = 0;
   v->rec.ok = true;
   v->show[0] = 0;
   if (v->mode == MODE_SEARCH) v->mode = MODE_NORMAL;
@@ -53,9 +53,9 @@ bool vi_marked(const Vi *v) { return in("'`", v->via); }
 static int row_len(const Vi *v, int r) { return v->buf.row[r].len; }
 static bool blank(int c) { return c == ' ' || c == '\t'; }
 
-// normal mode never rests past the last character of a row
+// normal mode never rests past the last character of a row. a selection may reach one further, onto the row's end
 static void clamp(Vi *v) {
-  int last = row_len(v, v->cur.r) - 1;
+  int last = row_len(v, v->cur.r) - !v->vis;
   if (v->cur.c > last) v->cur.c = last;
   if (v->cur.c < 0) v->cur.c = 0;
 }
@@ -85,13 +85,18 @@ static int pending(Vi *v, int k) {
   return EV_PENDING;
 }
 
-// 0 when the hero may use the command, else the event to return. -1: no such command
-static int gate(Vi *v, int cmd) {
+// the skill a command asks for. -1: no such command
+static int skill(int cmd) {
   char tok[3] = {(char)cmd, 0, 0};
-  if (cmd == CMD_GG) tok[1] = 'g';
+  if (cmd == CMD_GG || cmd == CMD_GV) tok[0] = 'g', tok[1] = (char)cmd;
   if (cmd & CMD_OBJ) tok[0] = (char)(cmd >> 8), tok[1] = (char)cmd;
   if (cmd == K_CTRL_R) tok[0] = '^', tok[1] = 'R';
-  int sk = key_skill(tok);
+  return key_skill(tok);
+}
+
+// 0 when the hero may use the command, else the event to return. -1: no such command
+int vi_gate(Vi *v, int cmd) {
+  int sk = skill(cmd);
   if (sk < 0) return -1;
   if (v->keys & (1u << sk)) return 0;
   v->locked = sk;
@@ -109,7 +114,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   int last = row_len(v, p->r) - 1;
 
   if (cmd & CMD_OBJ) {
-    if (!obj_find(b, v->cur, cmd >> 8 & 0xff, cmd & 0xff, n, &m.from, &m.to, &m.incl, &m.line)) m.res = MO_FAIL;
+    if (!obj_find(b, v->cur, cmd >> 8 & 0xff, cmd & 0xff, n, &m.from, &m.to, &m.incl, &m.line, NULL)) m.res = MO_FAIL;
     return m;
   }
   switch (cmd) {
@@ -119,7 +124,10 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
     break;
   case 'l':
     m.want = W_OK;
-    if (!op) {
+    if (v->vis) { // a selection may step onto the row's end, and no further
+      if (p->c > last) m.res = MO_SOFT;
+      else p->c = p->c + n <= last ? p->c + n : last + 1;
+    } else if (!op) {
       if (!mot_right(b, p, n)) m.res = MO_SOFT;
     } else if (p->c + n <= last) {
       p->c += n;
@@ -159,7 +167,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
     m.want = W_END;
     m.incl = true;
     if (n > 1 && !mot_down(b, p, n - 1)) m.res = MO_FAIL;
-    else p->c = row_len(v, p->r) > 0 ? row_len(v, p->r) - 1 : 0;
+    else p->c = row_len(v, p->r) > 0 ? row_len(v, p->r) - !v->vis : 0;
     break;
   case 'f': case 't': case 'F': case 'T': case ';': case ',': {
     m.want = W_OK;
@@ -176,8 +184,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
     if (p->r > b->n - 1) p->r = b->n - 1;
     p->c = mot_first(b, p->r);
     break;
-  case '{': case '}':
-    m.want = W_OK;
+  case '{': case '}': // the held column is let go even when the move fails (nv_findpar)
     m.one = true;
     if (!mot_para(b, p, n, cmd == '}', &m.incl)) m.res = MO_FAIL;
     break;
@@ -203,7 +210,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
       m.res = MO_FAIL;
       break;
     }
-    int end = b->row[s.r].len - 1;
+    int end = b->row[s.r].len - !v->vis;
     *p = (Pos){s.r, cmd == '`' ? (s.c > end ? (end < 0 ? 0 : end) : s.c) : mot_first(b, s.r)};
     m.line = cmd == '\'';
     m.one = !m.line;
@@ -220,7 +227,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   }
   }
   // w and e may stop past the end of a row. vim pulls the cursor back and takes that last character
-  if (in("wWeE", cmd) && before(v->cur, *p) && p->c > 0 && p->c >= row_len(v, p->r)) {
+  if (!v->vis && in("wWeE", cmd) && before(v->cur, *p) && p->c > 0 && p->c >= row_len(v, p->r)) {
     p->c--;
     m.incl = true;
   }
@@ -266,7 +273,7 @@ static int go(Vi *v, int cmd, Mo m) {
 // d c y over what a move covered
 static int operate(Vi *v, int op, Mo m) {
   undo_open(v);
-  int ev = op_run(v, op, (Range){m.from, m.to, m.incl, m.line, m.one});
+  int ev = op_run(v, op, (Range){m.from, m.to, m.incl, m.line, m.one, false});
   if (op == 'c' && !(ev & EV_BELL)) return ev | ins_begin(v, 'c', 1);
   if (op == 'd' && !(ev & EV_BELL)) vi_commit(v);
   return vi_finish(v, ev);
@@ -283,17 +290,25 @@ static int again(Vi *v, int n, bool counted) {
   v->reg = d.reg;
   v->reg_up = d.up;
   v->dot.n = 0; // set again by the command, if it gets as far as being a change
-  int ev = 0;
+  if (d.vis) vis_redo(v, &d);
+  int ev = 0, lit = 0;
   for (int i = 0; i < d.n; i++) {
     if (d.ins && i == d.ins && v->mode != MODE_INSERT) { // the command failed this time: its text is not typed
       v->wart = true;
       break;
     }
     ev |= vi_key(v, d.key[i]);
+    if (v->lit) lit = v->lit;
   }
   if (v->mode != MODE_NORMAL) ev |= vi_key(v, K_ESC);
+  v->lit = lit; // what it worked on was lit, whatever was typed after
+  v->vis = 0;
+  v->vis_redo = false;
   vi_finish(v, 0);
-  v->dot = v->dot.n ? d : was; // the new count and register stay only when the command ran, like vim
+  bool took = v->dot.n != 0;
+  int found = v->dot.count;
+  v->dot = took ? d : was; // the new count and register stay only when the command ran, like vim
+  if (took && !d.vis) v->dot.count = found; // and a J that found fewer rows than it was asked for keeps the number it found
   v->locked = -1;
   return ev & (EV_MOVED | EV_CHANGED | EV_BELL);
 }
@@ -308,11 +323,16 @@ static int run(Vi *v, int k, int cmd) {
   v->rec.reg = v->reg;
   v->rec.up = v->reg_up;
 
+  if (!v->op && (v->vis || cmd == 'v' || cmd == 'V' || cmd == CMD_GV)) { // a selection is open, or is asked for
+    int ev = vis_key(v, cmd, k, n, counted);
+    if (ev != VIS_MOVE) return ev;
+  }
+
   // the short forms: x X D C s are dl dh d$ c$ cl, S and Y are cc and yy
   int op = v->op;
   bool rows = op && k == op && cmd == k;
   if (!op && in("xXDCsSY", cmd)) {
-    if ((lock = gate(v, cmd)) > 0) return lock;
+    if ((lock = vi_gate(v, cmd)) > 0) return lock;
     op = in("xXD", cmd) ? 'd' : cmd == 'Y' ? 'y' : 'c';
     rows = cmd == 'S' || cmd == 'Y';
     cmd = cmd == 'x' || cmd == 's' ? 'l' : cmd == 'X' ? 'h' : '$';
@@ -325,7 +345,7 @@ static int run(Vi *v, int k, int cmd) {
   }
 
   if (!op && (in("iaIAoOpPu.J~", cmd) || cmd == K_CTRL_R)) {
-    if ((lock = gate(v, cmd)) > 0) return lock;
+    if ((lock = vi_gate(v, cmd)) > 0) return lock;
     if (cmd == '.') return again(v, n, counted);
     if (cmd == 'u' || cmd == K_CTRL_R) {
       bool any = false;
@@ -340,9 +360,10 @@ static int run(Vi *v, int k, int cmd) {
     return vi_finish(v, ev);
   }
 
-  lock = gate(v, cmd);
+  lock = vi_gate(v, cmd);
   // a count or an operator followed by something that is not a move is thrown away, like vim
-  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rm\"", cmd) || cmd == K_CTRL_R) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
+  if (v->op && (cmd == 'v' || cmd == 'V')) v->gap = true; // dv and dV, left out: vim would make the coming move go by letters, or by rows
+  if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rm\"vV", cmd) || cmd == K_CTRL_R || cmd == CMD_GV) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
 
   if (in("*#", cmd) && !find_star(v, cmd)) return vi_finish(v, EV_BELL);
@@ -367,7 +388,8 @@ static int normal(Vi *v, int k) {
 
   if (k == K_ESC || k == K_CTRL_C) {
     bool had = !vi_idle(v);
-    return vi_finish(v, had ? 0 : EV_NOKEY);
+    if (v->vis && !v->wait) return vis_key(v, K_ESC, k, 1, false); // a key waiting for its second key is dropped. anything else: the selection closes
+    return vi_finish(v, had || v->vis ? 0 : EV_NOKEY);
   }
 
   if (v->wait) { // the second key of f t F T g r " and of an object
@@ -382,8 +404,10 @@ static int normal(Vi *v, int k) {
     }
     vi_rec(v, k);
     if (first == 'g') {
-      if (k != 'g') return vi_finish(v, EV_BELL);
-      cmd = CMD_GG;
+      if (k != 'g' && k != 'v') return vi_finish(v, EV_BELL);
+      cmd = k == 'g' ? CMD_GG : CMD_GV;
+    } else if (first == 'r' && v->vis) {
+      return vis_key(v, 'r', k, 1, false);
     } else if (first == 'r') {
       undo_open(v);
       int n = v->count ? v->count : 1;
@@ -425,18 +449,20 @@ static int normal(Vi *v, int k) {
       return pending(v, k);
     }
     if (k == '"' && !v->op) {
-      if ((lock = gate(v, k)) > 0) return lock;
+      if ((lock = vi_gate(v, k)) > 0) return lock;
       v->wait = k;
       return pending(v, k);
     }
-    if (in("ftFTg'`", k) || (in("rm", k) && !v->op) || (v->op && (k == 'i' || k == 'a'))) {
-      if (!(v->op && (k == 'i' || k == 'a')) && (lock = gate(v, k == 'g' ? CMD_GG : k)) > 0) return lock;
+    bool obj = (v->op || v->vis) && (k == 'i' || k == 'a'); // an object's first key
+    if (in("ftFTg'`", k) || (in("rm", k) && !v->op) || obj) {
+      bool gv = k == 'g' && !v->op && skill(CMD_GV) >= 0 && (v->keys & (1u << skill(CMD_GV))); // g may be the start of gv
+      if (!obj && !gv && (lock = vi_gate(v, k == 'g' ? CMD_GG : k)) > 0) return lock;
       v->wait = k;
       vi_rec(v, k);
       return pending(v, k);
     }
-    if (in("dcy", k) && !v->op) {
-      if ((lock = gate(v, k)) > 0) return lock;
+    if (in("dcy", k) && !v->op && !v->vis) {
+      if ((lock = vi_gate(v, k)) > 0) return lock;
       v->op = k;
       v->opcount = v->count;
       v->count = 0;
@@ -444,7 +470,7 @@ static int normal(Vi *v, int k) {
       return pending(v, k);
     }
     if (k == '/' || k == '?') { // the rest of the command is a line of text
-      if ((lock = gate(v, k)) > 0) return lock;
+      if ((lock = vi_gate(v, k)) > 0) return lock;
       vi_rec(v, k);
       v->mode = MODE_SEARCH;
       v->line_dir = k;
@@ -483,6 +509,6 @@ static int line_key(Vi *v, int k) {
 int vi_key(Vi *v, int k) {
   v->ufresh = false;
   v->locked = -1;
-  v->via = 0;
+  v->via = v->lit = 0;
   return v->mode == MODE_INSERT ? ins_key(v, k) : v->mode == MODE_SEARCH ? line_key(v, k) : normal(v, k);
 }

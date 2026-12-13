@@ -218,19 +218,19 @@ bool find_map(const Vi *v, Hits *h) {
   return true;
 }
 
-bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back) {
+bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past) {
   Pos to = *p;
   while (n-- > 0)
     if (!seek(b, h, &to, back)) return false;
   int last = b->row[to.r].len - 1; // a match on a row's end: normal mode rests on the last character
-  if (to.c > last) to.c = last < 0 ? 0 : last;
+  if (!past && to.c > last) to.c = last < 0 ? 0 : last;
   *p = to;
   return true;
 }
 
 bool find_go(const Vi *v, Pos *p, int n, bool rev) {
   Hits h;
-  return find_map(v, &h) && find_step(&v->buf, &h, p, n, (v->pat_dir == '?') != rev);
+  return find_map(v, &h) && find_step(&v->buf, &h, p, n, (v->pat_dir == '?') != rev, v->vis);
 }
 
 bool find_set(Vi *v, int dir, const char *typed) {

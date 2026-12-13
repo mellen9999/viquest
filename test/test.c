@@ -88,16 +88,19 @@ static void test_golden(const char *path) {
       p = tab + 1;
     }
     if (k != 4) continue;
-    int r, c, er, ec;
-    if (sscanf(fld[1], "%d,%d", &r, &c) != 2 || sscanf(fld[4], "%d,%d", &er, &ec) != 2) continue;
+    int r, c, er, ec, ar = 0, ac = 0, got_n;
+    char mode = 0; // a selection left open: its kind and where it began
+    if (sscanf(fld[1], "%d,%d", &r, &c) != 2 || (got_n = sscanf(fld[4], "%d,%d,%c,%d,%d", &er, &ec, &mode, &ar, &ac)) < 2) continue;
+    if (got_n != 2 && got_n != 5) continue;
     bool odd = false;
     load_text(&v, fld[0]);
     v.cur = (Pos){r, c};
     v.want = c;
     mark_reset(&v); // as the answer key does it: no marks, and '' leads to where the case begins
     for (const char *s = fld[2]; *s;) { // commands are split by spaces. a real space key is <Space>
-      if (*s == ' ') {
+      if (*s == ' ') { // a command vim is left waiting in gets an esc when the typed keys run out
         s++;
+        if (v.mode != MODE_NORMAL || !vi_idle(&v)) vi_key(&v, K_ESC);
       } else if (!strncmp(s, "<F5>", 4)) { // typed text follows: skip it when the command did not start insert mode
         s += 4;
         if (v.mode != MODE_INSERT) s += strcspn(s, " ");
@@ -106,13 +109,16 @@ static void test_golden(const char *path) {
         if (v.miss == MISS_ODD || v.miss == MISS_MARK_ODD) odd = true;
       }
     }
-    if (v.full || v.wart || odd) { // outgrew the engine's buffer, or met a vim habit or a pattern left out on purpose: proves nothing
+    if (v.mode != MODE_NORMAL || !vi_idle(&v)) vi_key(&v, K_ESC);
+    if (v.full || v.wart || v.gap || odd) { // outgrew the engine's buffer, or met a vim habit or a pattern left out on purpose: proves nothing
       full++;
       continue;
     }
     dump_text(&v, got, sizeof got);
-    CHECK(!strcmp(got, fld[3]) && v.cur.r == er && v.cur.c == ec,
-          "golden: [%s] at %d,%d keys [%s]: vim [%s] %d,%d  ours [%s] %d,%d", fld[0], r, c, fld[2], fld[3], er, ec, got, v.cur.r, v.cur.c);
+    bool lit = v.vis == mode && (!mode || (v.vis_at.r == ar && v.vis_at.c == ac));
+    CHECK(!strcmp(got, fld[3]) && v.cur.r == er && v.cur.c == ec && lit,
+          "golden: [%s] at %d,%d keys [%s]: vim [%s] %s  ours [%s] %d,%d,%c,%d,%d", fld[0], r, c, fld[2], fld[3], fld[4], got, v.cur.r, v.cur.c, v.vis ? v.vis : '-',
+          v.vis_at.r, v.vis_at.c);
     n++;
   }
   fclose(f);
@@ -1204,6 +1210,7 @@ static int beam(int argc, char **argv) {
 // commands are split by spaces, one command per token: vim drops what was typed ahead when a command fails
 static const char gen_alpha[] = "ab_c1  .,(x  -  )[]{}ab  ";
 static const char gen_quoted[] = "ab \"c\" 'x' <a> (b) \"  ' ";
+static const char gen_nested[] = "(a (b) c) ((  )) {x} [(y)] \"a\" <(>) ";
 
 static void gen_count(int max) {
   if (rng() % 3 == 0) printf("%d", 1 + (int)(rng() % (uint32_t)max));
@@ -1369,17 +1376,80 @@ static void gen_mark(void) {
   }
 }
 
+// visual mode: a selection opened, stretched, turned round, closed, opened again, worked on, with anything else
+// between. lit: the kind of selection open, as far as the keys tell (0 none, ? one of a kind not known: an object
+// may have changed it). was: one has been closed before, so gv has something to open. sure: one is open for
+// certain. after gv it is not: the rows gv wants may be gone. while unsure, nothing is typed that would mean
+// much else with no selection open
+static void gen_visual(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 32;
+  if (*lit && kind >= 28) { // an object: it stretches the selection, or takes its place. the same one again grows it
+    static const char *const family[] = {"w", "W", "(", "b", "{", "[", "<lt>", "\"", "'", "p", ")", "B"};
+    if (rng() % 2) {
+      gen_object();
+    } else {
+      const char *f = family[rng() % (sizeof family / sizeof *family)];
+      for (int n = 2 + (int)(rng() % 3); n > 0; n--) {
+        if (rng() % 6 == 0) fputs("o ", stdout);
+        gen_count(2);
+        printf("%c%s%s", "ia"[rng() % 2], f, n > 1 ? " " : "");
+      }
+    }
+    *lit = '?';
+    return;
+  }
+  if (!*lit) {
+    if (kind < 9) *lit = "vV"[rng() % 2], *sure = true, putchar(*lit);
+    else if (kind < 12 && *was) *lit = '?', *sure = false, fputs("gv", stdout);
+    else if (kind < 15) gen_mark();
+    else gen_cmd(2);
+  } else if (kind < 8) {
+    gen_move();
+  } else if (kind < 10) {
+    gen_search();
+  } else if (kind < 11) {
+    printf("%c%c", "'`"[rng() % 2], "ab'`A"[rng() % 5]);
+  } else if (kind < 12) {
+    printf("m%c", "abA"[rng() % 3]);
+  } else if (kind < 14) {
+    putchar("oO"[rng() % 2]);
+  } else if (kind < 15 && *lit != '?') { // the same letter closes it, the other changes its kind
+    int c = "vV"[rng() % 2];
+    putchar(c);
+    if (*lit == c) *lit = 0, *was = true;
+    else *lit = c;
+  } else if (kind < 16) {
+    fputs("<Esc>", stdout);
+    *lit = 0, *was = true;
+  } else if (kind < 17) {
+    fputs("gv", stdout);
+    *lit = '?';
+  } else { // an operator closes it
+    static const char *const ops[] = {"d", "d", "x", "X", "D", "y", "y", "Y", "c", "c", "s", "C", "S", "r", "r", "~", "u", "U", "J", "J", "p", "p", "p", "P", "P"};
+    const char *op = ops[rng() % (sizeof ops / sizeof *ops)];
+    if (strchr("pP", *op)) gen_count(3);
+    if (!*sure && *op == 'c') op = "s";
+    if (!*sure && *op == 'U') op = "~";
+    gen_reg();
+    fputs(op, stdout);
+    if (strchr("csCS", *op)) gen_text();
+    if (*op == 'r') gen_char(gen_alpha[rng() % (sizeof gen_alpha - 1)]);
+    *lit = 0, *was = true;
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
-// `top` search too, and the rest are longer and full of marks.
+// `top` search too, then up to `far` longer ones full of marks, and the rest are longer still and full of selections.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
     size_t o = 0;
     int len[5];
     const char *alpha = i >= old && rng() % 4 == 0 ? gen_quoted : gen_alpha;
+    if (i >= far && rng() % 3 == 0) alpha = gen_nested;
     size_t na = strlen(alpha);
     for (int r = 0; r < rows; r++) {
       if (r) text[o++] = '\\', text[o++] = 'n';
@@ -1391,9 +1461,12 @@ static int cases(int n) {
     text[o] = 0;
     int r = (int)(rng() % (uint32_t)rows), c = len[r] ? (int)(rng() % (uint32_t)len[r]) : 0;
     printf("%s\t%d,%d\t", text, r, c);
-    for (int k = i < top ? 1 + (int)(rng() % 4) : 3 + (int)(rng() % 6); k > 0; k--) {
+    int lit = 0;
+    bool was = false, sure = true;
+    for (int k = i < top ? 1 + (int)(rng() % 4) : i < far ? 3 + (int)(rng() % 6) : 4 + (int)(rng() % 8); k > 0; k--) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
-      else gen_mark();
+      else if (i < far) gen_mark();
+      else gen_visual(&lit, &was, &sure);
       if (k > 1) putchar(' ');
     }
     putchar('\n');
