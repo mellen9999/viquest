@@ -1079,7 +1079,7 @@ static void test_pass(void) {
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
-                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f" "qqa@@a\n";
+                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f" "qqa@@a\n" "\x01\x01\x18\x18g?g?";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -1408,6 +1408,7 @@ static const char gen_alpha[] = "ab_c1  .,(x  -  )[]{}ab  ";
 static const char gen_quoted[] = "ab \"c\" 'x' <a> (b) \"  ' ";
 static const char gen_nested[] = "(a (b) c) ((  )) {x} [(y)] \"a\" <(>) ";
 static const char gen_prose[] = "ab c. d! e? (f.) 'g.' \"h.\" x]  ";
+static const char gen_numbers[] = "12 0x1f -3 0b10 9 aB- 007 Zx  ";
 
 static void gen_count(int max) {
   if (rng() % 3 == 0) printf("%d", 1 + (int)(rng() % (uint32_t)max));
@@ -2145,15 +2146,51 @@ static void gen_sent(int *lit, bool *was, bool *sure) {
   }
 }
 
+// numbers counted up and down, by hand and over selections, and letters turned by rot13
+static void gen_num(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 24;
+  if (kind < 8) {
+    gen_count(rng() % 4 ? 3 : 200);
+    if (*lit) {
+      if (rng() % 2) putchar('g');
+      *lit = 0, *was = true;
+    } else if (rng() % 16 == 0) {
+      putchar("dg"[rng() % 2]); // dropped after an operator, and g^A wants a selection
+    }
+    fputs(rng() % 2 ? "<C-a>" : "<C-x>", stdout);
+  } else if (kind < 11) {
+    if (*lit) {
+      fputs("g?", stdout);
+      *lit = 0, *was = true;
+    } else {
+      gen_count(3);
+      fputs("g?", stdout);
+      uint32_t how = rng() % 4;
+      if (how == 0) putchar('?');
+      else if (how == 1) fputs("g?", stdout);
+      else if (how == 2) gen_move();
+      else gen_object();
+    }
+  } else if (kind < 13) {
+    printf("%c%c", "'`"[rng() % 2], "[]"[rng() % 2]);
+  } else if (kind < 15 && !*lit) {
+    gen_count(2);
+    putchar("u.u"[rng() % 3]);
+  } else {
+    gen_visual(lit, was, sure);
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
 // then up to `blk` full of blocks, then up to `aut` full of moves taken another way (dv dV d^V) among the blocks,
 // then up to `mov` full of the marks the engine keeps for itself, then up to `gop` full of moves by rows and columns,
 // then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, then up to `mac` full of q and @, then up to `ex`
-// full of the line after :, and the rest full of sentences, over prose with a row of nroff now and then.
+// full of the line after :, then up to `sen` full of sentences, over prose with a row of nroff now and then, and the rest
+// full of numbers for ^A ^X and letters for g?.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -2161,11 +2198,11 @@ static int cases(int n) {
     int len[5];
     const char *alpha = i >= old && rng() % 4 == 0 ? gen_quoted : gen_alpha;
     if (i >= far && rng() % 3 == 0) alpha = gen_nested;
-    if (i >= ex) alpha = gen_prose;
+    if (i >= ex) alpha = i >= sen ? gen_numbers : gen_prose;
     size_t na = strlen(alpha);
     for (int r = 0; r < rows; r++) {
       if (r) text[o++] = '\\', text[o++] = 'n';
-      if (i >= ex && rng() % 12 == 0) { // a paragraph begins: .PP or .SH
+      if (i >= ex && i < sen && rng() % 12 == 0) { // a paragraph begins: .PP or .SH
         const char *m = rng() % 2 ? ".PP" : ".SH a";
         len[r] = (int)strlen(m);
         memcpy(text + o, m, (size_t)len[r]);
@@ -2187,6 +2224,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= sen) gen_num(&lit, &was, &sure);
       else if (i >= ex) gen_sent(&lit, &was, &sure);
       else if (i >= mac) gen_ex(&lit, &was, &sure);
       else if (i >= gm) gen_macro(&lit, &was, &sure);

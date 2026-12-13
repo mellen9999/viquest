@@ -32,6 +32,10 @@ for line in cases:gmatch('[^\n]+') do
     vim.api.nvim_feedkeys(vim.keycode(':"<CR>'), 'xt', false)
     -- nothing on the replace stack: r leaves what it wrote over there, and only leaving insert mode empties it
     feed('i<Esc>')
+    -- ^A writes hex letters in the case of the last letter it cut, in any buffer, ever: lower, as in a new vim
+    vim.api.nvim_buf_set_lines(0, 0, -1, false, { '0xa' })
+    feed('<C-a>')
+    vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'a' })
     feed('x')
     -- and a known last selection for a count before v to take again: one cell, by the letter, on an empty row
     feed('vy')

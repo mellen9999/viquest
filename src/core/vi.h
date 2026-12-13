@@ -111,6 +111,7 @@ typedef struct {
   bool vis_redo;       // . is running a command over a selection it has just laid out
   Spot was[2];         // the last selection, for gv: where it began and where the cursor stood. was[0].r < 0: none yet
   int was_mode, was_want; // and its kind, and the column it aimed for
+  bool hexup;             // ^A writes hex letters in capitals: the last letter of a number it cut was one (a static in vim)
   int vis_orig;         // vim's VIsual_mode_orig: a kind . left behind when it took rows whole. the next gv opens that kind. 0: none
   int vis_kind;        // vim's VIsual_mode: the kind of the last selection, as the last command left it. . over I or A reads it
   int lit;             // the kind of selection the last command worked on, 0 if it worked on none
@@ -265,6 +266,9 @@ Pos mark_dec(const Buf *b, Pos p);                        // one cell back, onto
 typedef struct { Pos a, z; bool incl, line, one, vis, keep; } Range; // one: a move whose cut always goes to register 1. vis: it was a selection.
 // keep: an exclusive end in a row's first column stays there (d and c after <BS> onto the row above: CA_NO_ADJ_OP_END)
 int op_run(Vi *v, int op, Range g);           // d c y
+int num_add(Vi *v, bool sub, int n); // ^A ^X: n more or less on the number here (num.c)
+int num_over(Vi *v, bool sub, bool more, int n, Range g, const Blk *k); // and over a selection's rows, k for a block. more: g^A g^X
+char op_letter(int op, int ch, char was); // a letter after r (to ch), ~ u U (its case) or ? (rot13)
 int op_put(Vi *v, bool before, int n, bool end); // p P, and gp gP: end
 enum { PUT_PLAIN, PUT_ROWS, PUT_SPLIT, PUT_END = 8 }; // PUT_END, with any of them: the cursor goes just past what came in (gp)
 int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool before, int n, int how, Pos *first, Pos *last); // p P with a register read earlier
@@ -297,7 +301,7 @@ bool undo_step(Vi *v, bool redo);             // false: nothing to undo
 void undo_amend(Vi *v);                       // the world changed the text because of the command just over: its record takes that in
 
 // visual mode (visual.c)
-enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_GI = 'g' << 8 | 'i', CMD_GE = 'g' << 8 | 'e', CMD_GEE = 'g' << 8 | 'E', CMD_GJ = 'g' << 8 | 'J', CMD_GP = 'g' << 8 | 'p', CMD_GPP = 'g' << 8 | 'P', CMD_OBJ = 1 << 16 }; // an object is CMD_OBJ | i or a << 8 | its key
+enum { CMD_GG = 'g' << 8 | 'g', CMD_GV = 'g' << 8 | 'v', CMD_GI = 'g' << 8 | 'i', CMD_GE = 'g' << 8 | 'e', CMD_GEE = 'g' << 8 | 'E', CMD_GJ = 'g' << 8 | 'J', CMD_GP = 'g' << 8 | 'p', CMD_GPP = 'g' << 8 | 'P', CMD_GROT = 'g' << 8 | '?', CMD_GCA = 'g' << 8 | 1, CMD_GCX = 'g' << 8 | 24, CMD_OBJ = 1 << 16 }; // g^A g^X: ^A is 1, ^X 24. an object is CMD_OBJ | i or a << 8 | its key
 enum { VIS_MOVE = -1 };
 // a whole command typed while a selection is open, or v V gv typed when none is. key: its last key (the letter for r).
 // n: its count.

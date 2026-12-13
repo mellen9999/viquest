@@ -145,6 +145,7 @@ int ins_key(Vi *v, int k) {
     v->ins_lit = true;
     return EV_PENDING;
   }
+  if (k == K_CTRL_A || k == K_CTRL_X || k == K_CTRL_U) return v->gap = true, EV_NOKEY; // vim's, left out: the last text again, completion, cut back to the start
   if (k != K_ESC && k != K_CTRL_C) {
     int ev = type(v, k);
     if (ev & EV_CHANGED) vi_rec(v, k);

@@ -7051,3 +7051,1619 @@ x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	2)
 x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	d)
 x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	dis
 x\n.sh\n.nh y\n.bp\nz\n.pp	5,0	das
+# g? and g?? g?g?: rot13 over a move, rows, a selection
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?g?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	2g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?$
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?ip
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?is
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	vjg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	Vg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	<C-v>jlg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?wu
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g??j.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	3g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?2j
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?G
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?/x<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g??u<C-r>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	vg?gv
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	d?b<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?d
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	dg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?<Esc>w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?vj
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?Vk
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?<C-v>jl
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	"ag??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?iw.w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	vlg?.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?e
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	mag?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?}
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,0	g?)
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?g?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	2g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?$
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?ip
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?is
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	vjg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	Vg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	<C-v>jlg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?wu
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g??j.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	3g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?2j
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?G
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?/x<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g??u<C-r>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	vg?gv
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	d?b<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?d
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	dg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?<Esc>w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?vj
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?Vk
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?<C-v>jl
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	"ag??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?iw.w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	vlg?.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?e
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	mag?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?}
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	0,6	g?)
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?g?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	2g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?$
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?ip
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?is
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	vjg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	Vg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	<C-v>jlg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?wu
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g??j.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	3g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?2j
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?G
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?/x<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g??u<C-r>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	vg?gv
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	d?b<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?d
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	dg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?<Esc>w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?vj
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?Vk
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?<C-v>jl
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	"ag??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?iw.w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	vlg?.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?e
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	mag?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?}
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	1,2	g?)
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?g?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	2g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?$
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?ip
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?is
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	vjg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	Vg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	<C-v>jlg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?wu
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g??j.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	3g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?2j
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?G
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?/x<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g??u<C-r>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	vg?gv
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	d?b<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?d
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	dg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?<Esc>w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?vj
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?Vk
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?<C-v>jl
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	"ag??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?iw.w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	vlg?.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?e
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	mag?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?}
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	2,0	g?)
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?g?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	2g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?$
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?ip
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?is
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	vjg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	Vg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	<C-v>jlg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?wu
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g??j.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	3g??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?2j
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?G
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?/x<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g??u<C-r>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	vg?gv
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	d?b<CR>
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?d
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	dg?
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?<Esc>w
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?vj
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?Vk
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?<C-v>jl
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	"ag??
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?iw.w.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	vlg?.
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?e
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	mag?`a
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?}
+Hello World. abc xyz\nNOPQ nopq 123\n\nend Z	3,4	g?)
+# ^A ^X: the number at or after the cursor, hex and binary, - signs, wrapping past 64 bits, and over v V and a block, g^A g^X
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,0	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,3	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,7	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	0,13	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,0	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,3	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,10	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	1,20	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,0	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,3	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,13	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	2,26	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,0	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,3	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,8	vjl<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	5<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	12<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-a>u
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-a><C-r>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	d<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-x>w<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	100<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	3<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	v<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	V<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	Vj<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	Vjg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	Vjjg<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-v>j<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-v>jlg<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	v$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	vj$<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	ve<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	vl<C-x>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	V2<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	Vj5g<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	Vj<C-a>`[
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	Vj<C-a>`]
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	v<C-a>gv
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	V<C-a>.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	Vj<C-a>j.
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-v>2j$<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-a>''
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	"a<C-a>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	<C-a>a<Esc>
+x 9 y -3 z 007\n0x0f 0XfF 0b101 -0x10\nab12cd 99999999999999999999\n-0 - 5 1-2 0b2 0x	3,16	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,0	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	0,1	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,0	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,2	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	1,3	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,0	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,2	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	2,3	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,0	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	3,1	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,0	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,3	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,4	vjl<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	5<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	12<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-a>u
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-a><C-r>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	d<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-x>w<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	100<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	3<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	v<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	V<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	Vj<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	Vjg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	Vjjg<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-v>j<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-v>jlg<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	v$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	vj$<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	ve<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	vl<C-x>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	V2<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	Vj5g<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	Vj<C-a>`[
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	Vj<C-a>`]
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	v<C-a>gv
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	V<C-a>.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	Vj<C-a>j.
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-v>2j$<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-a>''
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	"a<C-a>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	<C-a>a<Esc>
+10\n20 a\n  -1\nno\n0xAB 0b11	4,8	vjl<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	5<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	12<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-a>u
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-a><C-r>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	d<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-x>w<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	100<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	3<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	v<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	V<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	Vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	Vjg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	Vjjg<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-v>j<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-v>jlg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	v$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	vj$<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	ve<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	vl<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	V2<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	Vj5g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	Vj<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	Vj<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	v<C-a>gv
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	V<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	Vj<C-a>j.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-v>2j$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-a>''
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	"a<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	<C-a>a<Esc>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,0	vjl<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	5<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	12<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-a>u
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-a><C-r>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	d<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-x>w<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	100<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	3<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	v<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	V<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	Vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	Vjg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	Vjjg<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-v>j<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-v>jlg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	v$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	vj$<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	ve<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	vl<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	V2<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	Vj5g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	Vj<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	Vj<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	v<C-a>gv
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	V<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	Vj<C-a>j.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-v>2j$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-a>''
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	"a<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	<C-a>a<Esc>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,3	vjl<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	5<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	12<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-a>u
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-a><C-r>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	d<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-x>w<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	100<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	3<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	v<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	V<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	Vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	Vjg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	Vjjg<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-v>j<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-v>jlg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	v$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	vj$<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	ve<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	vl<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	V2<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	Vj5g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	Vj<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	Vj<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	v<C-a>gv
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	V<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	Vj<C-a>j.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-v>2j$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-a>''
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	"a<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	<C-a>a<Esc>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,21	vjl<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	5<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	12<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-a>u
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-a><C-r>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	d<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-x>w<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	100<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	3<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	v<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	V<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	Vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	Vjg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	Vjjg<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-v>j<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-v>jlg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	v$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	vj$<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	ve<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	vl<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	V2<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	Vj5g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	Vj<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	Vj<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	v<C-a>gv
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	V<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	Vj<C-a>j.
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-v>2j$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-a>''
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	"a<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	<C-a>a<Esc>
+18446744073709551615 -18446744073709551615\n9223372036854775807	0,41	vjl<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	5<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	12<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-a>u
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-a><C-r>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	d<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-x>w<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	100<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	3<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	v<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	V<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	Vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	Vjg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	Vjjg<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-v>j<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-v>jlg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	v$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	vj$<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	ve<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	vl<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	V2<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	Vj5g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	Vj<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	Vj<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	v<C-a>gv
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	V<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	Vj<C-a>j.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-v>2j$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-a>''
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	"a<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	<C-a>a<Esc>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,0	vjl<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	5<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	12<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-a>u
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-a><C-r>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	d<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-x>w<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	100<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	3<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	v<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	V<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	Vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	Vjg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	Vjjg<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-v>j<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-v>jlg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	v$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	vj$<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	ve<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	vl<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	V2<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	Vj5g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	Vj<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	Vj<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	v<C-a>gv
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	V<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	Vj<C-a>j.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-v>2j$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-a>''
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	"a<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	<C-a>a<Esc>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,3	vjl<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	5<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	12<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-a>u
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-a><C-r>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	d<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-x>w<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	100<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	3<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	v<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	V<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	Vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	Vjg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	Vjjg<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-v>j<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-v>jlg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	v$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	vj$<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	ve<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	vl<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	V2<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	Vj5g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	Vj<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	Vj<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	v<C-a>gv
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	V<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	Vj<C-a>j.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-v>2j$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-a>''
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	"a<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	<C-a>a<Esc>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,9	vjl<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	5<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	12<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a>u
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a><C-r>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	d<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-x>w<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	100<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	3<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	v<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	V<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	Vj<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	Vjg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	Vjjg<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-v>j<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-v>jlg<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	v$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	vj$<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	ve<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	vl<C-x>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	V2<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	Vj5g<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	Vj<C-a>`[
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	Vj<C-a>`]
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	v<C-a>gv
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	V<C-a>.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	Vj<C-a>j.
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-v>2j$<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a>''
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	"a<C-a>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	<C-a>a<Esc>
+18446744073709551615 -18446744073709551615\n9223372036854775807	1,18	vjl<C-a>

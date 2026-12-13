@@ -8,15 +8,20 @@ static bool before(Pos a, Pos b) { return a.r < b.r || (a.r == b.r && a.c < b.c)
 static bool blank(int c) { return c == ' ' || c == '\t'; }
 static int moved(const Vi *v, Pos from) { return from.r != v->cur.r || from.c != v->cur.c ? EV_MOVED : 0; }
 
-// cells c0 up to c1 of a row: r writes ch over them, ~ u U change their case. true if any changed
+char op_letter(int op, int ch, char was) {
+  bool low = was >= 'a' && was <= 'z', up = was >= 'A' && was <= 'Z';
+  if (op == 'r') return (char)ch;
+  if (op == '?') return low ? (char)((was - 'a' + 13) % 26 + 'a') : up ? (char)((was - 'A' + 13) % 26 + 'A') : was;
+  if (low && op != 'u') return (char)(was - 32);
+  if (up && op != 'U') return (char)(was + 32);
+  return was;
+}
+
+// cells c0 up to c1 of a row through op_letter. true if any changed
 static bool recase(Line *l, int c0, int c1, int op, int ch) {
   bool changed = false;
   for (int c = c0; c < c1 && c < l->len; c++) {
-    char was = l->c[c].ch, now = was;
-    bool low = was >= 'a' && was <= 'z', up = was >= 'A' && was <= 'Z';
-    if (op == 'r') now = (char)ch;
-    else if (low && op != 'u') now = (char)(was - 32);
-    else if (up && op != 'U') now = (char)(was + 32);
+    char was = l->c[c].ch, now = op_letter(op, ch, was);
     changed |= now != was;
     l->c[c].ch = now;
   }
@@ -62,7 +67,7 @@ int op_run(Vi *v, int op, Range g) {
   }
   int rows = z.r - a.r + 1;
   bool empty = !line && !incl && rows == 1 && a.c == z.c;
-  bool change_case = op != 'd' && op != 'c' && op != 'y'; // g~ gu gU
+  bool change_case = op != 'd' && op != 'c' && op != 'y'; // g~ gu gU g?
   if (b->bare && !change_case && op != 'y') { // nothing is here to cut. c still counts as a change, one that u takes back
     if (op == 'c') v->uforce = true, undo_save(v, 0, 1, -1);
     rest(v);
@@ -385,7 +390,7 @@ int op_replace(Vi *v, int ch, int n) {
   return (changed ? EV_CHANGED : 0) | moved(v, from);
 }
 
-// r ~ u U over a selection: every letter from a to z (op_replace, op_tilde). the cursor is left where the caller put it
+// r ~ u U ? over a selection: every letter from a to z (op_replace, op_tilde). the cursor is left where the caller put it
 int op_over(Vi *v, int op, int ch, Range g) {
   Buf *b = &v->buf;
   Pos from = v->cur, a = g.a, z = g.z;

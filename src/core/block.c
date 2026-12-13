@@ -226,11 +226,7 @@ static int over(Vi *v, int op, int ch, Blk k) {
   for (int r = k.top; r <= k.bot; r++) {
     Cut c = prep(b, r, k, op == 'r' ? 'r' : 'y');
     for (int i = c.col; i < c.col + c.len; i++) {
-      char *p = &b->row[r].c[i].ch, now = *p;
-      bool low = now >= 'a' && now <= 'z', up = now >= 'A' && now <= 'Z';
-      if (op == 'r') now = (char)ch;
-      else if (low && op != 'u') now = (char)(now - 32);
-      else if (up && op != 'U') now = (char)(now + 32);
+      char *p = &b->row[r].c[i].ch, now = op_letter(op, ch, *p);
       changed |= now != *p;
       *p = now;
     }

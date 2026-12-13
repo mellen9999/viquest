@@ -220,6 +220,22 @@ static int over(Vi *v, int cmd, int ch) {
   return land(v, ev, from);
 }
 
+// ^A ^X over the selection: the first number on each of its rows (op_addsub). the cursor goes to its start
+static int numbers(Vi *v, int cmd, int n, bool counted) {
+  Pos from = v->cur;
+  int mode = v->vis;
+  Blk k = {0};
+  Range g;
+  if (mode == K_CTRL_V) k = take_blk(v), g = (Range){{k.top, k.sc}, {k.bot, k.sc}, true, false, false, true, false};
+  else g = take(v, mode, false);
+  v->rec.count = counted ? n : 0; // . does it by as much again, whatever count it is given
+  undo_open(v);
+  int ev = num_over(v, (cmd & 0xff) == K_CTRL_X, cmd >> 8 == 'g', n, g, mode == K_CTRL_V ? &k : NULL);
+  if (mode == 'V') v->cur.c = 0; // after u has noted where it stood
+  vi_commit(v);
+  return land(v, ev, from);
+}
+
 int vis_forced(Vi *v, int op, Pos from, Pos to, int want, bool empty) {
   v->vis = v->vis_kind = K_CTRL_V;
   v->vis_at = from;
@@ -418,9 +434,14 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
     int ev = blk_run(v, cmd, 0, n, k);
     return v->mode == MODE_INSERT ? ev | moved(v, was) : land(v, ev, was); // no room to make the top row up to the block's edge
   }
+  if (cmd == K_CTRL_A || cmd == K_CTRL_X || cmd == CMD_GCA || cmd == CMD_GCX) {
+    if ((lock = vi_gate(v, cmd)) > 0) return lock;
+    return numbers(v, cmd, n, counted);
+  }
   if (cmd == 'R') cmd = 'S'; // R over a selection writes over its rows, as S does (nv_Replace)
-  if (in("dxXDcsCSyYJ~uUr", cmd) || cmd == CMD_GJ) {
+  if (in("dxXDcsCSyYJ~uUr", cmd) || cmd == CMD_GJ || cmd == CMD_GROT) {
     if ((lock = vi_gate(v, cmd == 'u' || cmd == 'U' ? '~' : cmd)) > 0) return lock;
+    if (cmd == CMD_GROT) cmd = '?';
     // enter breaks the rows of a block. over v or V, vim would put a ^M in every cell: left out
     if (cmd == 'r' && (key < 32 || key > 126) && !(key == K_ENTER && v->vis == K_CTRL_V)) return v->gap = true, vi_finish(v, EV_BELL);
     return over(v, cmd, key);

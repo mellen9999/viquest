@@ -18,7 +18,7 @@ typedef struct {
   Jumps j;   // the jumps an object made on its way (is as)
 } Mo;
 
-static const char gkeys[] = "gvieEJpP~uU&"; // the keys that may follow g
+static const char gkeys[] = "gvieEJpP~uU?&\x01\x18"; // the keys that may follow g. the last two are ^A ^X
 enum { CMD_GAMP = 'g' << 8 | '&' };
 
 void vi_init(Vi *v) {
@@ -177,7 +177,7 @@ static int pending(Vi *v, int k) {
 
 // the skill a command asks for. -1: no such command
 static int skill(int cmd) {
-  char tok[3] = {(char)cmd, 0, 0};
+  char tok[4] = {(char)cmd, 0, 0, 0};
   if (cmd >> 8 == 'g') tok[0] = 'g', tok[1] = (char)cmd;
   if (cmd == K_ENTER) tok[0] = '+'; // enter is +
   if (cmd == ' ') tok[0] = 'l';     // space is l, and backspace h, that run on over a row's end
@@ -185,6 +185,8 @@ static int skill(int cmd) {
   if (cmd & CMD_OBJ) tok[0] = (char)(cmd >> 8), tok[1] = (char)cmd;
   if (cmd == K_CTRL_R) tok[0] = '^', tok[1] = 'R';
   if (cmd == K_CTRL_V) tok[0] = '^', tok[1] = 'V';
+  if (cmd == K_CTRL_A || cmd == K_CTRL_X) tok[0] = '^', tok[1] = (char)(cmd + '@');
+  if (cmd == CMD_GCA || cmd == CMD_GCX) tok[0] = 'g', tok[1] = '^', tok[2] = (char)((cmd & 0xff) + '@');
   return key_skill(tok);
 }
 
@@ -555,6 +557,15 @@ static int run(Vi *v, int k, int cmd) {
     if (ev != VIS_MOVE) return ev;
   }
 
+  if (cmd == K_CTRL_A || cmd == K_CTRL_X || cmd == CMD_GCA || cmd == CMD_GCX) { // ^A ^X (nv_addsub). g^A g^X want a selection
+    if ((lock = vi_gate(v, cmd)) > 0) return lock;
+    if (cmd >> 8 == 'g' || v->op) return vi_finish(v, cmd >> 8 == 'g' ? EV_BELL : 0); // after an operator it is quietly dropped (clearop)
+    undo_open(v);
+    int ev = num_add(v, cmd == K_CTRL_X, n);
+    vi_commit(v); // . does it again even where there was no number: vim noted it for . first (prep_redo_cmd)
+    return vi_finish(v, ev);
+  }
+
   // the short forms: x X D C s are dl dh d$ c$ cl, S and Y are cc and yy
   int op = v->op;
   bool rows = op && ((k == op && cmd == k) || cmd == '_'); // dd is d_
@@ -685,9 +696,9 @@ static int normal(Vi *v, int k) {
       if (k == 'i' && (v->op || v->vis)) return v->gap = true, vi_finish(v, EV_BELL); // vim reads gi there as an object, from where writing stopped
       if (!in(gkeys, k)) return vi_finish(v, EV_BELL);
       cmd = 'g' << 8 | k;
-      if (in("~uU", k)) { // g~ gu gU: operators that change the letters' case. over a selection they are ~ u U
+      if (in("~uU?", k)) { // g~ gu gU g?: operators that change the letters. over a selection they are ~ u U ?
         if (v->vis) {
-          cmd = k;
+          if (k != '?') cmd = k; // g? stays g?: a ? there is a search
         } else if (v->op) { // twice: whole rows. after another operator: nothing
           if (v->op != k) return vi_finish(v, EV_BELL);
           cmd = k;
@@ -774,6 +785,7 @@ static int normal(Vi *v, int k) {
       return pending(v, k);
     }
     if (k == ':') return colon(v);
+    if (k == '?' && v->op == '?') return vi_rec(v, k), run(v, k, cmd); // g?? is g?g? (nv_search)
     if (k == '/' || k == '?') { // the rest of the command is a line of text
       if ((lock = vi_gate(v, k)) > 0) return lock;
       vi_rec(v, k);

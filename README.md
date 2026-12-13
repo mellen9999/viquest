@@ -8,14 +8,14 @@ working title. the whole road: the surface (three dungeons, four finds along the
 |---|---|
 | hands, knife | `h j k l`, space and backspace, `x X` |
 | boots | `w b e` `ge gE` |
-| tally | a number first: `3w` `5j` `7x` |
+| tally | a number first: `3w` `5j` `7x`, and `ctrl-a` `ctrl-x` count the number you stand on up or down (`g ctrl-a` over a selection: more on every row) |
 | rail | `0 ^ $` `+ - _` enter, `5\|` |
 | hook | `f t F T ; ,` |
 | ladder | `gg G` `H M L` |
 | blade | `d` + any move, `dd`, `D` |
 | stride | `{ }` paragraphs, `( )` sentences |
 | twin | `%` |
-| quill | `i a I A` `o O` `c C s S` `R` `r ~ J gJ`, `g~ gu gU` + any move |
+| quill | `i a I A` `o O` `c C s S` `R` `r ~ J gJ`, `g~ gu gU g?` + any move |
 | lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` `is as` |
 | bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1` |
 | echo | `.` `u` `^R` |
