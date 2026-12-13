@@ -1,6 +1,6 @@
 // the line after :, read as vim reads it (ex_docmd.c: do_one_cmd, parse_cmd_address, get_address, ex_operators,
 // ex_copymove, ex_join, ex_put, ex_mark, ex_normal. ex_cmds.c: do_sub, ex_global, global_exe, do_move, ex_copy).
-// kept: a range of rows (. $ % N 'x /pat/ ?pat? \/ \? \& +N -N and , ; between), a range alone, which goes to its
+// kept: a range of rows (. $ % * N 'x /pat/ ?pat? \/ \? \& +N -N and , ; between), a range alone, which goes to its
 // last row, and the commands that edit by the row: s & && ~ g v d y m t co j pu norm k mark p u red noh, with | between.
 // a name vi does not know at all is the host's to read, when the line was typed by hand (EV_HOST).
 // left out, refused out loud (vi.gap): > < ! a i c and the rest of vim's that change text, a range given backwards
@@ -155,6 +155,14 @@ static bool seek_row(Vi *v, const char *pat, bool back, int line, int *found) {
   return true;
 }
 
+// a mark's row, counted from 1. false: it is not set, and vim says so (or this engine left it out)
+static bool mark_row(Vi *v, int k, int *row) {
+  Spot s;
+  if (!mark_get(v, k, &s)) return s.r == MISS_MARK_ODD ? gap(v), false : (v->ex_err = EXE_MARK, false);
+  *row = s.r + 1;
+  return true;
+}
+
 typedef struct { Vi *v; int cl; bool moved; } Addr; // the cursor's row as the range moves it (; does), counted from 1
 
 // one address (get_address). *out: the row it names, MAXL when none was given. look: only read past it, nothing done.
@@ -170,11 +178,7 @@ static bool address(Addr *x, char **pp, bool look, int *out) {
       p++, lnum = v->buf.n;
     } else if (*p == '\'') {
       if (!*++p) return false; // a lone ': vim says nothing, and does nothing
-      if (!look) {
-        Spot s;
-        if (!mark_get(v, (unsigned char)*p, &s)) return s.r == MISS_MARK_ODD ? gap(v), false : (v->ex_err = EXE_MARK, false);
-        lnum = s.r + 1;
-      }
+      if (!look && !mark_row(v, (unsigned char)*p, &lnum)) return false;
       p++;
     } else if (*p == '/' || *p == '?') {
       int c = *p++;
@@ -240,7 +244,11 @@ static bool range(Addr *x, char **pp, bool look, Cmd *c) {
     if (!address(x, &p, look, &lnum)) return false;
     if (lnum == MAXL) {
       if (*p == '%') p++, c->l1 = 1, c->l2 = v->buf.n, c->n++;
-      else if (*p == '*') return gap(v), false; // the last selection, as vim reads * without cpo-*: left out
+      else if (*p == '*') { // the rows of the last selection, as vim reads * when 'cpo' has no *
+        p++;
+        if (!look && (!mark_row(v, '<', &c->l1) || !mark_row(v, '>', &c->l2))) return false;
+        c->n++;
+      }
     } else {
       c->l2 = lnum;
     }
@@ -279,7 +287,7 @@ static char *skip_range(char *p) {
     if (*p) p++;
   }
   while (*p == ' ' || *p == '\t' || *p == ':') p++;
-  return p;
+  return *p == '*' ? white(p + 1) : p; // one * passed over: the last selection's rows
 }
 
 // the command's name (find_ex_command). *pp: past it

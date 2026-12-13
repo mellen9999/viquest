@@ -17476,3 +17476,706 @@ aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> n
 aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :~<CR>
 aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> j:&&<CR>
 aA Aa\nAA aa	0,0	:%s/b\ze /X/gi<CR> :s/a/Z/&<CR>
+# :* the rows of the last selection, as '<,'> are, the * passed over before the name, and where vim then finds no name (:*,$d)
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	:g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vj<Esc> :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjVk<Esc> :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	j<C-v>jj<Esc> :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	ggVG<Esc> :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> :1d<CR> :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jjjVj<Esc> :4,5d<CR> :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVj<Esc> u :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Vjy :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jVjd :g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	Gvk<Esc> gg:g/a/*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*s/a/X/<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*s/a/X/g<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*,$d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*;+1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:2*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*<Space>d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*y<CR> p
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*norm Ax<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*j<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*m0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*t$<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*pu<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*g/a/d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:**<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:%*<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*-1d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*+d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*k<Space>z<CR> 'z
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*!sort<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*&&<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*co0<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:1,*d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:*|d<CR>
+a1\nb2 a\nc3\nd4 a\ne5	0,0	jvj<Esc> 3G:g/a/*d<CR>
+x	0,0	:*d<CR>
+x	0,0	:*<CR>
+x	0,0	:*s/a/X/<CR>
+x	0,0	:*s/a/X/g<CR>
+x	0,0	:*,$d<CR>
+x	0,0	:*;+1d<CR>
+x	0,0	:2*<CR>
+x	0,0	:*<Space>d<CR>
+x	0,0	:*y<CR> p
+x	0,0	:*norm Ax<CR>
+x	0,0	:*j<CR>
+x	0,0	:*m0<CR>
+x	0,0	:*t$<CR>
+x	0,0	:*pu<CR>
+x	0,0	:*g/a/d<CR>
+x	0,0	:**<CR>
+x	0,0	:*,*d<CR>
+x	0,0	:%*<CR>
+x	0,0	:*-1d<CR>
+x	0,0	:*+d<CR>
+x	0,0	:*k<Space>z<CR> 'z
+x	0,0	:*!sort<CR>
+x	0,0	:*&&<CR>
+x	0,0	:*co0<CR>
+x	0,0	:1,*d<CR>
+x	0,0	:*|d<CR>
+x	0,0	:g/a/*d<CR>
+x	0,0	Vj<Esc> :*d<CR>
+x	0,0	Vj<Esc> :*<CR>
+x	0,0	Vj<Esc> :*s/a/X/<CR>
+x	0,0	Vj<Esc> :*s/a/X/g<CR>
+x	0,0	Vj<Esc> :*,$d<CR>
+x	0,0	Vj<Esc> :*;+1d<CR>
+x	0,0	Vj<Esc> :2*<CR>
+x	0,0	Vj<Esc> :*<Space>d<CR>
+x	0,0	Vj<Esc> :*y<CR> p
+x	0,0	Vj<Esc> :*norm Ax<CR>
+x	0,0	Vj<Esc> :*j<CR>
+x	0,0	Vj<Esc> :*m0<CR>
+x	0,0	Vj<Esc> :*t$<CR>
+x	0,0	Vj<Esc> :*pu<CR>
+x	0,0	Vj<Esc> :*g/a/d<CR>
+x	0,0	Vj<Esc> :**<CR>
+x	0,0	Vj<Esc> :*,*d<CR>
+x	0,0	Vj<Esc> :%*<CR>
+x	0,0	Vj<Esc> :*-1d<CR>
+x	0,0	Vj<Esc> :*+d<CR>
+x	0,0	Vj<Esc> :*k<Space>z<CR> 'z
+x	0,0	Vj<Esc> :*!sort<CR>
+x	0,0	Vj<Esc> :*&&<CR>
+x	0,0	Vj<Esc> :*co0<CR>
+x	0,0	Vj<Esc> :1,*d<CR>
+x	0,0	Vj<Esc> :*|d<CR>
+x	0,0	Vj<Esc> :g/a/*d<CR>
+x	0,0	jvj<Esc> :*d<CR>
+x	0,0	jvj<Esc> :*<CR>
+x	0,0	jvj<Esc> :*s/a/X/<CR>
+x	0,0	jvj<Esc> :*s/a/X/g<CR>
+x	0,0	jvj<Esc> :*,$d<CR>
+x	0,0	jvj<Esc> :*;+1d<CR>
+x	0,0	jvj<Esc> :2*<CR>
+x	0,0	jvj<Esc> :*<Space>d<CR>
+x	0,0	jvj<Esc> :*y<CR> p
+x	0,0	jvj<Esc> :*norm Ax<CR>
+x	0,0	jvj<Esc> :*j<CR>
+x	0,0	jvj<Esc> :*m0<CR>
+x	0,0	jvj<Esc> :*t$<CR>
+x	0,0	jvj<Esc> :*pu<CR>
+x	0,0	jvj<Esc> :*g/a/d<CR>
+x	0,0	jvj<Esc> :**<CR>
+x	0,0	jvj<Esc> :*,*d<CR>
+x	0,0	jvj<Esc> :%*<CR>
+x	0,0	jvj<Esc> :*-1d<CR>
+x	0,0	jvj<Esc> :*+d<CR>
+x	0,0	jvj<Esc> :*k<Space>z<CR> 'z
+x	0,0	jvj<Esc> :*!sort<CR>
+x	0,0	jvj<Esc> :*&&<CR>
+x	0,0	jvj<Esc> :*co0<CR>
+x	0,0	jvj<Esc> :1,*d<CR>
+x	0,0	jvj<Esc> :*|d<CR>
+x	0,0	jvj<Esc> :g/a/*d<CR>
+x	0,0	jjVk<Esc> :*d<CR>
+x	0,0	jjVk<Esc> :*<CR>
+x	0,0	jjVk<Esc> :*s/a/X/<CR>
+x	0,0	jjVk<Esc> :*s/a/X/g<CR>
+x	0,0	jjVk<Esc> :*,$d<CR>
+x	0,0	jjVk<Esc> :*;+1d<CR>
+x	0,0	jjVk<Esc> :2*<CR>
+x	0,0	jjVk<Esc> :*<Space>d<CR>
+x	0,0	jjVk<Esc> :*y<CR> p
+x	0,0	jjVk<Esc> :*norm Ax<CR>
+x	0,0	jjVk<Esc> :*j<CR>
+x	0,0	jjVk<Esc> :*m0<CR>
+x	0,0	jjVk<Esc> :*t$<CR>
+x	0,0	jjVk<Esc> :*pu<CR>
+x	0,0	jjVk<Esc> :*g/a/d<CR>
+x	0,0	jjVk<Esc> :**<CR>
+x	0,0	jjVk<Esc> :*,*d<CR>
+x	0,0	jjVk<Esc> :%*<CR>
+x	0,0	jjVk<Esc> :*-1d<CR>
+x	0,0	jjVk<Esc> :*+d<CR>
+x	0,0	jjVk<Esc> :*k<Space>z<CR> 'z
+x	0,0	jjVk<Esc> :*!sort<CR>
+x	0,0	jjVk<Esc> :*&&<CR>
+x	0,0	jjVk<Esc> :*co0<CR>
+x	0,0	jjVk<Esc> :1,*d<CR>
+x	0,0	jjVk<Esc> :*|d<CR>
+x	0,0	jjVk<Esc> :g/a/*d<CR>
+x	0,0	j<C-v>jj<Esc> :*d<CR>
+x	0,0	j<C-v>jj<Esc> :*<CR>
+x	0,0	j<C-v>jj<Esc> :*s/a/X/<CR>
+x	0,0	j<C-v>jj<Esc> :*s/a/X/g<CR>
+x	0,0	j<C-v>jj<Esc> :*,$d<CR>
+x	0,0	j<C-v>jj<Esc> :*;+1d<CR>
+x	0,0	j<C-v>jj<Esc> :2*<CR>
+x	0,0	j<C-v>jj<Esc> :*<Space>d<CR>
+x	0,0	j<C-v>jj<Esc> :*y<CR> p
+x	0,0	j<C-v>jj<Esc> :*norm Ax<CR>
+x	0,0	j<C-v>jj<Esc> :*j<CR>
+x	0,0	j<C-v>jj<Esc> :*m0<CR>
+x	0,0	j<C-v>jj<Esc> :*t$<CR>
+x	0,0	j<C-v>jj<Esc> :*pu<CR>
+x	0,0	j<C-v>jj<Esc> :*g/a/d<CR>
+x	0,0	j<C-v>jj<Esc> :**<CR>
+x	0,0	j<C-v>jj<Esc> :*,*d<CR>
+x	0,0	j<C-v>jj<Esc> :%*<CR>
+x	0,0	j<C-v>jj<Esc> :*-1d<CR>
+x	0,0	j<C-v>jj<Esc> :*+d<CR>
+x	0,0	j<C-v>jj<Esc> :*k<Space>z<CR> 'z
+x	0,0	j<C-v>jj<Esc> :*!sort<CR>
+x	0,0	j<C-v>jj<Esc> :*&&<CR>
+x	0,0	j<C-v>jj<Esc> :*co0<CR>
+x	0,0	j<C-v>jj<Esc> :1,*d<CR>
+x	0,0	j<C-v>jj<Esc> :*|d<CR>
+x	0,0	j<C-v>jj<Esc> :g/a/*d<CR>
+x	0,0	ggVG<Esc> :*d<CR>
+x	0,0	ggVG<Esc> :*<CR>
+x	0,0	ggVG<Esc> :*s/a/X/<CR>
+x	0,0	ggVG<Esc> :*s/a/X/g<CR>
+x	0,0	ggVG<Esc> :*,$d<CR>
+x	0,0	ggVG<Esc> :*;+1d<CR>
+x	0,0	ggVG<Esc> :2*<CR>
+x	0,0	ggVG<Esc> :*<Space>d<CR>
+x	0,0	ggVG<Esc> :*y<CR> p
+x	0,0	ggVG<Esc> :*norm Ax<CR>
+x	0,0	ggVG<Esc> :*j<CR>
+x	0,0	ggVG<Esc> :*m0<CR>
+x	0,0	ggVG<Esc> :*t$<CR>
+x	0,0	ggVG<Esc> :*pu<CR>
+x	0,0	ggVG<Esc> :*g/a/d<CR>
+x	0,0	ggVG<Esc> :**<CR>
+x	0,0	ggVG<Esc> :*,*d<CR>
+x	0,0	ggVG<Esc> :%*<CR>
+x	0,0	ggVG<Esc> :*-1d<CR>
+x	0,0	ggVG<Esc> :*+d<CR>
+x	0,0	ggVG<Esc> :*k<Space>z<CR> 'z
+x	0,0	ggVG<Esc> :*!sort<CR>
+x	0,0	ggVG<Esc> :*&&<CR>
+x	0,0	ggVG<Esc> :*co0<CR>
+x	0,0	ggVG<Esc> :1,*d<CR>
+x	0,0	ggVG<Esc> :*|d<CR>
+x	0,0	ggVG<Esc> :g/a/*d<CR>
+x	0,0	jVj<Esc> :1d<CR> :*d<CR>
+x	0,0	jVj<Esc> :1d<CR> :*<CR>
+x	0,0	jVj<Esc> :1d<CR> :*s/a/X/<CR>
+x	0,0	jVj<Esc> :1d<CR> :*s/a/X/g<CR>
+x	0,0	jVj<Esc> :1d<CR> :*,$d<CR>
+x	0,0	jVj<Esc> :1d<CR> :*;+1d<CR>
+x	0,0	jVj<Esc> :1d<CR> :2*<CR>
+x	0,0	jVj<Esc> :1d<CR> :*<Space>d<CR>
+x	0,0	jVj<Esc> :1d<CR> :*y<CR> p
+x	0,0	jVj<Esc> :1d<CR> :*norm Ax<CR>
+x	0,0	jVj<Esc> :1d<CR> :*j<CR>
+x	0,0	jVj<Esc> :1d<CR> :*m0<CR>
+x	0,0	jVj<Esc> :1d<CR> :*t$<CR>
+x	0,0	jVj<Esc> :1d<CR> :*pu<CR>
+x	0,0	jVj<Esc> :1d<CR> :*g/a/d<CR>
+x	0,0	jVj<Esc> :1d<CR> :**<CR>
+x	0,0	jVj<Esc> :1d<CR> :*,*d<CR>
+x	0,0	jVj<Esc> :1d<CR> :%*<CR>
+x	0,0	jVj<Esc> :1d<CR> :*-1d<CR>
+x	0,0	jVj<Esc> :1d<CR> :*+d<CR>
+x	0,0	jVj<Esc> :1d<CR> :*k<Space>z<CR> 'z
+x	0,0	jVj<Esc> :1d<CR> :*!sort<CR>
+x	0,0	jVj<Esc> :1d<CR> :*&&<CR>
+x	0,0	jVj<Esc> :1d<CR> :*co0<CR>
+x	0,0	jVj<Esc> :1d<CR> :1,*d<CR>
+x	0,0	jVj<Esc> :1d<CR> :*|d<CR>
+x	0,0	jVj<Esc> :1d<CR> :g/a/*d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*s/a/X/<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*s/a/X/g<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*,$d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*;+1d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :2*<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*<Space>d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*y<CR> p
+x	0,0	jjjVj<Esc> :4,5d<CR> :*norm Ax<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*j<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*m0<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*t$<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*pu<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*g/a/d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :**<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*,*d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :%*<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*-1d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*+d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*k<Space>z<CR> 'z
+x	0,0	jjjVj<Esc> :4,5d<CR> :*!sort<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*&&<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*co0<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :1,*d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :*|d<CR>
+x	0,0	jjjVj<Esc> :4,5d<CR> :g/a/*d<CR>
+x	0,0	jVj<Esc> u :*d<CR>
+x	0,0	jVj<Esc> u :*<CR>
+x	0,0	jVj<Esc> u :*s/a/X/<CR>
+x	0,0	jVj<Esc> u :*s/a/X/g<CR>
+x	0,0	jVj<Esc> u :*,$d<CR>
+x	0,0	jVj<Esc> u :*;+1d<CR>
+x	0,0	jVj<Esc> u :2*<CR>
+x	0,0	jVj<Esc> u :*<Space>d<CR>
+x	0,0	jVj<Esc> u :*y<CR> p
+x	0,0	jVj<Esc> u :*norm Ax<CR>
+x	0,0	jVj<Esc> u :*j<CR>
+x	0,0	jVj<Esc> u :*m0<CR>
+x	0,0	jVj<Esc> u :*t$<CR>
+x	0,0	jVj<Esc> u :*pu<CR>
+x	0,0	jVj<Esc> u :*g/a/d<CR>
+x	0,0	jVj<Esc> u :**<CR>
+x	0,0	jVj<Esc> u :*,*d<CR>
+x	0,0	jVj<Esc> u :%*<CR>
+x	0,0	jVj<Esc> u :*-1d<CR>
+x	0,0	jVj<Esc> u :*+d<CR>
+x	0,0	jVj<Esc> u :*k<Space>z<CR> 'z
+x	0,0	jVj<Esc> u :*!sort<CR>
+x	0,0	jVj<Esc> u :*&&<CR>
+x	0,0	jVj<Esc> u :*co0<CR>
+x	0,0	jVj<Esc> u :1,*d<CR>
+x	0,0	jVj<Esc> u :*|d<CR>
+x	0,0	jVj<Esc> u :g/a/*d<CR>
+x	0,0	Vjy :*d<CR>
+x	0,0	Vjy :*<CR>
+x	0,0	Vjy :*s/a/X/<CR>
+x	0,0	Vjy :*s/a/X/g<CR>
+x	0,0	Vjy :*,$d<CR>
+x	0,0	Vjy :*;+1d<CR>
+x	0,0	Vjy :2*<CR>
+x	0,0	Vjy :*<Space>d<CR>
+x	0,0	Vjy :*y<CR> p
+x	0,0	Vjy :*norm Ax<CR>
+x	0,0	Vjy :*j<CR>
+x	0,0	Vjy :*m0<CR>
+x	0,0	Vjy :*t$<CR>
+x	0,0	Vjy :*pu<CR>
+x	0,0	Vjy :*g/a/d<CR>
+x	0,0	Vjy :**<CR>
+x	0,0	Vjy :*,*d<CR>
+x	0,0	Vjy :%*<CR>
+x	0,0	Vjy :*-1d<CR>
+x	0,0	Vjy :*+d<CR>
+x	0,0	Vjy :*k<Space>z<CR> 'z
+x	0,0	Vjy :*!sort<CR>
+x	0,0	Vjy :*&&<CR>
+x	0,0	Vjy :*co0<CR>
+x	0,0	Vjy :1,*d<CR>
+x	0,0	Vjy :*|d<CR>
+x	0,0	Vjy :g/a/*d<CR>
+x	0,0	jVjd :*d<CR>
+x	0,0	jVjd :*<CR>
+x	0,0	jVjd :*s/a/X/<CR>
+x	0,0	jVjd :*s/a/X/g<CR>
+x	0,0	jVjd :*,$d<CR>
+x	0,0	jVjd :*;+1d<CR>
+x	0,0	jVjd :2*<CR>
+x	0,0	jVjd :*<Space>d<CR>
+x	0,0	jVjd :*y<CR> p
+x	0,0	jVjd :*norm Ax<CR>
+x	0,0	jVjd :*j<CR>
+x	0,0	jVjd :*m0<CR>
+x	0,0	jVjd :*t$<CR>
+x	0,0	jVjd :*pu<CR>
+x	0,0	jVjd :*g/a/d<CR>
+x	0,0	jVjd :**<CR>
+x	0,0	jVjd :*,*d<CR>
+x	0,0	jVjd :%*<CR>
+x	0,0	jVjd :*-1d<CR>
+x	0,0	jVjd :*+d<CR>
+x	0,0	jVjd :*k<Space>z<CR> 'z
+x	0,0	jVjd :*!sort<CR>
+x	0,0	jVjd :*&&<CR>
+x	0,0	jVjd :*co0<CR>
+x	0,0	jVjd :1,*d<CR>
+x	0,0	jVjd :*|d<CR>
+x	0,0	jVjd :g/a/*d<CR>
+x	0,0	Gvk<Esc> gg:*d<CR>
+x	0,0	Gvk<Esc> gg:*<CR>
+x	0,0	Gvk<Esc> gg:*s/a/X/<CR>
+x	0,0	Gvk<Esc> gg:*s/a/X/g<CR>
+x	0,0	Gvk<Esc> gg:*,$d<CR>
+x	0,0	Gvk<Esc> gg:*;+1d<CR>
+x	0,0	Gvk<Esc> gg:2*<CR>
+x	0,0	Gvk<Esc> gg:*<Space>d<CR>
+x	0,0	Gvk<Esc> gg:*y<CR> p
+x	0,0	Gvk<Esc> gg:*norm Ax<CR>
+x	0,0	Gvk<Esc> gg:*j<CR>
+x	0,0	Gvk<Esc> gg:*m0<CR>
+x	0,0	Gvk<Esc> gg:*t$<CR>
+x	0,0	Gvk<Esc> gg:*pu<CR>
+x	0,0	Gvk<Esc> gg:*g/a/d<CR>
+x	0,0	Gvk<Esc> gg:**<CR>
+x	0,0	Gvk<Esc> gg:*,*d<CR>
+x	0,0	Gvk<Esc> gg:%*<CR>
+x	0,0	Gvk<Esc> gg:*-1d<CR>
+x	0,0	Gvk<Esc> gg:*+d<CR>
+x	0,0	Gvk<Esc> gg:*k<Space>z<CR> 'z
+x	0,0	Gvk<Esc> gg:*!sort<CR>
+x	0,0	Gvk<Esc> gg:*&&<CR>
+x	0,0	Gvk<Esc> gg:*co0<CR>
+x	0,0	Gvk<Esc> gg:1,*d<CR>
+x	0,0	Gvk<Esc> gg:*|d<CR>
+x	0,0	Gvk<Esc> gg:g/a/*d<CR>
+x	0,0	jvj<Esc> 3G:*d<CR>
+x	0,0	jvj<Esc> 3G:*<CR>
+x	0,0	jvj<Esc> 3G:*s/a/X/<CR>
+x	0,0	jvj<Esc> 3G:*s/a/X/g<CR>
+x	0,0	jvj<Esc> 3G:*,$d<CR>
+x	0,0	jvj<Esc> 3G:*;+1d<CR>
+x	0,0	jvj<Esc> 3G:2*<CR>
+x	0,0	jvj<Esc> 3G:*<Space>d<CR>
+x	0,0	jvj<Esc> 3G:*y<CR> p
+x	0,0	jvj<Esc> 3G:*norm Ax<CR>
+x	0,0	jvj<Esc> 3G:*j<CR>
+x	0,0	jvj<Esc> 3G:*m0<CR>
+x	0,0	jvj<Esc> 3G:*t$<CR>
+x	0,0	jvj<Esc> 3G:*pu<CR>
+x	0,0	jvj<Esc> 3G:*g/a/d<CR>
+x	0,0	jvj<Esc> 3G:**<CR>
+x	0,0	jvj<Esc> 3G:*,*d<CR>
+x	0,0	jvj<Esc> 3G:%*<CR>
+x	0,0	jvj<Esc> 3G:*-1d<CR>
+x	0,0	jvj<Esc> 3G:*+d<CR>
+x	0,0	jvj<Esc> 3G:*k<Space>z<CR> 'z
+x	0,0	jvj<Esc> 3G:*!sort<CR>
+x	0,0	jvj<Esc> 3G:*&&<CR>
+x	0,0	jvj<Esc> 3G:*co0<CR>
+x	0,0	jvj<Esc> 3G:1,*d<CR>
+x	0,0	jvj<Esc> 3G:*|d<CR>
+x	0,0	jvj<Esc> 3G:g/a/*d<CR>
