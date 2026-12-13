@@ -6,7 +6,7 @@
 // left out, refused out loud (vi.gap): > < ! a i c and the rest of vim's that change text, a range given backwards
 // (vim asks whether to swap it), a pattern this engine does not read or finds too much to try (where vim's NFA engine
 // gives up and its backtracking one takes over), a lone / in a range with a letter offset kept from a search, the c and i flags of :s,
-// \n \t \b and \= in what :s writes, and the registers * + # / . % : = after :d :y :pu.
+// \n \t \b and \= in what :s writes, the registers * + # after :d :y :pu, and . % = after :pu.
 #include "vi.h"
 #include "cell.h"
 #include <string.h>
@@ -127,7 +127,7 @@ static void keep(Vi *v, bool subst, const char *pat) {
 
 // the pattern a command with none of its own takes. NULL: there is none
 static const char *last(const Vi *v, int which) {
-  const char *p = which == W_SEARCH ? v->pat : which == W_SUBST ? v->spat : v->plast ? v->spat : v->pat;
+  const char *p = which == W_SEARCH ? v->pat : which == W_SUBST ? v->spat : find_used(v);
   return p[0] ? p : NULL;
 }
 
@@ -867,14 +867,13 @@ static int one(Vi *v, char *p, char **next, int *id) {
   if ((t & F_ALL) && !c.n) c.l1 = 1, c.l2 = b->n;
   if ((t & F_REG) && *c.arg && !((t & F_COUNT) && digit(*c.arg))) { // a register
     int r = (unsigned char)*c.arg;
-    if (alpha(r) || digit(r) || r == '"' || r == '-' || r == '_') {
+    if (alpha(r) || digit(r) || r == '"' || r == '-' || r == '_' || (k == X_PU && (r == ':' || r == '/'))) {
       c.reg = reg_name(r);
       c.up = r >= 'A' && r <= 'Z';
       c.arg = white(c.arg + 1);
-    } else if (strchr("*+#", r) || (k == X_PU && strchr("/.%:=", r))) {
-      return gap(v); // the clipboard, the other file, and what vim reads out of the line, the search and the rest
+    } else if (strchr("*+#", r) || (k == X_PU && strchr(".%=", r))) {
+      return gap(v); // the clipboard, the other file, and what vim reads out of the last writing, the file and the rest
     }
-    if (k == X_PU && r == '_') return gap(v); // vim puts an empty row
   }
   if ((t & F_COUNT) && digit(*c.arg)) { // a count: that many rows from the last one
     int n = digits(&c.arg);

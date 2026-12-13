@@ -37,7 +37,9 @@ enum { EXE_RANGE = 1, EXE_PAT, EXE_NOPAT, EXE_NOSUB, EXE_MARK, EXE_NAME, EXE_TRA
 enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD, MISS_MARK, MISS_MARK_ODD };
 
 // registers: 0 holds the last yank, 1-9 the last big cuts, then the small cut ("-), then a-z
-enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3 }; // quote: "" typed out
+// quote: "" typed out. bad: no register. colon and slash: ": and "/, the last line typed after : and the last pattern,
+// which vim fills itself and only lets be read
+enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3, REG_BAD = -4, REG_COLON = -5, REG_SLASH = -6 };
 enum { REG_POOL = 12288, UNDO_N = 64, UNDO_POOL = 16384, REC_MAX = 128 };
 // q and @: the most keys one recording keeps (a register's row), the most a register may have waiting to play,
 // and the most it may play for one key typed: a register that plays itself without failing stops there
@@ -251,6 +253,7 @@ bool find_step(const Buf *b, const Hits *h, Pos *p, int n, bool back, bool past,
 // letters from the end or the start. it is kept in v for n. returns what follows it
 const char *find_off(Vi *v, const char *p, bool opt);
 const char *find_pat(const Vi *v);                        // the pattern n would look for: the last one used, which may be :s's
+const char *find_used(const Vi *v);                       // the last one used, and no other: what "/ holds
 void find_last(Vi *v);                                     // a search with none of its own takes that one up: it is the search pattern now
 // the pattern typed after a sign (/ ? or the one :s and :g open with), up to that sign again, which a set may hold
 // (vim: skip_regexp). after ?, \? is a plain ?. out gets the pattern (NULL: not wanted). returns how far it ran. -1: too long, or a set not read here

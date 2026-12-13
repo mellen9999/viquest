@@ -146,7 +146,7 @@ static int play(Vi *v, int k) {
   if (k > 0 && k < 127 && strchr(".=/*+", k)) return v->gap = true, vi_finish(v, EV_BELL); // the last writing, an expression, the clipboard
   int i = k == '"' ? v->reg_last : reg_name(k);
   if (i == REG_HOLE) return v->played = k, vi_finish(v, 0);
-  if (i < REG_QUOTE || k == K_NL) return vi_finish(v, EV_BELL);
+  if (i < REG_QUOTE || k == K_NL) return vi_finish(v, EV_BELL); // a register that is none, or ": "/ from inside a register
   v->played = k;
   int keys[AHEAD_MAX];
   int len = reg_keys(v, i, keys, AHEAD_MAX);
@@ -577,6 +577,8 @@ static int run(Vi *v, int k, int cmd) {
   v->rec.up = v->reg_up;
 
   if (cmd == '&' || cmd == CMD_GAMP) return amp(v, cmd);
+  if ((v->reg == REG_COLON || v->reg == REG_SLASH) && (in("dcy", v->op) || (v->vis ? in("dxXDcsCSyYR", cmd) : !v->op && in("xXDCsSY", cmd))))
+    return v->wart = true, vi_finish(v, EV_BELL); // ": "/ are read only. vim beeps, yet c writes on and a cut may move first (op_delete)
   if (!v->op && (v->vis || cmd == 'v' || cmd == 'V' || cmd == K_CTRL_V || cmd == CMD_GV)) { // a selection is open, or is asked for
     int ev = vis_key(v, cmd, k, n, counted);
     if (ev != VIS_MOVE) return ev;
@@ -710,9 +712,9 @@ static int normal(Vi *v, int k) {
     if (first == 'q') return tape_start(v, k);
     if (first == '@') return play(v, k);
     if (first == '"') {
-      if (k > 0 && k < 127 && strchr(":.%#/=*+", k)) return v->gap = true, vi_finish(v, EV_BELL); // what vim reads out of the line, the file, the search, the clipboard
+      if (k > 0 && k < 127 && strchr(".%#=*+", k)) return v->gap = true, vi_finish(v, EV_BELL); // the last writing, the file, an expression, the clipboard
       int r = reg_name(k);
-      if (r < REG_QUOTE) return vi_finish(v, EV_BELL);
+      if (r == REG_BAD) return vi_finish(v, EV_BELL);
       v->reg = r;
       v->reg_up = k >= 'A' && k <= 'Z';
       return pending(v, k);

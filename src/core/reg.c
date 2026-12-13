@@ -25,7 +25,9 @@ int reg_name(int k) {
   if (k == '-') return REG_SMALL;
   if (k == '_') return REG_HOLE;
   if (k == '"') return REG_QUOTE;
-  return REG_QUOTE - 1;
+  if (k == ':') return REG_COLON;
+  if (k == '/') return REG_SLASH;
+  return REG_BAD;
 }
 
 static void drop(Vi *v, int i) {
@@ -80,7 +82,7 @@ static void append(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kin
 
 void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line, int width) {
   Reg kind = {.line = line, .block = width >= 0, .width = (uint8_t)(width > 0 ? width : 0)};
-  if (v->reg == REG_HOLE) return;
+  if (v->reg == REG_HOLE || v->reg == REG_COLON || v->reg == REG_SLASH) return; // the last two are read only: see run
   int named = v->reg == REG_QUOTE ? 0 : v->reg; // "" typed out writes to register 0
   if (named != REG_NONE) {
     if (v->reg_up) append(v, named, data, len, rows, kind);
@@ -161,6 +163,15 @@ bool reg_read(const Vi *v, Reg *g, uint8_t *text) {
   if (v->reg == REG_HOLE) { // the black hole pours one empty run of text, as vim's does
     *g = (Reg){.len = 1, .rows = 1};
     text[0] = 0;
+    return true;
+  }
+  if (v->reg == REG_COLON || v->reg == REG_SLASH) { // one run of text: the line or the pattern, none when there is none yet
+    const char *s = v->reg == REG_COLON ? v->cmd_last : find_used(v);
+    Cell c[BUF_COLS];
+    int n = (int)strlen(s);
+    if (!n || n > BUF_COLS) return false;
+    for (int k = 0; k < n; k++) c[k] = (Cell){s[k], 0, 0};
+    *g = (Reg){.len = (uint16_t)pack_cells(c, n, text), .rows = 1};
     return true;
   }
   const Reg *have = reg_get(v);

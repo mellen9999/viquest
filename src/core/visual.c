@@ -261,6 +261,8 @@ static int pour(Vi *v, int cmd, int n) {
   Reg g;
   uint8_t text[REG_POOL];
   bool have = reg_read(v, &g, text);
+  // left out: ": or "/ with nothing in it yet. vim cuts the selection, says so, and leaves it lit
+  if (!have && (v->reg == REG_COLON || v->reg == REG_SLASH)) return v->wart = true, vi_finish(v, EV_BELL);
   int mode = v->vis, hole = keep ? REG_HOLE : REG_NONE, ev, top = 0, bot = 0;
   Pos end = v->cur; // where the selection's cursor stood: p of rows over a block puts them below its row
   bool after;

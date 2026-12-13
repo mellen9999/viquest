@@ -154,22 +154,28 @@ int ins_begin(Vi *v, int cmd, int n) {
 
 // ^R and a register's name: its text is typed, as if by hand (ins_reg, insert_reg). ^R^R: as it is. what vim
 // would read as more than writing (an esc, a tab, a key of its own) is left out, and so are the registers vim
-// fills itself (. : / = and the rest)
+// fills itself (. = and the rest) but : and /
 static int ins_paste(Vi *v, int k) {
   bool as_is = v->ins_reg == 2;
   v->ins_reg = 0;
   if (k == K_CTRL_R && !as_is) return v->ins_reg = 2, EV_PENDING;
-  if (k > 0 && k < 127 && strchr(".:/=%#*+~", k)) return v->gap = true, EV_BELL;
+  if (k > 0 && k < 127 && strchr(".=%#*+~", k)) return v->gap = true, EV_BELL;
   int i = k == '"' ? v->reg_last : reg_name(k);
   if (i == REG_HOLE) return 0;
-  if (i < REG_QUOTE || k == K_NL) return EV_BELL;
-  int keys[AHEAD_MAX];
-  int len = reg_keys(v, i, keys, AHEAD_MAX);
+  if (i == REG_BAD || k == K_NL) return EV_BELL;
+  int keys[AHEAD_MAX], len = -1;
+  if (i == REG_COLON || i == REG_SLASH) { // the last line typed after :, the last pattern
+    const char *s = i == REG_COLON ? v->cmd_last : find_used(v);
+    for (len = 0; s[len] && len < AHEAD_MAX; len++) keys[len] = (unsigned char)s[len];
+    if (!len) len = -1;
+  } else {
+    len = reg_keys(v, i, keys, AHEAD_MAX);
+  }
   if (len == -1) return EV_BELL;
   // where vim and nvim part, left out: "- is poured as P pours it (and nvim cuts as many letters first in R), a
   // register named by a letter or a digit nvim writes as it is, and one of many rows it pours as P does
   bool named = k != '"';
-  if (i == REG_SMALL || (named && v->regs[i].rows > 1)) return v->gap = true, EV_BELL;
+  if (i == REG_SMALL || (named && i >= 0 && v->regs[i].rows > 1)) return v->gap = true, EV_BELL;
   if (len < 0 || len > AHEAD_MAX - v->ahead_n) return v->full = true, EV_BELL;
   for (int j = 0; j < len; j++)
     if (!(keys[j] >= 32 && keys[j] <= 126) && keys[j] != K_NL && (keys[j] != K_BS || as_is || named)) return v->gap = true, EV_BELL;

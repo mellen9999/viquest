@@ -17,7 +17,7 @@ working title. the whole road: the surface (three dungeons, four finds along the
 | twin | `%`, `[( [{ ]) ]}` out to the bracket you are in |
 | quill | `i a I A` `o O` `c C s S` `R` `r ~ J gJ`, `g~ gu gU g?` + any move. while writing, `ctrl-w` cuts back a word and `ctrl-u` the row |
 | lens | after `d` or `c`: `iw aw` `i( a(` `i[ a[` `i{ a{` `i< a<` `i" a"` `i' a'` `ip ap` `is as` |
-| bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1`, and while writing `ctrl-r a` pours `a` in |
+| bottle | `y` + any move, `yy Y`, `p P`, `gp gP` to stand past it, and the registers: `"a` `"0` `"1`, `":` the last `:` line, `"/` the last pattern, and while writing `ctrl-r a` pours `a` in |
 | echo | `.` `u` `^R` |
 | lodestone | `/` `?` + a name and enter, `n N`, `* #` |
 | chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts, `'[ '] '< '> '^` and `gi` |

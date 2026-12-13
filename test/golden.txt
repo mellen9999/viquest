@@ -14924,6 +14924,894 @@ aaa\nbab\n	0,0	d/b/+1<CR> u	aaa\nbab\n	0,0
 aaa\nbab\n	0,0	/a/b<CR> n	aaa\nbab\n	0,2
 aaa\nbab\n	0,0	:s/a/x/<CR> //e<CR>	xaa\nbab\n	0,1
 aaa\nbab\n	0,0	/x/e<CR> ?a<CR> n	aaa\nbab\n	0,2
+ab cd ab\nef ab\n\n  gh	0,0	":p	a"b cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	":P	"ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	"/p	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	"/P	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	3"/p	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	":gp	a"b cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	"/gP	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	v":p	"b cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	v"/P	b cd ab\nef ab\n\n  gh	0,0,v,0,0
+ab cd ab\nef ab\n\n  gh	0,0	V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	<C-v>j"/p	b cd ab\nf ab\n\n  gh	0,0,b,0,0
+ab cd ab\nef ab\n\n  gh	0,0	":p.	a""b cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	"/p u	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:0pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,0	i<C-r>:<Esc>	"ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	i<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	a<C-r><C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,0	R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	":yy	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	":x	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	"/D	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	"/cwX<Esc>	Xab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	v":d	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	v"/y	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	":yy p	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	"/x ""p	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	"/w	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	:d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> ":p	ab cd a"b\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> ":P	ab cd "ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> "/p	ab cd aabb\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> "/P	ab cd abab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> 3"/p	ab cd aabababb\nef ab\n\n  gh	0,12
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> ":gp	ab cd a"b\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> "/gP	ab cd abab\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> v":p	ab cd "b\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> v"/P	ab cd abb\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> <C-v>j"/p	ab cdabb\nef abab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> ":p.	ab cd a""b\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> "/p u	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :pu<Space>/<CR>	ab cd ab\nab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :0pu<Space>/<CR>	ab\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> i<C-r>:<Esc>	ab cd "ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> i<C-r>/<Esc>	ab cd abab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> a<C-r><C-r>/<Esc>	ab cd aabb\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> ":yy	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> ":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> ":x	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> "/D	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> "/cwX<Esc>	ab cd Xab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> v":d	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> v"/y	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> ":yy p	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> "/x ""p	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> "/w	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/ab<CR> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> ":p	ab c"d ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> ":P	ab "cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> "/p	ab ccdd ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> "/P	ab cdcd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> 3"/p	ab ccdcdcdd ab\nef ab\n\n  gh	0,9
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> ":gp	ab c"d ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> "/gP	ab cdcd ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> v":p	ab "d ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> v"/P	ab cdd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> <C-v>j"/p	ab cdd ab\nef cdb\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> ":p.	ab c""d ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> "/p u	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :pu<Space>/<CR>	ab cd ab\ncd\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :0pu<Space>/<CR>	cd\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> i<C-r>:<Esc>	ab "cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> i<C-r>/<Esc>	ab cdcd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> a<C-r><C-r>/<Esc>	ab ccdd ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> ":yy	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> ":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> ":x	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> "/D	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> "/cwX<Esc>	ab Xcd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> v":d	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> v"/y	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> ":yy p	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> "/x ""p	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> "/w	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/cd<CR> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> ":p	Xs/ab/X/ cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> ":P	s/ab/X/X cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> "/p	Xab cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> "/P	abX cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> 3"/p	Xababab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> ":gp	Xs/ab/X/ cd ab\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> "/gP	abX cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> v":p	s/ab/X/ cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> v"/P	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> V":p	s/ab/X/\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> <C-v>j"/p	ab cd ab\nabf ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> ":p.	Xs/ab/X/s/ab/X/ cd ab\nef ab\n\n  gh	0,14
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> "/p u	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :pu<Space>/<CR>	X cd ab\nab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :pu<Space>:<CR>	X cd ab\ns/ab/X/\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :0pu<Space>/<CR>	ab\nX cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :pu!<Space>:<CR>	s/ab/X/\nX cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :pu<Space>_<CR>	X cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :2pu!<Space>_<CR>	X cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :$pu<Space>_<CR>	X cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> i<C-r>:<Esc>	s/ab/X/X cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> i<C-r>/<Esc>	abX cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> a<C-r><C-r>/<Esc>	Xab cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> o<C-r>:x<Esc>	X cd ab\ns/ab/X/x\nef ab\n\n  gh	1,7
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> R<C-r>/<Esc>	abcd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> ":yy	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> ":dd	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> ":x	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> "/D	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> "/cwX<Esc>	XX cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> v":d	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> v"/y	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> ":yy p	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> "/x ""p	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> "/w	X cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :d<Space>/<CR>	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:s/ab/X/<CR> :y<Space>:<CR>	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	*":p	ab cd a"b\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,0	*":P	ab cd "ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*"/p	ab cd a\<ab\>b\nef ab\n\n  gh	0,12
+ab cd ab\nef ab\n\n  gh	0,0	*"/P	ab cd \<ab\>ab\nef ab\n\n  gh	0,11
+ab cd ab\nef ab\n\n  gh	0,0	*3"/p	ab cd a\<ab\>\<ab\>\<ab\>b\nef ab\n\n  gh	0,24
+ab cd ab\nef ab\n\n  gh	0,0	*":gp	ab cd a"b\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,0	*"/gP	ab cd \<ab\>ab\nef ab\n\n  gh	0,12
+ab cd ab\nef ab\n\n  gh	0,0	*v":p	ab cd "b\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*v"/P	ab cd \<ab\>b\nef ab\n\n  gh	0,11
+ab cd ab\nef ab\n\n  gh	0,0	*V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	*<C-v>j"/p	ab cd\<ab\>b\nef ab\<ab\>\n\n  gh	0,10
+ab cd ab\nef ab\n\n  gh	0,0	*":p.	ab cd a""b\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,0	*"/p u	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*:pu<Space>/<CR>	ab cd ab\n\<ab\>\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	*:pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	*:0pu<Space>/<CR>	\<ab\>\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	*:pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	*:pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	*:2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	*:$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,0	*i<C-r>:<Esc>	ab cd "ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*i<C-r>/<Esc>	ab cd \<ab\>ab\nef ab\n\n  gh	0,11
+ab cd ab\nef ab\n\n  gh	0,0	*a<C-r><C-r>/<Esc>	ab cd a\<ab\>b\nef ab\n\n  gh	0,12
+ab cd ab\nef ab\n\n  gh	0,0	*o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,0	*R<C-r>/<Esc>	ab cd \<ab\>\nef ab\n\n  gh	0,11
+ab cd ab\nef ab\n\n  gh	0,0	*":yy	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	*":x	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*"/D	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*"/cwX<Esc>	ab cd Xab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*v":d	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*v"/y	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*":yy p	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*"/x ""p	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*"/w	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	*:d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	*:y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> ":p	ab cd ab\ne2f ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> ":P	ab cd ab\n2ef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> "/p	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> "/P	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> 3"/p	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> ":gp	ab cd ab\ne2f ab\n\n  gh	1,2
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> "/gP	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> v":p	ab cd ab\n2f ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> v"/P	ab cd ab\nf ab\n\n  gh	1,0,v,1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> V":p	ab cd ab\n2\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> <C-v>j"/p	ab cd ab\nf ab\n\n  gh	1,0,b,1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> ":p.	ab cd ab\ne22f ab\n\n  gh	1,2
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> "/p u	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :pu<Space>:<CR>	ab cd ab\nef ab\n2\n\n  gh	2,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :0pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :pu!<Space>:<CR>	ab cd ab\n2\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :pu<Space>_<CR>	ab cd ab\nef ab\n\n\n  gh	2,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> i<C-r>:<Esc>	ab cd ab\n2ef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> i<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> a<C-r><C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> o<C-r>:x<Esc>	ab cd ab\nef ab\n2x\n\n  gh	2,1
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> ":yy	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> ":dd	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> ":x	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> "/D	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> "/cwX<Esc>	ab cd ab\nXef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> v":d	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> v"/y	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> ":yy p	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> "/x ""p	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> "/w	ab cd ab\nef ab\n\n  gh	1,3
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	:2<CR> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> ":p	ab" cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> ":P	a"b cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> "/p	abb cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> "/P	abb cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> 3"/p	abbbb cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> ":gp	ab" cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> "/gP	abb cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> v":p	a" cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> v"/P	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> <C-v>j"/p	ab cd ab\neb ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> ":p.	ab"" cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> "/p u	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :pu<Space>/<CR>	ab cd ab\nb\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :0pu<Space>/<CR>	b\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> i<C-r>:<Esc>	a"b cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> i<C-r>/<Esc>	abb cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> a<C-r><C-r>/<Esc>	abb cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> ":yy	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> ":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> ":x	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> "/D	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> "/cwX<Esc>	aXb cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> v":d	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> v"/y	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> ":yy p	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> "/x ""p	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> "/w	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	/b/e<CR> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> ":p	a"b cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> ":P	"ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> "/p	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> "/P	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> 3"/p	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> ":gp	a"b cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> "/gP	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> v":p	"b cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> v"/P	b cd ab\nef ab\n\n  gh	0,0,v,0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> <C-v>j"/p	b cd ab\nf ab\n\n  gh	0,0,b,0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> ":p.	a""b cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> "/p u	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :0pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> i<C-r>:<Esc>	"ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> i<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> a<C-r><C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> ":yy	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> ":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> ":x	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> "/D	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> "/cwX<Esc>	Xab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> v":d	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> v"/y	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> ":yy p	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> "/x ""p	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> "/w	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,0	ma :<lt>Esc> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	":p	ab cd" ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	":P	ab c"d ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	"/p	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	"/P	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	3"/p	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	":gp	ab cd" ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	"/gP	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	v":p	ab c" ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	v"/P	ab c ab\nef ab\n\n  gh	0,4,v,0,4
+ab cd ab\nef ab\n\n  gh	0,4	V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	<C-v>j"/p	ab c ab\nef a\n\n  gh	0,4,b,0,4
+ab cd ab\nef ab\n\n  gh	0,4	":p.	ab cd"" ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	"/p u	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	:pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	:pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:0pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	:pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,4	i<C-r>:<Esc>	ab c"d ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	i<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	a<C-r><C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,4	R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	":yy	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	":x	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	"/D	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	"/cwX<Esc>	ab cXd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	v":d	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	v"/y	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	":yy p	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	"/x ""p	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	"/w	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	:d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	:y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> ":p	ab cd a"b\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> ":P	ab cd "ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> "/p	ab cd aabb\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> "/P	ab cd abab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> 3"/p	ab cd aabababb\nef ab\n\n  gh	0,12
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> ":gp	ab cd a"b\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> "/gP	ab cd abab\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> v":p	ab cd "b\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> v"/P	ab cd abb\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> <C-v>j"/p	ab cdabb\nef abab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> ":p.	ab cd a""b\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> "/p u	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :pu<Space>/<CR>	ab cd ab\nab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :0pu<Space>/<CR>	ab\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> i<C-r>:<Esc>	ab cd "ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> i<C-r>/<Esc>	ab cd abab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> a<C-r><C-r>/<Esc>	ab cd aabb\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> ":yy	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> ":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> ":x	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> "/D	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> "/cwX<Esc>	ab cd Xab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> v":d	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> v"/y	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> ":yy p	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> "/x ""p	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> "/w	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/ab<CR> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> ":p	ab c"d ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> ":P	ab "cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> "/p	ab ccdd ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> "/P	ab cdcd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> 3"/p	ab ccdcdcdd ab\nef ab\n\n  gh	0,9
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> ":gp	ab c"d ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> "/gP	ab cdcd ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> v":p	ab "d ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> v"/P	ab cdd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> <C-v>j"/p	ab cdd ab\nef cdb\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> ":p.	ab c""d ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> "/p u	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :pu<Space>/<CR>	ab cd ab\ncd\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :0pu<Space>/<CR>	cd\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> i<C-r>:<Esc>	ab "cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> i<C-r>/<Esc>	ab cdcd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> a<C-r><C-r>/<Esc>	ab ccdd ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> ":yy	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> ":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> ":x	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> "/D	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> "/cwX<Esc>	ab Xcd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> v":d	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> v"/y	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> ":yy p	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> "/x ""p	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> "/w	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	/cd<CR> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> ":p	Xs/ab/X/ cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> ":P	s/ab/X/X cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> "/p	Xab cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> "/P	abX cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> 3"/p	Xababab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> ":gp	Xs/ab/X/ cd ab\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> "/gP	abX cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> v":p	s/ab/X/ cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> v"/P	ab cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> V":p	s/ab/X/\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> <C-v>j"/p	ab cd ab\nabf ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> ":p.	Xs/ab/X/s/ab/X/ cd ab\nef ab\n\n  gh	0,14
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> "/p u	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :pu<Space>/<CR>	X cd ab\nab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :pu<Space>:<CR>	X cd ab\ns/ab/X/\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :0pu<Space>/<CR>	ab\nX cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :pu!<Space>:<CR>	s/ab/X/\nX cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :pu<Space>_<CR>	X cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :2pu!<Space>_<CR>	X cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :$pu<Space>_<CR>	X cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> i<C-r>:<Esc>	s/ab/X/X cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> i<C-r>/<Esc>	abX cd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> a<C-r><C-r>/<Esc>	Xab cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> o<C-r>:x<Esc>	X cd ab\ns/ab/X/x\nef ab\n\n  gh	1,7
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> R<C-r>/<Esc>	abcd ab\nef ab\n\n  gh	0,1
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> ":yy	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> ":dd	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> ":x	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> "/D	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> "/cwX<Esc>	XX cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> v":d	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> v"/y	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> ":yy p	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> "/x ""p	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> "/w	X cd ab\nef ab\n\n  gh	0,2
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :d<Space>/<CR>	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:s/ab/X/<CR> :y<Space>:<CR>	X cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	*":p	ab c"d ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	*":P	ab "cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*"/p	ab c\<cd\>d ab\nef ab\n\n  gh	0,9
+ab cd ab\nef ab\n\n  gh	0,4	*"/P	ab \<cd\>cd ab\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	*3"/p	ab c\<cd\>\<cd\>\<cd\>d ab\nef ab\n\n  gh	0,21
+ab cd ab\nef ab\n\n  gh	0,4	*":gp	ab c"d ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	*"/gP	ab \<cd\>cd ab\nef ab\n\n  gh	0,9
+ab cd ab\nef ab\n\n  gh	0,4	*v":p	ab "d ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*v"/P	ab \<cd\>d ab\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	*V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	*<C-v>j"/p	ab \<cd\>d ab\nef \<cd\>b\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	*":p.	ab c""d ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	*"/p u	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*:pu<Space>/<CR>	ab cd ab\n\<cd\>\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	*:pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	*:0pu<Space>/<CR>	\<cd\>\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	*:pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	*:pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	*:2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	*:$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,4	*i<C-r>:<Esc>	ab "cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*i<C-r>/<Esc>	ab \<cd\>cd ab\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	*a<C-r><C-r>/<Esc>	ab c\<cd\>d ab\nef ab\n\n  gh	0,9
+ab cd ab\nef ab\n\n  gh	0,4	*o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,4	*R<C-r>/<Esc>	ab \<cd\>\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	*":yy	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	*":x	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*"/D	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*"/cwX<Esc>	ab Xcd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*v":d	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*v"/y	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*":yy p	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*"/x ""p	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*"/w	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	*:d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	*:y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> ":p	ab cd ab\ne2f ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> ":P	ab cd ab\n2ef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> "/p	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> "/P	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> 3"/p	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> ":gp	ab cd ab\ne2f ab\n\n  gh	1,2
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> "/gP	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> v":p	ab cd ab\n2f ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> v"/P	ab cd ab\nf ab\n\n  gh	1,0,v,1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> V":p	ab cd ab\n2\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> <C-v>j"/p	ab cd ab\nf ab\n\n  gh	1,0,b,1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> ":p.	ab cd ab\ne22f ab\n\n  gh	1,2
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> "/p u	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :pu<Space>:<CR>	ab cd ab\nef ab\n2\n\n  gh	2,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :0pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :pu!<Space>:<CR>	ab cd ab\n2\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :pu<Space>_<CR>	ab cd ab\nef ab\n\n\n  gh	2,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> i<C-r>:<Esc>	ab cd ab\n2ef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> i<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> a<C-r><C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> o<C-r>:x<Esc>	ab cd ab\nef ab\n2x\n\n  gh	2,1
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> ":yy	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> ":dd	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> ":x	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> "/D	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> "/cwX<Esc>	ab cd ab\nXef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> v":d	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> v"/y	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> ":yy p	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> "/x ""p	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> "/w	ab cd ab\nef ab\n\n  gh	1,3
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	:2<CR> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> ":p	ab cd ab"\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> ":P	ab cd a"b\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> "/p	ab cd abb\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> "/P	ab cd abb\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> 3"/p	ab cd abbbb\nef ab\n\n  gh	0,10
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> ":gp	ab cd ab"\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> "/gP	ab cd abb\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> v":p	ab cd a"\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> v"/P	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> <C-v>j"/p	ab cdb\nef abb\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> ":p.	ab cd ab""\nef ab\n\n  gh	0,9
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> "/p u	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :pu<Space>/<CR>	ab cd ab\nb\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :0pu<Space>/<CR>	b\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> i<C-r>:<Esc>	ab cd a"b\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> i<C-r>/<Esc>	ab cd abb\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> a<C-r><C-r>/<Esc>	ab cd abb\nef ab\n\n  gh	0,8
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> ":yy	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> ":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> ":x	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> "/D	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> "/cwX<Esc>	ab cd aXb\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> v":d	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> v"/y	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> ":yy p	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> "/x ""p	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> "/w	ab cd ab\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	/b/e<CR> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,7
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> ":p	ab cd" ab\nef ab\n\n  gh	0,5
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> ":P	ab c"d ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> "/p	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> "/P	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> 3"/p	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> ":gp	ab cd" ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> "/gP	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> v":p	ab c" ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> v"/P	ab c ab\nef ab\n\n  gh	0,4,v,0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> V":p	"\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> <C-v>j"/p	ab c ab\nef a\n\n  gh	0,4,b,0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> ":p.	ab cd"" ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> "/p u	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :pu<Space>:<CR>	ab cd ab\n"\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :0pu<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :pu!<Space>:<CR>	"\nab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :pu<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :2pu!<Space>_<CR>	ab cd ab\n\nef ab\n\n  gh	1,0
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :$pu<Space>_<CR>	ab cd ab\nef ab\n\n  gh\n	4,0
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> i<C-r>:<Esc>	ab c"d ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> i<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> a<C-r><C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> o<C-r>:x<Esc>	ab cd ab\n"x\nef ab\n\n  gh	1,1
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> R<C-r>/<Esc>	ab cd ab\nef ab\n\n  gh	0,3
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> ":yy	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> ":dd	ab cd ab\nef ab\n\n  gh	0,0
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> ":x	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> "/D	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> "/cwX<Esc>	ab cXd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> v":d	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> v"/y	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> ":yy p	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> "/x ""p	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> "/w	ab cd ab\nef ab\n\n  gh	0,6
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :d<Space>/<CR>	ab cd ab\nef ab\n\n  gh	0,4
+ab cd ab\nef ab\n\n  gh	0,4	ma :<lt>Esc> :y<Space>:<CR>	ab cd ab\nef ab\n\n  gh	0,4
+x	0,0	":p	x"	0,1
+x	0,0	":P	"x	0,0
+x	0,0	"/p	x	0,0
+x	0,0	"/P	x	0,0
+x	0,0	3"/p	x	0,0
+x	0,0	":gp	x"	0,1
+x	0,0	"/gP	x	0,0
+x	0,0	v":p	"	0,0
+x	0,0	v"/P		0,0,v,0,0
+x	0,0	V":p	"	0,0
+x	0,0	<C-v>j"/p		0,0,b,0,0
+x	0,0	":p.	x""	0,2
+x	0,0	"/p u	x	0,0
+x	0,0	:pu<Space>/<CR>	x	0,0
+x	0,0	:pu<Space>:<CR>	x\n"	1,0
+x	0,0	:0pu<Space>/<CR>	x	0,0
+x	0,0	:pu!<Space>:<CR>	"\nx	0,0
+x	0,0	:pu<Space>_<CR>	x\n	1,0
+x	0,0	:2pu!<Space>_<CR>	x	0,0
+x	0,0	:$pu<Space>_<CR>	x\n	1,0
+x	0,0	i<C-r>:<Esc>	"x	0,0
+x	0,0	i<C-r>/<Esc>	x	0,0
+x	0,0	a<C-r><C-r>/<Esc>	x	0,0
+x	0,0	o<C-r>:x<Esc>	x\n"x	1,1
+x	0,0	R<C-r>/<Esc>	x	0,0
+x	0,0	":yy	x	0,0
+x	0,0	":dd	x	0,0
+x	0,0	":x	x	0,0
+x	0,0	"/D	x	0,0
+x	0,0	"/cwX<Esc>	Xx	0,0
+x	0,0	v":d	x	0,0
+x	0,0	v"/y	x	0,0
+x	0,0	":yy p	x	0,0
+x	0,0	"/x ""p	x	0,0
+x	0,0	"/w	x	0,0
+x	0,0	:d<Space>/<CR>	x	0,0
+x	0,0	:y<Space>:<CR>	x	0,0
+x	0,0	/ab<CR> ":p	x"	0,1
+x	0,0	/ab<CR> ":P	"x	0,0
+x	0,0	/ab<CR> "/p	xab	0,2
+x	0,0	/ab<CR> "/P	abx	0,1
+x	0,0	/ab<CR> 3"/p	xababab	0,6
+x	0,0	/ab<CR> ":gp	x"	0,1
+x	0,0	/ab<CR> "/gP	abx	0,2
+x	0,0	/ab<CR> v":p	"	0,0
+x	0,0	/ab<CR> v"/P	ab	0,1
+x	0,0	/ab<CR> V":p	"	0,0
+x	0,0	/ab<CR> <C-v>j"/p	ab	0,1
+x	0,0	/ab<CR> ":p.	x""	0,2
+x	0,0	/ab<CR> "/p u	x	0,0
+x	0,0	/ab<CR> :pu<Space>/<CR>	x\nab	1,0
+x	0,0	/ab<CR> :pu<Space>:<CR>	x\n"	1,0
+x	0,0	/ab<CR> :0pu<Space>/<CR>	ab\nx	0,0
+x	0,0	/ab<CR> :pu!<Space>:<CR>	"\nx	0,0
+x	0,0	/ab<CR> :pu<Space>_<CR>	x\n	1,0
+x	0,0	/ab<CR> :2pu!<Space>_<CR>	x	0,0
+x	0,0	/ab<CR> :$pu<Space>_<CR>	x\n	1,0
+x	0,0	/ab<CR> i<C-r>:<Esc>	"x	0,0
+x	0,0	/ab<CR> i<C-r>/<Esc>	abx	0,1
+x	0,0	/ab<CR> a<C-r><C-r>/<Esc>	xab	0,2
+x	0,0	/ab<CR> o<C-r>:x<Esc>	x\n"x	1,1
+x	0,0	/ab<CR> R<C-r>/<Esc>	ab	0,1
+x	0,0	/ab<CR> ":yy	x	0,0
+x	0,0	/ab<CR> ":dd	x	0,0
+x	0,0	/ab<CR> ":x	x	0,0
+x	0,0	/ab<CR> "/D	x	0,0
+x	0,0	/ab<CR> "/cwX<Esc>	Xx	0,0
+x	0,0	/ab<CR> v":d	x	0,0
+x	0,0	/ab<CR> v"/y	x	0,0
+x	0,0	/ab<CR> ":yy p	x	0,0
+x	0,0	/ab<CR> "/x ""p	x	0,0
+x	0,0	/ab<CR> "/w	x	0,0
+x	0,0	/ab<CR> :d<Space>/<CR>	x	0,0
+x	0,0	/ab<CR> :y<Space>:<CR>	x	0,0
+x	0,0	/cd<CR> ":p	x"	0,1
+x	0,0	/cd<CR> ":P	"x	0,0
+x	0,0	/cd<CR> "/p	xcd	0,2
+x	0,0	/cd<CR> "/P	cdx	0,1
+x	0,0	/cd<CR> 3"/p	xcdcdcd	0,6
+x	0,0	/cd<CR> ":gp	x"	0,1
+x	0,0	/cd<CR> "/gP	cdx	0,2
+x	0,0	/cd<CR> v":p	"	0,0
+x	0,0	/cd<CR> v"/P	cd	0,1
+x	0,0	/cd<CR> V":p	"	0,0
+x	0,0	/cd<CR> <C-v>j"/p	cd	0,1
+x	0,0	/cd<CR> ":p.	x""	0,2
+x	0,0	/cd<CR> "/p u	x	0,0
+x	0,0	/cd<CR> :pu<Space>/<CR>	x\ncd	1,0
+x	0,0	/cd<CR> :pu<Space>:<CR>	x\n"	1,0
+x	0,0	/cd<CR> :0pu<Space>/<CR>	cd\nx	0,0
+x	0,0	/cd<CR> :pu!<Space>:<CR>	"\nx	0,0
+x	0,0	/cd<CR> :pu<Space>_<CR>	x\n	1,0
+x	0,0	/cd<CR> :2pu!<Space>_<CR>	x	0,0
+x	0,0	/cd<CR> :$pu<Space>_<CR>	x\n	1,0
+x	0,0	/cd<CR> i<C-r>:<Esc>	"x	0,0
+x	0,0	/cd<CR> i<C-r>/<Esc>	cdx	0,1
+x	0,0	/cd<CR> a<C-r><C-r>/<Esc>	xcd	0,2
+x	0,0	/cd<CR> o<C-r>:x<Esc>	x\n"x	1,1
+x	0,0	/cd<CR> R<C-r>/<Esc>	cd	0,1
+x	0,0	/cd<CR> ":yy	x	0,0
+x	0,0	/cd<CR> ":dd	x	0,0
+x	0,0	/cd<CR> ":x	x	0,0
+x	0,0	/cd<CR> "/D	x	0,0
+x	0,0	/cd<CR> "/cwX<Esc>	Xx	0,0
+x	0,0	/cd<CR> v":d	x	0,0
+x	0,0	/cd<CR> v"/y	x	0,0
+x	0,0	/cd<CR> ":yy p	x	0,0
+x	0,0	/cd<CR> "/x ""p	x	0,0
+x	0,0	/cd<CR> "/w	x	0,0
+x	0,0	/cd<CR> :d<Space>/<CR>	x	0,0
+x	0,0	/cd<CR> :y<Space>:<CR>	x	0,0
+x	0,0	:s/ab/X/<CR> ":p	xs/ab/X/	0,7
+x	0,0	:s/ab/X/<CR> ":P	s/ab/X/x	0,6
+x	0,0	:s/ab/X/<CR> "/p	xab	0,2
+x	0,0	:s/ab/X/<CR> "/P	abx	0,1
+x	0,0	:s/ab/X/<CR> 3"/p	xababab	0,6
+x	0,0	:s/ab/X/<CR> ":gp	xs/ab/X/	0,7
+x	0,0	:s/ab/X/<CR> "/gP	abx	0,2
+x	0,0	:s/ab/X/<CR> v":p	s/ab/X/	0,6
+x	0,0	:s/ab/X/<CR> v"/P	ab	0,1
+x	0,0	:s/ab/X/<CR> V":p	s/ab/X/	0,0
+x	0,0	:s/ab/X/<CR> <C-v>j"/p	ab	0,1
+x	0,0	:s/ab/X/<CR> ":p.	xs/ab/X/s/ab/X/	0,14
+x	0,0	:s/ab/X/<CR> "/p u	x	0,0
+x	0,0	:s/ab/X/<CR> :pu<Space>/<CR>	x\nab	1,0
+x	0,0	:s/ab/X/<CR> :pu<Space>:<CR>	x\ns/ab/X/	1,0
+x	0,0	:s/ab/X/<CR> :0pu<Space>/<CR>	ab\nx	0,0
+x	0,0	:s/ab/X/<CR> :pu!<Space>:<CR>	s/ab/X/\nx	0,0
+x	0,0	:s/ab/X/<CR> :pu<Space>_<CR>	x\n	1,0
+x	0,0	:s/ab/X/<CR> :2pu!<Space>_<CR>	x	0,0
+x	0,0	:s/ab/X/<CR> :$pu<Space>_<CR>	x\n	1,0
+x	0,0	:s/ab/X/<CR> i<C-r>:<Esc>	s/ab/X/x	0,6
+x	0,0	:s/ab/X/<CR> i<C-r>/<Esc>	abx	0,1
+x	0,0	:s/ab/X/<CR> a<C-r><C-r>/<Esc>	xab	0,2
+x	0,0	:s/ab/X/<CR> o<C-r>:x<Esc>	x\ns/ab/X/x	1,7
+x	0,0	:s/ab/X/<CR> R<C-r>/<Esc>	ab	0,1
+x	0,0	:s/ab/X/<CR> ":yy	x	0,0
+x	0,0	:s/ab/X/<CR> ":dd	x	0,0
+x	0,0	:s/ab/X/<CR> ":x	x	0,0
+x	0,0	:s/ab/X/<CR> "/D	x	0,0
+x	0,0	:s/ab/X/<CR> "/cwX<Esc>	Xx	0,0
+x	0,0	:s/ab/X/<CR> v":d	x	0,0
+x	0,0	:s/ab/X/<CR> v"/y	x	0,0
+x	0,0	:s/ab/X/<CR> ":yy p	x	0,0
+x	0,0	:s/ab/X/<CR> "/x ""p	x	0,0
+x	0,0	:s/ab/X/<CR> "/w	x	0,0
+x	0,0	:s/ab/X/<CR> :d<Space>/<CR>	x	0,0
+x	0,0	:s/ab/X/<CR> :y<Space>:<CR>	x	0,0
+x	0,0	*":p	x"	0,1
+x	0,0	*":P	"x	0,0
+x	0,0	*"/p	x\<x\>	0,5
+x	0,0	*"/P	\<x\>x	0,4
+x	0,0	*3"/p	x\<x\>\<x\>\<x\>	0,15
+x	0,0	*":gp	x"	0,1
+x	0,0	*"/gP	\<x\>x	0,5
+x	0,0	*v":p	"	0,0
+x	0,0	*v"/P	\<x\>	0,4
+x	0,0	*V":p	"	0,0
+x	0,0	*<C-v>j"/p	\<x\>	0,4
+x	0,0	*":p.	x""	0,2
+x	0,0	*"/p u	x	0,0
+x	0,0	*:pu<Space>/<CR>	x\n\<x\>	1,0
+x	0,0	*:pu<Space>:<CR>	x\n"	1,0
+x	0,0	*:0pu<Space>/<CR>	\<x\>\nx	0,0
+x	0,0	*:pu!<Space>:<CR>	"\nx	0,0
+x	0,0	*:pu<Space>_<CR>	x\n	1,0
+x	0,0	*:2pu!<Space>_<CR>	x	0,0
+x	0,0	*:$pu<Space>_<CR>	x\n	1,0
+x	0,0	*i<C-r>:<Esc>	"x	0,0
+x	0,0	*i<C-r>/<Esc>	\<x\>x	0,4
+x	0,0	*a<C-r><C-r>/<Esc>	x\<x\>	0,5
+x	0,0	*o<C-r>:x<Esc>	x\n"x	1,1
+x	0,0	*R<C-r>/<Esc>	\<x\>	0,4
+x	0,0	*":yy	x	0,0
+x	0,0	*":dd	x	0,0
+x	0,0	*":x	x	0,0
+x	0,0	*"/D	x	0,0
+x	0,0	*"/cwX<Esc>	Xx	0,0
+x	0,0	*v":d	x	0,0
+x	0,0	*v"/y	x	0,0
+x	0,0	*":yy p	x	0,0
+x	0,0	*"/x ""p	x	0,0
+x	0,0	*"/w	x	0,0
+x	0,0	*:d<Space>/<CR>	x	0,0
+x	0,0	*:y<Space>:<CR>	x	0,0
+x	0,0	:2<CR> ":p	x2	0,1
+x	0,0	:2<CR> ":P	2x	0,0
+x	0,0	:2<CR> "/p	x	0,0
+x	0,0	:2<CR> "/P	x	0,0
+x	0,0	:2<CR> 3"/p	x	0,0
+x	0,0	:2<CR> ":gp	x2	0,1
+x	0,0	:2<CR> "/gP	x	0,0
+x	0,0	:2<CR> v":p	2	0,0
+x	0,0	:2<CR> v"/P		0,0,v,0,0
+x	0,0	:2<CR> V":p	2	0,0
+x	0,0	:2<CR> <C-v>j"/p		0,0,b,0,0
+x	0,0	:2<CR> ":p.	x22	0,2
+x	0,0	:2<CR> "/p u	x	0,0
+x	0,0	:2<CR> :pu<Space>/<CR>	x	0,0
+x	0,0	:2<CR> :pu<Space>:<CR>	x\n2	1,0
+x	0,0	:2<CR> :0pu<Space>/<CR>	x	0,0
+x	0,0	:2<CR> :pu!<Space>:<CR>	2\nx	0,0
+x	0,0	:2<CR> :pu<Space>_<CR>	x\n	1,0
+x	0,0	:2<CR> :2pu!<Space>_<CR>	x	0,0
+x	0,0	:2<CR> :$pu<Space>_<CR>	x\n	1,0
+x	0,0	:2<CR> i<C-r>:<Esc>	2x	0,0
+x	0,0	:2<CR> i<C-r>/<Esc>	x	0,0
+x	0,0	:2<CR> a<C-r><C-r>/<Esc>	x	0,0
+x	0,0	:2<CR> o<C-r>:x<Esc>	x\n2x	1,1
+x	0,0	:2<CR> R<C-r>/<Esc>	x	0,0
+x	0,0	:2<CR> ":yy	x	0,0
+x	0,0	:2<CR> ":dd	x	0,0
+x	0,0	:2<CR> ":x	x	0,0
+x	0,0	:2<CR> "/D	x	0,0
+x	0,0	:2<CR> "/cwX<Esc>	Xx	0,0
+x	0,0	:2<CR> v":d	x	0,0
+x	0,0	:2<CR> v"/y	x	0,0
+x	0,0	:2<CR> ":yy p	x	0,0
+x	0,0	:2<CR> "/x ""p	x	0,0
+x	0,0	:2<CR> "/w	x	0,0
+x	0,0	:2<CR> :d<Space>/<CR>	x	0,0
+x	0,0	:2<CR> :y<Space>:<CR>	x	0,0
+x	0,0	/b/e<CR> ":p	x"	0,1
+x	0,0	/b/e<CR> ":P	"x	0,0
+x	0,0	/b/e<CR> "/p	xb	0,1
+x	0,0	/b/e<CR> "/P	bx	0,0
+x	0,0	/b/e<CR> 3"/p	xbbb	0,3
+x	0,0	/b/e<CR> ":gp	x"	0,1
+x	0,0	/b/e<CR> "/gP	bx	0,1
+x	0,0	/b/e<CR> v":p	"	0,0
+x	0,0	/b/e<CR> v"/P	b	0,0
+x	0,0	/b/e<CR> V":p	"	0,0
+x	0,0	/b/e<CR> <C-v>j"/p	b	0,0
+x	0,0	/b/e<CR> ":p.	x""	0,2
+x	0,0	/b/e<CR> "/p u	x	0,0
+x	0,0	/b/e<CR> :pu<Space>/<CR>	x\nb	1,0
+x	0,0	/b/e<CR> :pu<Space>:<CR>	x\n"	1,0
+x	0,0	/b/e<CR> :0pu<Space>/<CR>	b\nx	0,0
+x	0,0	/b/e<CR> :pu!<Space>:<CR>	"\nx	0,0
+x	0,0	/b/e<CR> :pu<Space>_<CR>	x\n	1,0
+x	0,0	/b/e<CR> :2pu!<Space>_<CR>	x	0,0
+x	0,0	/b/e<CR> :$pu<Space>_<CR>	x\n	1,0
+x	0,0	/b/e<CR> i<C-r>:<Esc>	"x	0,0
+x	0,0	/b/e<CR> i<C-r>/<Esc>	bx	0,0
+x	0,0	/b/e<CR> a<C-r><C-r>/<Esc>	xb	0,1
+x	0,0	/b/e<CR> o<C-r>:x<Esc>	x\n"x	1,1
+x	0,0	/b/e<CR> R<C-r>/<Esc>	b	0,0
+x	0,0	/b/e<CR> ":yy	x	0,0
+x	0,0	/b/e<CR> ":dd	x	0,0
+x	0,0	/b/e<CR> ":x	x	0,0
+x	0,0	/b/e<CR> "/D	x	0,0
+x	0,0	/b/e<CR> "/cwX<Esc>	Xx	0,0
+x	0,0	/b/e<CR> v":d	x	0,0
+x	0,0	/b/e<CR> v"/y	x	0,0
+x	0,0	/b/e<CR> ":yy p	x	0,0
+x	0,0	/b/e<CR> "/x ""p	x	0,0
+x	0,0	/b/e<CR> "/w	x	0,0
+x	0,0	/b/e<CR> :d<Space>/<CR>	x	0,0
+x	0,0	/b/e<CR> :y<Space>:<CR>	x	0,0
+x	0,0	ma :<lt>Esc> ":p	x"	0,1
+x	0,0	ma :<lt>Esc> ":P	"x	0,0
+x	0,0	ma :<lt>Esc> "/p	x	0,0
+x	0,0	ma :<lt>Esc> "/P	x	0,0
+x	0,0	ma :<lt>Esc> 3"/p	x	0,0
+x	0,0	ma :<lt>Esc> ":gp	x"	0,1
+x	0,0	ma :<lt>Esc> "/gP	x	0,0
+x	0,0	ma :<lt>Esc> v":p	"	0,0
+x	0,0	ma :<lt>Esc> v"/P		0,0,v,0,0
+x	0,0	ma :<lt>Esc> V":p	"	0,0
+x	0,0	ma :<lt>Esc> <C-v>j"/p		0,0,b,0,0
+x	0,0	ma :<lt>Esc> ":p.	x""	0,2
+x	0,0	ma :<lt>Esc> "/p u	x	0,0
+x	0,0	ma :<lt>Esc> :pu<Space>/<CR>	x	0,0
+x	0,0	ma :<lt>Esc> :pu<Space>:<CR>	x\n"	1,0
+x	0,0	ma :<lt>Esc> :0pu<Space>/<CR>	x	0,0
+x	0,0	ma :<lt>Esc> :pu!<Space>:<CR>	"\nx	0,0
+x	0,0	ma :<lt>Esc> :pu<Space>_<CR>	x\n	1,0
+x	0,0	ma :<lt>Esc> :2pu!<Space>_<CR>	x	0,0
+x	0,0	ma :<lt>Esc> :$pu<Space>_<CR>	x\n	1,0
+x	0,0	ma :<lt>Esc> i<C-r>:<Esc>	"x	0,0
+x	0,0	ma :<lt>Esc> i<C-r>/<Esc>	x	0,0
+x	0,0	ma :<lt>Esc> a<C-r><C-r>/<Esc>	x	0,0
+x	0,0	ma :<lt>Esc> o<C-r>:x<Esc>	x\n"x	1,1
+x	0,0	ma :<lt>Esc> R<C-r>/<Esc>	x	0,0
+x	0,0	ma :<lt>Esc> ":yy	x	0,0
+x	0,0	ma :<lt>Esc> ":dd	x	0,0
+x	0,0	ma :<lt>Esc> ":x	x	0,0
+x	0,0	ma :<lt>Esc> "/D	x	0,0
+x	0,0	ma :<lt>Esc> "/cwX<Esc>	Xx	0,0
+x	0,0	ma :<lt>Esc> v":d	x	0,0
+x	0,0	ma :<lt>Esc> v"/y	x	0,0
+x	0,0	ma :<lt>Esc> ":yy p	x	0,0
+x	0,0	ma :<lt>Esc> "/x ""p	x	0,0
+x	0,0	ma :<lt>Esc> "/w	x	0,0
+x	0,0	ma :<lt>Esc> :d<Space>/<CR>	x	0,0
+x	0,0	ma :<lt>Esc> :y<Space>:<CR>	x	0,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

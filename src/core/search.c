@@ -651,6 +651,7 @@ static bool seek(const Buf *b, const Hits *h, Pos *p, bool back, bool tail, bool
 }
 
 const char *find_pat(const Vi *v) { return (v->plast || !v->pat[0]) && v->spat[0] ? v->spat : v->pat; }
+const char *find_used(const Vi *v) { return v->plast ? v->spat : v->pat; }
 
 void find_last(Vi *v) {
   const char *p = find_pat(v);
