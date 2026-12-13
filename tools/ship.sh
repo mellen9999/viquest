@@ -9,4 +9,5 @@ host=${1:?usage: tools/ship.sh HOST}
 sha=$(git rev-parse --short HEAD)
 git archive HEAD | ssh -o BatchMode=yes "$host" 'rm -rf ~/src/viquest && mkdir -p ~/src/viquest && tar x -C ~/src/viquest'
 # termux has no ~/.local/bin in PATH: its own prefix is the place there
-ssh -o BatchMode=yes "$host" "cd ~/src/viquest && make -s install COMMIT=$sha PREFIX=\"\${PREFIX:-\$HOME/.local}\" && viquest --version && viquest --selfcheck"
+# the installed binary is run by its path: a shell that ssh starts may not have it in PATH yet
+ssh -o BatchMode=yes "$host" "cd ~/src/viquest && p=\"\${PREFIX:-\$HOME/.local}\" && make -s install COMMIT=$sha PREFIX=\"\$p\" && \"\$p/bin/viquest\" --version && \"\$p/bin/viquest\" --selfcheck"
