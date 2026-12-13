@@ -729,6 +729,37 @@ static void test_search(void) {
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   vi_key(&v, 'Z');
   CHECK(vi_key(&v, 'Q') == EV_HOST && !strcmp(v.line, "q!") && vi_idle(&v), "ZZ: ZQ is not :q! for the host");
+
+  // :sort over a full page of digits, signs and letters, numbers far too big for 64 bits among them: every way of
+  // it keeps the rows it had (u aside), and plain :sort leaves them in order
+  static const char *const sorts[] = {":sort n<CR>", ":sort! x<CR>", ":sort o /a/<CR>", ":sort b r /[01]\\+/<CR>", ":sort i<CR>", ":sort<CR>"};
+  for (int k = 0; k < 6; k++) {
+    vi_init(&v);
+    v.keys = ~0ull;
+    v.buf.n = BUF_ROWS;
+    uint32_t seed = 7;
+    for (int r = 0; r < BUF_ROWS; r++)
+      for (int c = 0; c < BUF_COLS; c++) seed = seed * 1103515245u + 12345u, buf_push(&v.buf, r, (Cell){"0123456789-xaAbB "[(seed >> 16) % 17], 0, 0});
+    static Line before[BUF_ROWS];
+    memcpy(before, v.buf.row, sizeof before);
+    TYPE(sorts[k]);
+    int same = 0;
+    for (int r = 0; r < BUF_ROWS; r++)
+      for (int q = 0; q < BUF_ROWS; q++)
+        if (v.buf.row[r].len == before[q].len && !memcmp(v.buf.row[r].c, before[q].c, sizeof(Cell) * BUF_COLS)) {
+          same++;
+          break;
+        }
+    CHECK(v.buf.n == BUF_ROWS && same == BUF_ROWS && !v.ex_err && !v.gap, "sort: %s lost rows (%d of %d kept)", sorts[k], same, v.buf.n);
+  }
+  for (int r = 1; r < BUF_ROWS; r++) {
+    char a[BUF_COLS + 1], z[BUF_COLS + 1];
+    for (int c = 0; c < BUF_COLS; c++) a[c] = v.buf.row[r - 1].c[c].ch, z[c] = v.buf.row[r].c[c].ch;
+    a[BUF_COLS] = z[BUF_COLS] = 0;
+    CHECK(strcmp(a, z) <= 0, "sort: rows %d and %d out of order", r - 1, r);
+  }
+  TYPE(":sort u<CR>:sort nx<CR>");
+  CHECK(v.ex_err == EXE_INVARG && v.buf.n == BUF_ROWS, "sort: n and x together were not refused (%d)", v.ex_err);
 #undef TYPE
 
   in_room("page4", "d2/th");
@@ -1446,6 +1477,7 @@ static const char gen_prose[] = "ab c. d! e? (f.) 'g.' \"h.\" x]  ";
 static const char gen_numbers[] = "12 0x1f -3 0b10 9 aB- 007 Zx  ";
 static const char gen_rxtext[] = "aab ba Ab b_1 a  ";
 static const char gen_brtext[] = "a(b) {c} ((x)) \"(\" ')' \\( ;  ";
+static const char gen_sorttext[] = "b2 A10 a -3 0x1f B b10 a2 0b1  ";
 
 static void gen_count(int max) {
   if (rng() % 3 == 0) printf("%d", 1 + (int)(rng() % (uint32_t)max));
@@ -2224,6 +2256,40 @@ static void gen_sent(int *lit, bool *was, bool *sure) {
   }
 }
 
+// :sort over rows of words and numbers: by text or number, i u !, after or on a pattern, over a range, a
+// selection's rows or all, and the marks, u and searches about it
+static void gen_sort(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 16;
+  if (kind < 8 || (*lit && kind < 12)) {
+    putchar(':');
+    if (rng() % 8 == 0) fputs("g/", stdout), gen_pat(), putchar('/');
+    gen_line_range(*lit);
+    fputs(rng() % 4 ? "sort" : "sor", stdout);
+    bool bang = rng() % 4 == 0;
+    if (bang) putchar('!');
+    for (int n = (int)(rng() % 4), first = 1; n > 0; n--, first = 0) { // a letter just after the name: another name
+      if ((first && !bang) || rng() % 3 == 0) fputs("<Space>", stdout);
+      putchar("iunnxobrl"[rng() % 9]);
+    }
+    if (rng() % 3 == 0) {
+      fputs(rng() % 2 ? "<Space>/" : "/", stdout);
+      if (rng() % 8) gen_pat();
+      putchar('/');
+      if (rng() % 3 == 0) putchar("rn"[rng() % 2]);
+    }
+    fputs("<CR>", stdout);
+    *lit = 0;
+  } else if (kind < 10) {
+    printf("%c%c", "m'"[rng() % 2], "ab"[rng() % 2]);
+  } else if (kind < 12) {
+    fputs(rng() % 3 ? "u" : "<C-r>", stdout);
+  } else if (kind < 13) {
+    putchar("/?"[rng() % 2]), gen_pat(), fputs("<CR>", stdout);
+  } else {
+    gen_visual(lit, was, sure);
+  }
+}
+
 // typed text that cuts back as it goes, ^W a word, ^U to where the writing began, and pours registers with ^R
 static void gen_wipe_text(void) {
   static const char *const bits[] = {"x", "ab", "<Space>", ".", "<C-w>", "<C-w>", "<C-u>", "<BS>", "<CR>", "1", "<C-r>\"", "<C-r>0", "<C-r>a", "<C-r><C-r>0"};
@@ -2456,10 +2522,10 @@ static void gen_br(int *lit, bool *was, bool *sure) {
 // full of the line after :, then up to `sen` full of sentences, over prose with a row of nroff now and then, then up
 // to `num` full of numbers for ^A ^X and letters for g?, then up to `rx` full of patterns with groups and counts,
 // then up to `zs` full of brackets left open and rows that open with { or }, then up to `off` full of patterns with
-// \zs \ze, and the rest full of searches with offsets.
+// \zs \ze, then up to `srt` full of searches with offsets, and the rest full of :sort.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000, off = n < 180000 ? n : 180000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000, mac = n < 110000 ? n : 110000, ex = n < 130000 ? n : 130000, sen = n < 140000 ? n : 140000, num = n < 150000 ? n : 150000, rx = n < 160000 ? n : 160000, zs = n < 170000 ? n : 170000, off = n < 180000 ? n : 180000, srt = n < 190000 ? n : 190000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -2467,9 +2533,9 @@ static int cases(int n) {
     int len[5];
     const char *alpha = i >= old && rng() % 4 == 0 ? gen_quoted : gen_alpha;
     if (i >= far && rng() % 3 == 0) alpha = gen_nested;
-    if (i >= ex) alpha = i >= zs ? gen_rxtext : i >= rx ? gen_brtext : i >= num ? gen_rxtext : i >= sen ? gen_numbers : gen_prose;
+    if (i >= ex) alpha = i >= srt ? gen_sorttext : i >= zs ? gen_rxtext : i >= rx ? gen_brtext : i >= num ? gen_rxtext : i >= sen ? gen_numbers : gen_prose;
     gen_rx_z = i >= zs && i < off;
-    gen_offs = i >= off;
+    gen_offs = i >= off && i < srt;
     size_t na = strlen(alpha);
     for (int r = 0; r < rows; r++) {
       if (r) text[o++] = '\\', text[o++] = 'n';
@@ -2496,6 +2562,7 @@ static int cases(int n) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= srt) gen_sort(&lit, &was, &sure);
       else if (i >= off) gen_offset(&lit, &was, &sure);
       else if (i >= zs) gen_rx(&lit, &was, &sure);
       else if (i >= rx) gen_br(&lit, &was, &sure);

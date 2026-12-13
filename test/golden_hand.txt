@@ -18179,3 +18179,1900 @@ x	0,0	jvj<Esc> 3G:*co0<CR>
 x	0,0	jvj<Esc> 3G:1,*d<CR>
 x	0,0	jvj<Esc> 3G:*|d<CR>
 x	0,0	jvj<Esc> 3G:g/a/*d<CR>
+# :sort: by text, i, n x o b numbers, u, !, after or (r) on a pattern, // the last one, the rows saved for u first, marks left on their rows but one more than u took out, | after it, l, and f left out
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort!<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort!<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort!<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort!<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort!<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort!<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort!<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>i<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>i<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>i<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>i<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>i<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>i<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>i<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>u<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>u<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>u<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>iu<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>iu<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>iu<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>iu<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>iu<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>iu<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>iu<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort!<Space>u<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort!<Space>u<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort!<Space>u<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort!<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort!<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort!<Space>u<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort!<Space>u<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>n<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort<Space>n<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>n<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>n<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>n<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>n<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>n<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort!<Space>n<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort!<Space>n<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort!<Space>n<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort!<Space>n<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort!<Space>n<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort!<Space>n<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort!<Space>n<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>x<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort<Space>x<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>x<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>x<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>x<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>x<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>x<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>o<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort<Space>o<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>o<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort<Space>o<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<Space>o<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>o<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>o<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>b<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>b<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>b<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>b<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>b<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>b<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>b<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>nu<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>nu<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>nu<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>nu<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>nu<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>nu<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>nu<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>r<Space>/\d\+/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort<Space>r<Space>/\d\+/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>r<Space>/\d\+/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>r<Space>/\d\+/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>r<Space>/\d\+/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:.,+2sort<Space>r<Space>/\d\+/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>/\d\+/<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>/\w\+<Space>/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>/\w\+<Space>/<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>/\w\+<Space>/<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>/\w\+<Space>/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>/\w\+<Space>/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>/\w\+<Space>/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>/\w\+<Space>/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>/\a/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>/\a/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>/\a/<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>/\a/<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<Space>/\a/<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>/\a/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>/\a/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>r<Space>/[a-z]/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>r<Space>/[a-z]/<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>r<Space>/[a-z]/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>r<Space>/[a-z]/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>r<Space>/[a-z]/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>r<Space>/[a-z]/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>/[a-z]/<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>n<Space>/[a-z]\+/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>n<Space>/[a-z]\+/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>n<Space>/[a-z]\+/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>n<Space>/[a-z]\+/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<Space>n<Space>/[a-z]\+/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>n<Space>/[a-z]\+/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>n<Space>/[a-z]\+/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>/x/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>/x/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>/x/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>/x/<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>/x/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>/x/<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>/x/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>//<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>//<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>//<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort<Space>//<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>//<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:.,+2sort<Space>//<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>//<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>r<Space>//<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>r<Space>//<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>r<Space>//<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>r<Space>//<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>r<Space>//<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>r<Space>//<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>r<Space>//<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>l<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>l<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>l<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>l<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<Space>l<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:.,+2sort<Space>l<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>l<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>il<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>il<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>il<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>il<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>il<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>il<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>il<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>nx<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>nx<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>nx<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort<Space>nx<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<Space>nx<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>nx<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>nx<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>z<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort<Space>z<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>z<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>z<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>z<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>z<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>z<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>f<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>f<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>f<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort<Space>f<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>f<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>f<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>f<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>/a<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>/a<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>/a<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort<Space>/a<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<Space>/a<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>/a<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>/a<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>u|d<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort<Space>u|d<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>u|d<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort<Space>u|d<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>u|d<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:.,+2sort<Space>u|d<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>u|d<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>|<Space>d<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>|<Space>d<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>|<Space>d<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>|<Space>d<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>|<Space>d<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>|<Space>d<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>|<Space>d<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>"x<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort<Space>"x<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>"x<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>"x<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>"x<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:.,+2sort<Space>"x<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>"x<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>!<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>!<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>!<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>!<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>!<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>!<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>!<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>ni<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>ni<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>ni<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:3sort<Space>ni<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<Space>ni<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:.,+2sort<Space>ni<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>ni<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>#\d#<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:%sort<Space>#\d#<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>#\d#<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>#\d#<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,$sort<Space>#\d#<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :.,+2sort<Space>#\d#<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>#\d#<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>r<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>r<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>r<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>r<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>r<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:.,+2sort<Space>r<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :$-2,$sort<Space>r<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>/\zs./<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>/\zs./<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,4sort<Space>/\zs./<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>/\zs./<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,$sort<Space>/\zs./<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>/\zs./<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>/\zs./<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>x<Space>/\s/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :%sort<Space>x<Space>/\s/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:2,4sort<Space>x<Space>/\s/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :3sort<Space>x<Space>/\s/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>x<Space>/\s/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>x<Space>/\s/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:$-2,$sort<Space>x<Space>/\s/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:%sort<Space>b<Space>r<Space>/\d\+/<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :2,4sort<Space>b<Space>r<Space>/\d\+/<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:3sort<Space>b<Space>r<Space>/\d\+/<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:2,$sort<Space>b<Space>r<Space>/\d\+/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:.,+2sort<Space>b<Space>r<Space>/\d\+/<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:$-2,$sort<Space>b<Space>r<Space>/\d\+/<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>u<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>u<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>u<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>u<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>u<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>u<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>u<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>u<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>u<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>u<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>u<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>u<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>u<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>u<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>u<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>u<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>n<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>n<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>n<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>n<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>n<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>n<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>n<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>n<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>n<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>n<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>n<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	ma jjmb Gmc :sort<Space>n<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>n<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>n<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>n<CR> 'a
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>n<CR> 'b
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>n<CR> 'c
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	jj:sort<Space>n<CR> u<C-r>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:g/a/sort<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:g/a/.,$sort<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:g/./1,2sort!<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sort<Space>z<CR> u
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:1sort<Space>|<Space>d<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	/a<CR> :sort<Space>//<CR> n
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:s/a/b/<CR> :sort<Space>r<Space>//<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	Vj<Esc> G:*sort!<CR> '<lt>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:sor<CR>
+b2\na10\nB1\na10\n  c-3\nx\nA10	0,0	:so<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:%sort<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort!<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort!<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort!<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort!<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort!<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :.,+2sort!<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort!<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>i<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort<Space>i<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>i<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>i<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>i<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>i<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>i<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>u<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort<Space>u<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>u<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>u<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>u<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>u<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>u<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>iu<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>iu<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>iu<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>iu<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>iu<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :.,+2sort<Space>iu<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>iu<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort!<Space>u<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort!<Space>u<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort!<Space>u<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort!<Space>u<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort!<Space>u<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort!<Space>u<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort!<Space>u<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>n<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort<Space>n<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>n<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>n<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>n<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>n<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>n<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort!<Space>n<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:%sort!<Space>n<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort!<Space>n<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort!<Space>n<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort!<Space>n<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort!<Space>n<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort!<Space>n<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>x<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>x<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>x<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>x<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>x<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>x<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>x<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>o<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>o<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>o<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>o<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>o<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>o<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>o<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>b<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>b<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>b<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>b<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>b<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :.,+2sort<Space>b<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>b<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>nu<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>nu<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>nu<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort<Space>nu<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>nu<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>nu<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>nu<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>r<Space>/\d\+/<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>r<Space>/\d\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>r<Space>/\d\+/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>r<Space>/\d\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,$sort<Space>r<Space>/\d\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>r<Space>/\d\+/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>r<Space>/\d\+/<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>/\w\+<Space>/<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort<Space>/\w\+<Space>/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>/\w\+<Space>/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort<Space>/\w\+<Space>/<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,$sort<Space>/\w\+<Space>/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>/\w\+<Space>/<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>/\w\+<Space>/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>/\a/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:%sort<Space>/\a/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>/\a/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>/\a/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>/\a/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :.,+2sort<Space>/\a/<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>/\a/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>r<Space>/[a-z]/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort<Space>r<Space>/[a-z]/<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>r<Space>/[a-z]/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>r<Space>/[a-z]/<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>r<Space>/[a-z]/<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>r<Space>/[a-z]/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>r<Space>/[a-z]/<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>n<Space>/[a-z]\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort<Space>n<Space>/[a-z]\+/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>n<Space>/[a-z]\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>n<Space>/[a-z]\+/<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>n<Space>/[a-z]\+/<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>n<Space>/[a-z]\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>n<Space>/[a-z]\+/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>/x/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>/x/<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>/x/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>/x/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>/x/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>/x/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>/x/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>//<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:%sort<Space>//<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>//<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort<Space>//<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>//<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>//<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>//<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>r<Space>//<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>r<Space>//<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>r<Space>//<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>r<Space>//<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>r<Space>//<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>r<Space>//<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>//<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>l<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:%sort<Space>l<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>l<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>l<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>l<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :.,+2sort<Space>l<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>l<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>il<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:%sort<Space>il<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>il<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>il<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,$sort<Space>il<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :.,+2sort<Space>il<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>il<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>nx<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>nx<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>nx<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>nx<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>nx<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>nx<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>nx<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>z<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>z<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>z<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>z<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>z<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>z<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>z<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>f<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:%sort<Space>f<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>f<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort<Space>f<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>f<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>f<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>f<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>/a<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>/a<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>/a<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>/a<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,$sort<Space>/a<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>/a<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>/a<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>u|d<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>u|d<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>u|d<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>u|d<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>u|d<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>u|d<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>u|d<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>|<Space>d<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>|<Space>d<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>|<Space>d<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort<Space>|<Space>d<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>|<Space>d<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>|<Space>d<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>|<Space>d<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>"x<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>"x<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>"x<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort<Space>"x<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>"x<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>"x<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>"x<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>!<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>!<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>!<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>!<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>!<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :.,+2sort<Space>!<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>!<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>ni<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>ni<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>ni<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>ni<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>ni<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>ni<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>ni<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>#\d#<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort<Space>#\d#<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,4sort<Space>#\d#<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>#\d#<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,$sort<Space>#\d#<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>#\d#<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>#\d#<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>r<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>r<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>r<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:3sort<Space>r<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,$sort<Space>r<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:.,+2sort<Space>r<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>r<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>/\zs./<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :%sort<Space>/\zs./<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>/\zs./<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>/\zs./<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>/\zs./<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :.,+2sort<Space>/\zs./<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :$-2,$sort<Space>/\zs./<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>x<Space>/\s/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:%sort<Space>x<Space>/\s/<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:2,4sort<Space>x<Space>/\s/<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :3sort<Space>x<Space>/\s/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>x<Space>/\s/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>x<Space>/\s/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:$-2,$sort<Space>x<Space>/\s/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:%sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :2,4sort<Space>b<Space>r<Space>/\d\+/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:3sort<Space>b<Space>r<Space>/\d\+/<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:2,$sort<Space>b<Space>r<Space>/\d\+/<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:.,+2sort<Space>b<Space>r<Space>/\d\+/<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:$-2,$sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>u<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>u<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>u<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>u<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>u<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>u<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>u<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>u<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>u<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>u<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>u<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>u<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>u<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>u<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>u<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>u<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>u<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>u<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>n<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>n<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>n<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>n<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>n<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>n<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>n<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>n<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>n<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>n<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>n<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	ma jjmb Gmc :sort<Space>n<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>n<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>n<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>n<CR> 'a
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>n<CR> 'b
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>n<CR> 'c
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	jj:sort<Space>n<CR> u<C-r>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:g/a/sort<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:g/a/.,$sort<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:g/./1,2sort!<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sort<Space>z<CR> u
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:1sort<Space>|<Space>d<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	/a<CR> :sort<Space>//<CR> n
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:s/a/b/<CR> :sort<Space>r<Space>//<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	Vj<Esc> G:*sort!<CR> '<lt>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:sor<CR>
+pear 3\napple 0x1F\nfig -2\nfig 0b101\nPear 3\nkiwi\n\nbanana 12	0,0	:so<CR>
+z\ny\nx	0,0	jj:sort<CR> 'a
+z\ny\nx	0,0	:%sort<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<CR> 'c
+z\ny\nx	0,0	jj:3sort<CR> 'b
+z\ny\nx	0,0	jj:2,$sort<CR>
+z\ny\nx	0,0	:.,+2sort<CR>
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<CR> 'c
+z\ny\nx	0,0	jj:sort!<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :%sort!<CR> 'a
+z\ny\nx	0,0	:2,4sort!<CR> 'c
+z\ny\nx	0,0	:3sort!<CR>
+z\ny\nx	0,0	jj:2,$sort!<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort!<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort!<CR> u<C-r>
+z\ny\nx	0,0	:sort<Space>i<CR> 'b
+z\ny\nx	0,0	jj:%sort<Space>i<CR> u
+z\ny\nx	0,0	jj:2,4sort<Space>i<CR> u
+z\ny\nx	0,0	:3sort<Space>i<CR> 'b
+z\ny\nx	0,0	jj:2,$sort<Space>i<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>i<CR>
+z\ny\nx	0,0	:$-2,$sort<Space>i<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>u<CR> u<C-r>
+z\ny\nx	0,0	jj:%sort<Space>u<CR> 'b
+z\ny\nx	0,0	:2,4sort<Space>u<CR> 'a
+z\ny\nx	0,0	:3sort<Space>u<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>u<CR> 'a
+z\ny\nx	0,0	:.,+2sort<Space>u<CR> 'b
+z\ny\nx	0,0	:$-2,$sort<Space>u<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>iu<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>iu<CR> 'a
+z\ny\nx	0,0	jj:2,4sort<Space>iu<CR> 'b
+z\ny\nx	0,0	:3sort<Space>iu<CR>
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>iu<CR> u<C-r>
+z\ny\nx	0,0	jj:.,+2sort<Space>iu<CR>
+z\ny\nx	0,0	:$-2,$sort<Space>iu<CR> 'b
+z\ny\nx	0,0	:sort!<Space>u<CR> 'a
+z\ny\nx	0,0	:%sort!<Space>u<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort!<Space>u<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :3sort!<Space>u<CR> 'a
+z\ny\nx	0,0	:2,$sort!<Space>u<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort!<Space>u<CR> 'c
+z\ny\nx	0,0	:$-2,$sort!<Space>u<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>n<CR> 'b
+z\ny\nx	0,0	jj:%sort<Space>n<CR>
+z\ny\nx	0,0	jj:2,4sort<Space>n<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>n<CR>
+z\ny\nx	0,0	:2,$sort<Space>n<CR>
+z\ny\nx	0,0	jj:.,+2sort<Space>n<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>n<CR>
+z\ny\nx	0,0	jj:sort!<Space>n<CR>
+z\ny\nx	0,0	:%sort!<Space>n<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort!<Space>n<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :3sort!<Space>n<CR> u<C-r>
+z\ny\nx	0,0	:2,$sort!<Space>n<CR>
+z\ny\nx	0,0	:.,+2sort!<Space>n<CR> 'a
+z\ny\nx	0,0	:$-2,$sort!<Space>n<CR> u
+z\ny\nx	0,0	jj:sort<Space>x<CR> 'c
+z\ny\nx	0,0	jj:%sort<Space>x<CR> 'b
+z\ny\nx	0,0	:2,4sort<Space>x<CR> 'a
+z\ny\nx	0,0	jj:3sort<Space>x<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>x<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>x<CR> 'b
+z\ny\nx	0,0	:$-2,$sort<Space>x<CR>
+z\ny\nx	0,0	:sort<Space>o<CR>
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>o<CR>
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>o<CR> 'b
+z\ny\nx	0,0	:3sort<Space>o<CR> 'c
+z\ny\nx	0,0	:2,$sort<Space>o<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>o<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>o<CR>
+z\ny\nx	0,0	:sort<Space>b<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>b<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>b<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>b<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>b<CR> 'a
+z\ny\nx	0,0	jj:.,+2sort<Space>b<CR> 'b
+z\ny\nx	0,0	:$-2,$sort<Space>b<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>nu<CR> u
+z\ny\nx	0,0	jj:%sort<Space>nu<CR> 'b
+z\ny\nx	0,0	:2,4sort<Space>nu<CR> 'b
+z\ny\nx	0,0	:3sort<Space>nu<CR> 'b
+z\ny\nx	0,0	:2,$sort<Space>nu<CR>
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>nu<CR> u
+z\ny\nx	0,0	jj:$-2,$sort<Space>nu<CR>
+z\ny\nx	0,0	jj:sort<Space>r<Space>/\d\+/<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>r<Space>/\d\+/<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>r<Space>/\d\+/<CR> 'c
+z\ny\nx	0,0	:3sort<Space>r<Space>/\d\+/<CR> 'a
+z\ny\nx	0,0	jj:2,$sort<Space>r<Space>/\d\+/<CR> u<C-r>
+z\ny\nx	0,0	jj:.,+2sort<Space>r<Space>/\d\+/<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>/\d\+/<CR> 'a
+z\ny\nx	0,0	:sort<Space>/\w\+<Space>/<CR> u<C-r>
+z\ny\nx	0,0	jj:%sort<Space>/\w\+<Space>/<CR> u<C-r>
+z\ny\nx	0,0	:2,4sort<Space>/\w\+<Space>/<CR>
+z\ny\nx	0,0	:3sort<Space>/\w\+<Space>/<CR>
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>/\w\+<Space>/<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>/\w\+<Space>/<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>/\w\+<Space>/<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>/\a/<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>/\a/<CR> u
+z\ny\nx	0,0	:2,4sort<Space>/\a/<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>/\a/<CR> u<C-r>
+z\ny\nx	0,0	:2,$sort<Space>/\a/<CR> 'c
+z\ny\nx	0,0	:.,+2sort<Space>/\a/<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>/\a/<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>r<Space>/[a-z]/<CR> 'c
+z\ny\nx	0,0	:%sort<Space>r<Space>/[a-z]/<CR> 'c
+z\ny\nx	0,0	:2,4sort<Space>r<Space>/[a-z]/<CR> 'b
+z\ny\nx	0,0	:3sort<Space>r<Space>/[a-z]/<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>r<Space>/[a-z]/<CR>
+z\ny\nx	0,0	jj:.,+2sort<Space>r<Space>/[a-z]/<CR>
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>/[a-z]/<CR> 'c
+z\ny\nx	0,0	jj:sort<Space>n<Space>/[a-z]\+/<CR> 'a
+z\ny\nx	0,0	:%sort<Space>n<Space>/[a-z]\+/<CR> 'b
+z\ny\nx	0,0	:2,4sort<Space>n<Space>/[a-z]\+/<CR>
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>n<Space>/[a-z]\+/<CR> 'c
+z\ny\nx	0,0	:2,$sort<Space>n<Space>/[a-z]\+/<CR> u
+z\ny\nx	0,0	:.,+2sort<Space>n<Space>/[a-z]\+/<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>n<Space>/[a-z]\+/<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>/x/<CR> u
+z\ny\nx	0,0	:%sort<Space>/x/<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>/x/<CR> 'b
+z\ny\nx	0,0	jj:3sort<Space>/x/<CR> u<C-r>
+z\ny\nx	0,0	:2,$sort<Space>/x/<CR> u<C-r>
+z\ny\nx	0,0	jj:.,+2sort<Space>/x/<CR> u<C-r>
+z\ny\nx	0,0	:$-2,$sort<Space>/x/<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>//<CR> 'a
+z\ny\nx	0,0	jj:%sort<Space>//<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>//<CR> 'a
+z\ny\nx	0,0	jj:3sort<Space>//<CR> 'a
+z\ny\nx	0,0	:2,$sort<Space>//<CR> 'b
+z\ny\nx	0,0	:.,+2sort<Space>//<CR> u
+z\ny\nx	0,0	:$-2,$sort<Space>//<CR> u
+z\ny\nx	0,0	:sort<Space>r<Space>//<CR> 'a
+z\ny\nx	0,0	jj:%sort<Space>r<Space>//<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>r<Space>//<CR>
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>r<Space>//<CR> 'a
+z\ny\nx	0,0	:2,$sort<Space>r<Space>//<CR> 'c
+z\ny\nx	0,0	jj:.,+2sort<Space>r<Space>//<CR> u
+z\ny\nx	0,0	jj:$-2,$sort<Space>r<Space>//<CR>
+z\ny\nx	0,0	jj:sort<Space>l<CR> 'b
+z\ny\nx	0,0	:%sort<Space>l<CR>
+z\ny\nx	0,0	:2,4sort<Space>l<CR> 'b
+z\ny\nx	0,0	:3sort<Space>l<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>l<CR>
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>l<CR> u
+z\ny\nx	0,0	:$-2,$sort<Space>l<CR>
+z\ny\nx	0,0	:sort<Space>il<CR> 'c
+z\ny\nx	0,0	jj:%sort<Space>il<CR> u
+z\ny\nx	0,0	:2,4sort<Space>il<CR> 'a
+z\ny\nx	0,0	jj:3sort<Space>il<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>il<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>il<CR> u<C-r>
+z\ny\nx	0,0	:$-2,$sort<Space>il<CR>
+z\ny\nx	0,0	jj:sort<Space>nx<CR> 'c
+z\ny\nx	0,0	jj:%sort<Space>nx<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>nx<CR> u
+z\ny\nx	0,0	:3sort<Space>nx<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>nx<CR> u
+z\ny\nx	0,0	:.,+2sort<Space>nx<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>nx<CR>
+z\ny\nx	0,0	jj:sort<Space>z<CR> u<C-r>
+z\ny\nx	0,0	jj:%sort<Space>z<CR> u
+z\ny\nx	0,0	:2,4sort<Space>z<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>z<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>z<CR> u
+z\ny\nx	0,0	jj:.,+2sort<Space>z<CR> 'a
+z\ny\nx	0,0	:$-2,$sort<Space>z<CR> u
+z\ny\nx	0,0	:sort<Space>f<CR> 'b
+z\ny\nx	0,0	jj:%sort<Space>f<CR> 'b
+z\ny\nx	0,0	:2,4sort<Space>f<CR> 'b
+z\ny\nx	0,0	:3sort<Space>f<CR> 'b
+z\ny\nx	0,0	jj:2,$sort<Space>f<CR> 'c
+z\ny\nx	0,0	:.,+2sort<Space>f<CR> u<C-r>
+z\ny\nx	0,0	jj:$-2,$sort<Space>f<CR>
+z\ny\nx	0,0	jj:sort<Space>/a<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>/a<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>/a<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>/a<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>/a<CR> 'b
+z\ny\nx	0,0	:.,+2sort<Space>/a<CR> 'a
+z\ny\nx	0,0	jj:$-2,$sort<Space>/a<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>u|d<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>u|d<CR>
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>u|d<CR> u<C-r>
+z\ny\nx	0,0	:3sort<Space>u|d<CR> 'b
+z\ny\nx	0,0	jj:2,$sort<Space>u|d<CR> 'b
+z\ny\nx	0,0	:.,+2sort<Space>u|d<CR>
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>u|d<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>|<Space>d<CR>
+z\ny\nx	0,0	:%sort<Space>|<Space>d<CR> 'b
+z\ny\nx	0,0	jj:2,4sort<Space>|<Space>d<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>|<Space>d<CR> u
+z\ny\nx	0,0	:2,$sort<Space>|<Space>d<CR>
+z\ny\nx	0,0	:.,+2sort<Space>|<Space>d<CR> 'c
+z\ny\nx	0,0	:$-2,$sort<Space>|<Space>d<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>"x<CR>
+z\ny\nx	0,0	jj:%sort<Space>"x<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>"x<CR> u<C-r>
+z\ny\nx	0,0	jj:3sort<Space>"x<CR> u
+z\ny\nx	0,0	:2,$sort<Space>"x<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>"x<CR> u
+z\ny\nx	0,0	jj:$-2,$sort<Space>"x<CR> u
+z\ny\nx	0,0	:sort<Space>!<CR>
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>!<CR> 'b
+z\ny\nx	0,0	:2,4sort<Space>!<CR> 'a
+z\ny\nx	0,0	:3sort<Space>!<CR>
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>!<CR> 'a
+z\ny\nx	0,0	:.,+2sort<Space>!<CR> 'c
+z\ny\nx	0,0	jj:$-2,$sort<Space>!<CR> 'b
+z\ny\nx	0,0	:sort<Space>ni<CR> u<C-r>
+z\ny\nx	0,0	jj:%sort<Space>ni<CR> u<C-r>
+z\ny\nx	0,0	:2,4sort<Space>ni<CR> u<C-r>
+z\ny\nx	0,0	:3sort<Space>ni<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>ni<CR> 'c
+z\ny\nx	0,0	:.,+2sort<Space>ni<CR> 'b
+z\ny\nx	0,0	:$-2,$sort<Space>ni<CR> 'c
+z\ny\nx	0,0	:sort<Space>#\d#<CR>
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>#\d#<CR> 'c
+z\ny\nx	0,0	:2,4sort<Space>#\d#<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>#\d#<CR>
+z\ny\nx	0,0	:2,$sort<Space>#\d#<CR> u
+z\ny\nx	0,0	jj:.,+2sort<Space>#\d#<CR> u
+z\ny\nx	0,0	:$-2,$sort<Space>#\d#<CR> 'c
+z\ny\nx	0,0	jj:sort<Space>r<CR>
+z\ny\nx	0,0	jj:%sort<Space>r<CR> 'a
+z\ny\nx	0,0	:2,4sort<Space>r<CR> 'b
+z\ny\nx	0,0	jj:3sort<Space>r<CR> 'b
+z\ny\nx	0,0	jj:2,$sort<Space>r<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :.,+2sort<Space>r<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>r<CR> 'a
+z\ny\nx	0,0	jj:sort<Space>/\zs./<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>/\zs./<CR> 'b
+z\ny\nx	0,0	jj:2,4sort<Space>/\zs./<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>/\zs./<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :2,$sort<Space>/\zs./<CR> u
+z\ny\nx	0,0	:.,+2sort<Space>/\zs./<CR>
+z\ny\nx	0,0	jj:$-2,$sort<Space>/\zs./<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>x<Space>/\s/<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :%sort<Space>x<Space>/\s/<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :2,4sort<Space>x<Space>/\s/<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :3sort<Space>x<Space>/\s/<CR> 'b
+z\ny\nx	0,0	:2,$sort<Space>x<Space>/\s/<CR>
+z\ny\nx	0,0	:.,+2sort<Space>x<Space>/\s/<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :$-2,$sort<Space>x<Space>/\s/<CR> 'a
+z\ny\nx	0,0	:sort<Space>b<Space>r<Space>/\d\+/<CR> 'b
+z\ny\nx	0,0	jj:%sort<Space>b<Space>r<Space>/\d\+/<CR> 'c
+z\ny\nx	0,0	jj:2,4sort<Space>b<Space>r<Space>/\d\+/<CR>
+z\ny\nx	0,0	:3sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+z\ny\nx	0,0	:2,$sort<Space>b<Space>r<Space>/\d\+/<CR>
+z\ny\nx	0,0	jj:.,+2sort<Space>b<Space>r<Space>/\d\+/<CR> 'a
+z\ny\nx	0,0	jj:$-2,$sort<Space>b<Space>r<Space>/\d\+/<CR> 'c
+z\ny\nx	0,0	:sort<Space>u<CR>
+z\ny\nx	0,0	:sort<Space>u<CR> u
+z\ny\nx	0,0	:sort<Space>u<CR> 'a
+z\ny\nx	0,0	:sort<Space>u<CR> 'b
+z\ny\nx	0,0	:sort<Space>u<CR> 'c
+z\ny\nx	0,0	:sort<Space>u<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>u<CR>
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>u<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>u<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>u<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>u<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>u<CR> u<C-r>
+z\ny\nx	0,0	jj:sort<Space>u<CR>
+z\ny\nx	0,0	jj:sort<Space>u<CR> u
+z\ny\nx	0,0	jj:sort<Space>u<CR> 'a
+z\ny\nx	0,0	jj:sort<Space>u<CR> 'b
+z\ny\nx	0,0	jj:sort<Space>u<CR> 'c
+z\ny\nx	0,0	jj:sort<Space>u<CR> u<C-r>
+z\ny\nx	0,0	:sort<CR>
+z\ny\nx	0,0	:sort<CR> u
+z\ny\nx	0,0	:sort<CR> 'a
+z\ny\nx	0,0	:sort<CR> 'b
+z\ny\nx	0,0	:sort<CR> 'c
+z\ny\nx	0,0	:sort<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :sort<CR>
+z\ny\nx	0,0	ma jjmb Gmc :sort<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :sort<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :sort<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :sort<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :sort<CR> u<C-r>
+z\ny\nx	0,0	jj:sort<CR>
+z\ny\nx	0,0	jj:sort<CR> u
+z\ny\nx	0,0	jj:sort<CR> 'a
+z\ny\nx	0,0	jj:sort<CR> 'b
+z\ny\nx	0,0	jj:sort<CR> 'c
+z\ny\nx	0,0	jj:sort<CR> u<C-r>
+z\ny\nx	0,0	:sort<Space>n<CR>
+z\ny\nx	0,0	:sort<Space>n<CR> u
+z\ny\nx	0,0	:sort<Space>n<CR> 'a
+z\ny\nx	0,0	:sort<Space>n<CR> 'b
+z\ny\nx	0,0	:sort<Space>n<CR> 'c
+z\ny\nx	0,0	:sort<Space>n<CR> u<C-r>
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>n<CR>
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>n<CR> u
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>n<CR> 'a
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>n<CR> 'b
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>n<CR> 'c
+z\ny\nx	0,0	ma jjmb Gmc :sort<Space>n<CR> u<C-r>
+z\ny\nx	0,0	jj:sort<Space>n<CR>
+z\ny\nx	0,0	jj:sort<Space>n<CR> u
+z\ny\nx	0,0	jj:sort<Space>n<CR> 'a
+z\ny\nx	0,0	jj:sort<Space>n<CR> 'b
+z\ny\nx	0,0	jj:sort<Space>n<CR> 'c
+z\ny\nx	0,0	jj:sort<Space>n<CR> u<C-r>
+z\ny\nx	0,0	:g/a/sort<CR>
+z\ny\nx	0,0	:g/a/.,$sort<CR>
+z\ny\nx	0,0	:g/./1,2sort!<CR>
+z\ny\nx	0,0	:sort<Space>z<CR> u
+z\ny\nx	0,0	:1sort<Space>|<Space>d<CR>
+z\ny\nx	0,0	/a<CR> :sort<Space>//<CR> n
+z\ny\nx	0,0	:s/a/b/<CR> :sort<Space>r<Space>//<CR>
+z\ny\nx	0,0	Vj<Esc> G:*sort!<CR> '<lt>
+z\ny\nx	0,0	:sor<CR>
+z\ny\nx	0,0	:so<CR>
+a\na\nA\na	0,0	:sort<CR>
+a\na\nA\na	0,0	jj:%sort<CR> 'b
+a\na\nA\na	0,0	jj:2,4sort<CR> u
+a\na\nA\na	0,0	:3sort<CR>
+a\na\nA\na	0,0	jj:2,$sort<CR> u<C-r>
+a\na\nA\na	0,0	jj:.,+2sort<CR>
+a\na\nA\na	0,0	:$-2,$sort<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort!<CR> 'a
+a\na\nA\na	0,0	:%sort!<CR> u<C-r>
+a\na\nA\na	0,0	jj:2,4sort!<CR> u
+a\na\nA\na	0,0	:3sort!<CR> 'a
+a\na\nA\na	0,0	jj:2,$sort!<CR> 'a
+a\na\nA\na	0,0	:.,+2sort!<CR> 'a
+a\na\nA\na	0,0	jj:$-2,$sort!<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>i<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>i<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :2,4sort<Space>i<CR> u
+a\na\nA\na	0,0	jj:3sort<Space>i<CR> 'a
+a\na\nA\na	0,0	jj:2,$sort<Space>i<CR> 'c
+a\na\nA\na	0,0	:.,+2sort<Space>i<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>i<CR>
+a\na\nA\na	0,0	:sort<Space>u<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>u<CR> u
+a\na\nA\na	0,0	jj:2,4sort<Space>u<CR> 'a
+a\na\nA\na	0,0	jj:3sort<Space>u<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>u<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :.,+2sort<Space>u<CR>
+a\na\nA\na	0,0	jj:$-2,$sort<Space>u<CR>
+a\na\nA\na	0,0	jj:sort<Space>iu<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>iu<CR> 'c
+a\na\nA\na	0,0	jj:2,4sort<Space>iu<CR> 'c
+a\na\nA\na	0,0	jj:3sort<Space>iu<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>iu<CR> 'c
+a\na\nA\na	0,0	jj:.,+2sort<Space>iu<CR> 'b
+a\na\nA\na	0,0	jj:$-2,$sort<Space>iu<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :sort!<Space>u<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :%sort!<Space>u<CR> 'c
+a\na\nA\na	0,0	:2,4sort!<Space>u<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :3sort!<Space>u<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort!<Space>u<CR> u
+a\na\nA\na	0,0	:.,+2sort!<Space>u<CR> 'c
+a\na\nA\na	0,0	jj:$-2,$sort!<Space>u<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>n<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>n<CR> 'a
+a\na\nA\na	0,0	jj:2,4sort<Space>n<CR> 'c
+a\na\nA\na	0,0	jj:3sort<Space>n<CR> 'a
+a\na\nA\na	0,0	jj:2,$sort<Space>n<CR>
+a\na\nA\na	0,0	jj:.,+2sort<Space>n<CR>
+a\na\nA\na	0,0	:$-2,$sort<Space>n<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort!<Space>n<CR> 'c
+a\na\nA\na	0,0	jj:%sort!<Space>n<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :2,4sort!<Space>n<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :3sort!<Space>n<CR>
+a\na\nA\na	0,0	:2,$sort!<Space>n<CR> 'b
+a\na\nA\na	0,0	:.,+2sort!<Space>n<CR> 'c
+a\na\nA\na	0,0	jj:$-2,$sort!<Space>n<CR>
+a\na\nA\na	0,0	:sort<Space>x<CR>
+a\na\nA\na	0,0	:%sort<Space>x<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :2,4sort<Space>x<CR> 'a
+a\na\nA\na	0,0	:3sort<Space>x<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>x<CR> 'c
+a\na\nA\na	0,0	:.,+2sort<Space>x<CR> 'b
+a\na\nA\na	0,0	jj:$-2,$sort<Space>x<CR> 'a
+a\na\nA\na	0,0	jj:sort<Space>o<CR> u
+a\na\nA\na	0,0	:%sort<Space>o<CR> 'a
+a\na\nA\na	0,0	jj:2,4sort<Space>o<CR> 'b
+a\na\nA\na	0,0	:3sort<Space>o<CR> u
+a\na\nA\na	0,0	:2,$sort<Space>o<CR> u
+a\na\nA\na	0,0	jj:.,+2sort<Space>o<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>o<CR>
+a\na\nA\na	0,0	:sort<Space>b<CR> u<C-r>
+a\na\nA\na	0,0	:%sort<Space>b<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :2,4sort<Space>b<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :3sort<Space>b<CR>
+a\na\nA\na	0,0	:2,$sort<Space>b<CR> u<C-r>
+a\na\nA\na	0,0	jj:.,+2sort<Space>b<CR> 'a
+a\na\nA\na	0,0	jj:$-2,$sort<Space>b<CR> u<C-r>
+a\na\nA\na	0,0	jj:sort<Space>nu<CR> 'b
+a\na\nA\na	0,0	jj:%sort<Space>nu<CR> 'c
+a\na\nA\na	0,0	jj:2,4sort<Space>nu<CR> 'b
+a\na\nA\na	0,0	:3sort<Space>nu<CR> u
+a\na\nA\na	0,0	:2,$sort<Space>nu<CR>
+a\na\nA\na	0,0	:.,+2sort<Space>nu<CR> 'c
+a\na\nA\na	0,0	:$-2,$sort<Space>nu<CR> 'b
+a\na\nA\na	0,0	:sort<Space>r<Space>/\d\+/<CR> u
+a\na\nA\na	0,0	:%sort<Space>r<Space>/\d\+/<CR>
+a\na\nA\na	0,0	:2,4sort<Space>r<Space>/\d\+/<CR>
+a\na\nA\na	0,0	jj:3sort<Space>r<Space>/\d\+/<CR> 'c
+a\na\nA\na	0,0	jj:2,$sort<Space>r<Space>/\d\+/<CR> u
+a\na\nA\na	0,0	:.,+2sort<Space>r<Space>/\d\+/<CR> 'b
+a\na\nA\na	0,0	:$-2,$sort<Space>r<Space>/\d\+/<CR> 'c
+a\na\nA\na	0,0	jj:sort<Space>/\w\+<Space>/<CR> u<C-r>
+a\na\nA\na	0,0	jj:%sort<Space>/\w\+<Space>/<CR> u<C-r>
+a\na\nA\na	0,0	jj:2,4sort<Space>/\w\+<Space>/<CR> 'b
+a\na\nA\na	0,0	jj:3sort<Space>/\w\+<Space>/<CR> u
+a\na\nA\na	0,0	jj:2,$sort<Space>/\w\+<Space>/<CR> 'a
+a\na\nA\na	0,0	:.,+2sort<Space>/\w\+<Space>/<CR> 'a
+a\na\nA\na	0,0	jj:$-2,$sort<Space>/\w\+<Space>/<CR>
+a\na\nA\na	0,0	jj:sort<Space>/\a/<CR> 'b
+a\na\nA\na	0,0	jj:%sort<Space>/\a/<CR> 'c
+a\na\nA\na	0,0	:2,4sort<Space>/\a/<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :3sort<Space>/\a/<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>/\a/<CR>
+a\na\nA\na	0,0	jj:.,+2sort<Space>/\a/<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>/\a/<CR> u
+a\na\nA\na	0,0	:sort<Space>r<Space>/[a-z]/<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>r<Space>/[a-z]/<CR> u
+a\na\nA\na	0,0	jj:2,4sort<Space>r<Space>/[a-z]/<CR>
+a\na\nA\na	0,0	:3sort<Space>r<Space>/[a-z]/<CR> 'a
+a\na\nA\na	0,0	jj:2,$sort<Space>r<Space>/[a-z]/<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :.,+2sort<Space>r<Space>/[a-z]/<CR> u<C-r>
+a\na\nA\na	0,0	:$-2,$sort<Space>r<Space>/[a-z]/<CR> 'a
+a\na\nA\na	0,0	jj:sort<Space>n<Space>/[a-z]\+/<CR> 'c
+a\na\nA\na	0,0	jj:%sort<Space>n<Space>/[a-z]\+/<CR> 'b
+a\na\nA\na	0,0	jj:2,4sort<Space>n<Space>/[a-z]\+/<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :3sort<Space>n<Space>/[a-z]\+/<CR> 'a
+a\na\nA\na	0,0	jj:2,$sort<Space>n<Space>/[a-z]\+/<CR> u
+a\na\nA\na	0,0	:.,+2sort<Space>n<Space>/[a-z]\+/<CR> 'c
+a\na\nA\na	0,0	:$-2,$sort<Space>n<Space>/[a-z]\+/<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>/x/<CR> u
+a\na\nA\na	0,0	jj:%sort<Space>/x/<CR> u
+a\na\nA\na	0,0	:2,4sort<Space>/x/<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :3sort<Space>/x/<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>/x/<CR> 'a
+a\na\nA\na	0,0	jj:.,+2sort<Space>/x/<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>/x/<CR> u<C-r>
+a\na\nA\na	0,0	jj:sort<Space>//<CR> u<C-r>
+a\na\nA\na	0,0	jj:%sort<Space>//<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :2,4sort<Space>//<CR> 'c
+a\na\nA\na	0,0	jj:3sort<Space>//<CR>
+a\na\nA\na	0,0	:2,$sort<Space>//<CR> 'b
+a\na\nA\na	0,0	jj:.,+2sort<Space>//<CR> u
+a\na\nA\na	0,0	jj:$-2,$sort<Space>//<CR> 'a
+a\na\nA\na	0,0	:sort<Space>r<Space>//<CR> 'b
+a\na\nA\na	0,0	jj:%sort<Space>r<Space>//<CR> 'c
+a\na\nA\na	0,0	:2,4sort<Space>r<Space>//<CR> 'c
+a\na\nA\na	0,0	:3sort<Space>r<Space>//<CR> u
+a\na\nA\na	0,0	:2,$sort<Space>r<Space>//<CR>
+a\na\nA\na	0,0	:.,+2sort<Space>r<Space>//<CR>
+a\na\nA\na	0,0	jj:$-2,$sort<Space>r<Space>//<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>l<CR> u
+a\na\nA\na	0,0	jj:%sort<Space>l<CR>
+a\na\nA\na	0,0	:2,4sort<Space>l<CR>
+a\na\nA\na	0,0	:3sort<Space>l<CR> u<C-r>
+a\na\nA\na	0,0	jj:2,$sort<Space>l<CR> u<C-r>
+a\na\nA\na	0,0	:.,+2sort<Space>l<CR> u<C-r>
+a\na\nA\na	0,0	:$-2,$sort<Space>l<CR> u<C-r>
+a\na\nA\na	0,0	:sort<Space>il<CR>
+a\na\nA\na	0,0	jj:%sort<Space>il<CR> 'a
+a\na\nA\na	0,0	:2,4sort<Space>il<CR> 'c
+a\na\nA\na	0,0	jj:3sort<Space>il<CR>
+a\na\nA\na	0,0	jj:2,$sort<Space>il<CR> 'b
+a\na\nA\na	0,0	:.,+2sort<Space>il<CR> u
+a\na\nA\na	0,0	:$-2,$sort<Space>il<CR> u
+a\na\nA\na	0,0	:sort<Space>nx<CR>
+a\na\nA\na	0,0	:%sort<Space>nx<CR> u<C-r>
+a\na\nA\na	0,0	:2,4sort<Space>nx<CR> u<C-r>
+a\na\nA\na	0,0	jj:3sort<Space>nx<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>nx<CR>
+a\na\nA\na	0,0	:.,+2sort<Space>nx<CR>
+a\na\nA\na	0,0	jj:$-2,$sort<Space>nx<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>z<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>z<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :2,4sort<Space>z<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :3sort<Space>z<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>z<CR>
+a\na\nA\na	0,0	jj:.,+2sort<Space>z<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>z<CR> 'c
+a\na\nA\na	0,0	jj:sort<Space>f<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>f<CR> 'c
+a\na\nA\na	0,0	jj:2,4sort<Space>f<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :3sort<Space>f<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>f<CR> 'c
+a\na\nA\na	0,0	:.,+2sort<Space>f<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>f<CR> u<C-r>
+a\na\nA\na	0,0	:sort<Space>/a<CR> 'c
+a\na\nA\na	0,0	jj:%sort<Space>/a<CR> u
+a\na\nA\na	0,0	jj:2,4sort<Space>/a<CR>
+a\na\nA\na	0,0	jj:3sort<Space>/a<CR> 'a
+a\na\nA\na	0,0	:2,$sort<Space>/a<CR> 'b
+a\na\nA\na	0,0	:.,+2sort<Space>/a<CR> 'c
+a\na\nA\na	0,0	:$-2,$sort<Space>/a<CR> 'a
+a\na\nA\na	0,0	:sort<Space>u|d<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>u|d<CR> 'b
+a\na\nA\na	0,0	:2,4sort<Space>u|d<CR> 'b
+a\na\nA\na	0,0	jj:3sort<Space>u|d<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>u|d<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :.,+2sort<Space>u|d<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>u|d<CR> 'c
+a\na\nA\na	0,0	:sort<Space>|<Space>d<CR> 'a
+a\na\nA\na	0,0	:%sort<Space>|<Space>d<CR> u<C-r>
+a\na\nA\na	0,0	:2,4sort<Space>|<Space>d<CR> 'b
+a\na\nA\na	0,0	:3sort<Space>|<Space>d<CR>
+a\na\nA\na	0,0	jj:2,$sort<Space>|<Space>d<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :.,+2sort<Space>|<Space>d<CR> u<C-r>
+a\na\nA\na	0,0	jj:$-2,$sort<Space>|<Space>d<CR>
+a\na\nA\na	0,0	jj:sort<Space>"x<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>"x<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :2,4sort<Space>"x<CR> 'b
+a\na\nA\na	0,0	jj:3sort<Space>"x<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>"x<CR> u<C-r>
+a\na\nA\na	0,0	:.,+2sort<Space>"x<CR> 'a
+a\na\nA\na	0,0	:$-2,$sort<Space>"x<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>!<CR> 'b
+a\na\nA\na	0,0	jj:%sort<Space>!<CR> 'c
+a\na\nA\na	0,0	:2,4sort<Space>!<CR> 'b
+a\na\nA\na	0,0	jj:3sort<Space>!<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>!<CR> u
+a\na\nA\na	0,0	jj:.,+2sort<Space>!<CR> 'c
+a\na\nA\na	0,0	jj:$-2,$sort<Space>!<CR> 'c
+a\na\nA\na	0,0	jj:sort<Space>ni<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>ni<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :2,4sort<Space>ni<CR> 'c
+a\na\nA\na	0,0	:3sort<Space>ni<CR> 'b
+a\na\nA\na	0,0	jj:2,$sort<Space>ni<CR> 'c
+a\na\nA\na	0,0	jj:.,+2sort<Space>ni<CR> 'a
+a\na\nA\na	0,0	:$-2,$sort<Space>ni<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>#\d#<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>#\d#<CR> 'c
+a\na\nA\na	0,0	:2,4sort<Space>#\d#<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :3sort<Space>#\d#<CR> 'b
+a\na\nA\na	0,0	jj:2,$sort<Space>#\d#<CR> u<C-r>
+a\na\nA\na	0,0	:.,+2sort<Space>#\d#<CR> 'c
+a\na\nA\na	0,0	:$-2,$sort<Space>#\d#<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>r<CR> u<C-r>
+a\na\nA\na	0,0	jj:%sort<Space>r<CR> u
+a\na\nA\na	0,0	jj:2,4sort<Space>r<CR> u
+a\na\nA\na	0,0	:3sort<Space>r<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :2,$sort<Space>r<CR> 'c
+a\na\nA\na	0,0	jj:.,+2sort<Space>r<CR> 'a
+a\na\nA\na	0,0	:$-2,$sort<Space>r<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>/\zs./<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>/\zs./<CR> u<C-r>
+a\na\nA\na	0,0	:2,4sort<Space>/\zs./<CR> u
+a\na\nA\na	0,0	jj:3sort<Space>/\zs./<CR>
+a\na\nA\na	0,0	:2,$sort<Space>/\zs./<CR> 'b
+a\na\nA\na	0,0	:.,+2sort<Space>/\zs./<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>/\zs./<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>x<Space>/\s/<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :%sort<Space>x<Space>/\s/<CR> u
+a\na\nA\na	0,0	:2,4sort<Space>x<Space>/\s/<CR> u<C-r>
+a\na\nA\na	0,0	:3sort<Space>x<Space>/\s/<CR> 'a
+a\na\nA\na	0,0	:2,$sort<Space>x<Space>/\s/<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :.,+2sort<Space>x<Space>/\s/<CR>
+a\na\nA\na	0,0	:$-2,$sort<Space>x<Space>/\s/<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+a\na\nA\na	0,0	:%sort<Space>b<Space>r<Space>/\d\+/<CR> 'c
+a\na\nA\na	0,0	jj:2,4sort<Space>b<Space>r<Space>/\d\+/<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :3sort<Space>b<Space>r<Space>/\d\+/<CR>
+a\na\nA\na	0,0	:2,$sort<Space>b<Space>r<Space>/\d\+/<CR> 'a
+a\na\nA\na	0,0	jj:.,+2sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :$-2,$sort<Space>b<Space>r<Space>/\d\+/<CR>
+a\na\nA\na	0,0	:sort<Space>u<CR>
+a\na\nA\na	0,0	:sort<Space>u<CR> u
+a\na\nA\na	0,0	:sort<Space>u<CR> 'a
+a\na\nA\na	0,0	:sort<Space>u<CR> 'b
+a\na\nA\na	0,0	:sort<Space>u<CR> 'c
+a\na\nA\na	0,0	:sort<Space>u<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>u<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>u<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>u<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>u<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>u<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>u<CR> u<C-r>
+a\na\nA\na	0,0	jj:sort<Space>u<CR>
+a\na\nA\na	0,0	jj:sort<Space>u<CR> u
+a\na\nA\na	0,0	jj:sort<Space>u<CR> 'a
+a\na\nA\na	0,0	jj:sort<Space>u<CR> 'b
+a\na\nA\na	0,0	jj:sort<Space>u<CR> 'c
+a\na\nA\na	0,0	jj:sort<Space>u<CR> u<C-r>
+a\na\nA\na	0,0	:sort<CR>
+a\na\nA\na	0,0	:sort<CR> u
+a\na\nA\na	0,0	:sort<CR> 'a
+a\na\nA\na	0,0	:sort<CR> 'b
+a\na\nA\na	0,0	:sort<CR> 'c
+a\na\nA\na	0,0	:sort<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :sort<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :sort<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :sort<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :sort<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :sort<CR> u<C-r>
+a\na\nA\na	0,0	jj:sort<CR>
+a\na\nA\na	0,0	jj:sort<CR> u
+a\na\nA\na	0,0	jj:sort<CR> 'a
+a\na\nA\na	0,0	jj:sort<CR> 'b
+a\na\nA\na	0,0	jj:sort<CR> 'c
+a\na\nA\na	0,0	jj:sort<CR> u<C-r>
+a\na\nA\na	0,0	:sort<Space>n<CR>
+a\na\nA\na	0,0	:sort<Space>n<CR> u
+a\na\nA\na	0,0	:sort<Space>n<CR> 'a
+a\na\nA\na	0,0	:sort<Space>n<CR> 'b
+a\na\nA\na	0,0	:sort<Space>n<CR> 'c
+a\na\nA\na	0,0	:sort<Space>n<CR> u<C-r>
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>n<CR>
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>n<CR> u
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>n<CR> 'a
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>n<CR> 'b
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>n<CR> 'c
+a\na\nA\na	0,0	ma jjmb Gmc :sort<Space>n<CR> u<C-r>
+a\na\nA\na	0,0	jj:sort<Space>n<CR>
+a\na\nA\na	0,0	jj:sort<Space>n<CR> u
+a\na\nA\na	0,0	jj:sort<Space>n<CR> 'a
+a\na\nA\na	0,0	jj:sort<Space>n<CR> 'b
+a\na\nA\na	0,0	jj:sort<Space>n<CR> 'c
+a\na\nA\na	0,0	jj:sort<Space>n<CR> u<C-r>
+a\na\nA\na	0,0	:g/a/sort<CR>
+a\na\nA\na	0,0	:g/a/.,$sort<CR>
+a\na\nA\na	0,0	:g/./1,2sort!<CR>
+a\na\nA\na	0,0	:sort<Space>z<CR> u
+a\na\nA\na	0,0	:1sort<Space>|<Space>d<CR>
+a\na\nA\na	0,0	/a<CR> :sort<Space>//<CR> n
+a\na\nA\na	0,0	:s/a/b/<CR> :sort<Space>r<Space>//<CR>
+a\na\nA\na	0,0	Vj<Esc> G:*sort!<CR> '<lt>
+a\na\nA\na	0,0	:sor<CR>
+a\na\nA\na	0,0	:so<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort!<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort!<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort!<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort!<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort!<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort!<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort!<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>i<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>i<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>i<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>i<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>i<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>i<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>i<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>u<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>u<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>u<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>u<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>u<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:.,+2sort<Space>u<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>u<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>iu<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>iu<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>iu<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>iu<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>iu<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>iu<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>iu<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort!<Space>u<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort!<Space>u<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort!<Space>u<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort!<Space>u<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort!<Space>u<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort!<Space>u<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort!<Space>u<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>n<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>n<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>n<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>n<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,$sort<Space>n<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:.,+2sort<Space>n<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>n<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort!<Space>n<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort!<Space>n<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort!<Space>n<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort!<Space>n<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort!<Space>n<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort!<Space>n<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort!<Space>n<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>x<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>x<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>x<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>x<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>x<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:.,+2sort<Space>x<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>x<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>o<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>o<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>o<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>o<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>o<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>o<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>o<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>b<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>b<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>b<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>b<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>b<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>b<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>b<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>nu<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>nu<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>nu<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>nu<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>nu<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:.,+2sort<Space>nu<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>nu<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>r<Space>/\d\+/<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>r<Space>/\d\+/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>r<Space>/\d\+/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>r<Space>/\d\+/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,$sort<Space>r<Space>/\d\+/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>r<Space>/\d\+/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>/\d\+/<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>/\w\+<Space>/<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>/\w\+<Space>/<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>/\w\+<Space>/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>/\w\+<Space>/<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,$sort<Space>/\w\+<Space>/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>/\w\+<Space>/<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>/\w\+<Space>/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>/\a/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>/\a/<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>/\a/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>/\a/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>/\a/<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>/\a/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>/\a/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>r<Space>/[a-z]/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>r<Space>/[a-z]/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>r<Space>/[a-z]/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>r<Space>/[a-z]/<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>r<Space>/[a-z]/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>r<Space>/[a-z]/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>/[a-z]/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>n<Space>/[a-z]\+/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>n<Space>/[a-z]\+/<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>n<Space>/[a-z]\+/<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>n<Space>/[a-z]\+/<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>n<Space>/[a-z]\+/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:.,+2sort<Space>n<Space>/[a-z]\+/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>n<Space>/[a-z]\+/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>/x/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>/x/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>/x/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>/x/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>/x/<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:.,+2sort<Space>/x/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>/x/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>//<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>//<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>//<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>//<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,$sort<Space>//<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>//<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort<Space>//<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>r<Space>//<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>r<Space>//<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>r<Space>//<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>r<Space>//<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>r<Space>//<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>r<Space>//<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>r<Space>//<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>l<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>l<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>l<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>l<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>l<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>l<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>l<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>il<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>il<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>il<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>il<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,$sort<Space>il<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>il<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort<Space>il<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>nx<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>nx<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>nx<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>nx<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>nx<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>nx<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort<Space>nx<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>z<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>z<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>z<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>z<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>z<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>z<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>z<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>f<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>f<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>f<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>f<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>f<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>f<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort<Space>f<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>/a<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>/a<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>/a<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>/a<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>/a<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>/a<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>/a<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>u|d<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>u|d<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>u|d<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>u|d<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,$sort<Space>u|d<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>u|d<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort<Space>u|d<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>|<Space>d<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>|<Space>d<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,4sort<Space>|<Space>d<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>|<Space>d<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>|<Space>d<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>|<Space>d<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort<Space>|<Space>d<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>"x<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>"x<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>"x<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>"x<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>"x<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>"x<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort<Space>"x<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>!<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>!<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>!<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>!<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>!<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>!<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>!<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>ni<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>ni<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>ni<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>ni<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>ni<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>ni<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>ni<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>#\d#<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>#\d#<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>#\d#<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:3sort<Space>#\d#<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,$sort<Space>#\d#<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>#\d#<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>#\d#<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>r<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>r<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,4sort<Space>r<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>r<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,$sort<Space>r<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>r<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:$-2,$sort<Space>r<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>/\zs./<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:%sort<Space>/\zs./<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>/\zs./<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>/\zs./<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>/\zs./<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :.,+2sort<Space>/\zs./<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>/\zs./<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>x<Space>/\s/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :%sort<Space>x<Space>/\s/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>x<Space>/\s/<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:3sort<Space>x<Space>/\s/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:2,$sort<Space>x<Space>/\s/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:.,+2sort<Space>x<Space>/\s/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:$-2,$sort<Space>x<Space>/\s/<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>b<Space>r<Space>/\d\+/<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:%sort<Space>b<Space>r<Space>/\d\+/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:2,4sort<Space>b<Space>r<Space>/\d\+/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :3sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :2,$sort<Space>b<Space>r<Space>/\d\+/<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:.,+2sort<Space>b<Space>r<Space>/\d\+/<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :$-2,$sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>u<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>u<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>u<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>u<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>u<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>u<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>u<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>u<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>u<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>u<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>u<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>u<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>u<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>u<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>u<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>u<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>u<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>u<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>n<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>n<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>n<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>n<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>n<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>n<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>n<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>n<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>n<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>n<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>n<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	ma jjmb Gmc :sort<Space>n<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>n<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>n<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>n<CR> 'a
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>n<CR> 'b
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>n<CR> 'c
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	jj:sort<Space>n<CR> u<C-r>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:g/a/sort<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:g/a/.,$sort<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:g/./1,2sort!<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sort<Space>z<CR> u
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:1sort<Space>|<Space>d<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	/a<CR> :sort<Space>//<CR> n
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:s/a/b/<CR> :sort<Space>r<Space>//<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	Vj<Esc> G:*sort!<CR> '<lt>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:sor<CR>
+10\n9\n-1\n0o17\n0x10\n99999999999999999999\n-99999999999999999999\nabc	0,0	:so<CR>
+x	0,0	:sort<CR> 'a
+x	0,0	ma jjmb Gmc :%sort<CR> 'a
+x	0,0	ma jjmb Gmc :2,4sort<CR> u
+x	0,0	jj:3sort<CR>
+x	0,0	ma jjmb Gmc :2,$sort<CR> u
+x	0,0	jj:.,+2sort<CR> u
+x	0,0	ma jjmb Gmc :$-2,$sort<CR> 'c
+x	0,0	jj:sort!<CR> 'b
+x	0,0	ma jjmb Gmc :%sort!<CR> 'c
+x	0,0	:2,4sort!<CR> 'c
+x	0,0	jj:3sort!<CR> 'b
+x	0,0	ma jjmb Gmc :2,$sort!<CR> u
+x	0,0	jj:.,+2sort!<CR> u
+x	0,0	ma jjmb Gmc :$-2,$sort!<CR> 'c
+x	0,0	:sort<Space>i<CR> u<C-r>
+x	0,0	ma jjmb Gmc :%sort<Space>i<CR> 'b
+x	0,0	jj:2,4sort<Space>i<CR> u
+x	0,0	ma jjmb Gmc :3sort<Space>i<CR> 'c
+x	0,0	:2,$sort<Space>i<CR> 'b
+x	0,0	ma jjmb Gmc :.,+2sort<Space>i<CR> 'c
+x	0,0	:$-2,$sort<Space>i<CR> 'c
+x	0,0	ma jjmb Gmc :sort<Space>u<CR>
+x	0,0	:%sort<Space>u<CR> 'b
+x	0,0	jj:2,4sort<Space>u<CR> 'c
+x	0,0	ma jjmb Gmc :3sort<Space>u<CR> 'c
+x	0,0	ma jjmb Gmc :2,$sort<Space>u<CR> 'b
+x	0,0	jj:.,+2sort<Space>u<CR> 'c
+x	0,0	:$-2,$sort<Space>u<CR> u
+x	0,0	:sort<Space>iu<CR> u
+x	0,0	:%sort<Space>iu<CR> u
+x	0,0	jj:2,4sort<Space>iu<CR> 'a
+x	0,0	ma jjmb Gmc :3sort<Space>iu<CR> 'c
+x	0,0	jj:2,$sort<Space>iu<CR> 'a
+x	0,0	ma jjmb Gmc :.,+2sort<Space>iu<CR> 'c
+x	0,0	:$-2,$sort<Space>iu<CR> u
+x	0,0	:sort!<Space>u<CR> 'b
+x	0,0	ma jjmb Gmc :%sort!<Space>u<CR>
+x	0,0	ma jjmb Gmc :2,4sort!<Space>u<CR> u<C-r>
+x	0,0	ma jjmb Gmc :3sort!<Space>u<CR>
+x	0,0	:2,$sort!<Space>u<CR> 'a
+x	0,0	jj:.,+2sort!<Space>u<CR>
+x	0,0	ma jjmb Gmc :$-2,$sort!<Space>u<CR> 'a
+x	0,0	jj:sort<Space>n<CR> 'c
+x	0,0	:%sort<Space>n<CR>
+x	0,0	:2,4sort<Space>n<CR> u
+x	0,0	jj:3sort<Space>n<CR> 'b
+x	0,0	jj:2,$sort<Space>n<CR> 'c
+x	0,0	:.,+2sort<Space>n<CR> 'a
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>n<CR> 'b
+x	0,0	:sort!<Space>n<CR> 'b
+x	0,0	jj:%sort!<Space>n<CR> 'c
+x	0,0	:2,4sort!<Space>n<CR> 'a
+x	0,0	:3sort!<Space>n<CR> 'a
+x	0,0	:2,$sort!<Space>n<CR> u
+x	0,0	ma jjmb Gmc :.,+2sort!<Space>n<CR>
+x	0,0	:$-2,$sort!<Space>n<CR>
+x	0,0	:sort<Space>x<CR> 'c
+x	0,0	ma jjmb Gmc :%sort<Space>x<CR> u<C-r>
+x	0,0	ma jjmb Gmc :2,4sort<Space>x<CR> 'b
+x	0,0	:3sort<Space>x<CR> 'c
+x	0,0	jj:2,$sort<Space>x<CR> 'b
+x	0,0	:.,+2sort<Space>x<CR> u<C-r>
+x	0,0	:$-2,$sort<Space>x<CR> 'a
+x	0,0	ma jjmb Gmc :sort<Space>o<CR> 'c
+x	0,0	:%sort<Space>o<CR> u<C-r>
+x	0,0	:2,4sort<Space>o<CR> u<C-r>
+x	0,0	jj:3sort<Space>o<CR> 'b
+x	0,0	:2,$sort<Space>o<CR> 'b
+x	0,0	:.,+2sort<Space>o<CR> 'a
+x	0,0	:$-2,$sort<Space>o<CR> u<C-r>
+x	0,0	:sort<Space>b<CR> u
+x	0,0	:%sort<Space>b<CR> 'a
+x	0,0	ma jjmb Gmc :2,4sort<Space>b<CR>
+x	0,0	jj:3sort<Space>b<CR>
+x	0,0	:2,$sort<Space>b<CR> 'a
+x	0,0	jj:.,+2sort<Space>b<CR> u<C-r>
+x	0,0	jj:$-2,$sort<Space>b<CR> u<C-r>
+x	0,0	ma jjmb Gmc :sort<Space>nu<CR>
+x	0,0	:%sort<Space>nu<CR> u
+x	0,0	ma jjmb Gmc :2,4sort<Space>nu<CR>
+x	0,0	:3sort<Space>nu<CR> u<C-r>
+x	0,0	jj:2,$sort<Space>nu<CR> 'a
+x	0,0	jj:.,+2sort<Space>nu<CR> 'c
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>nu<CR> u<C-r>
+x	0,0	:sort<Space>r<Space>/\d\+/<CR> 'b
+x	0,0	ma jjmb Gmc :%sort<Space>r<Space>/\d\+/<CR> 'a
+x	0,0	ma jjmb Gmc :2,4sort<Space>r<Space>/\d\+/<CR> 'b
+x	0,0	:3sort<Space>r<Space>/\d\+/<CR> 'a
+x	0,0	ma jjmb Gmc :2,$sort<Space>r<Space>/\d\+/<CR> 'b
+x	0,0	:.,+2sort<Space>r<Space>/\d\+/<CR> 'b
+x	0,0	:$-2,$sort<Space>r<Space>/\d\+/<CR> u
+x	0,0	jj:sort<Space>/\w\+<Space>/<CR>
+x	0,0	ma jjmb Gmc :%sort<Space>/\w\+<Space>/<CR> u<C-r>
+x	0,0	:2,4sort<Space>/\w\+<Space>/<CR>
+x	0,0	:3sort<Space>/\w\+<Space>/<CR> u
+x	0,0	:2,$sort<Space>/\w\+<Space>/<CR> 'c
+x	0,0	ma jjmb Gmc :.,+2sort<Space>/\w\+<Space>/<CR> u<C-r>
+x	0,0	:$-2,$sort<Space>/\w\+<Space>/<CR> 'b
+x	0,0	:sort<Space>/\a/<CR> 'b
+x	0,0	:%sort<Space>/\a/<CR> u<C-r>
+x	0,0	:2,4sort<Space>/\a/<CR> 'b
+x	0,0	ma jjmb Gmc :3sort<Space>/\a/<CR> 'a
+x	0,0	:2,$sort<Space>/\a/<CR> 'b
+x	0,0	:.,+2sort<Space>/\a/<CR> u<C-r>
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>/\a/<CR> u
+x	0,0	ma jjmb Gmc :sort<Space>r<Space>/[a-z]/<CR> u
+x	0,0	jj:%sort<Space>r<Space>/[a-z]/<CR>
+x	0,0	:2,4sort<Space>r<Space>/[a-z]/<CR> u<C-r>
+x	0,0	ma jjmb Gmc :3sort<Space>r<Space>/[a-z]/<CR> 'c
+x	0,0	:2,$sort<Space>r<Space>/[a-z]/<CR> 'b
+x	0,0	:.,+2sort<Space>r<Space>/[a-z]/<CR> 'a
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>/[a-z]/<CR> 'b
+x	0,0	:sort<Space>n<Space>/[a-z]\+/<CR> u
+x	0,0	:%sort<Space>n<Space>/[a-z]\+/<CR> 'a
+x	0,0	jj:2,4sort<Space>n<Space>/[a-z]\+/<CR> 'a
+x	0,0	ma jjmb Gmc :3sort<Space>n<Space>/[a-z]\+/<CR> u
+x	0,0	ma jjmb Gmc :2,$sort<Space>n<Space>/[a-z]\+/<CR> 'b
+x	0,0	:.,+2sort<Space>n<Space>/[a-z]\+/<CR> 'a
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>n<Space>/[a-z]\+/<CR> 'b
+x	0,0	:sort<Space>/x/<CR> u
+x	0,0	jj:%sort<Space>/x/<CR>
+x	0,0	jj:2,4sort<Space>/x/<CR> u<C-r>
+x	0,0	:3sort<Space>/x/<CR> 'c
+x	0,0	ma jjmb Gmc :2,$sort<Space>/x/<CR> 'a
+x	0,0	:.,+2sort<Space>/x/<CR> 'a
+x	0,0	:$-2,$sort<Space>/x/<CR> 'a
+x	0,0	ma jjmb Gmc :sort<Space>//<CR> 'a
+x	0,0	:%sort<Space>//<CR> u
+x	0,0	:2,4sort<Space>//<CR> 'b
+x	0,0	ma jjmb Gmc :3sort<Space>//<CR> 'b
+x	0,0	:2,$sort<Space>//<CR>
+x	0,0	jj:.,+2sort<Space>//<CR> 'a
+x	0,0	:$-2,$sort<Space>//<CR> u<C-r>
+x	0,0	:sort<Space>r<Space>//<CR> 'b
+x	0,0	jj:%sort<Space>r<Space>//<CR> 'a
+x	0,0	jj:2,4sort<Space>r<Space>//<CR> u
+x	0,0	ma jjmb Gmc :3sort<Space>r<Space>//<CR>
+x	0,0	jj:2,$sort<Space>r<Space>//<CR> 'a
+x	0,0	:.,+2sort<Space>r<Space>//<CR> 'a
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>r<Space>//<CR>
+x	0,0	ma jjmb Gmc :sort<Space>l<CR> u
+x	0,0	ma jjmb Gmc :%sort<Space>l<CR> 'c
+x	0,0	:2,4sort<Space>l<CR> u
+x	0,0	:3sort<Space>l<CR> 'c
+x	0,0	:2,$sort<Space>l<CR> u<C-r>
+x	0,0	:.,+2sort<Space>l<CR> u
+x	0,0	jj:$-2,$sort<Space>l<CR>
+x	0,0	:sort<Space>il<CR> 'c
+x	0,0	jj:%sort<Space>il<CR> 'b
+x	0,0	ma jjmb Gmc :2,4sort<Space>il<CR> u
+x	0,0	:3sort<Space>il<CR> u
+x	0,0	jj:2,$sort<Space>il<CR> u<C-r>
+x	0,0	jj:.,+2sort<Space>il<CR> u<C-r>
+x	0,0	:$-2,$sort<Space>il<CR> 'c
+x	0,0	ma jjmb Gmc :sort<Space>nx<CR> u
+x	0,0	:%sort<Space>nx<CR>
+x	0,0	jj:2,4sort<Space>nx<CR> u<C-r>
+x	0,0	jj:3sort<Space>nx<CR> 'b
+x	0,0	jj:2,$sort<Space>nx<CR>
+x	0,0	jj:.,+2sort<Space>nx<CR> 'a
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>nx<CR> 'a
+x	0,0	jj:sort<Space>z<CR> 'b
+x	0,0	:%sort<Space>z<CR>
+x	0,0	ma jjmb Gmc :2,4sort<Space>z<CR> 'b
+x	0,0	:3sort<Space>z<CR> u<C-r>
+x	0,0	ma jjmb Gmc :2,$sort<Space>z<CR> u
+x	0,0	:.,+2sort<Space>z<CR> 'c
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>z<CR>
+x	0,0	:sort<Space>f<CR> u<C-r>
+x	0,0	ma jjmb Gmc :%sort<Space>f<CR> 'c
+x	0,0	jj:2,4sort<Space>f<CR>
+x	0,0	ma jjmb Gmc :3sort<Space>f<CR> 'c
+x	0,0	ma jjmb Gmc :2,$sort<Space>f<CR> 'c
+x	0,0	:.,+2sort<Space>f<CR>
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>f<CR> u<C-r>
+x	0,0	:sort<Space>/a<CR> 'a
+x	0,0	jj:%sort<Space>/a<CR> 'b
+x	0,0	jj:2,4sort<Space>/a<CR>
+x	0,0	ma jjmb Gmc :3sort<Space>/a<CR>
+x	0,0	jj:2,$sort<Space>/a<CR> 'b
+x	0,0	ma jjmb Gmc :.,+2sort<Space>/a<CR> 'c
+x	0,0	:$-2,$sort<Space>/a<CR> 'c
+x	0,0	jj:sort<Space>u|d<CR> u
+x	0,0	:%sort<Space>u|d<CR> u
+x	0,0	:2,4sort<Space>u|d<CR> u
+x	0,0	jj:3sort<Space>u|d<CR> u
+x	0,0	:2,$sort<Space>u|d<CR>
+x	0,0	ma jjmb Gmc :.,+2sort<Space>u|d<CR> 'a
+x	0,0	jj:$-2,$sort<Space>u|d<CR>
+x	0,0	:sort<Space>|<Space>d<CR>
+x	0,0	jj:%sort<Space>|<Space>d<CR> u<C-r>
+x	0,0	:2,4sort<Space>|<Space>d<CR> 'a
+x	0,0	:3sort<Space>|<Space>d<CR> 'c
+x	0,0	jj:2,$sort<Space>|<Space>d<CR> 'c
+x	0,0	ma jjmb Gmc :.,+2sort<Space>|<Space>d<CR> 'c
+x	0,0	:$-2,$sort<Space>|<Space>d<CR> u<C-r>
+x	0,0	ma jjmb Gmc :sort<Space>"x<CR>
+x	0,0	ma jjmb Gmc :%sort<Space>"x<CR>
+x	0,0	jj:2,4sort<Space>"x<CR> u
+x	0,0	:3sort<Space>"x<CR> 'a
+x	0,0	:2,$sort<Space>"x<CR> 'b
+x	0,0	ma jjmb Gmc :.,+2sort<Space>"x<CR> 'c
+x	0,0	jj:$-2,$sort<Space>"x<CR> 'a
+x	0,0	:sort<Space>!<CR>
+x	0,0	:%sort<Space>!<CR> 'b
+x	0,0	:2,4sort<Space>!<CR> 'c
+x	0,0	jj:3sort<Space>!<CR> u
+x	0,0	:2,$sort<Space>!<CR> u
+x	0,0	jj:.,+2sort<Space>!<CR> 'c
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>!<CR> u<C-r>
+x	0,0	ma jjmb Gmc :sort<Space>ni<CR> u
+x	0,0	:%sort<Space>ni<CR> u<C-r>
+x	0,0	ma jjmb Gmc :2,4sort<Space>ni<CR> u<C-r>
+x	0,0	ma jjmb Gmc :3sort<Space>ni<CR> 'c
+x	0,0	jj:2,$sort<Space>ni<CR> 'c
+x	0,0	:.,+2sort<Space>ni<CR> 'b
+x	0,0	:$-2,$sort<Space>ni<CR> 'a
+x	0,0	ma jjmb Gmc :sort<Space>#\d#<CR> 'b
+x	0,0	:%sort<Space>#\d#<CR> 'a
+x	0,0	jj:2,4sort<Space>#\d#<CR> 'b
+x	0,0	jj:3sort<Space>#\d#<CR> 'a
+x	0,0	ma jjmb Gmc :2,$sort<Space>#\d#<CR> 'c
+x	0,0	:.,+2sort<Space>#\d#<CR> 'a
+x	0,0	jj:$-2,$sort<Space>#\d#<CR> u
+x	0,0	jj:sort<Space>r<CR> 'a
+x	0,0	:%sort<Space>r<CR> 'b
+x	0,0	jj:2,4sort<Space>r<CR> u<C-r>
+x	0,0	:3sort<Space>r<CR> 'a
+x	0,0	:2,$sort<Space>r<CR> 'c
+x	0,0	:.,+2sort<Space>r<CR>
+x	0,0	ma jjmb Gmc :$-2,$sort<Space>r<CR> 'b
+x	0,0	:sort<Space>/\zs./<CR> 'c
+x	0,0	jj:%sort<Space>/\zs./<CR>
+x	0,0	:2,4sort<Space>/\zs./<CR> u
+x	0,0	ma jjmb Gmc :3sort<Space>/\zs./<CR> 'b
+x	0,0	ma jjmb Gmc :2,$sort<Space>/\zs./<CR> u<C-r>
+x	0,0	:.,+2sort<Space>/\zs./<CR>
+x	0,0	:$-2,$sort<Space>/\zs./<CR> u<C-r>
+x	0,0	jj:sort<Space>x<Space>/\s/<CR> 'a
+x	0,0	jj:%sort<Space>x<Space>/\s/<CR> 'c
+x	0,0	ma jjmb Gmc :2,4sort<Space>x<Space>/\s/<CR> u<C-r>
+x	0,0	jj:3sort<Space>x<Space>/\s/<CR>
+x	0,0	jj:2,$sort<Space>x<Space>/\s/<CR>
+x	0,0	ma jjmb Gmc :.,+2sort<Space>x<Space>/\s/<CR>
+x	0,0	jj:$-2,$sort<Space>x<Space>/\s/<CR>
+x	0,0	ma jjmb Gmc :sort<Space>b<Space>r<Space>/\d\+/<CR> u
+x	0,0	:%sort<Space>b<Space>r<Space>/\d\+/<CR> 'a
+x	0,0	:2,4sort<Space>b<Space>r<Space>/\d\+/<CR> 'a
+x	0,0	ma jjmb Gmc :3sort<Space>b<Space>r<Space>/\d\+/<CR> u<C-r>
+x	0,0	:2,$sort<Space>b<Space>r<Space>/\d\+/<CR>
+x	0,0	:.,+2sort<Space>b<Space>r<Space>/\d\+/<CR> 'c
+x	0,0	jj:$-2,$sort<Space>b<Space>r<Space>/\d\+/<CR> 'a
+x	0,0	:sort<Space>u<CR>
+x	0,0	:sort<Space>u<CR> u
+x	0,0	:sort<Space>u<CR> 'a
+x	0,0	:sort<Space>u<CR> 'b
+x	0,0	:sort<Space>u<CR> 'c
+x	0,0	:sort<Space>u<CR> u<C-r>
+x	0,0	ma jjmb Gmc :sort<Space>u<CR>
+x	0,0	ma jjmb Gmc :sort<Space>u<CR> u
+x	0,0	ma jjmb Gmc :sort<Space>u<CR> 'a
+x	0,0	ma jjmb Gmc :sort<Space>u<CR> 'b
+x	0,0	ma jjmb Gmc :sort<Space>u<CR> 'c
+x	0,0	ma jjmb Gmc :sort<Space>u<CR> u<C-r>
+x	0,0	jj:sort<Space>u<CR>
+x	0,0	jj:sort<Space>u<CR> u
+x	0,0	jj:sort<Space>u<CR> 'a
+x	0,0	jj:sort<Space>u<CR> 'b
+x	0,0	jj:sort<Space>u<CR> 'c
+x	0,0	jj:sort<Space>u<CR> u<C-r>
+x	0,0	:sort<CR>
+x	0,0	:sort<CR> u
+x	0,0	:sort<CR> 'a
+x	0,0	:sort<CR> 'b
+x	0,0	:sort<CR> 'c
+x	0,0	:sort<CR> u<C-r>
+x	0,0	ma jjmb Gmc :sort<CR>
+x	0,0	ma jjmb Gmc :sort<CR> u
+x	0,0	ma jjmb Gmc :sort<CR> 'a
+x	0,0	ma jjmb Gmc :sort<CR> 'b
+x	0,0	ma jjmb Gmc :sort<CR> 'c
+x	0,0	ma jjmb Gmc :sort<CR> u<C-r>
+x	0,0	jj:sort<CR>
+x	0,0	jj:sort<CR> u
+x	0,0	jj:sort<CR> 'a
+x	0,0	jj:sort<CR> 'b
+x	0,0	jj:sort<CR> 'c
+x	0,0	jj:sort<CR> u<C-r>
+x	0,0	:sort<Space>n<CR>
+x	0,0	:sort<Space>n<CR> u
+x	0,0	:sort<Space>n<CR> 'a
+x	0,0	:sort<Space>n<CR> 'b
+x	0,0	:sort<Space>n<CR> 'c
+x	0,0	:sort<Space>n<CR> u<C-r>
+x	0,0	ma jjmb Gmc :sort<Space>n<CR>
+x	0,0	ma jjmb Gmc :sort<Space>n<CR> u
+x	0,0	ma jjmb Gmc :sort<Space>n<CR> 'a
+x	0,0	ma jjmb Gmc :sort<Space>n<CR> 'b
+x	0,0	ma jjmb Gmc :sort<Space>n<CR> 'c
+x	0,0	ma jjmb Gmc :sort<Space>n<CR> u<C-r>
+x	0,0	jj:sort<Space>n<CR>
+x	0,0	jj:sort<Space>n<CR> u
+x	0,0	jj:sort<Space>n<CR> 'a
+x	0,0	jj:sort<Space>n<CR> 'b
+x	0,0	jj:sort<Space>n<CR> 'c
+x	0,0	jj:sort<Space>n<CR> u<C-r>
+x	0,0	:g/a/sort<CR>
+x	0,0	:g/a/.,$sort<CR>
+x	0,0	:g/./1,2sort!<CR>
+x	0,0	:sort<Space>z<CR> u
+x	0,0	:1sort<Space>|<Space>d<CR>
+x	0,0	/a<CR> :sort<Space>//<CR> n
+x	0,0	:s/a/b/<CR> :sort<Space>r<Space>//<CR>
+x	0,0	Vj<Esc> G:*sort!<CR> '<lt>
+x	0,0	:sor<CR>
+x	0,0	:so<CR>

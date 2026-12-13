@@ -1,7 +1,7 @@
 // the line after :, read as vim reads it (ex_docmd.c: do_one_cmd, parse_cmd_address, get_address, ex_operators,
 // ex_copymove, ex_join, ex_put, ex_mark, ex_normal. ex_cmds.c: do_sub, ex_global, global_exe, do_move, ex_copy).
 // kept: a range of rows (. $ % * N 'x /pat/ ?pat? \/ \? \& +N -N and , ; between), a range alone, which goes to its
-// last row, and the commands that edit by the row: s & && ~ g v d y m t co j pu norm k mark p u red noh, with | between.
+// last row, and the commands that edit by the row: s & && ~ g v d y m t co j pu norm k mark p u red noh sort, with | between.
 // a name vi does not know at all is the host's to read, when the line was typed by hand (EV_HOST).
 // left out, refused out loud (vi.gap): > < ! a i c and the rest of vim's that change text, a range given backwards
 // (vim asks whether to swap it), a pattern this engine does not read or finds too much to try (where vim's NFA engine
@@ -15,7 +15,7 @@ enum { MAXL = 1 << 24 }; // no address was given (MAXLNUM)
 enum { NORM_DEEP = 20 };  // :normal inside :normal, no deeper (vim's 'maxmapdepth' is 1000)
 enum { W_SEARCH, W_SUBST, W_LAST }; // which pattern a command with none of its own takes (RE_SEARCH, RE_SUBST, RE_LAST)
 
-enum { X_NONE, X_HOST, X_GAP, X_GOTO, X_S, X_AMP, X_TILDE, X_G, X_V, X_D, X_Y, X_M, X_T, X_J, X_PU, X_NORM, X_K, X_P, X_U, X_RED, X_NOH, X_N };
+enum { X_NONE, X_HOST, X_GAP, X_GOTO, X_S, X_AMP, X_TILDE, X_G, X_V, X_D, X_Y, X_M, X_T, X_J, X_PU, X_NORM, X_K, X_P, X_U, X_RED, X_NOH, X_SORT, X_N };
 
 // what each takes (ex_cmds.lua): a range, !, a register, a count, p l # after, | and " after it, row 0, any text,
 // the whole text when no range is given, text it must have
@@ -28,16 +28,17 @@ static const uint16_t takes[X_N] = {
   [X_J] = F_RANGE | F_BANG | F_COUNT | F_FLAGS | F_BAR, [X_PU] = F_RANGE | F_BANG | F_REG | F_BAR | F_ZERO,
   [X_NORM] = F_RANGE | F_BANG | F_EXTRA | F_NEED, [X_K] = F_RANGE | F_EXTRA | F_BAR, [X_P] = F_RANGE | F_COUNT | F_FLAGS | F_BAR,
   [X_U] = F_RANGE | F_BANG | F_COUNT | F_ZERO | F_BAR, [X_RED] = F_BAR, [X_NOH] = F_BAR,
+  [X_SORT] = F_RANGE | F_BANG | F_EXTRA | F_ALL,
 };
 
 typedef struct { const char *name; uint8_t min, id; } Name;
 static const Name names[] = {
   {"delete", 1, X_D}, {"yank", 1, X_Y}, {"move", 1, X_M}, {"mark", 2, X_K}, {"t", 1, X_T}, {"copy", 2, X_T},
   {"join", 1, X_J}, {"put", 2, X_PU}, {"print", 1, X_P}, {"Print", 1, X_P}, {"global", 1, X_G}, {"vglobal", 1, X_V},
-  {"normal", 4, X_NORM}, {"substitute", 1, X_S}, {"undo", 1, X_U}, {"redo", 3, X_RED}, {"nohlsearch", 3, X_NOH},
+  {"normal", 4, X_NORM}, {"substitute", 1, X_S}, {"undo", 1, X_U}, {"redo", 3, X_RED}, {"nohlsearch", 3, X_NOH}, {"sort", 3, X_SORT},
   // vim's, left out
   {"append", 1, X_GAP}, {"insert", 1, X_GAP}, {"change", 1, X_GAP}, {"left", 2, X_GAP}, {"right", 2, X_GAP},
-  {"center", 2, X_GAP}, {"sort", 3, X_GAP}, {"retab", 3, X_GAP}, {"number", 2, X_GAP}, {"list", 1, X_GAP}, {"z", 1, X_GAP},
+  {"center", 2, X_GAP}, {"retab", 3, X_GAP}, {"number", 2, X_GAP}, {"list", 1, X_GAP}, {"z", 1, X_GAP},
 };
 
 typedef struct {
@@ -72,6 +73,9 @@ const char *ex_why(int err) {
   case EXE_SLASH: return "E10: \\ should be followed by /, ? or &";
   case EXE_MARKARG: return "E191: argument must be a letter or forward/backward quote";
   case EXE_EMPTY: return "E749: empty buffer";
+  case EXE_INVARG: return "E474: invalid argument";
+  case EXE_BADARG: return "E475: invalid argument";
+  case EXE_NODELIM: return "E654: missing delimiter after search pattern";
   }
   return "";
 }
@@ -435,6 +439,32 @@ static int copymove(Vi *v, Cmd *c) {
   int ev = c->id == X_M ? move(v, c->l1, c->l2, dest) : copy(v, c->l1, c->l2, dest);
   if (!(ev & EV_BELL)) begin(v, v->cur.r + 1);
   return ev;
+}
+
+// :sort (ex_sort): vim saves the rows for u before it reads what follows, puts them in again in their new order
+// below the last and cuts the old ones. marks stay on their rows, but for the rows u took out
+static int sort(Vi *v, Cmd *c, char **next) {
+  Buf *b = &v->buf;
+  int r1 = c->l1 - 1, n = c->l2 - c->l1 + 1;
+  if (n <= 1) return 0; // all the rest of the line too goes unread
+  undo_open(v);
+  v->uforce = true;
+  undo_save(v, r1, n, -1);
+  held(v);
+  uint8_t to[BUF_ROWS];
+  int kept = sort_order(v, r1, c->l2 - 1, c->bang, c->arg, next, to);
+  if (kept == SORT_GAP) return gap(v);
+  if (kept < 0) return fail(v, -kept);
+  bool changed = kept < n;
+  for (int i = 0; i < kept; i++) aside[i] = b->row[r1 + to[i]], changed |= to[i] != i;
+  for (int i = 0; i < kept; i++) b->row[r1 + i] = aside[i], b->row[r1 + i].hit = false; // new rows to vim: :g does not run on them
+  if (kept < n) {
+    int gone = n - kept, r2 = c->l2 - 1;
+    buf_del_rows(b, r1 + kept, gone);
+    mark_rows(v, r2 - gone, r2, MARK_GONE, -gone); // one row more than went, as vim has it
+  }
+  begin(v, c->l1);
+  return changed ? EV_CHANGED : 0;
 }
 
 static int join(Vi *v, Cmd *c) {
@@ -905,6 +935,7 @@ static int one(Vi *v, char *p, char **next, int *id) {
   case X_J: return join(v, &c);
   case X_PU: return put(v, &c);
   case X_NORM: return normal(v, &c);
+  case X_SORT: return sort(v, &c, next);
   case X_K: return mark(v, &c);
   case X_P:
     if (b->bare) return fail(v, EXE_EMPTY);

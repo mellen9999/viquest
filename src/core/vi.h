@@ -30,7 +30,7 @@ enum { MODE_NORMAL, MODE_INSERT, MODE_SEARCH }; // search: the line after / ? or
 enum { PAT_MAX = 48, EXL_MAX = 100 };            // the longest pattern, and the longest line after :, in characters
 // why a line after : failed, for whoever tells the hero: vim's own words (ex.c: ex_why)
 enum { EXE_RANGE = 1, EXE_PAT, EXE_NOPAT, EXE_NOSUB, EXE_MARK, EXE_NAME, EXE_TRAIL, EXE_ARG, EXE_BANG, EXE_NORANGE, EXE_SELF, EXE_DEEP, EXE_REG, EXE_NOCMD, EXE_DELIM, EXE_NESTED, EXE_ZERO,
-       EXE_GLOBAL, EXE_SLASH, EXE_MARKARG, EXE_EMPTY };
+       EXE_GLOBAL, EXE_SLASH, EXE_MARKARG, EXE_EMPTY, EXE_INVARG, EXE_BADARG, EXE_NODELIM };
 // why a search failed: nothing matches, there is no pattern yet, no word is under the cursor,
 // or the pattern asks for something this engine does not read (see search.c).
 // and why a jump to a mark failed: it is not set (or its row is gone), or it is a mark this engine does not keep
@@ -197,6 +197,9 @@ bool vi_hooked(const Vi *v); // the last command was a find (f t F T ; ,) that m
 bool vi_called(const Vi *v); // the last command was a search (/ ? n N * #) that found its match, be it right where the cursor stood
 bool vi_marked(const Vi *v); // the last command was a jump to a mark (' or `) that got there, be it right where the cursor stood
 const char *ex_why(int err);  // EXE_* in vim's words
+enum { SORT_GAP = -128 };
+// :sort's order for rows r1..r2: the rows to keep, counted from r1, into to. how many, or -EXE_* or SORT_GAP
+int sort_order(const Vi *v, int r1, int r2, bool rev, char *arg, char **next, uint8_t *to);
 // the cells a selection covers on row r: from column *a up to, not with, column *z. z one past the row's
 // length: the row's end is taken too. false: no selection is open, or it does not reach that row
 bool vi_lit(const Vi *v, int r, int *a, int *z);

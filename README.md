@@ -23,7 +23,7 @@ working title. the whole road: the surface (three dungeons, four finds along the
 | chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts, `'[ '] '< '> '^` and `gi` |
 | lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J`, `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |
 | reel | `qa` keeps every key you type in `a` until `q`, `@a` plays them back as one stroke, `3@a` three times, `@@` the last again. words yanked into a register play as keys too |
-| crown | `:` opens vim's line: `:s/a/b/` writes b for a on your row (`g` after: every a, `i`: A too, `\1` in b: what a group in a took), `&` again, `g&` on every row, `:3` goes to row 3, a range like `:2,5` or `:%` reaches rows, `:g/a/d` cuts every row with a in it, `:g/a/norm keys` types keys on each, `:d :y :m :t :j :pu :k`, `:u :red`, `@:` the last line again |
+| crown | `:` opens vim's line: `:s/a/b/` writes b for a on your row (`g` after: every a, `i`: A too, `\1` in b: what a group in a took), `&` again, `g&` on every row, `:3` goes to row 3, a range like `:2,5` or `:%` reaches rows, `:g/a/d` cuts every row with a in it, `:g/a/norm keys` types keys on each, `:d :y :m :t :j :pu :k`, `:sort` (`n` by number, `u` once each, `!` backwards), `:u :red`, `@:` the last line again |
 
 ## play
 
