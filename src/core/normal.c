@@ -29,7 +29,6 @@ void vi_fresh(Vi *v) {
   v->un_n = v->un_at = v->uused = 0;
   v->uopen = false;
   v->mode = MODE_NORMAL;
-  mark_reset(v);
   vi_reset(v);
 }
 
@@ -49,6 +48,7 @@ static bool in(const char *set, int k) { return k > 0 && k < 127 && strchr(set, 
 
 bool vi_hooked(const Vi *v) { return in("ftFT;,", v->via); }
 bool vi_called(const Vi *v) { return in("/?nN*#", v->via); }
+bool vi_marked(const Vi *v) { return in("'`", v->via); }
 
 static int row_len(const Vi *v, int r) { return v->buf.row[r].len; }
 static bool blank(int c) { return c == ' ' || c == '\t'; }
@@ -259,7 +259,7 @@ static int go(Vi *v, int cmd, Mo m) {
   bool moved = from.r != v->cur.r || from.c != v->cur.c;
   int ev = (m.res == MO_OK ? 0 : EV_BELL) | (moved ? EV_MOVED : 0);
   ev = vi_finish(v, ev);
-  v->via = moved || (m.res == MO_OK && in("/?nN*#", cmd)) ? cmd : 0; // a search may find the very place it began at
+  v->via = moved || (m.res == MO_OK && in("/?nN*#'`", cmd)) ? cmd : 0; // a search may find the very place it began at, and so may a mark
   return ev;
 }
 
@@ -353,6 +353,7 @@ static int run(Vi *v, int k, int cmd) {
     mark_get(v, v->mark_ch, &why);
     v->miss = why.r;
     v->miss_mark = v->mark_ch;
+    v->miss_by = op ? 0 : cmd;
   }
   if (m.res != MO_FAIL && (in("G{}%/?nN*#'`", cmd) || cmd == CMD_GG)) mark_jump(v); // these are jumps: '' leads back
   if ((cmd & CMD_OBJ) && in("()b[]{}B<>", cmd & 0xff)) mark_jump(v); // and so is looking for a block, found or not (current_block)
@@ -403,7 +404,7 @@ static int normal(Vi *v, int k) {
         v->miss = MISS_MARK_ODD;
         return vi_finish(v, EV_BELL);
       }
-      return vi_finish(v, 0);
+      return vi_finish(v, EV_MARKED);
     } else if (first == '\'' || first == '`') {
       v->mark_ch = k;
       cmd = first;

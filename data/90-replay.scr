@@ -126,4 +126,20 @@ replay /shut<CR>cwopen<Esc>n.n.n.Ggg
 replay b
 replay 2jf-d/open<CR>G
 replay /vein<CR>d/old<CR>$
+replay G<CR>$
+# the pass
+replay 2k$<CR>bma`agg
+replay 2k$mb3Gma`b`agg
+# east of the fork for the sigil, west for the chart, then up through the sigil door
+replay 3k$
+replay 2jG''``2kwgg
+replay ^
+replay mb2kma4jmc'a'b'cG`b
+replay gg
+# the saddle, a big letter chalked on each horn, and both beacons lit inside two keys
+replay gg
+replay GmA2k$
+replay $
+replay GmB`B`Agg
+replay 2k2wma3Gd`agg
 replay G<CR>

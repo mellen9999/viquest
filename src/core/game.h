@@ -14,11 +14,14 @@ enum { MSG_N = 8, MSG_PLAIN = 0, MSG_SHADE };
 
 typedef struct {
   uint8_t kind, hp0, hp, charge;
-  bool wound; // a walker about to bite, a spitter about to spit, a lamp that is lit
+  bool wound; // a walker about to bite, a spitter about to spit, a lamp or a beacon that is lit
   bool slain; // it died once already. a thing brought back by u gives no flow the second time
   long t0;    // the tick a lamp was lit
   char name[16];
 } Thing;
+
+// where a capital mark stands: a screen, and a cell of it. scr < 0: nowhere yet
+typedef struct { int16_t scr, r, c; } Warp;
 
 typedef struct {
   char text[TEXT_MAX];
@@ -80,6 +83,10 @@ typedef struct {
   uint8_t sigils[MAX_ZONE];            // sigils in hand, per zone: one opens one door there
   bool chart[MAX_ZONE];                // the chart of that zone is held
   bool ended;               // the last heart there is has been taken
+  Warp warp[26];            // A-Z: marks that last from room to room. vi holds the ones of the room the hero is in
+  int fly;                  // a capital mark of another room was called on this key: its number + 1. the tick takes the hero there
+  bool fly_exact;           // called by ` and not by '
+  long glow[MAX_SCR];       // the tick + 1 on which that room's beacons last all burned, 0 never
   int deaths;
   Shade shade;
 } Game;
@@ -100,7 +107,8 @@ void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)
 void game_whisper(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3))); // the shade's voice
 bool game_said(const Game *g, const char *part);  // one of the messages from the last key holds this text
 int room_foes(const Game *g);
-int room_lamps(const Game *g, bool lit);
+int room_lamps(const Game *g, bool lit);         // lamps and beacons
+bool room_beacons(const Game *g);                // this room has beacons
 int room_locks(const Game *g, bool done);
 int room_lock_at(const Game *g, Pos p);          // the lock around a cell, 0 none
 const char *room_want(const Game *g, int id);    // what that lock must read

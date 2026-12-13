@@ -2,7 +2,7 @@
 
 a dungeon made of text. you are the cursor, and you walk and fight with real vi keys. every key you press, the world moves once, so `3w` beats `www`.
 
-working title. written so far: the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens, the cellar and the hollow, where you write, take things whole, carry text, and take back what you did, and under those the lode, where you fly to a thing by its name. every place is laid out on a grid, room beside room, with a map: the surface and all eight dungeons, each with side rooms, a sigil to find and a door it opens.
+working title. written so far: the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens, the cellar and the hollow, where you write, take things whole, carry text, and take back what you did, under those the lode, where you fly to a thing by its name, and then up and out over the pass, where you chalk a letter on a spot and fly back to it. every place is laid out on a grid, room beside room, with a map: the surface and all nine dungeons, each with side rooms, a sigil to find and a door it opens.
 
 | item | keys |
 |---|---|
@@ -20,6 +20,7 @@ working title. written so far: the surface (three dungeons, four finds along the
 | bottle | `y` + any move, `yy Y`, `p P`, and the registers: `"a` `"0` `"1` |
 | echo | `.` `u` `^R` |
 | lodestone | `/` `?` + a name and enter, `n N`, `* #` |
+| chalk | `ma` marks a spot, `'a` and `` `a `` fly back to it, `''` and ` `` ` to where the last leap began, `mA` for a mark that lasts |
 
 ## play
 
@@ -44,6 +45,8 @@ from a phone: ssh to the machine, then `viquest`.
 - writing is not walking: nothing you pass in insert mode is landed on, and the world still moves once per key. what you write is plain text. it stops a spitter's sight like any other
 - `/` and a name, then enter, flies to the next place that name stands, and `?` looks back the other way. `n` flies on to the next, `N` to the one before, and `*` and `#` do it for the word you stand on. the name is a pattern as vi reads one: `.` `*` `^` `$` `[a-z]` `\<` and their kin. a sign the lodestone does not read, it says so
 - a green underlined word is a door that answers only to its name: fly to it with any of those keys and it opens. walk onto it and it does not stir
+- `ma` chalks the letter a on the spot you stand on. `` `a `` flies back to that spot, `'a` to the head of its row, and after any leap ` `` ` and `''` fly back to where it began. a small letter is rubbed out when you leave the room. a big one lasts: `` `A `` flies back to it from any room, and `:marks` lists them
+- a yellow `Y` is a beacon. it lights only for one who flies to it by a mark, and some burn only a few keys: light them all before the first dies. what lies in a beacon's room is held fast until they all burn. twin beacons stand in two rooms, and only a big letter is fast enough to light both
 - each dungeon holds one item, and an item is a set of vi keys. gaps you cannot cross yet open up when you come back with it
 - rooms sit on a grid: a door in the east wall leads to the room to the east. the corner of the screen maps the rooms you have seen, and `:map` shows it whole. a chart, once found, draws in the rest: every room, and the chest and the heart still waiting. `>` is a room with a way out: a stair, or a door into another place
 - a yellow door wants a sigil. one lies somewhere in the same dungeon. it opens one door, and that door stays open

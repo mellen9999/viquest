@@ -202,21 +202,21 @@ title the quiet face
 zone lode
 at 2 4
 ragged
-say a heart. every name down here was cut by a hand, and the rock still answers to each of them.
-hint G, or walk.
+say a heart, and a stair that climbs out into daylight. every name down here was cut by a hand, and the rock still answers to each of them.
+hint G is the heart. $ from there is the stair.
 map
 |<
 |
 |  say a name and the rock answers.
 |  say it again and it answers again.
 |
-|  heart
+|  heart        #
 tag
 |4
 |
 |
 |
 |
-|  HHHHH
-end
-proof 4 0 1 G
+|  HHHHH        5
+door 5 pass1 5
+proof 4 5 3 G<CR>$

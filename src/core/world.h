@@ -28,6 +28,7 @@ enum {
   KD_SPIT,   // T t  a monster that spits down its row at a hero who lingers there
   KD_GROW,   // G g  a monster that grows a letter back every tick
   KD_LOCK,   // L    a lock's post. posts pair up in reading order, and the text between two must read as the lock wants
+  KD_BEACON, // Y    a beacon: lights only for a hero who flies to it by a mark (' or `)
   KD_PICK    // K    a thing to pick up: the screen's `pick`
 };
 
@@ -66,7 +67,9 @@ typedef struct {
   bool far_heart, far_pick;   // same, for the heart and for the pick
   bool ragged;                // rows keep their own lengths (an empty row is a real empty row)
   int regrow;                 // a boss here grows a letter back every this many ticks
-  int dark;                   // a lit lamp here goes out after this many ticks, 0 never
+  int dark;                   // a lit lamp or beacon here goes out after this many ticks, 0 never
+  int pair;                   // the screen whose beacons answer this one's: both rooms must burn at once. -1 none
+  char pair_name[16];
   int wave, nwave;            // its waves, in order, in World.wave: a `then` line each
   char want[MAX_LOCK][WANT_MAX]; // what each lock must read, in the order the locks come. \n between rows
   int nlock;

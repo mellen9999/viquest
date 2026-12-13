@@ -14,7 +14,8 @@ enum {
   EV_LOCKED = 8,  // the hero does not own that key yet (see vi.locked). costs no tick
   EV_NOKEY = 16,  // not a vi key here at all. costs no tick
   EV_PENDING = 32, // waiting for the rest of the command
-  EV_YANKED = 64   // text was copied into a register, and the page is as it was
+  EV_YANKED = 64,  // text was copied into a register, and the page is as it was
+  EV_MARKED = 128  // a mark was set
 };
 
 enum { WANT_END = 1 << 20 }; // the aimed column after $: the end of whatever row comes next
@@ -62,6 +63,7 @@ typedef struct {
   int pat_dir;
   int miss;            // why a search or a jump to a mark just failed, MISS_*. whoever reads it clears it
   int miss_mark;       // and the mark that jump named
+  int miss_by;         // and the key that asked, ' or `, when it was a plain move. 0 when an operator was waiting on it
   Spot mark[MARK_N];   // a-z die with their row and come back with u. A-Z only move
   Spot pc, pc_was;     // where the last jump began, for '' and ``. and what that was before, should the jump go nowhere
   int mark_ch;         // the letter typed after ' or `
@@ -103,12 +105,13 @@ typedef struct {
 } Vi;
 
 void vi_init(Vi *v);         // an empty buffer, no keys owned, no history
-void vi_fresh(Vi *v);        // forget undo history (after loading new text)
+void vi_fresh(Vi *v);        // forget undo history (after loading new text). the marks stay: mark_reset drops them
 void vi_reset(Vi *v);        // drop anything half typed
 bool vi_idle(const Vi *v);   // nothing half typed
 int vi_key(Vi *v, int key);  // returns EV_* bits
 bool vi_hooked(const Vi *v); // the last command was a find (f t F T ; ,) that moved the cursor
 bool vi_called(const Vi *v); // the last command was a search (/ ? n N * #) that found its match, be it right where the cursor stood
+bool vi_marked(const Vi *v); // the last command was a jump to a mark (' or `) that got there, be it right where the cursor stood
 // where one move would take the cursor from where it stands, without making it. cmd g: gg. ch: the letter
 // for f t F T. false: the hero does not hold the key, or the move fails, or it goes nowhere
 bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to);

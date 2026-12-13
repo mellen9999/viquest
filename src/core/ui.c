@@ -107,7 +107,7 @@ static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock
     break;
   case KD_SCENE: fg = C_CYAN; break;
   case KD_FRIEND: fg = C_CYAN; attr = A_BOLD; break;
-  case KD_RING: fg = C_YELLOW; attr = t->wound ? A_BOLD : 0; break;
+  case KD_RING: case KD_BEACON: fg = C_YELLOW; attr = t->wound ? A_BOLD : 0; break;
   }
   put(s, r, c, ch, fg, attr);
 }
@@ -235,7 +235,7 @@ static void hud(const Game *g, Screen *s) {
     else snprintf(buf, sizeof buf, " %s  %d/%d ", boss, hp, hp0);
     fg = C_MAGENTA, at = A_BOLD;
   } else if (lit + dark) {
-    snprintf(buf, sizeof buf, " lamps %d/%d ", lit, lit + dark);
+    snprintf(buf, sizeof buf, " %s %d/%d ", room_beacons(g) ? "beacons" : "lamps", lit, lit + dark);
     fg = C_YELLOW, at = dark ? 0 : A_BOLD;
   } else if (room_locks(g, true) + room_locks(g, false)) {
     int ok = room_locks(g, true), wrong = room_locks(g, false);

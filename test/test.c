@@ -755,6 +755,125 @@ static void test_lode(void) {
   CHECK(g.hearts == 0 && g.state == ST_CARD, "lode: ten veins left standing took %d hearts of three", START_HEARTS - g.hearts);
 }
 
+static void test_pass(void) {
+  static Screen scr;
+  static Game woke;
+  static char save[SAVE_MAX];
+  int pass1 = world_find(&g.w, "pass1"), pass2 = world_find(&g.w, "pass2"), pass5 = world_find(&g.w, "pass5"), pass6 = world_find(&g.w, "pass6");
+  int pass7 = world_find(&g.w, "pass7"), pass8 = world_find(&g.w, "pass8"), lode8 = world_find(&g.w, "lode8");
+  in_room("pass1", "");
+  g.items &= ~(1u << IT_CHALK);
+  g.vi.keys = item_keys(g.items);
+  feed("m");
+  CHECK(game_said(&g, "you need the chalk"), "pass: m without the chalk");
+  feed("<Esc>`");
+  CHECK(game_said(&g, "you need the chalk"), "pass: ` without the chalk");
+
+  // a beacon is cold to every way of coming but a mark
+  static const char *const cold[] = {"2k$", "2k$3G", "/Y<CR>", "/Y<CR>n", "2kfY", "2kjk$", "2k$gg3G", "2k$3G*"};
+  for (size_t i = 0; i < sizeof cold / sizeof *cold; i++) {
+    in_room("pass2", cold[i]);
+    CHECK(g.scr == pass2 && buf_at(&g.vi.buf, g.vi.cur)->kind == KD_BEACON, "pass: %s does not end on a beacon", cold[i]);
+    CHECK(room_lamps(&g, true) == 0 && room_lamps(&g, false) == 2, "pass: %s lit a beacon", cold[i]);
+  }
+  in_room("pass1", "2k$<CR>b");
+  CHECK(game_said(&g, "a cold beacon") && room_lamps(&g, false) == 1, "pass: a beacon walked onto says nothing");
+  feed("gg");
+  CHECK(g.scr == pass1 && game_said(&g, "a beacon here is still dark"), "pass: the way up was open before the beacon burned");
+  feed("7Gma");
+  CHECK(game_said(&g, "a is chalked here") && room_lamps(&g, true) == 0, "pass: chalking a beacon");
+  feed("k");
+  game_draw(&g, &scr);
+  int dim = 0, lit = 0;
+  for (int r = 0; r < SCR_H; r++)
+    for (int c = 0; c < SCR_W; c++) dim += scr.px[r][c].ch == 'Y' && scr.px[r][c].fg == C_YELLOW && !(scr.px[r][c].attr & A_BOLD);
+  CHECK(dim == 1, "pass: a cold beacon is not drawn as a plain yellow Y");
+  feed("'a");
+  CHECK(room_lamps(&g, true) == 1 && game_said(&g, "every beacon here burns") && game_said(&g, "a door grinds open"), "pass: 'a to the head of the beacon's row did not light it");
+  feed("k");
+  game_draw(&g, &scr);
+  for (int r = 0; r < SCR_H; r++)
+    for (int c = 0; c < SCR_W; c++) lit += scr.px[r][c].ch == '*' && scr.px[r][c].fg == C_YELLOW && (scr.px[r][c].attr & A_BOLD);
+  CHECK(lit == 1, "pass: a lit beacon is not drawn as a bold yellow *");
+  feed("gg");
+  CHECK(g.scr == pass2 && g.shade.told == 0, "pass: the way up did not open");
+  feed("kj");
+  CHECK(g.scr == pass1 && room_lamps(&g, true) == 1 && room_lamps(&g, false) == 0, "pass: a beacon lit for good is cold on the way back");
+  in_room("pass1", "2k$<CR>bma`a");
+  CHECK(room_lamps(&g, true) == 1, "pass: `a from the beacon's own step did not light it");
+  in_room("pass5", "2jG''");
+  CHECK(room_lamps(&g, true) == 1 && g.vi.cur.r == 2, "pass: '' back to the near beacon did not light it");
+  feed("``");
+  CHECK(room_lamps(&g, true) == 2 && g.vi.cur.r == 7 && game_said(&g, "every beacon here burns"), "pass: `` out again did not light the far one");
+
+  // it burns only so long, until all burn at once. then they stay lit
+  in_room("pass2", "2k$mb3Gma`bhh");
+  CHECK(room_lamps(&g, true) == 0 && game_said(&g, "a beacon dies down"), "pass: a beacon outlasted its two keys");
+  feed("`a`b");
+  CHECK(room_lamps(&g, true) == 2 && g.opened[pass2], "pass: two beacons lit two keys apart do not both burn");
+  feed("hlhl");
+  CHECK(room_lamps(&g, true) == 2, "pass: beacons that all burn went out");
+  // a beacon cut away is a dark one, and u brings it and its letter back
+  in_room("pass2", "2k$mb3Gmadd");
+  CHECK(game_said(&g, "you cut a beacon out of the world"), "pass: a beacon was cut away without a word");
+  feed("`b");
+  CHECK(room_lamps(&g, true) == 1 && room_lamps(&g, false) == 1 && !g.opened[pass2], "pass: cutting a beacon away lit the room");
+  feed("gg");
+  CHECK(g.scr == pass2, "pass: the door opened to a room with a beacon cut away");
+  feed("u`b`a");
+  CHECK(room_lamps(&g, true) == 2 && g.opened[pass2], "pass: u did not bring the beacon and its letter back");
+  // what lies in a beacon room is held until they burn
+  in_room("pass5", "5jw");
+  CHECK(!g.picked[pass5] && game_said(&g, "held fast"), "pass: the sigil came free in the dark");
+  in_room("pass5", "2jG''``2kw");
+  CHECK(g.picked[pass5] && g.sigils[g.w.scr[pass5].zid] == 1, "pass: the sigil stayed held with both beacons lit");
+
+  // small letters are rubbed out by leaving a room. big ones last, and fly from room to room
+  in_room("pass7", "GmAmz");
+  CHECK(game_said(&g, "z is chalked here") && g.warp[0].scr == pass7 && g.warp[0].r == 4 && g.warp[0].c == 12, "pass: mA is not kept (room %d)", g.warp[0].scr);
+  CHECK(game_save(&g, save, sizeof save) && strstr(save, "mark A pass7 4 12\n"), "pass: a save forgets the big letters");
+  game_init(&woke);
+  CHECK(game_load(&woke, save) && woke.warp[0].scr == pass7 && woke.warp[0].r == 4 && woke.warp[0].c == 12 && woke.warp[1].scr < 0, "pass: a save does not bring the big letters back");
+  int home = g.resp_scr;
+  feed("2k$");
+  CHECK(g.scr == pass6, "pass: the west horn's door");
+  feed("'B");
+  CHECK(g.scr == pass6 && game_said(&g, "no spot is marked B yet"), "pass: a big letter never chalked");
+  feed("d`A");
+  CHECK(g.scr == pass6 && game_said(&g, "a cut cannot reach into another room") && vi_idle(&g.vi), "pass: d`A across rooms");
+  feed(":marks<CR>");
+  CHECK(game_said(&g, "A the west horn"), "pass: :marks does not list the big letters");
+  long tick = g.tick;
+  feed("`A");
+  CHECK(g.scr == pass7 && g.vi.cur.r == 4 && g.vi.cur.c == 12 && g.tick == tick + 2, "pass: `A did not fly to the west horn in two keys");
+  CHECK(room_lamps(&g, true) == 1 && game_said(&g, "its twin in the east horn is dark") && g.resp_scr == home, "pass: flying in on a big letter did not light the beacon there");
+  feed("'z");
+  CHECK(game_said(&g, "no spot here is marked z") && game_said(&g, "a beacon dies down") && room_lamps(&g, true) == 0, "pass: a small letter outlived leaving its room, or a lone twin its two keys");
+  feed(":e!<CR>");
+  CHECK(g.scr == pass7 && buf_at(&g.vi.buf, g.vi.cur)->kind == KD_DOOR, "pass: :e! after flying in does not stand the hero at a door");
+  feed("2j$$GmB`Bh`A");
+  CHECK(g.scr == pass7 && room_lamps(&g, true) == 1 && !g.opened[pass7] && game_said(&g, "its twin in the east horn is dark"), "pass: three keys between the twins was fast enough");
+  feed("gg");
+  CHECK(g.scr == pass7 && game_said(&g, "sealed"), "pass: the way north opened to one beacon");
+  feed("'B'A");
+  CHECK(g.scr == pass7 && g.opened[pass7] && g.opened[pass8] && game_said(&g, "the two fires answer each other") && game_said(&g, "a door grinds open"), "pass: the twins lit two keys apart did not answer each other");
+  in_room("pass7", "GmA2k$$GmB`A`B");
+  CHECK(g.scr == pass8 && g.opened[pass7] && game_said(&g, "far off, in the west horn, a door grinds open"), "pass: the twins lit the other way round");
+  feed("`A");
+  CHECK(g.scr == pass7 && room_lamps(&g, true) == 1 && room_lamps(&g, false) == 0, "pass: a twin lit for good is cold on the way back");
+  // out of the dungeon and back in by a letter: death then wakes the hero at a door of the room flown to
+  in_room("lode8", "mQG<CR>$");
+  CHECK(g.scr == pass1, "pass: the stair up from the lode");
+  feed("`Q");
+  CHECK(g.scr == lode8 && g.vi.cur.r == 0 && g.vi.cur.c == 0 && g.resp_scr == lode8 && g.w.scr[lode8].door[g.resp_door].used, "pass: `Q back down into the lode (room %d, door %d)", g.scr, g.resp_door);
+
+  // the beast: d`a from its head to the letter chalked by its tail
+  in_room("pass9", "2k2wma3Gd`a");
+  CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS && game_said(&g, "a door grinds open") && g.shade.told == 0, "pass: d`a did not fell the beast whole (%d left, %d hearts)", room_foes(&g), g.hearts);
+  in_room("pass9", "2k2wma3Gd'a");
+  CHECK(g.hearts == START_HEARTS - 1 && game_said(&g, "no foe of yours"), "pass: d'a took whole rows and the pilgrim on one went unharmed");
+}
+
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
@@ -772,8 +891,14 @@ static void test_fuzz(int rounds) {
     if (g.state != ST_PLAY && rng() % 2) k = K_ENTER;
     if (g.state == ST_PLAY && rng() % 3000 == 0) room_enter(&g, (int)(rng() % (uint32_t)g.w.n), (int)(rng() % 3));
     if (g.scr >= 0 && g.shade.keys == 0) begun = g; // a stretch begins here
-    int told = g.shade.told;
+    int told = g.shade.told, burned = 0, burns = 0;
+    for (int t = 1; t <= g.nth; t++) burned += g.th[t].kind == KD_BEACON && g.th[t].wound;
     game_key(&g, k);
+    for (int t = 1; t <= g.nth; t++) burns += g.th[t].kind == KD_BEACON && g.th[t].wound;
+    if (g.state == ST_PLAY && g.steps > 0 && burns > burned && !vi_marked(&g.vi)) { // steps 0: just come in, to beacons lit for good
+      CHECK(false, "fuzz: round %d a beacon in %s lit for a hero who came by no mark", i, g.w.scr[g.scr].name);
+      return;
+    }
     if (g.shade.told != told) {
       tips++;
       if (!tip_true(&begun)) return;
@@ -1298,6 +1423,7 @@ int main(int argc, char **argv) {
     test_waves();
     test_search();
     test_lode();
+    test_pass();
     test_replay();
     test_save();
     test_save_old();

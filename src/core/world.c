@@ -18,6 +18,7 @@ int tag_kind(char t) {
   case 'T': case 't': return KD_SPIT;
   case 'G': case 'g': return KD_GROW;
   case 'L': return KD_LOCK;
+  case 'Y': return KD_BEACON;
   case 'K': return KD_PICK;
   }
   return t >= '1' && t <= '0' + MAX_DOOR ? KD_DOOR : KD_NONE;
@@ -210,6 +211,7 @@ bool world_parse(World *w, const char *src) {
       wv = NULL;
       tag_rows = 0;
       d->chest = -1;
+      d->pair = -1;
       d->regrow = 3;
       d->kit = kit;
       word(s, d->name, sizeof d->name);
@@ -243,6 +245,7 @@ bool world_parse(World *w, const char *src) {
       if (!d->pick) return fail(w, d, "pick wants sigil or chart");
     }
     else if (!strcmp(key, "dark")) d->dark = number(&s);
+    else if (!strcmp(key, "pair")) word(s, d->pair_name, sizeof d->pair_name); // pair SCREEN: its beacons and this one's must burn at once
     else if (!strcmp(key, "lock")) { // lock TEXT: what the next lock must read. " / " stands for a row end
       if (d->nlock >= MAX_LOCK || strlen(s) >= WANT_MAX) return fail(w, d, "too many locks, or one wants too much");
       char *o = d->want[d->nlock++];
@@ -312,5 +315,14 @@ bool world_parse(World *w, const char *src) {
       o->to_scr = world_find(w, o->to_name);
       if (o->to_scr < 0) return fail(w, &w->scr[i], "a door leads to an unknown screen");
     }
+  for (int i = 0; i < w->n; i++) {
+    ScrDef *p = &w->scr[i];
+    if (p->pair_name[0]) p->pair = world_find(w, p->pair_name);
+  }
+  for (int i = 0; i < w->n; i++) { // a pair is two rooms that name each other, and each beacon burns only so long
+    const ScrDef *p = &w->scr[i];
+    if (!p->pair_name[0]) continue;
+    if (p->pair < 0 || p->pair == i || w->scr[p->pair].pair != i || !p->dark) return fail(w, p, "a pair is two rooms that name each other, each with a dark line");
+  }
   return true;
 }

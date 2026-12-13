@@ -35,7 +35,7 @@ bool game_said(const Game *g, const char *part) {
 }
 
 static bool is_foe(int kind) { return kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS || kind == KD_SPIT || kind == KD_GROW; }
-static bool is_thing(int kind) { return is_foe(kind) || kind == KD_RING || kind == KD_FRIEND || kind == KD_LOCK; }
+static bool is_thing(int kind) { return is_foe(kind) || kind == KD_RING || kind == KD_FRIEND || kind == KD_LOCK || kind == KD_BEACON; }
 static bool blank(int ch) { return ch == ' ' || ch == '\t'; }
 static bool same(Pos a, Pos b) { return a.r == b.r && a.c == b.c; }
 
@@ -45,10 +45,29 @@ int room_foes(const Game *g) {
   return n;
 }
 
+// a lamp cut away is no lamp. a beacon cut away is a dark one: no cut lights a room
 int room_lamps(const Game *g, bool lit) {
   int n = 0;
-  for (int i = 1; i <= g->nth; i++) n += g->th[i].kind == KD_RING && g->th[i].hp > 0 && g->th[i].wound == lit;
+  for (int i = 1; i <= g->nth; i++) {
+    const Thing *t = &g->th[i];
+    if (t->kind == KD_RING) n += t->hp > 0 && t->wound == lit;
+    else if (t->kind == KD_BEACON) n += (t->wound && t->hp > 0) == lit;
+  }
   return n;
+}
+
+bool room_beacons(const Game *g) {
+  for (int i = 1; i <= g->nth; i++)
+    if (g->th[i].kind == KD_BEACON) return true;
+  return false;
+}
+
+// a room whose beacons answer another room's: that room's must still burn, and a beacon burns only so long
+static bool twin_burns(const Game *g) {
+  const ScrDef *d = &g->w.scr[g->scr];
+  if (d->pair < 0 || g->opened[g->scr]) return true;
+  long lit = g->glow[d->pair];
+  return lit && g->tick - (lit - 1) <= d->dark;
 }
 
 int room_locks(const Game *g, bool done) {
@@ -62,7 +81,7 @@ static int waves_left(const Game *g) { return g->opened[g->scr] ? 0 : g->w.scr[g
 
 // nothing left to kill, nothing left to light, nothing left to set right, nothing left to rise
 bool room_clear(const Game *g) {
-  return room_foes(g) == 0 && room_lamps(g, false) == 0 && room_locks(g, false) == 0 && waves_left(g) == 0;
+  return room_foes(g) == 0 && room_lamps(g, false) == 0 && room_locks(g, false) == 0 && waves_left(g) == 0 && twin_burns(g);
 }
 
 // a lock's two posts, in reading order. false: one of them has been cut away
@@ -152,10 +171,21 @@ static void add_letter(Game *g, Cell *x, bool joins, int *run) {
 
 // a thing of one letter is called by what it is
 static void name_things(Game *g, int from) {
-  static const char *const alias[][2] = {{"r", "rat"}, {"s", "spitter"}, {"o", "lamp"}};
+  static const char *const alias[][2] = {{"r", "rat"}, {"s", "spitter"}, {"o", "lamp"}, {"Y", "beacon"}};
   for (int i = from; i <= g->nth; i++)
     for (unsigned k = 0; k < sizeof alias / sizeof *alias; k++)
       if (!strcmp(g->th[i].name, alias[k][0])) strcpy(g->th[i].name, alias[k][1]);
+}
+
+// the hero stands here, newly come: '' leads back to this spot, no small mark is chalked yet, and the
+// capitals chalked in this room are vi's to keep while the hero is in it
+static void arrive(Game *g, Pos at) {
+  Vi *v = &g->vi;
+  v->cur = g->entry = at;
+  v->want = at.c;
+  mark_reset(v);
+  for (int i = 0; i < 26; i++)
+    if (g->warp[i].scr == g->scr) v->mark[MARK_LOW + i] = (Spot){(int16_t)(g->warp[i].r < v->buf.n ? g->warp[i].r : v->buf.n - 1), g->warp[i].c};
 }
 
 void room_enter(Game *g, int scr, int door) {
@@ -204,7 +234,7 @@ void room_enter(Game *g, int scr, int door) {
           open_lock = open_lock < 0 ? -open_lock : 0;
         }
       } else if (is_thing(x.kind)) {
-        add_letter(g, &x, x.kind != KD_RING && c > 0 && d->tag[r][c - 1] == t && run, &run);
+        add_letter(g, &x, x.kind != KD_RING && x.kind != KD_BEACON && c > 0 && d->tag[r][c - 1] == t && run, &run);
       }
       bool here = door ? (x.kind == KD_DOOR && x.id == door) : t == '@';
       if (here && !found) {
@@ -216,8 +246,12 @@ void room_enter(Game *g, int scr, int door) {
   name_things(g, 1);
   for (int i = 1; i <= g->nth; i++)
     if (g->th[i].kind == KD_LOCK) g->th[i].wound = reads_true(g, i);
-  g->vi.cur = g->entry = start;
-  g->vi.want = start.c;
+  for (int r = 0; g->opened[scr] && r < g->vi.buf.n; r++) // beacons lit for good still burn
+    for (int c = 0; c < g->vi.buf.row[r].len; c++) {
+      Cell *x = &g->vi.buf.row[r].c[c];
+      if (x->kind == KD_BEACON) g->th[x->id].wound = true, x->ch = '*';
+    }
+  arrive(g, start);
   g->vi.keys = item_keys(g->items);
   vi_reset(&g->vi);
   game_say(g, "%s", d->say);
@@ -332,6 +366,7 @@ static void census(Game *g) {
         *x = (Cell){' ', KD_NONE, 0};
       if (is_thing(x->kind) && (x->id == 0 || x->id > g->nth)) *x = (Cell){x->ch, KD_NONE, 0}; // no such thing here
       if (x->kind == KD_RING) x->ch = g->th[x->id].wound ? '*' : 'o';
+      if (x->kind == KD_BEACON) x->ch = g->th[x->id].wound ? '*' : 'Y';
       if (d->arena && wall_door(x)) x->ch = door_face(g, x->id); // u may put an old row back. the wall is as it is now
       if (is_thing(x->kind)) cnt[x->id]++;
       if (x->kind == KD_DOOR && x->id <= MAX_DOOR) door[x->id] = true;
@@ -369,6 +404,7 @@ static void census(Game *g) {
   const char *lost = NULL;
   for (int i = 1; i <= g->nth; i++) {
     Thing *t = &g->th[i];
+    if (t->kind == KD_BEACON && !t->hp) lost = "a beacon";
     if (t->kind != KD_LOCK) continue;
     bool ok = reads_true(g, i);
     if (ok && !t->wound) {
@@ -444,12 +480,13 @@ static bool land(Game *g) {
   const ScrDef *d = &g->w.scr[g->scr];
   Cell *x = (Cell *)buf_at(&g->vi.buf, g->vi.cur);
   if (!x) return false;
-  bool hooked = vi_hooked(&g->vi), called = vi_called(&g->vi);
+  bool hooked = vi_hooked(&g->vi), called = vi_called(&g->vi), marked = vi_marked(&g->vi);
   bool hook = x->kind == KD_RING || (x->kind == KD_DOOR && d->door[x->id].hook);
   bool call = x->kind == KD_DOOR && d->door[x->id].call;
   bool ground = x->kind == KD_NONE || x->kind == KD_SCENE || x->kind == KD_LOCK || x->kind == KD_VOID;
   bool onto = x->kind != g->ground.kind || x->id != g->ground.id; // not one more letter of the same thing
-  if (!ground && onto && (!hook || hooked) && (!call || called)) shade_landed(g, hook ? 'f' : call ? '/' : 0);
+  if (x->kind == KD_BEACON && marked) g->shade.over = true; // flown to: the shade knows no shorter way than a mark
+  else if (!ground && onto && (!hook || hooked) && (!call || called)) shade_landed(g, hook ? 'f' : call ? '/' : 0);
   switch (x->kind) {
   case KD_VOID:
     fall(g, "you fall into the void.%s");
@@ -466,6 +503,27 @@ static bool land(Game *g) {
       if (dark) game_say(g, "the lamp catches. %d still dark.", dark);
       else game_say(g, "the lamp catches. every lamp burns.");
     }
+    return false;
+  }
+  case KD_BEACON: {
+    Thing *t = &g->th[x->id];
+    if (t->wound) return false;
+    if (!marked) {
+      if (onto) game_say(g, "a cold beacon. it lights only for one who flies to it by a mark: ma here, then `a from anywhere.");
+      return false;
+    }
+    t->wound = true;
+    t->t0 = g->tick;
+    x->ch = '*';
+    int dark = room_lamps(g, false);
+    if (dark) {
+      game_say(g, "the beacon catches. %d still dark.", dark);
+      return false;
+    }
+    g->glow[g->scr] = g->tick + 1;
+    if (d->pair < 0 || g->opened[g->scr]) game_say(g, "the beacon catches. every beacon here burns.");
+    else if (twin_burns(g)) game_say(g, "the beacon catches, and its twin still burns in %s: the two fires answer each other.", g->w.scr[d->pair].title);
+    else game_say(g, "the beacon catches. its twin in %s is dark. be there, and light it, before this one dies.", g->w.scr[d->pair].title);
     return false;
   }
   case KD_DOOR:
@@ -494,13 +552,17 @@ static bool land(Game *g) {
     }
     if (room_sealed(g, x->id)) {
       game_say(g, room_foes(g) ? "sealed. something here still lives."
-                  : room_lamps(g, false) ? "sealed. a lamp here is still dark."
+                  : room_lamps(g, false) ? (room_beacons(g) ? "sealed. a beacon here is still dark." : "sealed. a lamp here is still dark.")
                   : room_locks(g, false) ? "sealed. a lock here still reads wrong. K on it." : "sealed. this room is not done with you.");
       return false;
     }
     leave_by(g, x->id);
     return true;
   case KD_PICK:
+    if (room_beacons(g) && room_lamps(g, false)) {
+      game_say(g, "held fast. it comes free when every beacon here burns.");
+      return false;
+    }
     g->picked[g->scr] = true;
     blank_kind(g, KD_PICK);
     if (d->pick == PK_SIGIL) {
@@ -641,16 +703,16 @@ static void regrow(Game *g) {
 // in a dark room a lit lamp only burns so long, until every lamp burns at once
 static void gutter(Game *g) {
   int dark = g->w.scr[g->scr].dark;
-  if (!dark || room_lamps(g, false) == 0) return;
+  if (!dark || (room_lamps(g, false) == 0 && twin_burns(g))) return;
   Buf *b = &g->vi.buf;
   for (int r = 0; r < b->n; r++)
     for (int c = 0; c < b->row[r].len; c++) {
       Cell *x = &b->row[r].c[c];
       Thing *t = &g->th[x->id];
-      if (x->kind != KD_RING || !t->wound || g->tick - t->t0 < dark) continue;
+      if ((x->kind != KD_RING && x->kind != KD_BEACON) || !t->wound || g->tick - t->t0 < dark) continue;
       t->wound = false;
-      x->ch = 'o';
-      game_say(g, "the dark puts a lamp out. light them all before it can.");
+      x->ch = x->kind == KD_RING ? 'o' : 'Y';
+      game_say(g, x->kind == KD_RING ? "the dark puts a lamp out. light them all before it can." : "a beacon dies down. they must all burn at once.");
     }
 }
 
@@ -686,10 +748,36 @@ static bool dies(Game *g) {
   return true;
 }
 
+// a capital mark chalked in another room was called: the hero is there on this very tick, and lands on
+// the mark as on any step. death, or :e!, puts them at a door of that room
+static void fly(Game *g) {
+  Warp to = g->warp[g->fly - 1];
+  bool exact = g->fly_exact;
+  g->fly = 0;
+  int door = 0;
+  for (int k = MAX_DOOR; k >= 1; k--)
+    if (g->w.scr[to.scr].door[k].used) door = k;
+  room_enter(g, to.scr, door);
+  const Buf *b = &g->vi.buf;
+  Pos at = {to.r < b->n ? to.r : b->n - 1, 0};
+  int last = b->row[at.r].len - 1;
+  at.c = !exact ? mot_first(b, at.r) : to.c > last ? (last < 0 ? 0 : last) : to.c;
+  arrive(g, at);
+  g->vi.via = exact ? '`' : '\'';
+  // wherever they stood was another room: this is a landing. but not onto a doorstep: whoever comes
+  // into a room stands in its door without being sent through it, by a letter as on foot
+  const Cell *on = buf_at(b, at);
+  bool step = on && on->kind == KD_DOOR;
+  g->feet = step ? at : (Pos){-1, -1};
+  g->ground = step ? *on : (Cell){0};
+  shade_begin(g);
+}
+
 void room_tick(Game *g) {
-  const ScrDef *d = &g->w.scr[g->scr];
   g->steps++;
   g->tick++;
+  if (g->fly) fly(g);
+  const ScrDef *d = &g->w.scr[g->scr];
   if (g->flow && g->tick - g->last_kill > FLOW_GAP) g->flow = 0; // the chain went cold
   mend(g);
   undo_amend(&g->vi);
@@ -698,6 +786,7 @@ void room_tick(Game *g) {
   const Cell *now = buf_at(&g->vi.buf, g->vi.cur);
   bool fresh = !same(g->feet, g->vi.cur) || (now && (now->kind != g->ground.kind || now->id != g->ground.id));
   if (now && now->kind == KD_DOOR && g->w.scr[g->scr].door[now->id].call && vi_called(&g->vi)) fresh = true; // called by name from its own step
+  if (now && now->kind == KD_BEACON && vi_marked(&g->vi)) fresh = true; // and a beacon flown to from where it stands
   if (g->vi.mode == MODE_INSERT) fresh = false; // writing, not walking: the landing comes at esc
   if (fresh && land(g)) return;
   int in = g->vi.mode == MODE_INSERT ? g->in_lock : room_lock_at(g, g->vi.cur);
@@ -707,12 +796,16 @@ void room_tick(Game *g) {
   regrow(g);
   gutter(g);
   rise(g);
-  if (!g->opened[g->scr] && room_clear(g))
-    for (int k = 1; k <= MAX_DOOR; k++)
-      if (d->door[k].used && d->door[k].slay) {
-        g->opened[g->scr] = true;
-        game_say(g, "a door grinds open.");
-        break;
-      }
+  if (!g->opened[g->scr] && room_clear(g)) { // done for good: its sealed doors stay open, its beacons stay lit, and its twin's too
+    bool door = false, far = false;
+    for (int k = 1; k <= MAX_DOOR; k++) {
+      door |= d->door[k].used && d->door[k].slay;
+      far |= d->pair >= 0 && g->w.scr[d->pair].door[k].used && g->w.scr[d->pair].door[k].slay;
+    }
+    if (door || room_beacons(g)) g->opened[g->scr] = true;
+    if (d->pair >= 0) g->opened[d->pair] = true;
+    if (door) game_say(g, "a door grinds open.");
+    else if (far) game_say(g, "far off, in %s, a door grinds open.", g->w.scr[d->pair].title);
+  }
   dies(g);
 }

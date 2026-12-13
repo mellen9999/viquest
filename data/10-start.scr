@@ -3,7 +3,7 @@
 # every screen: a map, and under it a tag layer of the same shape saying what each cell is.
 #   @ start   1-6 door   V void   C chest   H heart   S scenery   O lamp on a ring   P friend
 #   F foe that stays   W walker   T spitter   G thorn (regrows every tick)   B boss (regrows, linked)
-#   K a thing to pick up (the screen's `pick`)   L a lock's post
+#   K a thing to pick up (the screen's `pick`)   L a lock's post   Y a beacon (lit only by a mark)
 #   a run of one letter is one thing. the small letter is the same kind, for two things that touch.
 # at X Y                   the screen's place on its zone's grid. x grows east, y grows south.
 #                          a placed screen that is not ragged is an arena: 58 by 7, short rows filled out,
@@ -24,7 +24,8 @@
 # kit ITEM...              what the hero is sure to hold from here on. a chest adds its item by itself
 # ragged                   rows keep their own lengths; an empty row is really empty
 #                          a tag row may run past its map row: _ there lays bare ground to walk on
-# regrow N   dark N        a boss regrows every N ticks / a lit lamp goes out after N ticks
+# regrow N   dark N        a boss regrows every N ticks / a lit lamp or beacon goes out after N ticks
+# pair SCREEN              this room's beacons and that room's must burn at once. both rooms say it
 # then TEXT                an arena's next wave: the map and tag that follow are laid over the room, and TEXT
 #                          said, once nothing is left there to kill or to take. foes, friends, scenery, void.
 #                          a slay door stays sealed until the last wave is beaten. that is a boss in parts,

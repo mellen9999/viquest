@@ -33,6 +33,8 @@ size_t game_save(const Game *g, char *out, size_t n) {
           g->chest_taken[i] ? " chest" : "", g->heart_taken[i] ? " heart" : "", g->picked[i] ? " pick" : "");
   for (int i = 0; i < g->w.nzone; i++)
     if (g->sigils[i] || g->chart[i]) PUT("zone %s sigils %d%s\n", g->w.zone[i], g->sigils[i], g->chart[i] ? " chart" : "");
+  for (int i = 0; i < 26; i++)
+    if (g->warp[i].scr >= 0) PUT("mark %c %s %d %d\n", 'A' + i, g->w.scr[g->warp[i].scr].name, g->warp[i].r, g->warp[i].c);
   PUT("sum %08x\n", sum(out, o));
 #undef PUT
   return o;
@@ -59,7 +61,8 @@ static bool apply(Game *g, const char *text) {
     size_t len = strcspn(s, "\n");
     snprintf(line, sizeof line, "%.*s", (int)(len < sizeof line - 1 ? len : sizeof line - 1), s);
     s += len + 1;
-    int v = 0, i;
+    int v = 0, i, col = 0;
+    char ch = 0;
     if (sscanf(line, "hearts %d", &v) == 1) {
       if (v < START_HEARTS || v > 40) return false;
       g->max_hearts = v;
@@ -89,6 +92,9 @@ static bool apply(Game *g, const char *text) {
       g->chest_taken[i] = flag(flags, "chest");
       g->heart_taken[i] = flag(flags, "heart");
       g->picked[i] = flag(flags, "pick");
+    } else if (sscanf(line, "mark %c %19s %d %d", &ch, a, &v, &col) == 4) {
+      if (ch >= 'A' && ch <= 'Z' && (i = world_find(&g->w, a)) >= 0 && v >= 0 && v < BUF_ROWS && col >= 0 && col <= 30000)
+        g->warp[ch - 'A'] = (Warp){(int16_t)i, (int16_t)v, (int16_t)col};
     } else if (sscanf(line, "zone %19s sigils %d%79[^\n]", a, &v, flags) >= 2) {
       for (i = 0; i < g->w.nzone; i++)
         if (!strcmp(g->w.zone[i], a)) {

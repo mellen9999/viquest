@@ -1,0 +1,261 @@
+# dungeon 9: the pass. its item is the chalk: ma marks a spot, 'a flies back to its row, `a to the very
+# spot, and '' or `` to where the last leap began. a big letter lasts from room to room.
+#   Y a beacon: it lights only for a hero who flies to it by a mark (' or `). with a dark line it burns
+#     that many ticks, until every beacon in the room burns at once. a pick here is held fast until then
+# pair SCREEN              this room's beacons and that room's must burn at once: only a big letter is that fast
+
+screen pass1
+title the foot of the pass
+zone pass
+at 1 4
+ragged
+say a chest. and a cold beacon: it lights only for one who flies back to it. stand on it: ma chalks the spot. then `a flies to it, from anywhere in here.
+hint 2k and $ is the chest. b from there is the beacon, the Y. on it: ma, then `a. gg is the way up, once it burns.
+map
+|  ^
+|
+|  the old road goes over the hill here.
+|  every traveller chalked a letter by the fire,
+|  to find it again in the fog.
+|
+|        Y        [chalk]
+|
+|  #
+tag
+|  1
+|
+|
+|
+|
+|
+|        Y        CCCCCCC
+|
+|  5
+door 5 lode8 5
+door 1 slay
+chest chalk
+proof 5 1 11 2k$<CR>bma`agg
+
+screen pass2
+title the two fires
+zone pass
+at 1 3
+ragged
+say two beacons, and neither burns long: light one, and you have two keys to light the other. chalk them first: ma on one, mb on the other. then `a`b.
+hint 2k and $ is one beacon: mb. 3G is the other: ma. then `b`a. gg is the way on.
+map
+|  ^
+|
+|     Y       the fog comes down fast up here.
+|  a fire in it is gone
+|  before you have walked to the next.   Y
+|
+|  v
+tag
+|  1
+|
+|     Y
+|
+|                                        Y
+|
+|  3
+door 1 slay
+dark 2
+proof 3 1 15 2k$mb3Gma`b`agg
+
+screen pass3
+title the fork
+zone pass
+at 1 2
+ragged
+say three ways from here. the one up the pass is sealed, and wants a sigil. west and east are open.
+hint the sigil lies east: 3k and $. a chart of the pass lies west. gg is the sealed way up.
+map
+|            ^
+|
+|  <      a cairn stands at the fork,      >
+|         three stones high.
+|
+|            v
+tag
+|            1
+|
+|  4                                       2
+|
+|
+|            3
+door 1 sigil
+proof 3 2 3 3k$
+
+screen pass4
+title the standing stones
+zone pass
+at 0 2
+ragged
+say three beacons, each at the head of its row, and a chart held fast until all three burn at once. 'a flies to the head of a's row, wherever in that row a was chalked.
+hint chalk a letter in each beacon's row: mb here, 2k ma, 4j mc. then 'a'b'c. G is the chart. and `b is the door you chalked.
+map
+|  Y   a stone leans north
+|
+|  Y   a stone leans west                >
+|
+|  Y   a stone leans south
+|
+|              [chart]
+tag
+|  Y
+|
+|  Y                                     2
+|
+|  Y
+|
+|              KKKKKKK
+pick chart
+dark 4
+proof 2 2 19 mb2kma4jmc'a'b'cG`b
+
+screen pass5
+title the far fire
+zone pass
+at 2 2
+ragged
+say two beacons, one at each end, and a sigil held fast between them. G is a leap. '' flies back to the row your last leap began in, `` to the very spot. and back again.
+hint 2j is the near beacon. G leaps to the far one. then '' and ``: each lights the one it lands on. 2k and w is the sigil.
+map
+|  <
+|
+|  Y   the far fire is a long way down.
+|      no one carries a flame that far.
+|
+|      [sigil]
+|
+|  Y
+tag
+|  4
+|
+|  Y
+|
+|
+|      KKKKKKK
+|
+|  Y
+pick sigil
+dark 2
+proof 4 4 12 2jG''``2kwgg
+
+screen pass6
+title the saddle
+zone pass
+at 1 1
+ragged
+say a horn of rock on either hand, each with a beacon. both must burn at once. a big letter lasts from room to room: mA on a spot, and `A flies back to it from anywhere.
+hint mA on one horn's beacon, mB on the other's. then `A`B: you must be there before the first one dies.
+map
+|  <     the west horn.      the east horn.     >
+|
+|     a small letter is rubbed out when you leave a room.
+|     a big one stays where you chalked it.
+|
+|                      v
+tag
+|  4                                            2
+|
+|
+|
+|
+|                      3
+proof 3 4 2 gg
+
+screen pass7
+title the west horn
+zone pass
+at 0 1
+ragged
+say a beacon, and a way north that opens only while this fire and its twin on the east horn both burn. each lasts two keys.
+hint G is the beacon: mA. on the east horn: mB. then `B`A. gg is the way north.
+map
+|            ^
+|
+|     wind, and a long drop.         >
+|
+|            Y
+tag
+|            1
+|
+|                                    2
+|
+|            Y
+door 1 slay
+pair pass8
+dark 2
+proof 2 1 16 GmA2k$$GmB`B`Agg
+
+screen pass8
+title the east horn
+zone pass
+at 2 1
+ragged
+say a beacon, the twin of the one on the west horn. this one too lasts two keys.
+hint G is the beacon: mB. then `B lights it, and `A is the other horn, if you chalked A there.
+map
+|  <      rock, and the sky all round.
+|
+|                    Y
+tag
+|  4
+|
+|                    Y
+pair pass7
+dark 2
+proof 4 4 5 GmBgg
+
+screen pass9
+title the cold crown
+zone pass
+at 0 0
+ragged
+say one beast in three coils, a pilgrim asleep at each end. chalk the first letter you mean to keep. then from its head, d`a cuts as far as the mark, and stops just short.
+hint 2k 2w is the pilgrim by its tail: ma. 3G is its head. d`a. gg is the door.
+map
+|                                   >
+|   an old pilgrim sleeps here.
+|   wyrm wyrm wyrm wyrm wyrm wyrm
+|   wyrm wyrm wyrm wyrm wyrm
+|   wyrm wyrm   a young pilgrim
+|
+|   v
+tag
+|                                   2
+|   PPPPPPPPPPPPPP
+|   BBBB bbbb BBBB bbbb BBBB bbbb
+|   BBBB bbbb BBBB bbbb BBBB
+|   bbbb BBBB   PPPPPPPPPPPPPPP
+|
+|   3
+door 2 slay
+regrow 1
+proof 3 2 13 2k2wma3Gd`agg
+
+screen pass10
+title the top of the pass
+zone pass
+at 1 0
+ragged
+say a heart. every letter you chalked is still down there in the fog, and each one is a way back.
+hint G, or walk.
+map
+|  <
+|
+|  the far side of the hill is all new country.
+|  the marks you leave are the road home.
+|
+|  heart
+tag
+|  4
+|
+|
+|
+|
+|  HHHHH
+end
+proof 4 0 1 G
