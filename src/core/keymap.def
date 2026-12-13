@@ -52,6 +52,7 @@ KEY(OBJECT, LENS,   "iw a( i\"", "iw",  "iw aw iW aW i( a( i) a) ib ab i[ a[ i] 
 KEY(YANK,   BOTTLE, "y p P",    "ypP",  "y Y p P",     "y + move: copy. p: pour after you. P: before")
 KEY(GPUT,   BOTTLE, "gp gP",    "",     "gp gP",       "pour, and stand just past what you poured")
 KEY(REG,    BOTTLE, "\"a",      "\"",   "\"",          "\"a first: fill or pour the bottle named a")
+KEY(IREG,   BOTTLE, "^Ra",      "",     "",            "while writing: ^Ra pours the bottle named a")
 KEY(UNDO,   ECHO,   "u ^R",     "u",    "u ^R",        "u: take back a change. ^R: do it again")
 KEY(DOT,    ECHO,   ".",        ".",    ".",           "do the last change again, here")
 KEY(SEARCH, STONE,  "/ ? n N",  "/?nN", "/ ? n N",     "/name enter: fly to it. ?: back. n N: more")

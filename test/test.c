@@ -2146,9 +2146,9 @@ static void gen_sent(int *lit, bool *was, bool *sure) {
   }
 }
 
-// typed text that cuts back as it goes: ^W a word, ^U to where the writing began
+// typed text that cuts back as it goes, ^W a word, ^U to where the writing began, and pours registers with ^R
 static void gen_wipe_text(void) {
-  static const char *const bits[] = {"x", "ab", "<Space>", ".", "<C-w>", "<C-w>", "<C-u>", "<BS>", "<CR>", "1"};
+  static const char *const bits[] = {"x", "ab", "<Space>", ".", "<C-w>", "<C-w>", "<C-u>", "<BS>", "<CR>", "1", "<C-r>\"", "<C-r>0", "<C-r>a", "<C-r><C-r>0"};
   printf("<F5>");
   for (int n = 1 + (int)(rng() % 5); n > 0; n--) fputs(bits[rng() % (sizeof bits / sizeof *bits)], stdout);
   printf("<Esc>");

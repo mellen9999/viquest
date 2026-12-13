@@ -164,6 +164,7 @@ typedef struct {
   Rec rec, dot;        // the command being typed, and the last change, for .
   int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
   bool ins_lit;        // ^V was typed while writing: the next key goes in as it is
+  int ins_reg;         // ^R was typed while writing: the next key names a register. 2: ^R^R, its text as it is
   int ins_row;         // the row it began on: a backspace that joins that row to the one above saves both for undo
   uint8_t rstack[2 * BUF_ROWS * (BUF_COLS + 1)]; // what R and r wrote over, for a backspace in R to put back (vim's replace stack)
   int rsp;

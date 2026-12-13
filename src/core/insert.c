@@ -8,6 +8,7 @@
 #include <string.h>
 #include "vi.h"
 #include "cell.h"
+#include "item.h"
 
 // the first key that changes the text saves its row for undo (stop_arrow)
 static void save(Vi *v) {
@@ -143,6 +144,7 @@ int ins_begin(Vi *v, int cmd, int n) {
   v->ins_save = true;
   v->ins_cmd = cmd;
   v->ins_lit = false;
+  v->ins_reg = 0;
   v->ins_n = cmd == 'c' ? 1 : n;
   v->rec.ins = v->rec.n;
   v->count = v->opcount = v->op = v->wait = 0;
@@ -150,7 +152,40 @@ int ins_begin(Vi *v, int cmd, int n) {
   return ev | (from.r != v->cur.r || from.c != v->cur.c ? EV_MOVED : 0);
 }
 
+// ^R and a register's name: its text is typed, as if by hand (ins_reg, insert_reg). ^R^R: as it is. what vim
+// would read as more than writing (an esc, a tab, a key of its own) is left out, and so are the registers vim
+// fills itself (. : / = and the rest)
+static int ins_paste(Vi *v, int k) {
+  bool as_is = v->ins_reg == 2;
+  v->ins_reg = 0;
+  if (k == K_CTRL_R && !as_is) return v->ins_reg = 2, EV_PENDING;
+  if (k > 0 && k < 127 && strchr(".:/=%#*+~", k)) return v->gap = true, EV_BELL;
+  int i = k == '"' ? v->reg_last : reg_name(k);
+  if (i == REG_HOLE) return 0;
+  if (i < REG_QUOTE || k == K_NL) return EV_BELL;
+  int keys[AHEAD_MAX];
+  int len = reg_keys(v, i, keys, AHEAD_MAX);
+  if (len == -1) return EV_BELL;
+  // where vim and nvim part, left out: "- is poured as P pours it (and nvim cuts as many letters first in R), a
+  // register named by a letter or a digit nvim writes as it is, and one of many rows it pours as P does
+  bool named = k != '"';
+  if (i == REG_SMALL || (named && v->regs[i].rows > 1)) return v->gap = true, EV_BELL;
+  if (len < 0 || len > AHEAD_MAX - v->ahead_n) return v->full = true, EV_BELL;
+  for (int j = 0; j < len; j++)
+    if (!(keys[j] >= 32 && keys[j] <= 126) && keys[j] != K_NL && (keys[j] != K_BS || as_is || named)) return v->gap = true, EV_BELL;
+  for (int j = len - 1; j >= 0; j--) v->ahead[v->ahead_n++] = (uint8_t)keys[j]; // they come next, before anything else waiting
+  return 0;
+}
+
 int ins_key(Vi *v, int k) {
+  if (v->ins_reg) return ins_paste(v, k);
+  if (k == K_CTRL_R) {
+    if (!(v->keys & (1ull << SK_IREG))) {
+      v->locked = SK_IREG;
+      return EV_LOCKED;
+    }
+    return v->ins_reg = 1, EV_PENDING;
+  }
   if (v->ins_lit) { // ^V: a letter goes in as typed. after a digit, x, o or u vim reads a number, and any other key goes in as a sign
     v->ins_lit = false;
     if (k < 32 || k > 126 || strchr("0123456789xXoOuU", k)) return v->gap = true, EV_BELL;
