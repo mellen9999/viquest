@@ -71,7 +71,7 @@ int op_run(Vi *v, int op, Range g) {
 
   // a move that stops in the first column of a later row does not take that row:
   // it ends on the row before, and takes whole rows if it began in the indent
-  if (!g.vis && !line && !incl && z.c == 0 && rows > 1) {
+  if (!g.vis && !g.keep && !line && !incl && z.c == 0 && rows > 1) {
     rows--;
     z.r--;
     if (in_indent(b, a)) {
@@ -94,17 +94,18 @@ int op_run(Vi *v, int op, Range g) {
   }
   if (change_case) { // the letters change case (op_tilde)
     v->cur = v->ucur = a;
-    if (!empty) return op_over(v, op, 0, (Range){a, z, incl, line, false, false});
+    if (!empty) return op_over(v, op, 0, (Range){a, z, incl, line, false, false, false});
     // a range of nothing still runs (cpo has no E): vim steps its end back one cell first. from a row's first
     // column that lands on the row above, and vim then changes this whole row
     if (a.c > 0) {
       v->uforce = true;
       undo_save(v, a.r, 1, 1);
       mark_span(v, a, (Pos){a.r, a.c - 1});
+      rest(v); // and aims at where it stands, as after any operator (do_pending_operator)
       return 0;
     }
-    if (!a.r) return op_over(v, op, 0, (Range){a, a, true, false, false, false}); // the first cell: it cannot step back
-    int ev = op_over(v, op, 0, (Range){a, (Pos){a.r, b->row[a.r].len}, false, false, false, false});
+    if (!a.r) return op_over(v, op, 0, (Range){a, a, true, false, false, false, false}); // the first cell: it cannot step back
+    int ev = op_over(v, op, 0, (Range){a, (Pos){a.r, b->row[a.r].len}, false, false, false, false, false});
     mark_span(v, a, mark_dec(b, a));
     return ev;
   }
@@ -121,11 +122,15 @@ int op_run(Vi *v, int op, Range g) {
 
   if (!(empty && op != 'y')) { // a cut of nothing leaves the registers alone, and '[ and ']
     uint8_t text[PACK_MAX];
-    int len = pack_range(b, a, rows, end, line, text);
-    reg_set(v, op != 'y', line || rows > 1 || g.one, text, len, rows, line, -1);
+    // from a first column to a first column, by the letter, the end left where it was (<BS>): the register takes
+    // the rows before the end whole, though the cut is by the letter (op_yank_reg)
+    bool whole = line || (g.keep && !incl && a.c == 0 && z.c == 0 && rows > 1);
+    int took = rows - (whole && !line);
+    int len = pack_range(b, a, took, end, whole, text);
+    reg_set(v, op != 'y', line || rows > 1 || g.one, text, len, took, whole, -1);
     if (op != 'y') { // a cut marks where it began. j and k aim past a short row's end, but vim's cursor stood on it (a selection may stand one past it)
       int last = b->row[a.r].len - !g.vis;
-      Pos at = {a.r, a.c <= last ? a.c : last > 0 ? last : 0};
+      Pos at = {a.r, a.c <= last || g.keep ? a.c : last > 0 ? last : 0}; // after <BS> it stood past the end on purpose
       mark_span(v, at, at);
     }
   }

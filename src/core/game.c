@@ -199,11 +199,9 @@ static void play_key(Game *g, int k) {
   g->wrote = (ev & EV_CHANGED) != 0;
   g->vi.full = g->vi.wart = g->vi.rewound = g->vi.gap = false;
   g->vi.miss = 0;
-  if (ev & EV_LOCKED) {
-    game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);
-  } else if (ev & EV_NOKEY) {
-    if (k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
-  } else {
+  if (ev & EV_LOCKED) game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);
+  else if (ev & EV_NOKEY && k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
+  if (!(ev & (EV_LOCKED | EV_NOKEY)) || (ev & EV_REEL)) { // a reel that met a key not yet held stops there, and what it did stands
     shade_typed(g, ev);
     room_tick(g); // every key that vi took is one tick of the world
     shade_settle(g);

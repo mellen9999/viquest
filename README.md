@@ -6,7 +6,7 @@ working title. written so far: the surface (three dungeons, four finds along the
 
 | item | keys |
 |---|---|
-| hands, knife | `h j k l` `x X` |
+| hands, knife | `h j k l`, space and backspace, `x X` |
 | boots | `w b e` `ge gE` |
 | tally | a number first: `3w` `5j` `7x` |
 | rail | `0 ^ $` `+ - _` enter, `5\|` |

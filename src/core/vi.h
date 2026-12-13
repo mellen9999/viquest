@@ -6,7 +6,8 @@
 // and the marks are a-z, A-Z, the jump-back mark (' or `), [ ] < > and ^: the others vim keeps are refused (mark.c).
 // visual mode is v, V and the block (^V), and dv dV d^V take any move by the letter, by the row or as a block.
 // refused: r and enter over v or V (vim writes a ^M into every cell). a block reads every cell as one column
-// wide: no tab gets into the text.
+// wide: no tab gets into the text. q records the keys as typed and @ plays them; @: @. @= @/ and the clipboard are
+// refused, and a key kept as text is poured as its byte (vim writes F5 and the arrows as three).
 #pragma once
 #include "buf.h"
 
@@ -18,7 +19,8 @@ enum {
   EV_NOKEY = 16,  // not a vi key here at all. costs no tick
   EV_PENDING = 32, // waiting for the rest of the command
   EV_YANKED = 64,  // text was copied into a register, and the page is as it was
-  EV_MARKED = 128  // a mark was set
+  EV_MARKED = 128, // a mark was set
+  EV_REEL = 256    // keys were kept in a register or played from one: what one key did, many strokes did
 };
 
 enum { WANT_END = 1 << 20 }; // the aimed column after $: the end of whatever row comes next
@@ -32,6 +34,9 @@ enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD, MISS_MARK, MISS_MARK_ODD };
 // registers: 0 holds the last yank, 1-9 the last big cuts, then the small cut ("-), then a-z
 enum { REG_SMALL = 10, REG_A = 11, REG_N = 37, REG_NONE = -1, REG_HOLE = -2, REG_QUOTE = -3 }; // quote: "" typed out
 enum { REG_POOL = 12288, UNDO_N = 64, UNDO_POOL = 16384, REC_MAX = 128 };
+// q and @: the most keys one recording keeps (a register's row), the most a register may have waiting to play,
+// and the most it may play for one key typed: a register that plays itself without failing stops there
+enum { TAPE_MAX = BUF_COLS, AHEAD_MAX = 4096, PLAY_MAX = 1 << 16 };
 enum { PACK_ROW = 1 + BUF_COLS * 3, PACK_MAX = BUF_ROWS * PACK_ROW }; // rows packed as: length byte, then the cells
 
 typedef struct { uint16_t off, len; uint8_t rows; bool line, block; uint8_t width; } Reg; // rows 0: empty. line: whole rows. block: a column of text, width + 1 wide
@@ -107,7 +112,8 @@ typedef struct {
   bool wart;           // a vim slip met, where this engine does the plain thing on purpose: . repeated a change whose
                        // command failed (vim would run the typed text as commands, this types nothing), or a block's
                        // c was written onto rows that a backspace had pulled up (vim's u then misses the last of them,
-                       // this one puts them all back). whoever reads it clears it
+                       // this one puts them all back), or a . of ~ p P played with keys still to come (nvim then drops
+                       // them). whoever reads it clears it
 
   bool gap;            // a command vim has and this engine leaves out on purpose was asked for. whoever reads it clears it
   bool rewound;        // u or ^R just put rows back, back_rows of them from row back_top. whoever reads it clears it
@@ -140,6 +146,19 @@ typedef struct {
   int ins_row;         // the row it began on: a backspace that joins that row to the one above saves both for undo
   uint8_t rstack[2 * BUF_ROWS * (BUF_COLS + 1)]; // what R and r wrote over, for a backspace in R to put back (vim's replace stack)
   int rsp;
+  // q and @. what q records is the keys as typed, a backspace as vim writes it down (0x80 k b). what @ plays waits
+  // in ahead, as in vim's typeahead, the next key last: a failure drops the rest (flush_buffers)
+  int taping;          // the register q is writing into, -1 none
+  char tape_as;        // and its name as typed, for the bottom line
+  bool tape_up, tape_full; // named in capitals: add to it. full: more keys than a register's row holds
+  uint8_t tape[TAPE_MAX];
+  int tape_n;
+  uint8_t ahead[AHEAD_MAX];
+  int ahead_n;
+  int played;          // the register @@ plays again (its key), 0 none
+  bool playing;        // the key running came from a register: q does nothing (reg_executing)
+  bool uhold, uheld;   // a register is playing: all its commands make one change for u. held: one has saved
+  Pos uhold_cur;       // and where u puts the cursor back, as that first command set it
   bool ins_save;       // nothing has been typed yet: the first key that changes the text saves its row
 } Vi;
 
@@ -206,7 +225,8 @@ void mark_span(Vi *v, Pos a, Pos z);                      // '[ and '] are set: 
 Pos mark_dec(const Buf *b, Pos p);                        // one cell back, onto the end of the row above from a row's start (dec)
 
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
-typedef struct { Pos a, z; bool incl, line, one, vis; } Range; // one: a move whose cut always goes to register 1. vis: it was a selection
+typedef struct { Pos a, z; bool incl, line, one, vis, keep; } Range; // one: a move whose cut always goes to register 1. vis: it was a selection.
+// keep: an exclusive end in a row's first column stays there (d and c after <BS> onto the row above: CA_NO_ADJ_OP_END)
 int op_run(Vi *v, int op, Range g);           // d c y
 int op_put(Vi *v, bool before, int n, bool end); // p P, and gp gP: end
 enum { PUT_PLAIN, PUT_ROWS, PUT_SPLIT, PUT_END = 8 }; // PUT_END, with any of them: the cursor goes just past what came in (gp)
@@ -226,6 +246,8 @@ void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, 
 const Reg *reg_get(const Vi *v);              // what p would put, NULL when nothing
 bool reg_read(const Vi *v, Reg *g, uint8_t *text); // the same, copied out into text (REG_POOL bytes), for whoever changes the registers before putting. false: nothing
 int reg_name(int key);                        // the register a key names after ", less than REG_QUOTE when none
+bool reg_tape(Vi *v, int i, bool up, const uint8_t *keys, int n); // what q recorded, as one row of text. false: too long
+int reg_keys(const Vi *v, int i, int *out, int cap); // register i read as keys, rows ending in a line feed. -1: empty, -2: too long
 int pack_cells(const Cell *c, int n, uint8_t *out);
 bool pool_put(uint8_t *pool, int cap, int *used, int off, int old, const uint8_t *data, int n);
 

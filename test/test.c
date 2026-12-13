@@ -739,6 +739,36 @@ static void test_over(void) {
   CHECK(strstr(bar, " REPLACE "), "over: the bottom bar in R: %s", bar);
 }
 
+// the reel: q keeps strokes, @ plays them as one stroke of the world. a key not yet held stops it, and what it
+// did stands. an arena keeps its shape however much one key did
+static void test_reel(void) {
+  static Screen scr;
+  char bar[SCR_W + 1];
+  in_room("hut", "");
+  g.items &= ~(1u << IT_REEL);
+  g.vi.keys = item_keys(g.items);
+  feed("q");
+  CHECK(g.vi.taping < 0 && vi_idle(&g.vi) && game_said(&g, "you need the reel"), "reel: q without the reel");
+  in_room("hut", "qa");
+  game_draw(&g, &scr);
+  for (int c = 0; c < SCR_W; c++) bar[c] = scr.px[SCR_H - 1][c].ch < 127 ? (char)scr.px[SCR_H - 1][c].ch : '#';
+  bar[SCR_W] = 0;
+  CHECK(strstr(bar, "recording @a") && strstr(bar, "q: stop"), "reel: the bottom bar while recording: %s", bar);
+  feed("lxlq");
+  Pos was = g.vi.cur;
+  feed("@a");
+  CHECK(g.vi.cur.r == was.r && g.vi.cur.c == was.c + 2 && g.vi.buf.n == ROOM_H && g.vi.buf.row[was.r].len == ROOM_W, "reel: @a did not walk and cut as kept (%d,%d from %d,%d)", g.vi.cur.r, g.vi.cur.c, was.r, was.c);
+  g.items &= ~(1u << IT_KNIFE);
+  g.vi.keys = item_keys(g.items);
+  was = g.vi.cur;
+  feed("@a");
+  CHECK(g.vi.cur.c == was.c + 1 && game_said(&g, "you need the knife"), "reel: a key not held did not stop the reel where it stood (%d from %d)", g.vi.cur.c, was.c);
+  in_room("hut", "qaddq3@a");
+  bool whole = g.vi.buf.n == ROOM_H;
+  for (int r = 0; whole && r < ROOM_H; r++) whole = g.vi.buf.row[r].len == ROOM_W;
+  CHECK(whole, "reel: the hut lost its shape to a reel of dd");
+}
+
 // the lode: a door spelled as a word answers only to a hero who came by its name
 static void test_lode(void) {
   static Screen scr;
@@ -979,7 +1009,7 @@ static void test_pass(void) {
 static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
-                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f";
+                             "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f" "qqa@@a\n";
   static Screen s;
   static Game begun;
   int tips = 0;
@@ -1740,14 +1770,103 @@ static void gen_over(int *lit, bool *was, bool *sure) {
   }
 }
 
+// q and @: recordings made of keys that never need <F5> (vim writes <F5> down too, and plays it back), played
+// back with a count, @@, a register's yanked text played as keys, a register that plays itself until it fails.
+// the keys typed while recording: moves (space and backspace too), cuts, writing, puts, searches, selections, . and u
+static int gen_taping; // the register being recorded into, 0 none
+
+static void gen_plain_text(bool rows) {
+  static const char typed[] = "abxy_ ( ),\"";
+  for (int n = (int)(rng() % 5); n > 0; n--) {
+    uint32_t pick = rng() % 14;
+    if (pick == 0 && rows) printf("<CR>");
+    else if (pick < 3) printf("<BS>");
+    else gen_char(typed[rng() % (sizeof typed - 1)]);
+  }
+  printf("<Esc>");
+}
+
+static void gen_taped(void) {
+  uint32_t kind = rng() % 24;
+  if (kind < 6) {
+    gen_move();
+  } else if (kind < 8) {
+    gen_count(4);
+    fputs(rng() % 2 ? "<Space>" : "<BS>", stdout);
+  } else if (kind < 11) {
+    gen_count(3);
+    static const char *const cut[] = {"x", "X", "~", "J", "dd", "D", "d<Space>", "d<BS>"};
+    fputs(cut[rng() % 8], stdout);
+  } else if (kind < 13) {
+    gen_count(2);
+    putchar('d');
+    gen_move();
+  } else if (kind < 16) {
+    gen_count(2);
+    putchar("iaIAoOR"[rng() % 7]);
+    gen_plain_text(true);
+  } else if (kind < 17) {
+    gen_count(2);
+    putchar('r');
+    gen_char(gen_alpha[rng() % (sizeof gen_alpha - 1)]);
+  } else if (kind < 18) {
+    gen_reg();
+    gen_count(2);
+    putchar("pP"[rng() % 2]);
+  } else if (kind < 19) {
+    gen_search();
+  } else if (kind < 20) {
+    gen_count(2);
+    putchar(rng() % 4 ? '.' : 'u');
+  } else if (kind < 22) { // a selection, worked on at once
+    putchar("vV"[rng() % 2]);
+    putchar(' ');
+    gen_move();
+    static const char *const ops[] = {" d", " y", " ~", " U", " J", " x", " c"};
+    const char *op = ops[rng() % 7];
+    fputs(op, stdout);
+    if (op[1] == 'c') gen_plain_text(false);
+  } else {
+    gen_count(2);
+    printf("@%c", "ab"[rng() % 2]); // yanked text played as keys
+  }
+}
+
+static void gen_macro(int *lit, bool *was, bool *sure) {
+  uint32_t kind = rng() % 32;
+  if (gen_taping) {
+    if (kind < 4) fputs("q", stdout), gen_taping = 0;
+    else gen_taped();
+  } else if (*lit || kind >= 16) {
+    gen_over(lit, was, sure);
+  } else if (kind < 5) {
+    gen_taping = "qwe"[rng() % 3];
+    printf("q%c", rng() % 6 ? gen_taping : gen_taping - 32);
+  } else if (kind < 11) {
+    gen_count(3);
+    printf("@%c", "qwe@@a"[rng() % 6]);
+  } else if (kind < 12) { // one that plays itself, row after row, until a row runs out
+    static const char *const body[] = {"x", "~", "rx", "$", "0", "^", "A", "I"};
+    printf("qqq qq");
+    for (int n = 1 + (int)(rng() % 3); n > 0; n--) {
+      const char *b = body[rng() % 8];
+      printf(" %s", b);
+      if (*b == 'A' || *b == 'I') gen_plain_text(false);
+    }
+    printf(" j@q q");
+  } else {
+    gen_taped();
+  }
+}
+
 // the first `old` cases use only the surface keys, the next ones up to `mid` the whole grammar, then up to
 // `top` search too, then up to `far` longer ones full of marks, then up to `vis` longer still and full of selections,
 // then up to `blk` full of blocks, then up to `aut` full of moves taken another way (dv dV d^V) among the blocks,
 // then up to `mov` full of the marks the engine keeps for itself, then up to `gop` full of moves by rows and columns,
-// then up to `gp` full of g~ gu gU gJ gp gP, and the rest full of R.
+// then up to `gp` full of g~ gu gU gJ gp gP, then up to `gm` full of R, and the rest full of q and @.
 // a case's place decides what it is made of, so asking for more cases leaves the earlier ones as they were
 static int cases(int n) {
-  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000;
+  int old = n < 6000 ? n / 2 : 6000, mid = n < 14000 ? n : 14000, top = n < 22000 ? n : 22000, far = n < 30000 ? n : 30000, vis = n < 40000 ? n : 40000, blk = n < 50000 ? n : 50000, aut = n < 60000 ? n : 60000, mov = n < 70000 ? n : 70000, gop = n < 80000 ? n : 80000, gp = n < 90000 ? n : 90000, gm = n < 100000 ? n : 100000;
   for (int i = 0; i < n; i++) {
     int rows = 1 + (int)(rng() % 5);
     char text[400] = "";
@@ -1768,10 +1887,12 @@ static int cases(int n) {
     printf("%s\t%d,%d\t", text, r, c);
     int lit = 0;
     bool was = false, sure = true;
+    gen_taping = 0;
     for (int k = i < top ? 1 + (int)(rng() % 4) : i < far ? 3 + (int)(rng() % 6) : 4 + (int)(rng() % 8); k > 0; k--) {
       if (i < top) gen_cmd(i < old ? 0 : i < mid ? 1 : 2);
       else if (i < far) gen_mark();
       else if (i < vis) gen_visual(&lit, &was, &sure);
+      else if (i >= gm) gen_macro(&lit, &was, &sure);
       else if (i >= gp) gen_over(&lit, &was, &sure);
       else if (i >= gop) gen_gops(&lit, &was, &sure);
       else if (i >= mov) gen_rows(&lit, &was, &sure);
@@ -1807,6 +1928,7 @@ int main(int argc, char **argv) {
     test_waves();
     test_search();
     test_over();
+    test_reel();
     test_lode();
     test_pass();
     test_gloam();

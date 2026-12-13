@@ -26,6 +26,7 @@ static Lay layout(const Game *g) {
 
 static void put(Screen *s, int r, int c, int ch, int fg, int attr) {
   if (r < 0 || r >= SCR_H || c < 0 || c >= SCR_W) return;
+  if (ch < 32 || (ch >= 127 && ch < 256 && ch != G_DOT)) ch = '?'; // nothing that is no glyph reaches the screen
   s->px[r][c] = (Px){(uint16_t)ch, (uint8_t)fg, C_BLACK, (uint8_t)attr};
 }
 
@@ -85,11 +86,12 @@ static void walls(const Game *g, Screen *s, Lay l) {
 // one cell of the room: the glyph is always the text itself, only blank ground is drawn as a dot.
 // lock: the lock this cell lies in, 0 none. its text is yellow until it reads true, then green
 static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock, bool lit) {
-  int ch = x->ch, fg = C_WHITE, attr = 0;
+  int ch = (unsigned char)x->ch, fg = C_WHITE, attr = 0;
   const Thing *t = &g->th[x->id < MAX_THING ? x->id : 0];
   switch (x->kind) {
   case KD_NONE:
     if (ch == ' ') ch = G_DOT, fg = C_BLUE;
+    else if (ch < 32 || ch >= 127) ch = ch < 32 ? '@' + ch : '?', attr = A_REV; // a key poured as text: vim's ^[ is a [ in reverse here
     else if (lock) fg = g->th[lock].wound ? C_GREEN : C_YELLOW;
     break;
   case KD_LOCK: fg = t->wound ? C_GREEN : C_YELLOW; attr = A_BOLD; break;
@@ -305,6 +307,10 @@ static void hud(const Game *g, Screen *s) {
     bool writing = g->vi.mode == MODE_INSERT;
     const char *mode = writing ? (g->vi.ins_cmd == 'R' ? " REPLACE " : " INSERT ") : g->vi.vis == 'V' ? " VISUAL LINE " : g->vi.vis == K_CTRL_V ? " VISUAL BLOCK " : g->vi.vis ? " VISUAL " : " NORMAL ";
     c = text(s, LAST, 1, mode, writing ? C_GREEN : C_WHITE, A_BOLD | (g->vi.vis ? A_REV : 0));
+    if (g->vi.taping >= 0) { // as vim says it
+      snprintf(buf, sizeof buf, "recording @%c ", g->vi.tape_as);
+      c = text(s, LAST, c, buf, C_WHITE, A_BOLD);
+    }
     if (g->vi.show[0]) {
       c = text(s, LAST, c, g->vi.show, C_YELLOW, A_BOLD);
       put(s, LAST, c, ' ', C_WHITE, 0);
@@ -312,6 +318,10 @@ static void hud(const Game *g, Screen *s) {
   }
   if (g->vi.mode == MODE_INSERT) { // : and K are letters now. say the one key that is not
     text(s, LAST, SCR_W - 2 - 19, " esc: stop writing ", C_WHITE, 0);
+    return;
+  }
+  if (g->vi.taping >= 0) { // the one key that ends it
+    text(s, LAST, SCR_W - 2 - 9, " q: stop ", C_WHITE, 0);
     return;
   }
   static const char *const legend[] = {"K hint", ":keys", ":map", ":e!", ":q"};

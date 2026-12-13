@@ -19,6 +19,7 @@ ITEM(ECHO,   "echo",   "you can take back and redo")
 ITEM(STONE,  "lodestone", "you can fly to a name")
 ITEM(CHALK,  "chalk",  "you can fly back to a mark")
 ITEM(LANTERN, "lantern", "you can cut what you light")
+ITEM(REEL,   "reel",   "you can play strokes again")
 
 // KEY(id, item that grants it, keys on the card, keys on the bar, commands it unlocks, one-line help)
 // commands: the exact keys, split by spaces. a count is no command: the engine asks for SK_COUNT itself
@@ -57,3 +58,4 @@ KEY(BACK,   CHALK,  "'' `` gi", "",     "gi",          "back from a leap. gi: ba
 KEY(WARP,   CHALK,  "mA 'A",    "",     "",            "mA lasts: 'A flies back from any room")
 KEY(LIGHT,  LANTERN, "v V ^V",  "vV",   "v V ^V",      "v: light, then move. V: rows. ^V: a block")
 KEY(RELIT,  LANTERN, "o gv",    "",     "gv",          "o: swap ends. gv: light the last one again")
+KEY(MACRO,  REEL,   "q @",      "q@",   "q @",         "qa: keep strokes in a. q ends. @a plays")

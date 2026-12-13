@@ -14,6 +14,7 @@ typedef struct {
   int res, want;
   bool incl, line, one;
   int col;
+  bool keep; // see Range
 } Mo;
 
 static const char gkeys[] = "gvieEJpP~uU"; // the keys that may follow g
@@ -24,6 +25,7 @@ void vi_init(Vi *v) {
   v->reg_last = REG_NONE;
   v->locked = -1;
   v->vis_kind = 'v';
+  v->taping = -1;
   mark_reset(v);
   vi_reset(v);
 }
@@ -68,9 +70,65 @@ static void clamp(Vi *v) {
 }
 
 int vi_finish(Vi *v, int ev) {
-  if (v->mode == MODE_NORMAL) undo_close(v), mark_check(v);
+  if (v->mode == MODE_NORMAL) {
+    if (!v->uhold) undo_close(v);
+    else if (v->uopen && !v->uheld && (v->usaved_n || v->uforce)) v->uheld = true, v->uhold_cur = v->ucur; // u goes back to where the first change began
+    mark_check(v);
+  }
   vi_reset(v);
   return ev;
+}
+
+// q and a register: what is typed from now on is written down. q alone again stops it, and the register takes the
+// keys, less that q (do_record). " records into 0
+static int tape_start(Vi *v, int k) {
+  if (k == ':' || k == '/' || k == '?') return v->gap = true, vi_finish(v, EV_BELL); // the command-line window
+  bool ok = (k >= 'a' && k <= 'z') || (k >= 'A' && k <= 'Z') || (k >= '0' && k <= '9') || k == '"';
+  if (!ok) return vi_finish(v, EV_BELL);
+  v->taping = k == '"' ? 0 : reg_name(k);
+  v->tape_up = k >= 'A' && k <= 'Z';
+  v->tape_as = (char)k;
+  v->tape_n = 0;
+  v->tape_full = false;
+  return vi_finish(v, EV_REEL);
+}
+
+static int tape_stop(Vi *v) {
+  int i = v->taping;
+  v->taping = -1;
+  if (v->tape_full || !reg_tape(v, i, v->tape_up, v->tape, v->tape_n - 1)) return v->full = true, vi_finish(v, EV_BELL);
+  return vi_finish(v, EV_REEL);
+}
+
+static void tape(Vi *v, int k) {
+  int n = k == K_BS ? 3 : k > 0 && k < 256 ? 1 : 0;
+  if (v->tape_n + n > TAPE_MAX) {
+    v->tape_full = true;
+    return;
+  }
+  if (k == K_BS) memcpy(v->tape + v->tape_n, "\x80kb", 3);
+  else if (n) v->tape[v->tape_n] = (uint8_t)k;
+  v->tape_n += n;
+}
+
+// @ and a register: its text is typed as keys, count times over, before anything typed after (do_execreg).
+// @@ plays the last one played. _ plays nothing
+static int play(Vi *v, int k) {
+  int n = v->count ? v->count : 1;
+  if (k == '@' && !v->played) return vi_finish(v, EV_BELL);
+  if (k == '@') k = v->played;
+  if (k > 0 && k < 127 && strchr(":.=/*+", k)) return v->gap = true, vi_finish(v, EV_BELL); // the command line, the last writing, an expression, the clipboard
+  int i = k == '"' ? v->reg_last : reg_name(k);
+  if (i == REG_HOLE) return v->played = k, vi_finish(v, 0);
+  if (i < REG_QUOTE || k == K_NL) return vi_finish(v, EV_BELL);
+  v->played = k;
+  int keys[AHEAD_MAX];
+  int len = reg_keys(v, i, keys, AHEAD_MAX);
+  if (len == -1) return vi_finish(v, EV_BELL);
+  if (len < 0 || (long)len * n > AHEAD_MAX - v->ahead_n) return v->full = true, vi_finish(v, EV_BELL);
+  while (n-- > 0)
+    for (int j = len - 1; j >= 0; j--) v->ahead[v->ahead_n++] = (uint8_t)keys[j];
+  return vi_finish(v, 0);
 }
 
 void vi_rec(Vi *v, int k) {
@@ -97,6 +155,8 @@ static int skill(int cmd) {
   char tok[3] = {(char)cmd, 0, 0};
   if (cmd >> 8 == 'g') tok[0] = 'g', tok[1] = (char)cmd;
   if (cmd == K_ENTER) tok[0] = '+'; // enter is +
+  if (cmd == ' ') tok[0] = 'l';     // space is l, and backspace h, that run on over a row's end
+  if (cmd == K_BS) tok[0] = 'h';
   if (cmd & CMD_OBJ) tok[0] = (char)(cmd >> 8), tok[1] = (char)cmd;
   if (cmd == K_CTRL_R) tok[0] = '^', tok[1] = 'R';
   if (cmd == K_CTRL_V) tok[0] = '^', tok[1] = 'V';
@@ -122,7 +182,7 @@ static bool before(Pos a, Pos b) { return a.r < b.r || (a.r == b.r && a.c < b.c)
 // where a move would take the cursor, and how an operator should read it. op: the operator waiting, 0 none
 static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   const Buf *b = &v->buf;
-  Mo m = {v->cur, v->cur, MO_OK, W_SET, false, false, false, 0};
+  Mo m = {v->cur, v->cur, MO_OK, W_SET, false, false, false, 0, false};
   Pos *p = &m.to;
   bool big = cmd == 'W' || cmd == 'B' || cmd == 'E';
   int last = row_len(v, p->r) - 1;
@@ -148,6 +208,37 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
     } else { // an operator reaches through the last character
       p->c = last < 0 ? 0 : last;
       m.incl = last >= 0;
+    }
+    break;
+  case ' ': // l that runs on to the next row ('whichwrap' s). an operator takes a row's last letter first (nv_right)
+    m.want = W_OK;
+    for (int k = n; k > 0; k--) {
+      int len = row_len(v, p->r);
+      if (v->vis ? p->c < len : p->c + 1 < len) {
+        p->c++;
+      } else if (p->r < b->n - 1) {
+        if (op && !m.incl && len > 0) m.incl = true;
+        else p->r++, p->c = 0, m.incl = false;
+      } else {
+        if (op && len > 0) m.incl = true;
+        else if (!op && k == n) m.res = MO_SOFT;
+        break;
+      }
+    }
+    break;
+  case K_BS: // h that runs back onto the end of the row above ('whichwrap' b). d and c take that row's end too (nv_left)
+    m.want = W_OK;
+    for (int k = n; k > 0; k--) {
+      if (p->c > 0) {
+        p->c--;
+      } else if (p->r > 0) {
+        int len = row_len(v, --p->r);
+        p->c = len > 0 ? len - !v->vis : 0;
+        if ((op == 'd' || op == 'c') && len > 0) p->c = len, m.keep = true;
+      } else {
+        if (!op && k == n) m.res = MO_SOFT;
+        break;
+      }
     }
     break;
   case 'j': case 'k':
@@ -278,7 +369,7 @@ bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
   char pat[sizeof v->pat];
   if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
   if (in("*#", cmd)) memcpy(pat, v->pat, sizeof pat);
-  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0};
+  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false};
   if (!in("*#", cmd) || find_star(v, cmd)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
   if (in("*#", cmd)) memcpy(v->pat, pat, sizeof pat);
   v->find = find;
@@ -310,14 +401,14 @@ static int go(Vi *v, int cmd, Mo m) {
 // d c y over what a move covered. after dv dV d^V the move is taken by the letter (an inclusive move goes
 // exclusive and back, rows go by the letter), by rows, or as a block (do_pending_operator: motion_force)
 static int operate(Vi *v, int op, Mo m) {
-  if (v->force) { // the move's end is a real place now: in its row, not past it (coladvance)
+  if (v->force && !m.keep) { // the move's end is a real place now: in its row, not past it (coladvance). <BS> left it past on purpose
     int last = row_len(v, m.to.r) - 1;
     m.to.c = m.to.c > last ? (last < 0 ? 0 : last) : m.to.c;
   }
   if (v->force == 'V') m.line = true;
   if (v->force == 'v') m.incl = !m.line && !m.incl, m.line = false;
-  if (v->force == K_CTRL_V) { // vim reads the column it aims for before the move has set it: only $ and a $ before it reach the rows' ends
-    int want = m.want == W_END ? WANT_END : v->want;
+  if (v->force == K_CTRL_V) { // vim reads the column it aims for before the move has set it: only $ and | (and a $ before) set it at once
+    int want = m.want == W_END ? WANT_END : m.want == W_COL ? m.col : v->want;
     v->force_one = m.one;
     // empty: an exclusive move whose block's two corners meet. aimed at the rows' ends, the far corner is past the
     // row's last character, so they meet only on an empty row (get_op_vcol)
@@ -332,11 +423,13 @@ static int operate(Vi *v, int op, Mo m) {
     return ev;
   }
   undo_open(v);
-  int ev = op_run(v, op, (Range){m.from, m.to, m.incl, m.line, m.one, false});
+  int ev = op_run(v, op, (Range){m.from, m.to, m.incl, m.line, m.one, false, m.keep});
   if (op == 'c' && !(ev & EV_BELL)) return ev | ins_begin(v, 'c', 1);
   if (op != 'y' && !(ev & EV_BELL)) vi_commit(v);
   return vi_finish(v, ev);
 }
+
+static int step(Vi *v, int k);
 
 // . : the last change again. a count given here replaces the one it had, for good if the command runs
 static int again(Vi *v, int n, bool counted) {
@@ -350,13 +443,14 @@ static int again(Vi *v, int n, bool counted) {
   v->reg_up = d.up;
   v->dot.n = 0; // set again by the command, if it gets as far as being a change
   if (d.vis) vis_redo(v, &d);
+  if (v->playing && v->ahead_n && !d.vis && in("~pP", d.key[0])) v->wart = true; // nvim's . of these ends in a stray NUL whose beep drops the rest of a reel (prep_redo_cmd). vim plays on, and so does this
   int ev = 0, lit = 0;
   for (int i = 0; i < d.n; i++) {
     if (d.ins && i == d.ins && v->mode != MODE_INSERT) break; // the command failed this time: its text is not typed
-    ev |= vi_key(v, d.key[i]);
+    ev |= step(v, d.key[i]);
     if (v->lit) lit = v->lit;
   }
-  if (v->mode != MODE_NORMAL) ev |= vi_key(v, K_ESC);
+  if (v->mode != MODE_NORMAL) ev |= step(v, K_ESC);
   v->lit = lit; // what it worked on was lit, whatever was typed after
   if (d.vis) v->vis_kind = d.vis;
   v->vis = 0;
@@ -400,7 +494,7 @@ static int run(Vi *v, int k, int cmd) {
     cmd = cmd == 'x' || cmd == 's' ? 'l' : cmd == 'X' ? 'h' : '$';
   }
   if (rows) { // dd cc yy: whole rows
-    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0};
+    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0, false};
     if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
     if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
     else if (n > 1) m.to.c = v->want < row_len(v, m.to.r) ? v->want : row_len(v, m.to.r) > 0 ? row_len(v, m.to.r) - 1 : 0; // y keeps the column it aims for: dv d^V read it
@@ -422,10 +516,16 @@ static int run(Vi *v, int k, int cmd) {
       return ins_begin(v, 'i', n) | (was.r != v->cur.r || was.c != v->cur.c ? EV_MOVED : 0);
     }
     if (cmd == 'u' || cmd == K_CTRL_R) {
-      bool any = false;
-      while (n-- > 0 && undo_step(v, cmd != 'u')) any = true;
+      if (v->uopen) { // a register playing: what it has changed so far is one change, and u takes back only that (u_undo)
+        if (v->uheld) v->ucur = v->uhold_cur;
+        undo_close(v);
+        v->uheld = false;
+        if (v->ufresh) n = 1;
+      }
+      bool any = false, out = false; // out: asked for more than there was. it beeps, and a register playing stops (u_doit)
+      while (n-- > 0 && !(out = !undo_step(v, cmd != 'u'))) any = true;
       v->want = v->cur.c; // even with nothing to take back, the column held for j and k is let go
-      return vi_finish(v, any ? EV_CHANGED | EV_MOVED : EV_BELL);
+      return vi_finish(v, (any ? EV_CHANGED | EV_MOVED : 0) | (out ? EV_BELL : 0));
     }
     undo_open(v);
     if (in("iaIAoOR", cmd)) return ins_begin(v, cmd, n);
@@ -436,6 +536,7 @@ static int run(Vi *v, int k, int cmd) {
   }
 
   lock = vi_gate(v, cmd);
+  if (lock < 0 && in("!&():<=>KQUZ[]z", cmd)) v->gap = true; // vim's, left out: sentences, shifts, filters, ex, folds
   // a count or an operator followed by something that is not a move is thrown away, like vim
   if (lock < 0 || in("xXDCsSYdcyiaIAoOpPu.J~rmR\"vV", cmd) || cmd == K_CTRL_R || cmd == K_CTRL_V || cmd == CMD_GV || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP) return vi_finish(v, vi_idle(v) ? EV_NOKEY : EV_BELL);
   if (lock > 0) return lock;
@@ -469,6 +570,9 @@ static int normal(Vi *v, int k) {
   if (v->wait) { // the second key of f t F T g r " and of an object
     int first = v->wait;
     v->wait = 0;
+    if (first == 'r' && k == K_NL) k = K_ENTER; // r and a line feed breaks the row, as r and enter
+    if (first == 'q') return tape_start(v, k);
+    if (first == '@') return play(v, k);
     if (first == '"') {
       int r = reg_name(k);
       if (r < REG_QUOTE) return vi_finish(v, EV_BELL);
@@ -534,6 +638,7 @@ static int normal(Vi *v, int k) {
       cmd = first;
     }
   } else {
+    if (k == K_NL) k = cmd = 'j'; // a line feed is j (a register's rows end in one)
     if ((k >= '1' && k <= '9') || (k == '0' && v->count > 0)) {
       if (!(v->keys & (1ull << SK_COUNT))) {
         v->locked = SK_COUNT;
@@ -545,6 +650,14 @@ static int normal(Vi *v, int k) {
     }
     if (k == '"' && !v->op) {
       if ((lock = vi_gate(v, k)) > 0) return lock;
+      v->wait = k;
+      return pending(v, k);
+    }
+    if (k == 'q' || k == '@') { // with a selection open too, which stays. not after an operator (checkclearop)
+      if ((lock = vi_gate(v, k)) > 0) return lock;
+      if (v->op) return vi_finish(v, EV_BELL);
+      if (k == 'q' && v->playing) return vi_finish(v, 0); // a register playing cannot start or stop a recording
+      if (k == 'q' && v->taping >= 0) return tape_stop(v);
       v->wait = k;
       return pending(v, k);
     }
@@ -611,11 +724,48 @@ static int line_key(Vi *v, int k) {
   return EV_PENDING;
 }
 
-int vi_key(Vi *v, int k) {
+static int step(Vi *v, int k) {
   v->ufresh = false;
   v->locked = -1;
   v->via = v->lit = 0;
+  if (k == K_NL && v->mode != MODE_NORMAL) k = K_ENTER; // writing, or on the search line, a line feed is enter
   int ev = v->mode == MODE_INSERT ? ins_key(v, k) : v->mode == MODE_SEARCH ? line_key(v, k) : normal(v, k);
   if (v->vis) v->vis_kind = v->vis;
   return ev;
+}
+
+// a key that failed drops what a register was about to type. an esc in normal mode only beeps (nv_esc), and so
+// does a key that fails while writing (a backspace at the very start)
+static bool failed(int ev, int k, bool writing) {
+  return !writing && ((ev & (EV_BELL | EV_LOCKED)) || ((ev & EV_NOKEY) && k != K_ESC && k != K_CTRL_C));
+}
+
+int vi_key(Vi *v, int k) {
+  if (v->taping >= 0) tape(v, k);
+  bool writing = v->mode == MODE_INSERT;
+  int ev = step(v, k), last = ev;
+  if (failed(ev, k, writing)) v->ahead_n = 0;
+  if (!v->ahead_n) return ev;
+  v->uhold = true; // vim makes a new change for u only when it reads a key typed by hand (may_sync_undo)
+  v->uheld = false;
+  for (int n = 0; v->ahead_n; n++) {
+    if (n == PLAY_MAX) { // it plays itself and never fails: vim would wait for ctrl-c
+      v->ahead_n = 0;
+      ev |= EV_BELL;
+      break;
+    }
+    int key = v->ahead[--v->ahead_n];
+    writing = v->mode == MODE_INSERT;
+    v->playing = true;
+    last = step(v, key);
+    v->playing = false;
+    ev |= last;
+    if (failed(last, key, writing)) v->ahead_n = 0;
+  }
+  v->uhold = false;
+  if (v->uheld) v->ucur = v->uhold_cur;
+  if (v->mode == MODE_NORMAL) undo_close(v);
+  // what the strokes did, a key held back among them, and whether the last left a command half made. a mark or a
+  // key that is no key here, inside, is the reel's business
+  return (ev & (EV_MOVED | EV_CHANGED | EV_BELL | EV_LOCKED | EV_YANKED)) | EV_REEL | (last & EV_PENDING);
 }

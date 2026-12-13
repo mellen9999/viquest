@@ -18,7 +18,12 @@ end
 for line in cases:gmatch('[^\n]+') do
   local text, r, c, keys = line:match('^(.-)\t(%d+),(%d+)\t(.+)$')
   if text and line:sub(1, 1) ~= '#' then
-    -- no case leans on the one before it: a known last change (x), empty registers, no undo history
+    -- no case leans on the one before it: no recording going on, a known last change (x), empty registers,
+    -- none played yet (@@ finds an empty one), no undo history
+    -- a register whose keys ran out in insert mode still counts as playing until a key is typed, and q does
+    -- nothing while one plays: a typed no-op first
+    vim.api.nvim_feedkeys(vim.keycode('<Ignore>'), 'xt', false)
+    if vim.fn.reg_recording() ~= '' then feed('q') end
     vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'a' })
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
     -- nothing on the replace stack: r leaves what it wrote over there, and only leaving insert mode empties it
@@ -32,6 +37,7 @@ for line in cases:gmatch('[^\n]+') do
       vim.fn.setreg(reg, 'x', 'c')
       vim.fn.setreg(reg, {})
     end
+    feed('@z')
     vim.o.undolevels = -1
     vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(text, '\\n', { plain = true }))
     vim.o.undolevels = 1000

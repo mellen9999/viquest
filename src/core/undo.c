@@ -23,7 +23,7 @@ static void forget_oldest(Vi *v) {
 }
 
 void undo_open(Vi *v) {
-  if (v->uopen) return;
+  if (v->uopen && !(v->uhold && !v->usaved_n && !v->uforce)) return; // a register's commands share one, from the first that changes
   v->ubase = v->buf;
   v->ucur = v->cur;
   v->uopen = true;

@@ -4343,3 +4343,319 @@ abcd	0,2	r<Space> R<F5><CR><BS><BS><BS><Esc>
 , -_[.c}_1	0,9	R<F5><BS><Space><BS><BS><Esc>
 , -_[.c}_1	0,4	R<F5><BS><Space><BS><BS><Esc> 14| .
 , -_[.c}_1	0,4	R<F5><BS><Space><BS><Esc> . 14| .
+# q and @: keys kept in a register and played. one change for u, a failure drops the rest, @@ plays the last again
+abcdef	0,0	qa x q @a
+abcdef	0,0	qax q 2@a
+abcdef	0,0	qa x l q @a u
+abcdef	0,0	qa x l q @a 2u
+abcdef\nghi\njkl	0,0	qa x j q @a @a @a
+abcdef\nghi\njkl	0,0	qa x j q 5@a
+abcdef\nghi	0,0	qa x q p
+abcdef\nghi	0,0	qa i<F5>X<BS>Y<Esc> q p
+abcdef\nghi	0,0	qa i<F5>X<BS>Y<Esc> q @a
+abcdef\nghi	0,0	qa A<F5>!<CR>z<Esc> q p
+abcdef	0,0	qa x q @@
+abcdef	0,0	qa x q @a @@
+abcdef	0,0	qa x q qA l q @a
+abcdef	0,0	qa x q . @a .
+abcdef	0,0	qa x q 3q
+abcdef	0,0	qa v l q d
+abcdef	0,0	qa d q x q
+abcdef	0,0	qa 3x q u @a u
+a b c d e f	0,0	"ayw @a
+dd\nb\nc\nd	0,0	"ayy @a
+jx\nb\nc\nd	0,0	"ayy @a
+abc	0,0	q_ x
+abc	0,0	q1 x q @1
+abc	0,0	q" x q @"
+abc	0,0	qa x q "bq x q
+abcdef\nghi	0,0	qa x q qb @a l q @b
+abcdef	0,0	qa l q 9@a
+abcdef	0,0	qa l x q 9@a
+abc\ndef	0,0	qa x @a q
+abcdef	0,0	qa x l x q @a u
+abcdef	0,0	qa x l x q @a u <C-r>
+abcdef	0,0	qa x l x q 2@a u
+abcdef\nghi	0,0	qa x l x q j0 @a .
+abcdef	0,0	qa x d q x q @a
+abcdef	0,0	qa x 2q x @a
+abcdef	0,0	qa x q x qA x q @a
+abcdef	0,0	qA x q @a
+abcdef	0,0	qq x q "qyy
+abcdef	0,0	q" x q @"
+abcdef	0,0	qa x "bq x q x @a
+a1\nb2\nc3\nd4	0,0	qqq qq x j@q q @q
+a1\nb2\nc3\nd4	0,0	qqq qq x j@q q u
+a1\nb2\nc3\nd4	0,0	qqq qq x j@q q @q u
+abcdef	0,0	v qa l q d @a
+abcdef	0,0	qa v l q d @a
+abcdef	0,0	qa l q v @a d
+abcdef	0,0	qa ~ q 3@a
+abc def\nghi	0,0	qa w q @a @a @a
+abc def	0,0	qa w q 5@a
+abc	0,0	qa /c<CR> q 0 @a
+abc	0,0	qa /z<CR> x q 0 @a
+abc\ndef	0,0	qa o<F5>x<Esc> q @a
+abc\ndef	0,0	qa cw<F5>X<Esc> q j @a
+abcdef	0,0	qa x q @b
+abcdef	0,0	@a
+abcdef	0,0	qa x q @:
+abcdef	0,0	qa x q @.
+abcdef	0,0	qa x q q
+abcdef	0,0	qa x q @A
+# a . of ~ p P played with keys still to come: nvim's stray NUL drops them, vim plays on. set aside
+abcdefgh	0,3	qw . l q @w
+abcdefgh	0,3	qw . l l q @w
+abcdefgh	0,3	qw . 0 ~ q @w
+abcdefgh	0,3	qw l 0 ~ q @w
+abcdefgh	0,3	qw . 0 x q @w
+abcdefgh	0,3	qw x 0 ~ q @w
+abcdefgh	0,3	qw x . 0 ~ q @w
+abcdefgh	0,3	~ qw . l q @w
+abcdefgh	0,3	~ qw . 0 ~ q @w
+abcdefgh	0,3	~ qw 0 ~ q @w
+# space and backspace: l and h that wrap. an operator's end is left where backspace put it, and from a first column to a first column the register takes rows whole
+  a\n  b\n	0,0	2<BS> x
+  a\n  b\n	0,0	9<Space>
+  a\n  b\n	0,0	c<Space><F5>X<Esc>
+  a\n  b\n	0,0	dV<Space>
+  a\n  b\n	0,0	v<Space> d
+  a\n  b\n	0,2	3<BS>
+  a\n  b\n	0,2	<Space> .
+  a\n  b\n	0,2	d<BS> . u
+  a\n  b\n	0,2	g~<Space>
+  a\n  b\n	1,0	2<BS> x
+  a\n  b\n	1,0	9<Space>
+  a\n  b\n	1,0	c<Space><F5>X<Esc>
+  a\n  b\n	1,0	dV<Space>
+  a\n  b\n	1,0	v<Space> d
+  a\n  b\n	1,2	3<BS>
+  a\n  b\n	1,2	<Space> .
+  a\n  b\n	1,2	d<BS> . u
+  a\n  b\n	1,2	g~<Space>
+  a\n  b\n	2,0	2<BS> x
+  a\n  b\n	2,0	9<Space>
+  a\n  b\n	2,0	c<Space><F5>X<Esc>
+  a\n  b\n	2,0	dV<Space>
+  a\n  b\n	2,0	v<Space> d
+\n\n	0,0	3<BS>
+\n\n	0,0	<Space> .
+\n\n	0,0	d<BS> . u
+\n\n	0,0	g~<Space>
+\n\n	1,0	2<BS> x
+\n\n	1,0	9<Space>
+\n\n	1,0	c<Space><F5>X<Esc>
+\n\n	1,0	dV<Space>
+\n\n	1,0	v<Space> d
+\n\n	2,0	3<BS>
+\n\n	2,0	<Space> .
+\n\n	2,0	d<BS> . u
+\n\n	2,0	g~<Space>
+a\n\nb c\n   \nxyz	0,0	2<BS> x
+a\n\nb c\n   \nxyz	0,0	9<Space>
+a\n\nb c\n   \nxyz	0,0	c<Space><F5>X<Esc>
+a\n\nb c\n   \nxyz	0,0	dV<Space>
+a\n\nb c\n   \nxyz	0,0	v<Space> d
+a\n\nb c\n   \nxyz	1,0	3<BS>
+a\n\nb c\n   \nxyz	1,0	<Space> .
+a\n\nb c\n   \nxyz	1,0	d<BS> . u
+a\n\nb c\n   \nxyz	1,0	g~<Space>
+a\n\nb c\n   \nxyz	2,0	2<BS> x
+a\n\nb c\n   \nxyz	2,0	9<Space>
+a\n\nb c\n   \nxyz	2,0	c<Space><F5>X<Esc>
+a\n\nb c\n   \nxyz	2,0	dV<Space>
+a\n\nb c\n   \nxyz	2,0	v<Space> d
+a\n\nb c\n   \nxyz	2,2	3<BS>
+a\n\nb c\n   \nxyz	2,2	<Space> .
+a\n\nb c\n   \nxyz	2,2	d<BS> . u
+a\n\nb c\n   \nxyz	2,2	g~<Space>
+a\n\nb c\n   \nxyz	3,0	2<BS> x
+a\n\nb c\n   \nxyz	3,0	9<Space>
+a\n\nb c\n   \nxyz	3,0	c<Space><F5>X<Esc>
+a\n\nb c\n   \nxyz	3,0	dV<Space>
+a\n\nb c\n   \nxyz	3,0	v<Space> d
+a\n\nb c\n   \nxyz	3,2	3<BS>
+a\n\nb c\n   \nxyz	3,2	<Space> .
+a\n\nb c\n   \nxyz	3,2	d<BS> . u
+a\n\nb c\n   \nxyz	3,2	g~<Space>
+a\n\nb c\n   \nxyz	4,0	2<BS> x
+a\n\nb c\n   \nxyz	4,0	9<Space>
+a\n\nb c\n   \nxyz	4,0	c<Space><F5>X<Esc>
+a\n\nb c\n   \nxyz	4,0	dV<Space>
+a\n\nb c\n   \nxyz	4,0	v<Space> d
+a\n\nb c\n   \nxyz	4,2	3<BS>
+a\n\nb c\n   \nxyz	4,2	<Space> .
+a\n\nb c\n   \nxyz	4,2	d<BS> . u
+a\n\nb c\n   \nxyz	4,2	g~<Space>
+ab	0,0	2<BS> x
+ab	0,0	9<Space>
+ab	0,0	c<Space><F5>X<Esc>
+ab	0,0	dV<Space>
+ab	0,0	v<Space> d
+ab	0,1	3<BS>
+ab	0,1	<Space> .
+ab	0,1	d<BS> . u
+ab	0,1	g~<Space>
+abc def\nghi	0,0	2<BS> x
+abc def\nghi	0,0	9<Space>
+abc def\nghi	0,0	c<Space><F5>X<Esc>
+abc def\nghi	0,0	dV<Space>
+abc def\nghi	0,0	v<Space> d
+abc def\nghi	0,6	3<BS>
+abc def\nghi	0,6	<Space> .
+abc def\nghi	0,6	d<BS> . u
+abc def\nghi	0,6	g~<Space>
+abc def\nghi	1,0	2<BS> x
+abc def\nghi	1,0	9<Space>
+abc def\nghi	1,0	c<Space><F5>X<Esc>
+abc def\nghi	1,0	dV<Space>
+abc def\nghi	1,0	v<Space> d
+abc def\nghi	1,2	3<BS>
+abc def\nghi	1,2	<Space> .
+abc def\nghi	1,2	d<BS> . u
+abc def\nghi	1,2	g~<Space>
+abc\ndef\n\n  gh\nij	0,0	2<BS> x
+abc\ndef\n\n  gh\nij	0,0	9<Space>
+abc\ndef\n\n  gh\nij	0,0	c<Space><F5>X<Esc>
+abc\ndef\n\n  gh\nij	0,0	dV<Space>
+abc\ndef\n\n  gh\nij	0,0	v<Space> d
+abc\ndef\n\n  gh\nij	0,2	3<BS>
+abc\ndef\n\n  gh\nij	0,2	<Space> .
+abc\ndef\n\n  gh\nij	0,2	d<BS> . u
+abc\ndef\n\n  gh\nij	0,2	g~<Space>
+abc\ndef\n\n  gh\nij	1,0	2<BS> x
+abc\ndef\n\n  gh\nij	1,0	9<Space>
+abc\ndef\n\n  gh\nij	1,0	c<Space><F5>X<Esc>
+abc\ndef\n\n  gh\nij	1,0	dV<Space>
+abc\ndef\n\n  gh\nij	1,0	v<Space> d
+abc\ndef\n\n  gh\nij	1,2	3<BS>
+abc\ndef\n\n  gh\nij	1,2	<Space> .
+abc\ndef\n\n  gh\nij	1,2	d<BS> . u
+abc\ndef\n\n  gh\nij	1,2	g~<Space>
+abc\ndef\n\n  gh\nij	2,0	2<BS> x
+abc\ndef\n\n  gh\nij	2,0	9<Space>
+abc\ndef\n\n  gh\nij	2,0	c<Space><F5>X<Esc>
+abc\ndef\n\n  gh\nij	2,0	dV<Space>
+abc\ndef\n\n  gh\nij	2,0	v<Space> d
+abc\ndef\n\n  gh\nij	3,0	3<BS>
+abc\ndef\n\n  gh\nij	3,0	<Space> .
+abc\ndef\n\n  gh\nij	3,0	d<BS> . u
+abc\ndef\n\n  gh\nij	3,0	g~<Space>
+abc\ndef\n\n  gh\nij	3,3	2<BS> x
+abc\ndef\n\n  gh\nij	3,3	9<Space>
+abc\ndef\n\n  gh\nij	3,3	c<Space><F5>X<Esc>
+abc\ndef\n\n  gh\nij	3,3	dV<Space>
+abc\ndef\n\n  gh\nij	3,3	v<Space> d
+abc\ndef\n\n  gh\nij	4,0	3<BS>
+abc\ndef\n\n  gh\nij	4,0	<Space> .
+abc\ndef\n\n  gh\nij	4,0	d<BS> . u
+abc\ndef\n\n  gh\nij	4,0	g~<Space>
+abc\ndef\n\n  gh\nij	4,1	2<BS> x
+abc\ndef\n\n  gh\nij	4,1	9<Space>
+abc\ndef\n\n  gh\nij	4,1	c<Space><F5>X<Esc>
+abc\ndef\n\n  gh\nij	4,1	dV<Space>
+abc\ndef\n\n  gh\nij	4,1	v<Space> d
+ab\n .\nxy	2,0	d<BS> p
+ab\n .\nxy	2,0	2d<BS> p
+ab\n .\nxy	2,0	3d<BS> p
+ab\n .\nxy	2,0	4d<BS> p
+ab\n .\nxy	2,0	d3<BS> p
+ab\nc.\nxy	2,0	d<BS> p
+ab\nc.\nxy	2,0	2d<BS> p
+ab\nc.\nxy	2,0	3d<BS> p
+ab\nc.\nxy	2,0	4d<BS> p
+ab\nc.\nxy	2,0	d3<BS> p
+ab\n  .\nxy	2,0	d<BS> p
+ab\n  .\nxy	2,0	2d<BS> p
+ab\n  .\nxy	2,0	3d<BS> p
+ab\n  .\nxy	2,0	4d<BS> p
+ab\n  .\nxy	2,0	d3<BS> p
+ab\n .z\nxy	2,0	d<BS> p
+ab\n .z\nxy	2,0	2d<BS> p
+ab\n .z\nxy	2,0	3d<BS> p
+ab\n .z\nxy	2,0	4d<BS> p
+ab\n .z\nxy	2,0	d3<BS> p
+ab\n .\nxy	2,0	3c<BS>Q<Esc> p
+ab\n .\nxy	2,0	3c<BS><F5>Q<Esc> P
+ab\n .\nxy	2,0	"a3d<BS> "ap
+ab\n .\nxy	2,0	yy "A3d<BS> "Ap
+ab\n .\nxy	2,0	3d<BS> "1p
+ab\n .\nxy	2,0	2d<BS> u p
+ab\n .\nxy	2,0	5d<BS> p
+ab\n .\nxy	2,0	d2<BS> `[
+ab\n .\nxy	2,0	3d<BS> `]
+ab\n .\nxy	2,0	d<BS> p
+ab\n .\nxy	2,0	2d<BS> p
+ab\n .\nxy	2,0	3dh p
+ab\n .\nxy	2,0	3d<Left> p
+ab\nc.\nxy	2,0	3c<BS>Q<Esc> p
+ab\nc.\nxy	2,0	3c<BS><F5>Q<Esc> P
+ab\nc.\nxy	2,0	"a3d<BS> "ap
+ab\nc.\nxy	2,0	yy "A3d<BS> "Ap
+ab\nc.\nxy	2,0	3d<BS> "1p
+ab\nc.\nxy	2,0	2d<BS> u p
+ab\nc.\nxy	2,0	5d<BS> p
+ab\nc.\nxy	2,0	d2<BS> `[
+ab\nc.\nxy	2,0	3d<BS> `]
+ab\nc.\nxy	2,0	d<BS> p
+ab\nc.\nxy	2,0	2d<BS> p
+ab\nc.\nxy	2,0	3dh p
+ab\nc.\nxy	2,0	3d<Left> p
+ab\n\nxy	2,0	3c<BS>Q<Esc> p
+ab\n\nxy	2,0	3c<BS><F5>Q<Esc> P
+ab\n\nxy	2,0	"a3d<BS> "ap
+ab\n\nxy	2,0	yy "A3d<BS> "Ap
+ab\n\nxy	2,0	3d<BS> "1p
+ab\n\nxy	2,0	2d<BS> u p
+ab\n\nxy	2,0	5d<BS> p
+ab\n\nxy	2,0	d2<BS> `[
+ab\n\nxy	2,0	3d<BS> `]
+ab\n\nxy	2,0	d<BS> p
+ab\n\nxy	2,0	2d<BS> p
+ab\n\nxy	2,0	3dh p
+ab\n\nxy	2,0	3d<Left> p
+ab\nc\nxy	2,0	3c<BS>Q<Esc> p
+ab\nc\nxy	2,0	3c<BS><F5>Q<Esc> P
+ab\nc\nxy	2,0	"a3d<BS> "ap
+ab\nc\nxy	2,0	yy "A3d<BS> "Ap
+ab\nc\nxy	2,0	3d<BS> "1p
+ab\nc\nxy	2,0	2d<BS> u p
+ab\nc\nxy	2,0	5d<BS> p
+ab\nc\nxy	2,0	d2<BS> `[
+ab\nc\nxy	2,0	3d<BS> `]
+ab\nc\nxy	2,0	d<BS> p
+ab\nc\nxy	2,0	2d<BS> p
+ab\nc\nxy	2,0	3dh p
+ab\nc\nxy	2,0	3d<Left> p
+ab\ncd\n\nxy	3,0	3c<BS>Q<Esc> p
+ab\ncd\n\nxy	3,0	3c<BS><F5>Q<Esc> P
+ab\ncd\n\nxy	3,0	"a3d<BS> "ap
+ab\ncd\n\nxy	3,0	yy "A3d<BS> "Ap
+ab\ncd\n\nxy	3,0	3d<BS> "1p
+ab\ncd\n\nxy	3,0	2d<BS> u p
+ab\ncd\n\nxy	3,0	5d<BS> p
+ab\ncd\n\nxy	3,0	d2<BS> `[
+ab\ncd\n\nxy	3,0	3d<BS> `]
+ab\ncd\n\nxy	3,0	d<BS> p
+ab\ncd\n\nxy	3,0	2d<BS> p
+ab\ncd\n\nxy	3,0	3dh p
+ab\ncd\n\nxy	3,0	3d<Left> p
+B\n1A)C.-[ _(\n .\nA  } X-_-   , C.	3,0	3d<BS> p
+B\n1A)C.-[ _(\n .\nA  } X-_-   , C.	3,0	qE 3d<BS> p
+B\n1A)C.-[ _(\n .\nA  } X-_-   , C.	3,0	qe 3d<BS> p
+B\n1A)C.-[ _(\n .\nA  } X-_-   , C.	3,0	p gu4b 3d<BS> p
+ab\n .\nxy	2,0	3d<BS> p
+ab\n .\nxy	2,0	qE 3d<BS> p
+ab\n .\nxy	2,0	qE 3d<BS>
+ab\n .\nxy	2,0	qE x
+# | aims at its column at once, so a block from $ is cut by it. an empty case change aims where it stands
+ {b)1.	0,1	$ 1d<C-v>11|
+ {b)1.	0,1	$ @q 1d<C-v>11|
+ {b)1.	0,5	@q 1d<C-v>11|
+ {b)1.	0,5	1d<C-v>11|
+ {b)1.	0,1	$ x u 1d<C-v>11|
+ {b)1.	0,1	$ @q d<C-v>|
+ ,{\n{ [ b \n()  -c  ) a\n     ]_a , 	1,4	qq v } y u 2B p q d<BS> 2@a guap gUi( k
+ ,{\n{ [ b \n()  -c  ) a\n     ]_a , 	1,4	qq v } y u 2B p q d<BS> 2@a guap k
+ ,{\n{ [ b \n()  -c  ) a\n     ]_a , 	1,4	qq v } y u 2B p q d<BS> 2@a guap gUk
+ ,{\n{ [ b \n()  -c  ) a\n     ]_a , 	1,4	qq v } y u 2B p q d<BS> 2@a guap

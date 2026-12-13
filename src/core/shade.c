@@ -339,7 +339,7 @@ void shade_typed(Game *g, int ev) {
   Shade *s = &g->shade;
   s->keys++;
   if (g->vi.via == '/' || g->vi.via == '?') s->lined = true;
-  bool deed = ev & (EV_CHANGED | EV_YANKED | EV_MARKED); // a yank is a deed too, and a mark: the keys that led to it were not a walk
+  bool deed = ev & (EV_CHANGED | EV_YANKED | EV_MARKED | EV_REEL); // a yank is a deed too, and a mark, and a reel: the keys that led to it were not a walk
   s->cut_now = deed && !s->cut;
   if (deed) s->cut = true;
 }

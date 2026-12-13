@@ -1,6 +1,7 @@
 // registers: where cut and yanked text waits. all of them share one pool, so none has a size of its own.
 // which register a cut or a yank lands in is vim's rule (ops.c: op_delete, op_yank).
 #include "vi.h"
+#include "cell.h"
 #include <string.h>
 
 int pack_cells(const Cell *c, int n, uint8_t *out) {
@@ -104,6 +105,56 @@ void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, 
     store(v, REG_SMALL, data, len, rows, kind);
     v->reg_last = REG_SMALL;
   }
+}
+
+// a recording: the keys as one row of text (stuff_yank). added to a register, it runs on from the last row, whatever
+// the register held
+bool reg_tape(Vi *v, int i, bool up, const uint8_t *keys, int n) {
+  const Reg *g = &v->regs[i];
+  uint8_t tmp[REG_POOL];
+  int len = 0, rows = 1, last = 0;
+  Reg kind = {0};
+  if (up && g->rows) {
+    memcpy(tmp, v->rpool + g->off, g->len);
+    len = g->len;
+    rows = g->rows;
+    kind = *g;
+    for (int r = 0; r < rows - 1; r++) last += 1 + tmp[last] * (int)sizeof(Cell);
+  } else {
+    tmp[len++] = 0;
+  }
+  if (tmp[last] + n > BUF_COLS || len + n * (int)sizeof(Cell) > REG_POOL) return false;
+  tmp[last] = (uint8_t)(tmp[last] + n);
+  for (int k = 0; k < n; k++, len += (int)sizeof(Cell)) memcpy(tmp + len, &(Cell){(char)keys[k], 0, 0}, sizeof(Cell));
+  return store(v, i, tmp, len, rows, kind);
+}
+
+int reg_keys(const Vi *v, int i, int *out, int cap) {
+  const Reg *g = i >= 0 && i < REG_N ? &v->regs[i] : NULL;
+  if (!g || !g->rows) return -1;
+  const uint8_t *p = v->rpool + g->off;
+  int n = 0;
+  for (int r = 0; r < g->rows; r++) {
+    int len = *p++;
+    Cell c[BUF_COLS];
+    memcpy(c, p, (size_t)len * sizeof(Cell));
+    p += len * (int)sizeof(Cell);
+    for (int k = 0; k < len; k++) {
+      int key = (uint8_t)c[k].ch;
+      if (key == 0x80) { // a key vim writes down in three bytes: the backspace is the only one a hero can type
+        if (k + 2 >= len || c[k + 1].ch != 'k' || c[k + 2].ch != 'b') return -2;
+        key = K_BS;
+        k += 2;
+      }
+      if (n == cap) return -2;
+      out[n++] = key;
+    }
+    if (r < g->rows - 1 || g->line) {
+      if (n == cap) return -2;
+      out[n++] = K_NL;
+    }
+  }
+  return n;
 }
 
 bool reg_read(const Vi *v, Reg *g, uint8_t *text) {

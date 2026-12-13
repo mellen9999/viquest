@@ -124,7 +124,7 @@ static Range take(Vi *v, int mode, bool whole) {
       if (z.r == a.r) v->svcol = a.c;
     }
   }
-  Range g = {a, z, true, mode == 'V', false, true};
+  Range g = {a, z, true, mode == 'V', false, true, false};
   if (mode == 'v' && z.c >= b->row[z.r].len) { // it ends on a row's end: the break goes too, when a row follows
     g.incl = false;
     if (!whole && z.r < b->n - 1) g.z = (Pos){z.r + 1, 0};
@@ -213,7 +213,7 @@ int vis_forced(Vi *v, int op, Pos from, Pos to, int want, bool empty) {
   if (!empty || !in("dc", op)) return over(v, op, 0); // a block one column wide is still there to copy or change case in
   take_blk(v); // remembered for gv all the same
   undo_open(v);
-  int ev = op_run(v, op, (Range){v->cur, v->cur, false, false, false, false});
+  int ev = op_run(v, op, (Range){v->cur, v->cur, false, false, false, false, false});
   if (op == 'c') return ev | ins_begin(v, 'c', 1);
   vi_commit(v);
   return land(v, ev, from);
