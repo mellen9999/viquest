@@ -14,7 +14,11 @@ start() { # cols rows [VAR=value...]
   $S kill-server 2>/dev/null || true
   sleep 0.3
   $S new-session -d -x "$cols" -y "$rows" -s s "env XDG_STATE_HOME=$STATE $* $BIN; echo EXITED \$?; sleep 60"
-  sleep 0.5
+  await '[^[:space:]]' # the first frame. a key typed before it is lost: taking the terminal over throws away what was typed
+}
+await() { # a pattern: wait until the screen shows it, half a minute at most. a busy machine draws late, and a fixed nap is a guess
+  i=0
+  until $S capture-pane -p -t s 2>/dev/null | grep -q -- "$1" || [ "$i" -ge 150 ]; do sleep 0.2; i=$((i + 1)); done
 }
 keys() { $S send-keys -t s -l "$1"; sleep 0.3; }
 enter() { $S send-keys -t s Enter; sleep 0.3; }
@@ -111,7 +115,7 @@ grep '^replay ' data/90-replay.scr | cut -d' ' -f2- | while IFS= read -r line; d
     esac
   done
 done
-sleep 0.5
+await "the sky"
 has "the sky" "the replay, typed by hand, reaches the last screen"
 # the control keys the game teaches, typed for real. every other test hands keys straight to the engine,
 # so a terminal that throws one away passes them all. here the hero holds every item, and each key must show
