@@ -19,6 +19,10 @@ no "data is not plain printable ascii" \
   env LC_ALL=C grep -nE '[^ -~]' data/*.scr
 no "build stamps that change between identical builds" \
   grep -nE '__DATE__|__TIME__|__TIMESTAMP__' -r src
+# the tests hand keys straight to the game, so only this sees a control key the terminal never lets through
+for k in $(grep -oE 'K_(CTRL_[A-Z]|TAB)' src/core/cell.h | sort -u); do
+  grep -qw "$k" src/tty/term.c || { echo "lint: the game has $k (src/core/cell.h) and src/tty/term.c never hands it over: that key would do nothing" >&2; bad=1; }
+done
 # the optimiser sees what the debug build cannot (a format that may not fit, a value that may not be set),
 # and the release and xos builds run it. so no file may warn at -O2 either
 for f in src/core/*.c src/tty/*.c; do
