@@ -113,6 +113,21 @@ grep '^replay ' data/90-replay.scr | cut -d' ' -f2- | while IFS= read -r line; d
 done
 sleep 0.5
 has "the sky" "the replay, typed by hand, reaches the last screen"
+# the control keys the game teaches, typed for real. every other test hands keys straight to the engine,
+# so a terminal that throws one away passes them all. here the hero holds every item, and each key must show
+ctl() { $S send-keys -t s "$1"; sleep 0.3; }
+keys "ozqz"; ctl Escape
+keys "I"; ctl C-t; ctl Escape; keys '$'
+has "··zq" "ctrl-t pushes the row right while writing"
+keys "I"; ctl C-d; ctl Escape; keys '$'
+hasnt "··zq" "ctrl-d pulls the row back while writing"
+keys "A"; ctl Tab; keys "y"; ctl Escape; keys "0"
+has "qz·····y" "tab writes blanks to the next eighth column"
+keys '$/land'; enter; ctl C-o; keys "x"
+has "whole·land" "ctrl-o goes back to where the leap began"
+hasnt "·····y" "and the cut after it lands there"
+ctl Tab; keys "x"
+has "whole·and·lies" "tab (ctrl-i) goes on along the leaps again"
 keys ":q"
 enter
 has "EXITED 0" "and quits cleanly after it"
