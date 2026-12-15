@@ -2,7 +2,73 @@
 
 a dungeon made of text. you are the cursor, and you walk and fight with real vi keys. every key you press, the world moves once, so `3w` beats `www`.
 
-working title. the whole road: the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens, the cellar and the hollow, where you write, take things whole, carry text, and take back what you did, under those the lode, where you fly to a thing by its name, then up and out over the pass, where you chalk a letter on a spot and fly back to it, down the far side into the gloam, where nothing is cut that you have not lit first, under it the mill, where you keep what you type and play it back, under that the court, where one line commands whole rows, and over it all the tower, where every floor wants keys from more than one item and the blot waits at the top. every place is laid out on a grid, room beside room, with a map: the surface, all twelve dungeons and the tower, each with side rooms, a sigil to find and a door it opens.
+```
+┌ the rat field ────────────────────────────────────── ♥♥♥ ┐
+│ hjkl x wbe                                               │
+├──────────────────────────────────────────────────────────┤
+│··························································│
+│···················r····················stone·············│
+│··························································│
+ <··@········log·····························bush·········> 
+│··························································│
+│········reed···············r······························│
+│··························································│
+├─────────────────────────────────────────┬────────────────┤
+│                                         │  ─@─           │
+│                                         │                │
+│                                         │                │
+│                                         │                │
+│                                         │                │
+│ red things bite. one beside you rears,  │                │
+│ then bites. step onto it, then x. the   │                │
+│ way on opens when they are dead.        │                │
+└ NORMAL ──────────────── K hint · :keys · :map · :e! · :q ┘
+```
+
+twelve dungeons and a tower. each dungeon holds one item, and an item is a set of vi keys: you walk in with `h j k l` and you leave typing `:g/rat/d`. the keys do exactly what they do in vim. the engine is checked against real vim's answers on every test run.
+
+## install
+
+arch:
+
+```sh
+paru -S viquest
+```
+
+any linux on x86_64, one file, nothing to build:
+
+```sh
+curl -fLO https://github.com/mellen9999/viquest/releases/latest/download/viquest-x86_64-linux
+chmod +x viquest-x86_64-linux
+./viquest-x86_64-linux
+```
+
+anywhere else: another linux, a phone with termux, a mac, a bsd. needs a c compiler and make, nothing else:
+
+```sh
+git clone https://github.com/mellen9999/viquest
+cd viquest
+make install     # builds it and puts `viquest` in ~/.local/bin
+viquest
+```
+
+`make install PREFIX=/somewhere` puts it somewhere else, and `make uninstall` takes it away. on a bsd, `make` is `gmake`. it is built and played on linux (glibc and musl) and on termux. a mac or a bsd should build it as it is, and nobody has checked yet.
+
+the terminal has to be 60x20 or bigger. from a phone: ssh to the machine, then `viquest`.
+
+## the first minute
+
+- enter starts. you are `@`, in a hut. `h j k l` walk: left, down, up, right
+- a chest sits up and to the right. walk onto it: the boots, and with them `w b e`
+- `>` far to the east is the door. from the chest `www` gets there. by `l` it is some fifty keys
+- lost? `K` says what you stand on, or gives a hint. `:keys` lists every key you hold
+- `:q` leaves, as it leaves vi. the game saves itself, and enter goes on where you stopped
+
+## the road
+
+the surface (three dungeons, four finds along the road), then under it the scriptorium, the lens, the cellar and the hollow, where you write, take things whole, carry text, and take back what you did, under those the lode, where you fly to a thing by its name, then up and out over the pass, where you chalk a letter on a spot and fly back to it, down the far side into the gloam, where nothing is cut that you have not lit first, under it the mill, where you keep what you type and play it back, under that the court, where one line commands whole rows, and over it all the tower, where every floor wants keys from more than one item and the blot waits at the top. every place is laid out on a grid, room beside room, with a map: the surface, all twelve dungeons and the tower, each with side rooms, a sigil to find and a door it opens.
+
+## the items
 
 | item | keys |
 |---|---|
@@ -24,16 +90,6 @@ working title. the whole road: the surface (three dungeons, four finds along the
 | lantern | `v` lights from where you stand, `V` whole rows, `ctrl-v` a block, then any move, object or stroke: `d c y p P x r ~ J > <` (`3>` pushes three times), `I` `A` to write down every row, `o` swaps the ends (`O` the corners), `gv` lights the last one again, a count before `v` lights as much as last time again |
 | reel | `qa` keeps every key you type in `a` until `q`, `@a` plays them back as one stroke, `3@a` three times, `@@` the last again, `@.` plays what you wrote last. words yanked into a register play as keys too |
 | crown | `:` opens vim's line: `:s/a/b/` writes b for a on your row (`g` after: every a, `i`: A too, `\1` in b: what a group in a took), `&` again, `g&` on every row, `:3` goes to row 3, a range like `:2,5` or `:%` reaches rows, `:g/a/d` cuts every row with a in it, `:g/a/norm keys` types keys on each, `:d :y :m :t :j :pu :k :> :<`, `:sort` (`n` by number, `u` once each, `!` backwards), `:u :red`, `@:` the last line again |
-
-## play
-
-```sh
-make install     # builds it and puts `viquest` in ~/.local/bin
-viquest
-```
-
-needs a c compiler and make, nothing else. the terminal has to be 60x20 or bigger.
-from a phone: ssh to the machine, then `viquest`.
 
 ## how it works
 
@@ -68,16 +124,16 @@ from a phone: ssh to the machine, then `viquest`.
 - `K` what you stand on, or a hint · `:h` the hint · `:keys` every key you hold · `:e!` wind the room back · `:q` or `ZZ` quit
 - it saves itself as you go, to `~/.local/state/viquest/save` (or `$XDG_STATE_HOME/viquest/save`)
 
-the keys do exactly what they do in vim. the engine is checked against real vim's answers on every test run.
-
 ## dev
 
 ```sh
 make test      # engine vs vim's answers, room proofs, gate, grid and rule checks, full replay, saves, fuzz (every hint the shade gives is replayed)
 make smoke     # drives the real binary in tmux: sizes, terminals, the save file, the whole game typed in
 make lint      # core stays pure, ansi 0-7 only, data is ascii
-make golden    # re-ask vim (nvim here, or on $VIQUEST_ORACLE over ssh; default titan)
+make golden    # re-ask vim: nvim here, or VIQUEST_NVIM (tools/oracle.Dockerfile), or a machine named in VIQUEST_ORACLE
 make static    # one static binary at ./viquest
+tools/release.sh 1.2.3   # prove the tree, build the static binary, tag, push, publish the release
+tools/aur.sh             # after a release: point the arch package at it. `tools/aur.sh push` publishes it
 viquest --selfcheck                              # replay the whole game, no terminal needed
 build/debug/viquest-test play stair5 2wx trace   # watch a room after some keys (picture: the screen as drawn, +stair5: hold every item)
 build/debug/viquest-test solve stair4 kw234 12   # shortest clean way through a room, by full search
