@@ -2,15 +2,19 @@
 # remake test/golden.txt: real vim's answers to every case in test/golden_hand.txt plus two hundred and fifty thousand
 # random ones from the test binary (same seed every time, so the same cases).
 # <F5> in a case stands before typed text, see tools/golden.lua.
-# uses the command in VIQUEST_NVIM if set (an nvim in a container, say), else nvim here if there is one,
-# else on the machine named by VIQUEST_ORACLE (default: titan) over ssh.
+# uses the command in VIQUEST_NVIM if set (an nvim in a container: tools/oracle.Dockerfile), else nvim here if
+# there is one, else the machine named by VIQUEST_ORACLE over ssh.
 # nothing is written on that machine: the script goes in on stdin, the answers come back on stdout.
 set -eu
 cd "$(dirname "$0")/.."
+if [ -z "${VIQUEST_NVIM:-}" ] && ! command -v nvim >/dev/null 2>&1 && [ -z "${VIQUEST_ORACLE:-}" ]; then
+  echo "golden: no vim to ask. install nvim here, or set VIQUEST_NVIM to a command that runs one (see tools/oracle.Dockerfile), or VIQUEST_ORACLE to a machine that has one and that ssh reaches" >&2
+  exit 1
+fi
 oracle() {
   if [ -n "${VIQUEST_NVIM:-}" ]; then timeout 900 $VIQUEST_NVIM --clean --headless -l -
   elif command -v nvim >/dev/null 2>&1; then timeout 900 nvim --clean --headless -l -
-  else timeout 900 ssh -o BatchMode=yes -o ConnectTimeout=10 "${VIQUEST_ORACLE:-titan}" 'nvim --clean --headless -l -'
+  else timeout 900 ssh -o BatchMode=yes -o ConnectTimeout=10 "$VIQUEST_ORACLE" 'nvim --clean --headless -l -'
   fi
 }
 cases=test/golden.cases.tmp

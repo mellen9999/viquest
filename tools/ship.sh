@@ -1,6 +1,6 @@
 #!/bin/sh
 # put the committed game on another machine and prove it runs there.
-#   tools/ship.sh titan
+#   tools/ship.sh HOST      (a name ssh knows)
 # the machine needs ssh, cc and make. the source goes to ~/src/viquest there, is built there
 # (so it fits that machine, a phone included), and `viquest` lands in its PATH.
 set -eu
