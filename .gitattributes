@@ -1,0 +1,4 @@
+# what a release tarball (git archive, a tag downloaded from github) is made of:
+# .commit gets the commit written into it, and vim's answers stay behind (30 MB, read by the tests alone)
+.commit export-subst
+test/golden.txt export-ignore

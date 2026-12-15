@@ -1,7 +1,9 @@
 # viquest. targets: all (default, debug + tests built) test lint smoke static release golden install uninstall clean
 # CC, CFLAGS and LDFLAGS from the command line are honoured as given.
 VERSION := 0.10.0
-COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
+# the commit a build came from. a release tarball carries it in .commit (git archive writes it there), and that
+# is read before git is asked: a tarball unpacked inside some other repo must not take that repo's commit
+COMMIT ?= $(shell c=$$(grep -xE '[0-9a-f]{40}' .commit 2>/dev/null | cut -c1-7); [ -n "$$c" ] && echo "$$c" || git rev-parse --short HEAD 2>/dev/null || echo unknown)
 # make install PREFIX=/usr DESTDIR=/some/root is how a package is put together
 PREFIX ?= $(HOME)/.local
 BINDIR ?= $(PREFIX)/bin
@@ -50,7 +52,9 @@ release: build/release/viquest
 static: $(GEN)
 	$(CC) $(NEED) $(WARN) $(CFLAGS) -o viquest $(CORE) $(TTY) $(GEN) $(if $(LDFLAGS),$(LDFLAGS),-static)
 
+# vim's answers are 30 MB and only the tests read them, so a release tarball leaves them out
 test: all
+	@[ -f test/golden.txt ] || { echo "viquest: test/golden.txt (vim's answers) is not in a release tarball. clone the repo to run the tests. a build proves itself without them: viquest --selfcheck" >&2; exit 1; }
 	build/debug/viquest-test test/golden.txt
 	build/debug/viquest --selfcheck
 
