@@ -9,7 +9,7 @@ url='https://github.com/mellen9999/viquest'
 license=('MIT')
 depends=('glibc')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('e6fda6a16128ce3e752c85bba93d55827b5a30ab056bf591e4b015cee5464653')
 
 build() {
   cd "$pkgname-$pkgver"
