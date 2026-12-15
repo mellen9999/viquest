@@ -1,8 +1,11 @@
-# viquest. targets: all (default, debug + tests built) test lint smoke static release golden install clean
+# viquest. targets: all (default, debug + tests built) test lint smoke static release golden install uninstall clean
 # CC, CFLAGS and LDFLAGS from the command line are honoured as given.
 VERSION := 0.10.0
 COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
+# make install PREFIX=/usr DESTDIR=/some/root is how a package is put together
 PREFIX ?= $(HOME)/.local
+BINDIR ?= $(PREFIX)/bin
+MANDIR ?= $(PREFIX)/share/man
 
 CORE := $(sort $(wildcard src/core/*.c))
 TTY := $(sort $(wildcard src/tty/*.c))
@@ -60,10 +63,16 @@ smoke: all
 golden: all
 	tools/golden.sh
 
+# mkdir, then install: -D is gnu's alone, and a mac or a bsd has no such flag
 install: release
-	install -Dm755 build/release/viquest $(PREFIX)/bin/viquest
+	mkdir -p "$(DESTDIR)$(BINDIR)" "$(DESTDIR)$(MANDIR)/man6"
+	install -m 755 build/release/viquest "$(DESTDIR)$(BINDIR)/viquest"
+	install -m 644 viquest.6 "$(DESTDIR)$(MANDIR)/man6/viquest.6"
+
+uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/viquest" "$(DESTDIR)$(MANDIR)/man6/viquest.6"
 
 clean:
 	rm -rf build viquest
 
-.PHONY: all release static test lint smoke golden install clean FORCE
+.PHONY: all release static test lint smoke golden install uninstall clean FORCE

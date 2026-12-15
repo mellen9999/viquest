@@ -1,0 +1,95 @@
+.Dd December 15, 2026
+.Dt VIQUEST 6
+.Os
+.Sh NAME
+.Nm viquest
+.Nd a dungeon made of text, walked with real vi keys
+.Sh SYNOPSIS
+.Nm
+.Op Fl \-ascii
+.Nm
+.Fl \-selfcheck
+.Nm
+.Fl \-version
+.Nm
+.Fl \-help
+.Sh DESCRIPTION
+You are the cursor.
+Every key you press, the world moves once, so
+.Ql 3w
+beats
+.Ql www .
+Each dungeon holds one item, and an item is a set of vi keys.
+The keys do what they do in
+.Xr vim 1 .
+.Pp
+With no option
+.Nm
+plays: enter starts a game or goes on with the saved one.
+Everything else is taught inside.
+.Bl -tag -width "--selfcheck"
+.It Fl \-ascii
+Draw with plain ascii, for a screen that garbles the rest.
+.It Fl \-selfcheck
+Replay the whole game unseen, with no terminal, and say whether it reached the end.
+.It Fl \-version
+Print the version and the commit it was built from.
+.It Fl \-help , Fl h
+Print the options.
+.El
+.Sh KEYS
+These work from the first room on:
+.Bl -tag -width ":q , ZZ" -compact
+.It Ic K
+what you stand on, or a hint
+.It Ic :h
+the hint for this room
+.It Ic :keys
+every key you hold
+.It Ic :map
+where you are and where you have been
+.It Ic :e!
+wind the room back
+.It Ic :q , ZZ
+quit
+.El
+.Sh ENVIRONMENT
+.Bl -tag -width "XDG_STATE_HOME"
+.It Ev NO_COLOR
+Set and not empty, turns colour off.
+.It Ev VIQUEST_ASCII
+Set to anything, the same as
+.Fl \-ascii .
+.It Ev LC_ALL , LC_CTYPE , LANG
+Box glyphs are drawn only when the first of these that is set names UTF-8.
+.It Ev TERM
+A name that begins with
+.Ql vt
+gets plain ascii.
+.It Ev XDG_STATE_HOME
+Where the save goes, if set to a full path.
+.El
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa $XDG_STATE_HOME/viquest/save
+.It Pa ~/.local/state/viquest/save
+The game saves itself as you go.
+Where neither can be written it says so once and plays on without a save.
+A save it cannot read is moved aside to
+.Pa save.bad ,
+never deleted.
+.El
+.Sh EXIT STATUS
+.Bl -tag -width Ds -compact
+.It 0
+the game was left, or the option did its work
+.It 1
+the self check failed, or the world built into the binary is broken
+.It 2
+an option it does not know, no terminal, or a terminal it could not take over
+.El
+.Pp
+The terminal has to be 60 columns by 20 rows or more.
+.Sh SEE ALSO
+.Xr vi 1 ,
+.Xr vim 1
