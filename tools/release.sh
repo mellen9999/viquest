@@ -1,7 +1,8 @@
 #!/bin/sh
 # cut a release: prove the tree, build the one static binary from the commit, tag it, push, publish on github.
 #   tools/release.sh X.Y.Z [NOTES-FILE]
-# needs docker, gh (logged in), a clean main whose Makefile already says X.Y.Z, and a remote named origin.
+# needs docker, gh (logged in), a clean tree on the commit main is on, a Makefile that already says X.Y.Z,
+# and a remote named origin.
 # nothing leaves this machine until every check has passed. if a later step fails (the network, say), run it
 # again: a tag that is already on this commit is kept, and the release is filled in. after it: tools/aur.sh
 set -eu
@@ -17,13 +18,14 @@ case "$ver" in "" | *[!0-9.]* | *..* | .* | *.) fail "that isn't a version: $ver
 [ -z "$notes" ] || [ -r "$notes" ] || fail "can't read the notes file: $notes"
 have=$(sed -n 's/^VERSION := //p' Makefile)
 [ "$have" = "$ver" ] || fail "the Makefile says $have: set VERSION := $ver there and commit it first"
-[ "$(git rev-parse --abbrev-ref HEAD)" = main ] || fail "a release is cut from main"
 [ -z "$(git status --porcelain)" ] || fail "the tree has changes that aren't committed"
 git remote get-url origin >/dev/null 2>&1 || fail "no remote named origin to push to"
 command -v docker >/dev/null || fail "needs docker, to build the static binary"
 command -v gh >/dev/null || fail "needs gh, to publish the release"
 gh auth status >/dev/null 2>&1 || fail "gh is not logged in: gh auth login"
 head=$(git rev-parse HEAD)
+# the commit main is on, whatever branch or worktree this is run from: main is what gets pushed
+[ "$head" = "$(git rev-parse -q --verify refs/heads/main || true)" ] || fail "a release is cut from the commit main is on: land this on main first"
 tagged=$(git rev-parse -q --verify "refs/tags/v$ver^{commit}" || true)
 [ -z "$tagged" ] || [ "$tagged" = "$head" ] || fail "the tag v$ver is already on another commit ($tagged)"
 
@@ -44,9 +46,10 @@ make -s test
 make -s smoke
 
 # built from the commit, not from this directory: what git archive gives is what the tag will hold.
-# musl and static-pie, so the one file runs on any linux of this machine's kind
+# musl and static-pie, so the one file runs on any linux of this machine's kind.
+# the host's network: a firewalled box often gives docker's own bridge no way out
 bin=viquest-$(uname -m)-linux
-git archive --format=tar HEAD | docker run --rm -i -v "$PWD/$dist":/out alpine:3.20 sh -euc '
+git archive --format=tar HEAD | docker run --rm -i --network host -v "$PWD/$dist":/out alpine:3.20 sh -euc '
   apk add --no-cache build-base >/dev/null
   mkdir /s
   tar x -C /s
