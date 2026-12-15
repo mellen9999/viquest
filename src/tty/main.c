@@ -138,7 +138,7 @@ int main(int argc, char **argv) {
            "  viquest --version\n\n"
            "NO_COLOR=1 turns colour off. needs a terminal of 60x20 or more.\n"
            "the game saves itself to $XDG_STATE_HOME/viquest/save, or ~/.local/state/viquest/save.");
-      return strcmp(argv[i], "--help") ? 2 : 0;
+      return strcmp(argv[i], "--help") && strcmp(argv[i], "-h") ? 2 : 0; // asked for: 0. a word it does not know: 2
     }
   }
   if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO)) {

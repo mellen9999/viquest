@@ -135,6 +135,14 @@ rc=0
 [ "$rc" = 2 ] || { echo "smoke FAIL: no terminal should exit 2, got $rc" >&2; exit 1; }
 n=$((n + 1))
 "$BIN" --version | grep -q '^viquest [0-9]' || { echo "smoke FAIL: --version" >&2; exit 1; }
+for flag in --help -h; do
+  n=$((n + 1))
+  "$BIN" "$flag" | grep -q -- '--selfcheck' || { echo "smoke FAIL: $flag did not print the help" >&2; exit 1; }
+done
+n=$((n + 1))
+rc=0
+"$BIN" --nonsense >/dev/null 2>&1 || rc=$?
+[ "$rc" = 2 ] || { echo "smoke FAIL: a flag it does not know should exit 2, got $rc" >&2; exit 1; }
 n=$((n + 1))
 "$BIN" --selfcheck | grep -q 'selfcheck: ok' || { echo "smoke FAIL: --selfcheck" >&2; exit 1; }
 
