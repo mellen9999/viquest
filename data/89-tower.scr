@@ -108,7 +108,7 @@ title the wall walk
 zone tower
 at 1 1
 ragged
-say the wardens are one thing: cut one and the rest lash back. they stand in a column.
+say the wardens are one thing: cut one and the rest lash back. they stand in a column, and only a block takes a column.
 hint 4k$ is the first warden's end. ctrl-v, 2j, b: a block over all three. d. gg is the way on.
 map
 |            ^
@@ -127,13 +127,14 @@ tag
 |
 |            3
 door 1 slay
+cut block
 proof 3 1 10 4k$<C-v>2jbdgg
 
 screen tower6
 title the top of the tower
 zone tower
 at 1 0
-say the blot: a thing of ink that eats words. it is one thing in many places, and the pages are no foes of yours.
+say the blot: a thing of ink that eats words, one thing in many places. it gives only to the crown: a command. the pages are no foes of yours.
 hint :%s/blot//g and enter cuts every blot on every row, and leaves the pages. it will not stay cut.
 map
 |
@@ -152,8 +153,10 @@ tag
 |          BBBB                              PPPP
 |                            3
 door 2 slay
+cut crown
 proof 3 2 40 :%s/blot//g<CR>n<C-v>3jed:g/blot/norm<Space>f(di(<CR>4G$
-then the ink runs together into a column, four rows deep. n finds it, and a block takes a column.
+then the ink runs together into a column, four rows deep. n finds it, and only a block takes a column.
+cut block
 map
 |
 |                    blot
@@ -170,22 +173,23 @@ tag
 |                    BBBB
 |
 |
-then it hides inside what it ate, one row in two. :g/blot/norm and keys types the keys on every row with a blot.
+then it hides in what it ate, under other names, one row in two. :g/blot/norm and keys types the keys on every row that says blot. still only the crown.
+cut crown
 map
 |
-|  (blot) the ink spreads.
+|  blot (smear) the ink spreads.
 |        a page, half eaten.
-|         (blot) on the floor.
+|         blot (stain) on the floor.
 |                a page, blank.
-|                (blot) on the wall.
+|                blot (blur) on the wall.
 |
 tag
 |
-|  SBBBBS SSS SSS SSSSSSSS
+|  SSSS SBBBBBS SSS SSS SSSSSSSS
 |        S PPPPS SSSS SSSSSS
-|         SBBBBS SS SSS SSSSSS
+|         SSSS SBBBBBS SS SSS SSSSSS
 |                S PPPPS SSSSSS
-|                SBBBBS SS SSS SSSSS
+|                SSSS SBBBBS SS SSS SSSSS
 |
 
 screen tower7

@@ -296,6 +296,32 @@ static void killed(Game *g, Thing *t, bool quiet) {
     if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0 && g->hearts > 0) hurt(g, "the %s lashes back. cut them all in one stroke.", g->th[i].name);
 }
 
+// how a boss must be cut here and now: the room's way, or the way of the wave that is up
+int room_cut(const Game *g) {
+  const ScrDef *d = &g->w.scr[g->scr];
+  return g->wave ? g->w.wave[d->wave + g->wave - 1].cut : d->cut;
+}
+
+// that way in words, for whoever is turned away or looks: what it gives to, and the stroke that is
+bool room_cut_how(const Game *g, char *to, int n) {
+  static const char *const how[IT_N] = {
+    [IT_TALLY] = "a number, then the cut",
+    [IT_BLADE] = "d, then a move",
+    [IT_QUILL] = "c, then a move: cut and write in one",
+    [IT_LENS] = "d or c, then i or a, and what holds it",
+    [IT_STONE] = "d, then / and a name",
+    [IT_CHALK] = "d, then ` and a mark",
+    [IT_LANTERN] = "v, a move, then d",
+    [IT_REEL] = "@ and a reel",
+    [IT_CROWN] = "a command: : and a line",
+  };
+  int cut = room_cut(g), it = cut - CUT_ITEM;
+  if (cut == CUT_BLOCK) snprintf(to, (size_t)n, "a block: ctrl-v, a move, then d");
+  else if (cut >= CUT_ITEM && how[it]) snprintf(to, (size_t)n, "the %s: %s", item_name[it], how[it]);
+  else if (cut >= CUT_ITEM) snprintf(to, (size_t)n, "the %s", item_name[it]);
+  return cut != CUT_ANY;
+}
+
 bool room_watched(const Game *g) {
   for (int i = 1; i <= g->nth; i++)
     if (g->th[i].hp && (is_foe(g->th[i].kind) || g->th[i].kind == KD_FRIEND)) return true;
@@ -304,12 +330,13 @@ bool room_watched(const Game *g) {
 
 // the room's say in what a key did, by the text as it was before it. a stroke is turned away when it
 //   took a letter from a foe with no light on it, where there is no light but the hero's own
+//   took a letter from a boss that gives only to one kind of stroke, and was not that kind
 //   took a letter from a friend
 //   killed one part of a boss in parts and left another standing: one beast, one stroke
-// in that order. the first costs nothing and says what the room wants, the last two cost a heart.
+// in that order. the first two cost nothing and say what the room wants, the last two cost a heart.
 // asked twice of every key: when vi is done with it, and again when the walls and the void have had theirs,
 // for a letter pushed into them is gone like one that was cut
-enum { TURN_NONE, TURN_DARK, TURN_FRIEND, TURN_LASH };
+enum { TURN_NONE, TURN_DARK, TURN_CUT, TURN_FRIEND, TURN_LASH };
 static int turns(const Game *g, const Buf *was, int *who) {
   int had[MAX_THING] = {0}, has[MAX_THING] = {0};
   const Buf *b = &g->vi.buf;
@@ -319,16 +346,20 @@ static int turns(const Game *g, const Buf *was, int *who) {
   for (int r = 0; r < b->n; r++)
     for (int c = 0; c < b->row[r].len; c++)
       if (is_foe(b->row[r].c[c].kind) || b->row[r].c[c].kind == KD_FRIEND) has[b->row[r].c[c].id % MAX_THING]++;
-  int foe = 0, friend = 0, fell = 0, stands = 0;
+  int foe = 0, boss = 0, friend = 0, fell = 0, stands = 0;
   for (int i = g->nth; i >= 1; i--) {
     int kind = g->th[i].kind;
     bool cut = has[i] < had[i];
     if (cut && is_foe(kind)) foe = i;
+    if (cut && kind == KD_BOSS) boss = i;
     if (cut && kind == KD_FRIEND) friend = i;
     if (kind == KD_BOSS && had[i] && !has[i]) fell = i;
     if (kind == KD_BOSS && has[i]) stands = i;
   }
+  int cut = room_cut(g);
+  bool made = cut == CUT_BLOCK ? g->vi.lit == K_CTRL_V : cut && (g->vi.used & item_keys(1u << (cut - CUT_ITEM)));
   if (foe && g->w.scr[g->scr].night && !g->vi.lit) return *who = foe, TURN_DARK;
+  if (boss && cut && !made) return *who = boss, TURN_CUT;
   if (friend) return *who = friend, TURN_FRIEND;
   if (fell && stands) return *who = stands, TURN_LASH;
   return TURN_NONE;
@@ -342,6 +373,10 @@ bool room_turned(Game *g) {
   const char *name = g->th[who].name;
   if (why == TURN_DARK) {
     game_say(g, "your blade finds no %s in the dark. light it first: v, then a move, then the stroke.", name);
+  } else if (why == TURN_CUT) {
+    char how[80];
+    room_cut_how(g, how, sizeof how);
+    game_say(g, "your stroke slides off the %s. here it gives only to %s.", name, how);
   } else if (why == TURN_FRIEND) {
     hurt(g, "the %s is no foe of yours. your stroke is turned away.", name);
   } else {

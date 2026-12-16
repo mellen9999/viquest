@@ -280,6 +280,7 @@ void shade_killed(Game *g, int id) {
   bool was_over = s->over;
   s->over = true;
   if (was_over || g->rewound || n <= WASTE || s->dim) return; // a kill made by turning time back is no kill to better
+  if (kind == KD_BOSS && room_cut(g)) return; // it gives to one kind of stroke here, and the room has said which
   static Tally had, has, now;
   tally(&s->buf, &had);
   tally(&g->vi.buf, &now);

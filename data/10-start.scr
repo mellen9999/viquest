@@ -29,6 +29,9 @@
 # pair SCREEN              this room's beacons and that room's must burn at once. both rooms say it
 # night                    no light here but the hero's own: a foe is cut only by a stroke made over a
 #                          selection (v or V, moves, then the stroke). any other cut of one is turned away
+# cut ITEM | block         the one way a boss here is cut: by a stroke that a key of that item had a part in, or
+#                          by one over a block (ctrl-v). any other that takes a letter of one is turned away, and
+#                          told what the room wants. after a `then` it is that wave's. the kit must hold the item
 # then TEXT                an arena's next wave: the map and tag that follow are laid over the room, and TEXT
 #                          said, once nothing is left there to kill or to take. foes, friends, scenery, void.
 #                          a slay door stays sealed until the last wave is beaten. that is a boss in parts,

@@ -136,6 +136,10 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
     }
   }
   if (posts != 2 * d->nlock) return fail(w, d, "every lock line needs two L posts in the tag layer");
+  for (int k = -1; k < d->nwave; k++) { // a boss may ask only for what every hero who gets here holds
+    int how = k < 0 ? d->cut : w->wave[d->wave + k].cut, it = how == CUT_BLOCK ? IT_LANTERN : how - CUT_ITEM;
+    if (how && !(d->kit >> it & 1)) return fail(w, d, "cut asks for an item the kit does not hold");
+  }
   if ((picks > 0) != (d->pick != PK_NONE)) return fail(w, d, "a pick line and K tags go together");
   return true;
 }
@@ -247,6 +251,12 @@ bool world_parse(World *w, const char *src) {
     }
     else if (!strcmp(key, "dark")) d->dark = number(&s);
     else if (!strcmp(key, "night")) d->night = true;
+    else if (!strcmp(key, "cut")) { // cut ITEM | block: the only way a boss here falls. after a `then`: in that wave
+      word(s, arg, sizeof arg);
+      int it = item_find(arg), how = !strcmp(arg, "block") ? CUT_BLOCK : it >= 0 ? CUT_ITEM + it : CUT_ANY;
+      if (!how) return fail(w, d, "cut wants an item, or block");
+      *(wv ? &wv->cut : &d->cut) = how;
+    }
     else if (!strcmp(key, "pair")) word(s, d->pair_name, sizeof d->pair_name); // pair SCREEN: its beacons and this one's must burn at once
     else if (!strcmp(key, "lock")) { // lock TEXT: what the next lock must read. " / " stands for a row end
       if (d->nlock >= MAX_LOCK || strlen(s) >= WANT_MAX) return fail(w, d, "too many locks, or one wants too much");

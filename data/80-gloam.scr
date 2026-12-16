@@ -110,18 +110,18 @@ title the far hollow
 zone gloam
 at 2 2
 ragged
-say something hangs off the end of one row and holds on to the start of the next. a light runs on from row to row.
+say something hangs off the end of one row and holds on to the start of the next, a pilgrim asleep by each half. a light runs on from row to row.
 hint j$b is its head. v, then e and e: the light runs over the break. d. G is the sigil, gg the way back.
 map
 |<   the far hollow, where the road gives out.
-|  a thing hangs off the end of this row      shadow
-|shadow  and holds on to the start of this one.
+|  a pilgrim sleeps where this row ends:      shadow
+|shadow  holds on here, at a pilgrim's feet.
 |
 |      [sigil]
 tag
 |4
-|                                             BBBBBB
-|bbbbbb
+|    PPPPPPP                                  BBBBBB
+|bbbbbb                      PPPPPPP
 |
 |      KKKKKKK
 door 4 slay

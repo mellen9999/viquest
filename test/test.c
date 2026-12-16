@@ -744,8 +744,8 @@ static void test_turned(void) {
       g.vi.cur = head[k];
       int hearts = g.hearts;
       feed(g.w.scr[g.scr].night ? "ved" : "dw");
-      bool paid = game_said(&g, "lashes back") || game_said(&g, "no foe of yours");
-      CHECK(cells_of(KD_BOSS) == letters && cells_of(KD_FRIEND) == friends && g.vi.mode == MODE_NORMAL && paid && g.hearts < hearts,
+      bool free = game_said(&g, "slides off"), paid = game_said(&g, "lashes back") || game_said(&g, "no foe of yours");
+      CHECK(cells_of(KD_BOSS) == letters && cells_of(KD_FRIEND) == friends && g.vi.mode == MODE_NORMAL && (free ? g.hearts == hearts : paid && g.hearts < hearts),
             "%s: part %d cut by itself: %d letters of %d stand, %d hearts gone", name[i], k, cells_of(KD_BOSS), letters, hearts - g.hearts);
       if (g.vi.vis) feed("<Esc>"); // a light stays lit when its stroke is turned away: move it on and cut again
     }
@@ -803,6 +803,75 @@ static void test_turned(void) {
       }
     }
   }
+}
+
+// the hero on the first letter of the first boss in the room, as if walked there
+static void on_boss(void) {
+  for (int r = 0; r < g.vi.buf.n; r++)
+    for (int c = 0; c < g.vi.buf.row[r].len; c++)
+      if (g.vi.buf.row[r].c[c].kind == KD_BOSS) {
+        g.vi.cur = (Pos){r, c};
+        g.vi.want = c;
+        return;
+      }
+}
+
+// a boss room may ask for the one way its boss is cut: the stroke the room teaches. an older move that
+// reaches as far is turned away, at no cost, and told what the room wants
+static void test_cut(void) {
+  static const struct { const char *room, *keys, *wants; int letters; } by[] = {
+    {"lode7", "2j2wd11w", "the lodestone", 44},  // a counted w runs as far as a name does
+    {"lode7", "/vein<CR>d11w", "the lodestone", 44},
+    {"pass9", "3Gd13w", "the chalk", 52},        // and as far as a mark
+    {"tower5", "4kd2j", "a block", 18},          // rows cut whole, where a column is asked for
+    {"tower5", "4kV2jd", "a block", 18},         // lit, but as rows
+    {"glass5", "2j2wc]}", "the lens", 21},       // the twin's way out of the braces
+    {"court5", "4k^diw", "the crown", 12},
+    {"court5", "4k^3x", "the crown", 12},        // not a letter of one, any other way
+  };
+  for (unsigned i = 0; i < sizeof by / sizeof *by; i++) {
+    in_room(by[i].room, by[i].keys);
+    CHECK(cells_of(KD_BOSS) == by[i].letters && g.hearts == START_HEARTS && g.vi.mode == MODE_NORMAL && game_said(&g, "slides off") && game_said(&g, by[i].wants),
+          "%s: %s was not turned away for want of %s (%d letters of %d, %d hearts)", by[i].room, by[i].keys, by[i].wants, cells_of(KD_BOSS), by[i].letters, g.hearts);
+  }
+  // the item's own keys, any of them, in the stroke: an operator and its move, a light the move ran through, a
+  // stroke done again by . or played from a reel
+  static const char *const made[][2] = {
+    {"lode7", "/vein<CR>d/old<CR>"}, {"lode7", "/vein<CR>v/old<CR>hd"}, {"lode7", "/vein<CR>qad/old<CR>q"},
+    {"pass9", "2k2wma3Gd`a"}, {"pass9", "2k2wma3Gv`ahd"}, {"tower5", "4k$<C-v>2jbd"},
+    {"glass5", "2jdi{"}, {"glass5", "2jvi{d"}, {"court5", ":%s/lord//g<CR>"}, {"court5", ":g/lord/s/lord//g<CR>"},
+  };
+  for (unsigned i = 0; i < sizeof made / sizeof *made; i++) {
+    in_room(made[i][0], made[i][1]);
+    CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS, "%s: %s is the room's own kind of stroke, and %d foes stand (%d hearts)", made[i][0], made[i][1], room_foes(&g), g.hearts);
+  }
+  // K on the boss says which
+  in_room("lode7", "/vein<CR>K");
+  CHECK(game_said(&g, "one beast") && game_said(&g, "gives only to the lodestone"), "lode: K on a vein did not say what it gives to");
+  in_room("briar6", "");
+  on_boss();
+  feed("K");
+  CHECK(game_said(&g, "one beast") && !game_said(&g, "gives only"), "briar: K on the root named a way it does not ask for");
+  // the far hollow: V takes both halves and both pilgrims with them
+  in_room("gloam5", "jVjd");
+  CHECK(cells_of(KD_BOSS) == 12 && cells_of(KD_FRIEND) == 14 && g.hearts == START_HEARTS - 1 && game_said(&g, "no foe of yours"), "gloam: rows cut whole took the far hollow (%d letters, %d hearts)", cells_of(KD_BOSS), g.hearts);
+  // the top of the tower: each wave its own way. the first wave's line, played again, is no way through the next two
+  in_room("tower6", ":%s/blot//g<CR>");
+  feed("g&");
+  CHECK(g.wave == 1 && cells_of(KD_BOSS) == 16 && game_said(&g, "gives only to a block"), "tower: g& took the column (%d letters of 16)", cells_of(KD_BOSS));
+  on_boss();
+  feed("d3j");
+  CHECK(g.wave == 1 && cells_of(KD_BOSS) == 16 && game_said(&g, "gives only to a block"), "tower: rows cut whole took the column (%d letters of 16)", cells_of(KD_BOSS));
+  feed("<C-v>3jed");
+  CHECK(g.wave == 2 && cells_of(KD_BOSS) == 14, "tower: the third wave is not three names of fourteen letters (%d)", cells_of(KD_BOSS));
+  feed("g&");
+  CHECK(g.wave == 2 && cells_of(KD_BOSS) == 14 && room_foes(&g) == 3, "tower: the first wave's line took what hides under other names (%d letters of 14)", cells_of(KD_BOSS));
+  feed("u:g/blot/norm<Space>f(di(<CR>");
+  CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS, "tower: :g/blot/norm did not take the last of it (%d left)", room_foes(&g));
+  in_room("tower6", ":%s/blot//g<CR>n<C-v>3jed");
+  on_boss();
+  feed("di(");
+  CHECK(cells_of(KD_BOSS) == 14 && g.hearts == START_HEARTS && game_said(&g, "gives only to the crown"), "tower: a cut with no command in it took a name (%d letters of 14)", cells_of(KD_BOSS));
 }
 
 // the map card: how many of a glyph the map itself holds, and whether the card says some words anywhere
@@ -1207,7 +1276,7 @@ static void test_court(void) {
   feed(":map<CR>");
   CHECK(g.state == ST_CARD && g.card == CARD_MAP, "court: :map wanted the crown");
   in_room("court5", "4k^diw");
-  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_BOSS) == 12 && game_said(&g, "lashes back"), "court: one lord cut by hand was not turned away at the cost of a heart (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
+  CHECK(g.hearts == START_HEARTS && cells_of(KD_BOSS) == 12 && game_said(&g, "gives only to the crown"), "court: a lord cut by hand was not turned away for want of the crown (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
   in_room("court5", ":%s/lord//g<CR>");
   CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS && game_said(&g, "3 fall to one stroke") && cells_of(KD_FRIEND) == 10, "court: :%%s did not cut every lord at once and only lords (%d left)", room_foes(&g));
   feed("u");
@@ -1235,11 +1304,11 @@ static void test_tower(void) {
   in_room("tower4", ":g/fire/norm<Space>I#<Space><CR>Ggg");
   CHECK(g.scr == world_find(&g.w, "tower2"), "tower: the braziers did not open to :g/fire/norm I# ");
   in_room("tower5", "4k$diw");
-  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_BOSS) == 18 && game_said(&g, "lashes back"), "tower: one warden cut by hand was not turned away at the cost of a heart (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
+  CHECK(g.hearts == START_HEARTS && cells_of(KD_BOSS) == 18 && game_said(&g, "gives only to a block"), "tower: a warden cut by hand was not turned away for want of a block (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
   in_room("tower6", ":%s/blot//g<CR>");
   CHECK(room_foes(&g) == 4 && cells_of(KD_FRIEND) == 12 && game_said(&g, "a column"), "tower: the blot did not come back as a column (%d)", room_foes(&g));
   feed("n<C-v>3jed");
-  CHECK(room_foes(&g) == 3 && game_said(&g, "inside what it ate"), "tower: the blot did not come back in brackets (%d)", room_foes(&g));
+  CHECK(room_foes(&g) == 3 && game_said(&g, "in what it ate"), "tower: the blot did not come back in brackets (%d)", room_foes(&g));
   feed(":g/blot/norm<Space>f(di(<CR>4G$");
   CHECK(g.scr == world_find(&g.w, "tower7") && g.hearts == START_HEARTS, "tower: the last of the blot did not open the way to the sky");
   feed("$");
@@ -1292,7 +1361,7 @@ static void test_lode(void) {
   feed("2#");
   CHECK(g.scr == world_find(&g.w, "lode5"), "lode: 2# from the last sump did not reach the door");
   in_room("lode7", "/vein<CR>dw");
-  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_BOSS) == 44 && game_said(&g, "lashes back"), "lode: one vein cut by hand was not turned away at the cost of a heart (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
+  CHECK(g.hearts == START_HEARTS && cells_of(KD_BOSS) == 44 && game_said(&g, "gives only to the lodestone"), "lode: a vein cut by hand was not turned away for want of the lodestone (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
 }
 
 // how a letter of the room is drawn: the first cell that shows it, from the map pane down
@@ -3275,6 +3344,7 @@ int main(int argc, char **argv) {
     test_waves();
     test_bosses();
     test_turned();
+    test_cut();
     test_void();
     test_search();
     test_over();

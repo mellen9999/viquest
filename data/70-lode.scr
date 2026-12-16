@@ -180,7 +180,7 @@ title the mother lode
 zone lode
 at 1 4
 ragged
-say one beast in eleven veins, and a friend at each end of it. cut it all in one stroke, and not one letter of them.
+say one beast in eleven veins, a friend at each end of it. a vein gives only to a cut the lodestone guides. take it all in one stroke, and not a letter of them.
 hint /vein and enter is its first letter. then d/old and enter: the cut stops short of old ned. $ is the door.
 map
 |  ^
@@ -195,6 +195,7 @@ tag
 |  bbbb BBBB bbbb BBBB bbbb BBBB
 |  BBBB bbbb    PPPPPPP                  2
 door 2 slay
+cut lodestone
 proof 1 2 13 /vein<CR>d/old<CR>$
 
 screen lode8

@@ -112,7 +112,7 @@ title the great hall
 zone court
 at 1 1
 ragged
-say the lords of the court are one thing: cut one and the rest lash back. their hounds are no foes of yours.
+say the lords of the court are one thing: cut one and the rest lash back. a lord bows only to the crown: a command. their hounds are no foes of yours.
 hint :%s/lord//g and enter: % is every row, g every lord on each. one stroke. gg is the way on.
 map
 |            ^
@@ -131,6 +131,7 @@ tag
 |
 |            3
 door 1 slay
+cut crown
 proof 3 1 14 :%s/lord//g<CR>gg
 
 screen court6

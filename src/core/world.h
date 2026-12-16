@@ -44,9 +44,14 @@ typedef struct {
   bool crack; // a weak place in an arena's wall: shut until a blade cuts it out. it stays open after
 } DoorDef;
 
+// how a boss must be cut, where a room asks for one way: by a block, or by a stroke that a key of one item had a
+// part in. a stroke that takes a letter of one any other way is turned away
+enum { CUT_ANY, CUT_BLOCK, CUT_ITEM }; // CUT_ITEM + IT_*
+
 // what rises out of an arena's floor once it has been emptied: its tagged cells are laid over the room
 typedef struct {
   char say[TEXT_MAX];
+  int cut;                    // CUT_*: how its bosses must be cut
   char map[ROOM_H][ROOM_W + 1], tag[ROOM_H][ROOM_W + 1];
 } Wave;
 
@@ -69,6 +74,7 @@ typedef struct {
   bool ragged;                // rows keep their own lengths (an empty row is a real empty row)
   int dark;                   // a lit lamp or beacon here goes out after this many ticks, 0 never
   bool night;                 // no light here but the hero's own: a foe is cut only by a stroke made over a selection
+  int cut;                    // CUT_*: how a boss here must be cut, until a wave says its own
   int pair;                   // the screen whose beacons answer this one's: both rooms must burn at once. -1 none
   char pair_name[16];
   int wave, nwave;            // its waves, in order, in World.wave: a `then` line each

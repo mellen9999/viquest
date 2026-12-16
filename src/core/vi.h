@@ -134,6 +134,7 @@ typedef struct {
   // ind: how many blanks led the top row then: vim reads more leading blanks after as indent that kicked in
   struct { int op, col, len, pre, at, from, ind, rows; Blk k; } bins; // rows: how many the text had when the writing began
   uint64_t keys;       // bit per SK_* the hero owns
+  uint64_t used;       // bit per SK_* that had a part in the stroke being made. whoever reads it clears it when a new one begins
   int locked;          // SK_* the last key needed and did not have
   char show[12];       // pending keys, for the status line
   bool full;           // a command was refused for lack of room in the buffer. whoever reads it clears it

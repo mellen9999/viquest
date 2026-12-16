@@ -38,10 +38,12 @@ static void look(Game *g) {
   int id = room_lock_at(g, g->vi.cur);
   const Cell *x = buf_at(&g->vi.buf, g->vi.cur);
   int dark = g->w.scr[g->scr].dark;
+  char how[80];
   bool foe = x && (x->kind == KD_FOE || x->kind == KD_WALKER || x->kind == KD_BOSS || x->kind == KD_SPIT || x->kind == KD_GROW);
   if (id) room_tell(g, id);
   else if (foe && g->w.scr[g->scr].night) game_say(g, "it hides in the dark, and no stroke cuts what it cannot see. v lights from where you stand, a move spreads the light, then d.");
   else if (x && x->kind == KD_BEACON && dark) game_say(g, "%s here it burns %d keys, until all burn at once.", what[KD_BEACON], dark);
+  else if (x && x->kind == KD_BOSS && room_cut_how(g, how, sizeof how)) game_say(g, "%s", what[KD_BOSS]), game_say(g, "and here it gives only to %s.", how);
   else if (x && x->kind < sizeof what / sizeof *what && what[x->kind]) game_say(g, "%s", what[x->kind]);
   else hint(g);
 }
@@ -79,6 +81,7 @@ static Vi kept;
 // u and ^R give back what was: they are never turned away
 static int stroke(Game *g, int k) {
   Vi *v = &g->vi;
+  if (v->mode == MODE_NORMAL && !v->vis && vi_idle(v)) v->used = 0; // a new stroke: what makes it is counted from here
   g->before = room_watched(g) ? &kept : NULL;
   if (g->before) kept = *v;
   int ev = vi_key(v, k);

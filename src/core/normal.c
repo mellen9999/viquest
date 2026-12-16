@@ -212,7 +212,7 @@ static bool holds(const Vi *v, int cmd) {
 int vi_gate(Vi *v, int cmd) {
   int sk = skill(cmd);
   if (sk < 0) return -1;
-  if (v->keys & (1ull << sk)) return 0;
+  if (v->keys & (1ull << sk)) return v->used |= 1ull << sk, 0;
   v->locked = sk;
   return vi_finish(v, EV_LOCKED);
 }
@@ -869,6 +869,7 @@ static int normal(Vi *v, int k) {
         v->locked = SK_COUNT;
         return vi_finish(v, EV_LOCKED);
       }
+      v->used |= 1ull << SK_COUNT;
       v->count = v->count * 10 + (k - '0');
       if (v->count > 9999) v->count = 9999;
       return pending(v, k);

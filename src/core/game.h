@@ -114,6 +114,8 @@ void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)
 void game_whisper(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3))); // the shade's voice
 bool game_said(const Game *g, const char *part);  // one of the messages from the last key holds this text
 int room_foes(const Game *g);
+int room_cut(const Game *g);               // CUT_*: how a boss must be cut here and now
+bool room_cut_how(const Game *g, char *to, int n); // that in words, false when any cut will do
 bool room_watched(const Game *g);          // a foe or a friend stands here: a key may be turned away
 bool room_turned(Game *g);                 // the room will not have what this key did: all is as g->before has it, and it is said why
 int room_lamps(const Game *g, bool lit);         // lamps and beacons

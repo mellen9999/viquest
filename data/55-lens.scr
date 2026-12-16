@@ -116,7 +116,7 @@ title the eye
 zone lens
 at 1 2
 ragged
-say eight eyes, one beast, and it looks out through the lock. the scribes are no foes of yours: spare them.
+say seven eyes, one beast, and it looks out through the lock. only the lens takes an eye. the scribes are no foes of yours: spare them.
 hint 2j, then ci{: all that the braces ahead hold goes in one stroke, and nothing else. shut, esc.
 map
 |  <
@@ -136,6 +136,7 @@ tag
 |  2
 door 2 slay
 lock shut
+cut lens
 proof 4 2 11 2jci{shut<Esc>G
 
 screen glass6
