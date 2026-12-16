@@ -758,7 +758,7 @@ static void test_turned(void) {
   CHECK(cells_of(KD_BOSS) == 12 && g.hearts == 5 && game_said(&g, "lashes back"), "mill: cut a king at a time, %d letters of 12 stand and %d hearts of 8 are left", cells_of(KD_BOSS), g.hearts);
   // a part is all of a part: letters of one may be cut, and grow back
   in_room("mill6", "4k$x");
-  CHECK(g.hearts == START_HEARTS && cells_of(KD_BOSS) == 12 && game_said(&g, "the king is cut"), "mill: one letter of a king was not just cut (%d hearts)", g.hearts);
+  CHECK(g.hearts == START_HEARTS && cells_of(KD_BOSS) == 12 && game_said(&g, "the king is cut to 3, and grows one back"), "mill: one letter of a king was not just cut, or the room did not say it grows back (%d hearts)", g.hearts);
   // friends: the stroke that would cut one never happened
   in_room("glass5", "2jx");
   CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_FRIEND) == 12 && game_said(&g, "no foe of yours"), "lens: x on a scribe took a letter of it (%d left, %d hearts)", cells_of(KD_FRIEND), g.hearts);

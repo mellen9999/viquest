@@ -622,6 +622,7 @@ static void census(Game *g) {
     if (t->kind == KD_FRIEND) hurt(g, "you cut the %s. it was no foe of yours.", t->name);
     else if (!is_foe(t->kind)) continue;
     else if (t->hp == 0) killed(g, t, fell > 2), shade_killed(g, i);
+    else if (t->kind == KD_BOSS || t->kind == KD_GROW) game_say(g, "the %s is cut to %d, and grows one back. one stroke must take all of it.", t->name, t->hp); // or the room shows it whole again and the line says otherwise
     else game_say(g, "the %s is cut. %d left.", t->name, t->hp);
   }
   if (fell > 2 && g->rewound) game_say(g, "%d are gone, as if they never came.", fell);
