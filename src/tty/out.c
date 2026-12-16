@@ -58,13 +58,13 @@ static unsigned marks(unsigned attr) {
   return a;
 }
 
+// field by field: a cell has a byte of padding, and what is in it says nothing
+static bool same(Px a, Px b) { return a.ch == b.ch && a.fg == b.fg && a.bg == b.bg && a.attr == b.attr; }
+
 // the hero is the terminal's own cursor, and a block cursor is reverse itself: on a letter drawn in reverse
 // one terminal turns it plain and another blots the letter out, and on a letter drawn plain it is a foe's
 // look exactly. so on a letter that is in reverse without the hero (a foe, anything in the light) the cursor
 // is put away, and the hero is the one letter of the word drawn plain and underlined
-// field by field: a cell has a byte of padding, and what is in it says nothing
-static bool same(Px a, Px b) { return a.ch == b.ch && a.fg == b.fg && a.bg == b.bg && a.attr == b.attr; }
-
 static bool put_away(Px p, Px under) { return p.ch == under.ch && (marks(under.attr) & A_REV); }
 
 // under the cursor nothing is ever in reverse. on bare ground the @ says it. on a letter the underline is
