@@ -56,19 +56,66 @@ quit
 .Sh ENVIRONMENT
 .Bl -tag -width "XDG_STATE_HOME"
 .It Ev NO_COLOR
-Set and not empty, turns colour off.
+Set and not empty, turns colour off, and the marks described under
+.Sx TERMINALS
+say what the colours said.
 .It Ev VIQUEST_ASCII
 Set to anything, the same as
 .Fl \-ascii .
 .It Ev LC_ALL , LC_CTYPE , LANG
-Box glyphs are drawn only when the first of these that is set names UTF-8.
+Box glyphs are drawn only when the first of these that is set names UTF-8,
+and the terminal, asked, does not say otherwise.
 .It Ev TERM
-A name that begins with
-.Ql vt
-gets plain ascii.
+Says what kind of terminal this is.
+See
+.Sx TERMINALS .
 .It Ev XDG_STATE_HOME
 Where the save goes, if set to a full path.
 .El
+.Sh TERMINALS
+.Nm
+draws with the escape codes a VT100 reads,
+so it plays on anything from that day to this: an emulator, the Linux console,
+a real terminal on a serial line.
+.Pp
+Where there is colour it uses the terminal's own eight.
+Where there is none the same things are said in marks.
+What bites is drawn in reverse.
+What is open, lit, true, or yours to take is underlined.
+You are the terminal's own cursor.
+A terminal is taken to have no colour when
+.Ev NO_COLOR
+is set, or when
+.Ev TERM
+names one that has none: a
+.Ql vt100
+up to a
+.Ql vt520
+(not the
+.Ql vt525 ) ,
+the Wyse 75, 85, 185 and 520, and any name that ends in
+.Ql -m ,
+.Ql -mono
+or
+.Ql -nc .
+Those old terminals are drawn in plain ascii too.
+.Pp
+A terminal that does not read UTF-8 under a locale that says it does is found out:
+.Nm
+asks it once, at the start, and draws in ascii if it says so.
+.Pp
+On a serial line the speed, the size of a character, its parity and the
+XON/XOFF handshake stay as the line has them, so a terminal that says wait is waited for.
+Arrow keys are known in both their 7-bit and their 8-bit form.
+Control-L draws the whole screen again, which also mends a terminal that was switched off and on.
+Leaving wipes the screen, since such a terminal has no second one to go back to.
+.Pp
+A terminal with no
+.Ql esc\ [
+codes cannot draw it, and is told so: a VT52, a dumb terminal, a Wyse in its own mode (the 50, 60 and their kin).
+Set such a terminal to a VT100 mode or later, and
+.Ev TERM
+to match.
 .Sh FILES
 .Bl -tag -width Ds
 .It Pa $XDG_STATE_HOME/viquest/save
