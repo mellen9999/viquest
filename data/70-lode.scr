@@ -195,7 +195,6 @@ tag
 |  bbbb BBBB bbbb BBBB bbbb BBBB
 |  BBBB bbbb    PPPPPPP                  2
 door 2 slay
-regrow 1
 proof 1 2 13 /vein<CR>d/old<CR>$
 
 screen lode8

@@ -203,7 +203,6 @@ bool world_parse(World *w, const char *src) {
     block = 0;
     const char *s = word(line, key, sizeof key);
     if (!key[0] || key[0] == '#') continue;
-    if (d && d->regrow < 1) d->regrow = 1;
 
     if (!strcmp(key, "screen")) {
       if (d && !finish(w, d, tag_rows)) return false;
@@ -213,7 +212,6 @@ bool world_parse(World *w, const char *src) {
       tag_rows = 0;
       d->chest = -1;
       d->pair = -1;
-      d->regrow = 3;
       d->kit = kit;
       word(s, d->name, sizeof d->name);
     } else if (!strcmp(key, "replay")) {
@@ -238,7 +236,6 @@ bool world_parse(World *w, const char *src) {
     }
     else if (!strcmp(key, "end")) d->end = true;
     else if (!strcmp(key, "ragged")) d->ragged = true;
-    else if (!strcmp(key, "regrow")) d->regrow = number(&s);
     else if (!strcmp(key, "at")) {
       d->placed = true;
       d->gx = number(&s);

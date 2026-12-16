@@ -26,7 +26,6 @@ tag
 |                            3
 door 1 slay
 door 3 shelves 3
-regrow 1
 proof 3 4 3 3k0
 
 screen briar2
@@ -53,7 +52,6 @@ tag
 |
 door 1 slay
 chest blade
-regrow 1
 proof 2 1 7 b<CR>bdwgg
 
 screen briar3
@@ -79,7 +77,6 @@ tag
 |            SSSS
 |
 door 2 crack
-regrow 1
 proof 4 2 3 wD$
 
 screen briar4
@@ -106,7 +103,6 @@ tag
 |                            3
 door 2 crack
 door 1 sigil slay
-regrow 1
 proof 3 1 7 4kd2kgg
 
 screen briar5
@@ -133,7 +129,6 @@ tag
 |                            3
 door 1 slay
 door 2 slay
-regrow 1
 proof 3 2 10 3k0wdtawD$
 
 screen briar6
@@ -160,7 +155,6 @@ tag
 |                            3
 door 1 slay
 door 3 slay
-regrow 1
 proof 3 1 13 2kd2kwD2kd4jk
 then the root is not done. it comes back along the ground, all in one row.
 map
@@ -289,7 +283,6 @@ tag
 |                            3
 door 3 slay
 pick chart
-regrow 1
 proof 3 3 9 3kBdWdWbG
 
 screen briar10

@@ -793,10 +793,10 @@ static void foes_act(Game *g) {
   }
 }
 
-// growers put a letter back on their tail: thorns every tick, a boss every few
+// growers put a letter back on their tail with every key, a thorn and a boss alike: cut a letter at a time
+// and they are whole again as fast. only a stroke that takes all of one ends it
 static void regrow(Game *g) {
   Buf *b = &g->vi.buf;
-  int every = g->w.scr[g->scr].regrow;
   bool grew[MAX_THING] = {false};
   for (int r = 0; r < b->n; r++) {
     Line *l = &b->row[r];
@@ -806,7 +806,6 @@ static void regrow(Game *g) {
       Thing *t = &g->th[x->id];
       if (grew[x->id] || t->hp == 0 || t->hp >= t->hp0) continue;
       grew[x->id] = true; // this is its tail, whatever happens next
-      if (x->kind == KD_BOSS && g->tick % every) continue;
       bool room = c + 1 < l->len ? (l->c[c + 1].kind == KD_NONE && l->c[c + 1].ch == ' ') : l->len < (g->w.scr[g->scr].arena ? ROOM_W : BUF_COLS);
       if (!room) continue;
       if (c + 1 == l->len) l->len++;

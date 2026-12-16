@@ -3,7 +3,7 @@
 # every screen: a map, and under it a tag layer of the same shape saying what each cell is.
 #   @ start   1-6 door   V void (in an arena it holds still: what is cut before it closes up to its edge,
 #   what is pushed into it falls in)   C chest   H heart   S scenery   O lamp on a ring   P friend
-#   F foe that stays   W walker   T spitter   G thorn (regrows every tick)   B boss (regrows, linked)
+#   F foe that stays   W walker   T spitter   G thorn   B boss (linked)   both grow a letter back every tick
 #   K a thing to pick up (the screen's `pick`)   L a lock's post   Y a beacon (lit only by a mark)
 #   a run of one letter is one thing. the small letter is the same kind, for two things that touch.
 # at X Y                   the screen's place on its zone's grid. x grows east, y grows south.
@@ -25,7 +25,7 @@
 # kit ITEM...              what the hero is sure to hold from here on. a chest adds its item by itself
 # ragged                   rows keep their own lengths; an empty row is really empty
 #                          a tag row may run past its map row: _ there lays bare ground to walk on
-# regrow N   dark N        a boss regrows every N ticks / a lit lamp or beacon goes out after N ticks
+# dark N                   a lit lamp or beacon goes out after N ticks
 # pair SCREEN              this room's beacons and that room's must burn at once. both rooms say it
 # night                    no light here but the hero's own: a foe is cut only by a stroke made over a
 #                          selection (v or V, moves, then the stroke). any other cut of one is turned away

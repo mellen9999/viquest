@@ -662,6 +662,26 @@ static void test_waves(void) {
   CHECK(g.wave == 0 && room_foes(&g) == 0, "wave: a root once beaten came back in parts again");
 }
 
+// a boss is one stroke's work. cut a letter at a time and it is whole again as fast: no key held down wears one away
+static int worn(const char *room, const char *walk, const char *stroke, int times) {
+  in_room(room, walk);
+  g.hearts = g.max_hearts = 40; // whatever else bites meanwhile is not what is asked here
+  int whole = cells_of(KD_BOSS);
+  for (int k = 0; k < times; k++) feed(stroke);
+  return whole - cells_of(KD_BOSS);
+}
+
+static void test_bosses(void) {
+  CHECK(worn("stair6", "bxb", "x", 12) == 0 && !game_said(&g, "the ratking dies"), "the rat king: twelve x cut him down to %d", cells_of(KD_BOSS));
+  feed("2x2x2x2x2x2x");
+  CHECK(cells_of(KD_BOSS) >= 5 && !game_said(&g, "the ratking dies"), "the rat king: 2x after 2x cut him down to %d", cells_of(KD_BOSS));
+  feed("hl7x"); // whole again in two steps, and then the stroke the room asks for
+  CHECK(cells_of(KD_BOSS) == 0 && game_said(&g, "the ratking dies"), "the rat king: 7x left %d of him", cells_of(KD_BOSS));
+  CHECK(worn("mill6", "4k$", "x", 12) == 0, "mill: x after x wore a king down by %d", worn("mill6", "4k$", "x", 12));
+  CHECK(worn("tower5", "4k$", "x", 18) == 0, "tower: x after x wore a warden down by %d", worn("tower5", "4k$", "x", 18));
+  CHECK(worn("gloam2", "4k", "vx", 60) == 0, "gloam: vx after vx wore the shadow down by %d", worn("gloam2", "4k", "vx", 60));
+}
+
 // the map card: how many of a glyph the map itself holds, and whether the card says some words anywhere
 static int on_map(const Screen *s, int ch) {
   int n = 0;
@@ -1612,7 +1632,6 @@ static uint64_t state_hash(void) {
   MIX(g.vi.opcount); MIX(g.vi.op); MIX(g.vi.wait); MIX(g.vi.find * 256 + g.vi.find_ch);
   MIX(g.tick - g.last_kill > FLOW_GAP ? 99 : g.tick - g.last_kill);
   MIX(g.opened[g.scr]); MIX(g.items); MIX(g.picked[g.scr]); MIX(g.unlocked[g.scr]); MIX(g.chest_taken[g.scr]);
-  MIX(g.w.scr[g.scr].regrow > 1 ? g.tick % g.w.scr[g.scr].regrow : 0);
   for (int i = 1; i <= g.nth; i++) {
     MIX(g.th[i].hp * 2 + g.th[i].wound);
     MIX(g.th[i].charge);
@@ -3121,6 +3140,7 @@ int main(int argc, char **argv) {
     test_shade();
     test_grid();
     test_waves();
+    test_bosses();
     test_void();
     test_search();
     test_over();

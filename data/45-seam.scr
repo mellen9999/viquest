@@ -23,7 +23,6 @@ tag
 |                          bbbbb
 |                                            SSSSSS
 door 2 slay
-regrow 1
 proof 4 2 8 2k5dd2j$
 
 screen cairns
@@ -123,7 +122,6 @@ tag
 |
 |      3
 door 3 slay
-regrow 1
 far 3
 proof 1 3 7 }}j5dd}
 

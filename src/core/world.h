@@ -67,7 +67,6 @@ typedef struct {
   int far;                    // bit per door that must not be reachable on foot from door 1: the void gates it
   bool far_heart, far_pick;   // same, for the heart and for the pick
   bool ragged;                // rows keep their own lengths (an empty row is a real empty row)
-  int regrow;                 // a boss here grows a letter back every this many ticks
   int dark;                   // a lit lamp or beacon here goes out after this many ticks, 0 never
   bool night;                 // no light here but the hero's own: a foe is cut only by a stroke made over a selection
   int pair;                   // the screen whose beacons answer this one's: both rooms must burn at once. -1 none
