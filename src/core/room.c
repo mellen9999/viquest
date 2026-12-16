@@ -794,28 +794,43 @@ static void foes_act(Game *g) {
 }
 
 // growers put a letter back on their tail with every key, a thorn and a boss alike: cut a letter at a time
-// and they are whole again as fast. only a stroke that takes all of one ends it
+// and they are whole again as fast. only a stroke that takes all of one ends it.
+// the letter goes in after the tail, and what stands past it moves over: the row closed up when the letter was
+// cut, and now it is as it was. so nothing that stands hard by a tail, or walks up to one, stops it growing.
+// an arena is no wider for it: the bare cell at the end of the lane, before the void or the wall, is given up
 static void regrow(Game *g) {
   Buf *b = &g->vi.buf;
+  bool arena = g->w.scr[g->scr].arena;
   bool grew[MAX_THING] = {false};
   for (int r = 0; r < b->n; r++) {
     Line *l = &b->row[r];
     for (int c = l->len - 1; c >= 0; c--) {
-      Cell *x = &l->c[c];
-      if (x->kind != KD_BOSS && x->kind != KD_GROW) continue;
-      Thing *t = &g->th[x->id];
-      if (grew[x->id] || t->hp == 0 || t->hp >= t->hp0) continue;
-      grew[x->id] = true; // this is its tail, whatever happens next
-      bool room = c + 1 < l->len ? (l->c[c + 1].kind == KD_NONE && l->c[c + 1].ch == ' ') : l->len < (g->w.scr[g->scr].arena ? ROOM_W : BUF_COLS);
-      if (!room) continue;
-      if (c + 1 == l->len) l->len++;
-      l->c[c + 1] = (Cell){' ', x->kind, x->id};
+      const Cell tail = l->c[c];
+      if (tail.kind != KD_BOSS && tail.kind != KD_GROW) continue;
+      Thing *t = &g->th[tail.id];
+      if (grew[tail.id] || t->hp == 0 || t->hp >= t->hp0) continue;
+      grew[tail.id] = true; // this is its tail, whatever happens next
+      int at = c + 1, end = l->len; // the cells from at up to end move over by one
+      if (arena) {
+        end = at;
+        while (end < l->len && !hole(&l->c[end]) && !wall_door(&l->c[end])) end++;
+        bool next = at < l->len && !memcmp(&l->c[at], &bare, sizeof bare);
+        if (end > at && !memcmp(&l->c[end - 1], &bare, sizeof bare)) end--; // the lane's last cell is bare: that one goes
+        else if (next) end = at; // the lane is full to its end, but the cell after the tail is free: it grows into that
+        else continue;           // no room
+      } else if (l->len >= BUF_COLS) {
+        continue;
+      } else {
+        l->len++;
+      }
+      memmove(&l->c[at + 1], &l->c[at], (size_t)(end - at) * sizeof(Cell));
+      l->c[at] = (Cell){' ', tail.kind, tail.id};
       t->hp++;
       // spell its name again from the first letter, so it reads as the same word growing back
-      int first = c + 2 - t->hp, len = (int)strlen(t->name);
+      int first = at + 1 - t->hp, len = (int)strlen(t->name);
       for (int k = 0; k < t->hp && first >= 0; k++)
-        if (l->c[first + k].id == x->id && l->c[first + k].kind == x->kind) l->c[first + k].ch = t->name[len ? k % len : 0];
-      if (first < 0) l->c[c + 1].ch = t->name[0];
+        if (l->c[first + k].id == tail.id && l->c[first + k].kind == tail.kind) l->c[first + k].ch = t->name[len ? k % len : 0];
+      if (first < 0) l->c[at].ch = t->name[0];
     }
   }
 }

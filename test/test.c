@@ -679,7 +679,44 @@ static void test_bosses(void) {
   CHECK(cells_of(KD_BOSS) == 0 && game_said(&g, "the ratking dies"), "the rat king: 7x left %d of him", cells_of(KD_BOSS));
   CHECK(worn("mill6", "4k$", "x", 12) == 0, "mill: x after x wore a king down by %d", worn("mill6", "4k$", "x", 12));
   CHECK(worn("tower5", "4k$", "x", 18) == 0, "tower: x after x wore a warden down by %d", worn("tower5", "4k$", "x", 18));
-  CHECK(worn("gloam2", "4k", "vx", 60) == 0, "gloam: vx after vx wore the shadow down by %d", worn("gloam2", "4k", "vx", 60));
+  CHECK(worn("gloam2", "4k", "vx", 60) == 0, "gloam: vx after vx wore the shadow down by %d", worn("gloam2", "4k", "vx", 60));  // and in every room that has one, whatever stands hard by its tail: the letter goes in and the row moves over
+  game_init(&g);
+  static char name[MAX_SCR][16];
+  int n = g.w.n, rooms = 0;
+  for (int i = 0; i < n; i++) snprintf(name[i], sizeof name[i], "%s", g.w.scr[i].name);
+  for (int i = 0; i < n; i++) {
+    in_room(name[i], "");
+    g.hearts = g.max_hearts = 40;
+    const Buf *b = &g.vi.buf;
+    int id = 0;
+    for (int r = 0; r < b->n && !id; r++)
+      for (int c = 0; c < b->row[r].len && !id; c++)
+        if (b->row[r].c[c].kind == KD_BOSS && g.th[b->row[r].c[c].id].hp0 > 1) id = b->row[r].c[c].id, g.vi.cur = (Pos){r, c};
+    if (!id) continue;
+    rooms++;
+    static Buf was;
+    was = *b;
+    int whole = g.th[id].hp0, least = whole;
+    const char *stroke = g.w.scr[g.scr].night ? "vx" : "x"; // at night a cut wants a light: the smallest one
+    for (int k = 0; k < 6 * whole && g.state == ST_PLAY; k++) {
+      feed(stroke);
+      if (g.th[id].hp < least) least = g.th[id].hp;
+    }
+    CHECK(least == whole, "%s: %s after %s wore the %s down to %d of %d", name[i], stroke, stroke, g.th[id].name, least, whole);
+    bool same = was.n == b->n;
+    for (int r = 0; same && r < b->n; r++) same = was.row[r].len == b->row[r].len && !memcmp(was.row[r].c, b->row[r].c, (size_t)b->row[r].len * sizeof(Cell));
+    bool walks = false; // what walks has walked on meanwhile
+    for (int k = 1; k <= g.nth; k++) walks |= g.th[k].kind == KD_WALKER;
+    CHECK(same || walks, "%s: the %s grew back, and the room is not as it was", name[i], g.th[id].name);
+  }
+  CHECK(rooms == 19, "bosses: %d rooms had one to cut at", rooms);
+  // the rat king in two halves: the rat grew into the gap, stood hard against the king, and then grew no more
+  in_room("stair6", "bxb7xbbx2w7x2jwxbb");
+  g.hearts = g.max_hearts = 40;
+  feed("xxxxxxxxxxxx");
+  char row[ROOM_W + 1] = "";
+  for (int c = 0; c < g.vi.buf.row[g.vi.cur.r].len && c < ROOM_W; c++) row[c] = (char)g.vi.buf.row[g.vi.cur.r].c[c].ch, row[c + 1] = 0;
+  CHECK(g.wave == 2 && cells_of(KD_BOSS) == 7 && strstr(row, " rat king "), "the rat king in halves: x after x left %d letters in: %s", cells_of(KD_BOSS), row);
 }
 
 // the map card: how many of a glyph the map itself holds, and whether the card says some words anywhere
