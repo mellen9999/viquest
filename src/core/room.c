@@ -111,7 +111,9 @@ int room_lock_at(const Game *g, Pos p) {
 const char *room_want(const Game *g, int id) { return g->w.scr[g->scr].want[g->th[id].charge]; }
 
 // does the text between a lock's posts read as it wants? blanks at either end of a row do not count,
-// and neither does an empty first or last row: posts may stand on rows of their own
+// and neither does an empty first or last row: posts may stand on rows of their own. a walker that has
+// stepped in stands on bare ground, and reads as that: it is no letter of the lock's
+static int read_as(const Cell *x) { return x->kind == KD_WALKER ? ' ' : x->ch; }
 static bool reads_true(const Game *g, int id) {
   const Buf *b = &g->vi.buf;
   Pos a, z;
@@ -122,13 +124,13 @@ static bool reads_true(const Game *g, int id) {
   for (int r = a.r; r <= z.r; r++) {
     const Line *l = &b->row[r];
     int from = r == a.r ? a.c + 1 : 0, to = r == z.r ? z.c : l->len;
-    while (from < to && blank(l->c[from].ch)) from++;
-    while (to > from && blank(l->c[to - 1].ch)) to--;
+    while (from < to && blank(read_as(&l->c[from]))) from++;
+    while (to > from && blank(read_as(&l->c[to - 1]))) to--;
     if (from == to && a.r != z.r && (r == a.r || r == z.r)) continue;
     if (n + (to - from) + 2 > (int)sizeof got) return false;
     if (!first) got[n++] = '\n';
     first = false;
-    for (int c = from; c < to; c++) got[n++] = l->c[c].ch;
+    for (int c = from; c < to; c++) got[n++] = (char)read_as(&l->c[c]);
   }
   got[n] = 0;
   return !strcmp(got, room_want(g, id));
@@ -364,7 +366,7 @@ static bool held(const Buf *b, int id, char *to, int max) {
     for (int c = 0; c < b->row[r].len; c++) {
       const Cell *x = &b->row[r].c[c];
       if (x->kind == KD_LOCK && x->id == id) posts++;
-      else if (posts == 1 && n < max - 2) to[n++] = x->ch;
+      else if (posts == 1 && n < max - 2) to[n++] = (char)read_as(x); // one that walked in is no text of the lock's
     }
     if (posts == 1 && n < max - 2) to[n++] = '\n';
   }

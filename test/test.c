@@ -931,6 +931,15 @@ static void test_practice(void) {
   CHECK(!game_said(&g, "does its work once") && g.vi.buf.row[g.vi.cur.r].len == 8, "hollow: U was turned away from the hand's own work (row of %d)", g.vi.buf.row[g.vi.cur.r].len);
   feed("A<Space>held<Esc>j.j.");
   CHECK(room_locks(&g, true) == 1 && !game_said(&g, "does its work once"), "hollow: U did not free the hand to write the row again");
+  // a rat that walks into the jar is no part of what the jar holds
+  in_room("jar5", "");
+  g.hearts = g.max_hearts = 40;
+  feed("2j3ddjp0lhlhlh");
+  Pos rat = {-1, -1};
+  for (int r = 0; r < g.vi.buf.n; r++)
+    for (int c = 0; c < g.vi.buf.row[r].len; c++)
+      if (g.vi.buf.row[r].c[c].kind == KD_WALKER) rat = (Pos){r, c};
+  CHECK(rat.r >= 0 && room_lock_at(&g, rat) && room_locks(&g, true) == 1, "jar: the rat stands in the jar at %d,%d, and the jar no longer reads true", rat.r, rat.c);
   // a reel that came out wrong strands no one: u takes the hand's row back, and the hand may take another
   in_room("mill4", "2j^qaxqjqb^dw");
   CHECK(game_said(&g, "works one row") && room_foes(&g) == 8, "mill: a second row was cut by hand (%d mites)", room_foes(&g));
