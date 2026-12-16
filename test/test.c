@@ -1237,7 +1237,12 @@ static void test_marks(void) {
   // the first marked thing a player meets is the hay, and it is harmless: the room says what the mark is
   in_room("hut", "");
   CHECK(game_said(&g, "highlighted is a foe") && game_said(&g, "the hay cannot hurt you") && !game_said(&g, "red"), "marks: the hut does not say what its one mark means");
+  // and where the lantern is found, what the light does to a foe: both marks at once is not a thing to guess
+  in_room("gloam1", "");
+  CHECK(game_said(&g, "a foe your light falls on is underlined"), "marks: the first dark room does not say how a lit foe is marked");
   game_mono(false);
+  in_room("gloam1", "");
+  CHECK(!game_said(&g, "underlined"), "marks: the first dark room speaks of marks to a screen that has colour");
   in_room("hut", "");
   CHECK(game_said(&g, "red is a foe") && game_said(&g, "the hay cannot hurt you"), "marks: the hut does not say what its one colour means");
 
