@@ -1347,7 +1347,10 @@ static void test_fuzz(int rounds) {
     }
     int k = rng() % 40 == 0 ? (int)(rng() % 300) : keys[rng() % (sizeof keys - 1)];
     if (g.state != ST_PLAY && rng() % 2) k = K_ENTER;
-    if (g.state == ST_PLAY && rng() % 3000 == 0) room_enter(&g, (int)(rng() % (uint32_t)g.w.n), (int)(rng() % 3));
+    if (g.state == ST_PLAY && rng() % 3000 == 0) {
+      int to = (int)(rng() % (uint32_t)g.w.n); // drawn one at a time: which of two arguments is worked out first is the compiler's choice
+      room_enter(&g, to, (int)(rng() % 3));
+    }
     if (g.scr >= 0 && g.shade.keys == 0) begun = g; // a stretch begins here
     int told = g.shade.told, burned = 0, burns = 0, scr = g.scr, steps = g.steps, wave = g.wave;
     for (int t = 1; t <= g.nth; t++) burned += g.th[t].kind == KD_BEACON && g.th[t].wound;
