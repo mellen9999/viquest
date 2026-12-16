@@ -1,5 +1,6 @@
 #include "game.h"
 #include "term.h"
+#include "tier.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -31,40 +32,6 @@ static bool says_utf8(void) {
     if (v && *v) return env_has(vars[i], "UTF-8") || env_has(vars[i], "utf8") || env_has(vars[i], "UTF8") || env_has(vars[i], "utf-8");
   }
   return false;
-}
-
-// what the terminal's name says it can do. colour is the default, and the lists name only what is known to lack
-// it: a terminal that drops a colour it has not got loses nothing, one wrongly denied colour loses it all.
-// they are closed lists. those lines of terminals ended in the nineties
-enum { TIER_COLOUR, TIER_MONO, TIER_NONE };
-
-static bool starts(const char *s, const char *with) { return !strncmp(s, with, strlen(with)); }
-
-static bool ends(const char *s, const char *with) {
-  size_t n = strlen(s), m = strlen(with);
-  return n >= m && !strcmp(s + n - m, with);
-}
-
-// that name, or it and a -variant. never a longer number: vt52 is not vt520
-static bool named(const char *s, const char *name) {
-  size_t n = strlen(name);
-  return !strncmp(s, name, n) && (!s[n] || s[n] == '-');
-}
-
-static int tier_of(const char *term) {
-  if (!term || !*term) return TIER_COLOUR;
-  // no esc [ at all: the vt52 and its kin place text with esc Y and cannot mark it, a dumb one cannot place it
-  if (!strcmp(term, "dumb") || named(term, "vt50") || named(term, "vt50h") || named(term, "vt52")) return TIER_NONE;
-  if (starts(term, "vt241") || starts(term, "vt340") || starts(term, "vt525")) return TIER_COLOUR; // the DEC terminals with colour
-  if (starts(term, "vt") && term[2] >= '0' && term[2] <= '9') return TIER_MONO;                     // and the rest of that line
-  if (ends(term, "-m") || ends(term, "-mono") || ends(term, "-nc")) return TIER_MONO;
-  if (starts(term, "wy")) { // wyse: the 75, 85, 185, 370 and 520 speak ansi. the others speak wyse's own codes
-    const char *model = term + (starts(term, "wyse") ? 4 : 2);
-    if (starts(model, "370")) return TIER_COLOUR;
-    if (starts(model, "75") || starts(model, "85") || starts(model, "185") || starts(model, "520")) return TIER_MONO;
-    return TIER_NONE;
-  }
-  return TIER_COLOUR;
 }
 
 // ---- the save file: $XDG_STATE_HOME/viquest/save, else $HOME/.local/state/viquest/save.

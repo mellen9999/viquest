@@ -1,7 +1,8 @@
 // the far end of the wire, played by a pty: the terminals tmux cannot pretend to be. one that is not utf-8
 // under a locale that says it is, one that never answers, one set to 8-bit controls, a line with its own
-// parity, old glass with no colour, and the ones that cannot draw the game at all.
-//   viquest-pty BINARY
+// parity, old glass with no colour, and the ones that cannot draw the game at all. and, with no pty, every
+// DEC and wyse terminal the terminfo database has a name for: what the game makes of each name.
+//   viquest-pty BINARY TERMS
 #define _XOPEN_SOURCE 700
 #define _DARWIN_C_SOURCE
 #include <errno.h>
@@ -17,6 +18,8 @@
 #include <termios.h>
 #include <time.h>
 #include <unistd.h>
+
+#include "tier.h"
 
 static const char *bin;
 static char state[64];             // a save directory of the test's own
@@ -182,9 +185,37 @@ static bool left_clean(void) {
   return out_n >= n && !memcmp(out + out_n - n, bye, n);
 }
 
+// the terminfo database's word on every DEC and wyse terminal (TERMS, recorded by tools/terms.sh), held against
+// what the game reads from the name alone. and the names that are neither: colour, unless they say otherwise
+static void names(const char *path) {
+  static const char *const word[] = {[TIER_COLOUR] = "colour", [TIER_MONO] = "mono", [TIER_NONE] = "none"};
+  FILE *f = fopen(path, "r");
+  CHECK(f, "%s: cannot be read", path);
+  if (!f) return;
+  char line[128], name[64], says[16];
+  int n = 0;
+  while (fgets(line, sizeof line, f)) {
+    if (line[0] == '#') continue;
+    int want = -1;
+    if (sscanf(line, "%63s %15s", name, says) == 2)
+      for (int t = 0; t < 3; t++)
+        if (!strcmp(says, word[t])) want = t;
+    CHECK(want >= 0, "%s: a line that is no terminal: %s", path, line);
+    if (want < 0) continue;
+    CHECK(tier_of(name) == want, "%s: the database says %s, the game says %s", name, says, word[tier_of(name)]);
+    n++;
+  }
+  fclose(f);
+  CHECK(n >= 300, "%s: %d terminals in it, and there are over 300", path, n);
+  static const struct { const char *term; int tier; } rest[] = {{NULL, TIER_COLOUR}, {"", TIER_COLOUR}, {"xterm", TIER_COLOUR}, {"xterm-256color", TIER_COLOUR}, {"foot", TIER_COLOUR}, {"linux", TIER_COLOUR}, {"tmux-256color", TIER_COLOUR}, {"screen", TIER_COLOUR}, {"alacritty", TIER_COLOUR}, {"xterm-kitty", TIER_COLOUR}, {"vte-256color", TIER_COLOUR}, {"ansi", TIER_COLOUR}, {"vt-utf8", TIER_COLOUR}, {"xterm-mono", TIER_MONO}, {"linux-m", TIER_MONO}, {"ansi-mono", TIER_MONO}, {"vt241", TIER_MONO}, {"vt1000", TIER_MONO}, {"vt55", TIER_NONE}, {"dumb", TIER_NONE}};
+  for (unsigned i = 0; i < sizeof rest / sizeof *rest; i++)
+    CHECK(tier_of(rest[i].term) == rest[i].tier, "%s: the game says %s", rest[i].term ? rest[i].term : "(no TERM)", word[tier_of(rest[i].term)]);
+}
+
 int main(int argc, char **argv) {
-  if (argc != 2) return puts("usage: viquest-pty BINARY"), 2;
+  if (argc != 3) return puts("usage: viquest-pty BINARY TERMS"), 2;
   bin = argv[1];
+  names(argv[2]);
   snprintf(state, sizeof state, "/tmp/viquest-pty-XXXXXX");
   if (!mkdtemp(state)) return perror("mkdtemp"), 2;
   static const char box[] = "\xe2\x94\x8c"; // the frame's corner, as utf-8
@@ -252,7 +283,7 @@ int main(int argc, char **argv) {
   gone();
 
   // the name is no glob: vt520 and wy520 are mono glass, vt525 has colour, and none of them is a vt52
-  static const struct { const char *term; bool colour; } plays[] = {{"vt420", false}, {"vt520", false}, {"wy520", false}, {"wyse520", false}, {"wy185", false}, {"vt100", false}, {"xterm-mono", false}, {"vt525", true}, {"wy370", true}, {"vte-256color", true}};
+  static const struct { const char *term; bool colour; } plays[] = {{"vt420", false}, {"vt520", false}, {"wy520", false}, {"wyse520", false}, {"wy185", false}, {"vt100", false}, {"dec-vt220", false}, {"vt340", false}, {"wy99-ansi", false}, {"wy60-PC", false}, {"xterm-mono", false}, {"vt525", true}, {"wy370", true}, {"vte-256color", true}};
   for (unsigned i = 0; i < sizeof plays / sizeof *plays; i++) {
     start(plays[i].term, "C", 2, 0);
     CHECK(shows("enter", 0, 3000), "%s: no title", plays[i].term);
@@ -263,7 +294,7 @@ int main(int argc, char **argv) {
   }
 
   // a terminal with no esc [ is told so in plain words, and is sent no code at all
-  static const char *const cannot[] = {"vt52", "vt52-x", "vt50h", "dumb", "wy60", "wyse50", "wy325-25"};
+  static const char *const cannot[] = {"vt52", "vt52-x", "vt50h", "vt61", "dumb", "wy60", "wyse50", "wy325-25", "wy370-tek"};
   for (unsigned i = 0; i < sizeof cannot / sizeof *cannot; i++) {
     start(cannot[i], "C", 2, 0);
     CHECK(gone() == 2, "%s: a terminal that cannot draw the game was not turned away with 2", cannot[i]);

@@ -1,4 +1,4 @@
-# viquest. targets: all (default, debug + tests built) test lint smoke static release golden install uninstall clean
+# viquest. targets: all (default, debug + tests built) test lint smoke static release golden terms install uninstall clean
 # CC, CFLAGS and LDFLAGS from the command line are honoured as given.
 VERSION := 1.0.1
 # the commit a build came from. a release tarball carries it in .commit (git archive writes it there), and that
@@ -43,9 +43,9 @@ build/debug/viquest-test: $(CORE) test/test.c $(GEN) $(HDR) $(STAMP)
 	$(CC) $(NEED) $(WARN) $(DEBUG) -o $@ $(CORE) test/test.c $(GEN)
 
 # the far end of the wire, for the tests: terminals tmux cannot pretend to be
-build/debug/viquest-pty: test/pty.c $(STAMP)
+build/debug/viquest-pty: test/pty.c src/tty/tier.c src/tty/tier.h $(STAMP)
 	@mkdir -p $(@D)
-	$(CC) -std=c11 $(WARN) $(DEBUG) -o $@ test/pty.c
+	$(CC) -std=c11 -Isrc/tty $(WARN) $(DEBUG) -o $@ test/pty.c src/tty/tier.c
 
 build/release/viquest: $(CORE) $(TTY) $(GEN) $(HDR) $(STAMP)
 	@mkdir -p $(@D)
@@ -62,7 +62,7 @@ test: all
 	@[ -f test/golden.txt ] || { echo "viquest: test/golden.txt (vim's answers) is not in a release tarball. clone the repo to run the tests. a build proves itself without them: viquest --selfcheck" >&2; exit 1; }
 	build/debug/viquest-test test/golden.txt
 	build/debug/viquest --selfcheck
-	build/debug/viquest-pty build/debug/viquest
+	build/debug/viquest-pty build/debug/viquest test/terms.txt
 
 lint:
 	tools/lint.sh
@@ -72,6 +72,10 @@ smoke: all
 
 golden: all
 	tools/golden.sh
+
+# the terminfo database's word on DEC's terminals and wyse's, recorded again
+terms:
+	tools/terms.sh > test/terms.txt
 
 # mkdir, then install: -D is gnu's alone, and a mac or a bsd has no such flag
 install: release
@@ -85,4 +89,4 @@ uninstall:
 clean:
 	rm -rf build viquest
 
-.PHONY: all release static test lint smoke golden install uninstall clean FORCE
+.PHONY: all release static test lint smoke golden terms install uninstall clean FORCE
