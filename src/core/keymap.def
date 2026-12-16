@@ -29,7 +29,7 @@ KEY(STRIKE, KNIFE,  "x X",      "x",    "x X",         "cut the letter under you
 KEY(WORD,   BOOTS,  "w b e",    "wbe",  "w b e W B E", "dash: next thing, the one before, its end")
 KEY(WEND,   BOOTS,  "ge gE",    "",     "ge gE",       "back to the end of the thing before")
 KEY(COUNT,  TALLY,  "3w 5j 7x", "3w",   "",            "a number first: that many in one stroke")
-KEY(NUMBER, TALLY,  "^A ^X",    "",     "^A ^X g^A g^X", "^A is ctrl-a: the number goes up. ^X: down")
+KEY(NUMBER, TALLY,  "^A ^X",    "",     "^A ^X g^A g^X", "^A is ctrl-a: 7 here or ahead turns 8. ^X: 6")
 KEY(ENDS,   RAIL,   "0 ^ $",    "0^$",  "0 ^ $ g_",    "the row's first cell, first thing, last cell")
 KEY(ROW,    RAIL,   "+ - _",    "",     "+ - _",       "+ -: a row down or up, to its first thing")
 KEY(COLUMN, RAIL,   "5|",       "",     "|",           "5|: to the fifth cell of the row")
