@@ -386,6 +386,7 @@ static void codex(const Game *g, Screen *s) {
     text(s, r, 2, key_keys[i], C_WHITE, A_BOLD);
     text(s, r++, 13, key_help[i], C_WHITE, 0);
   }
+  text(s, LAST - 1, 2, ":e! winds the room back. :q leaves.", C_WHITE, 0); // the two on the bar that do not say what they do
   text(s, LAST - 1, SCR_W - (left ? 13 : 8), left ? "enter more" : "enter", C_GREEN, A_BOLD);
 }
 

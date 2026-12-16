@@ -299,6 +299,8 @@ static void killed(Game *g, Thing *t, bool quiet) {
   } else if (g->flow >= FLOW_HEAL && g->hearts < g->max_hearts) {
     g->hearts++;
     game_say(g, "the %s dies. flow x%d: a heart returns.", t->name, g->flow);
+  } else if (g->flow == 2) { // the first rung is where the word is met: say what it counts and what it is for
+    game_say(g, "the %s dies. two quick kills: flow x2. x%d heals.", t->name, FLOW_HEAL);
   } else if (g->flow > 1) {
     game_say(g, "the %s dies. flow x%d.", t->name, g->flow);
   } else {

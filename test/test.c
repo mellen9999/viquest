@@ -408,6 +408,19 @@ static void test_rules(void) {
 
   in_room("hut", "wK");
   CHECK(game_said(&g, "hit point"), "rules: K on a monster does not say what it is");
+  // a word of the game's own is said where it is first met: flow at its first rung, and on the keys page the
+  // two commands of the bar that do not name what they do
+  in_room("hut", "w");
+  g.flow = 1, g.last_kill = g.tick;
+  feed("dw");
+  CHECK(g.flow == 2 && game_said(&g, "two quick kills") && game_said(&g, "heals"), "rules: the first flow (x%d) does not say what flow is", g.flow);
+  in_room("hut", ":keys<CR>");
+  static Screen page;
+  game_draw(&g, &page);
+  char foot[SCR_W + 1];
+  for (int c = 0; c < SCR_W; c++) foot[c] = page.px[SCR_H - 2][c].ch < 128 ? (char)page.px[SCR_H - 2][c].ch : '?';
+  foot[SCR_W] = 0;
+  CHECK(g.state == ST_CARD && strstr(foot, ":e! winds the room back"), "rules: the keys page does not say what :e! does: %s", foot);
   // the first room says so in as many words
   in_room("hut", "whkjkjkjkjlhlh");
   CHECK(g.hearts == START_HEARTS && room_foes(&g) == 1, "rules: the hay hurt a hero who stood by it (%d hearts)", g.hearts);
