@@ -231,6 +231,13 @@ static void test_world(void) {
     CHECK(strlen(key_help[i]) <= 44, "key help too long for the codex: %s", key_help[i]);
     CHECK(strlen(key_keys[i]) <= 9, "key name too long for the codex: %s", key_keys[i]);
   }
+  // ^A is how a key held with ctrl is written, and no one is born knowing it: the first line to use it says so
+  for (int i = 0; i < SK_N; i++) {
+    const char *hat = strchr(key_keys[i], '^');
+    if (!hat || !isupper((unsigned char)hat[1])) continue;
+    CHECK(strstr(key_help[i], "ctrl"), "the first key written with ^ does not say that ^ is ctrl: %s", key_help[i]);
+    break;
+  }
   for (int i = 0; i < IT_N; i++) CHECK(strlen(item_name[i]) + strlen(item_blurb[i]) <= 34, "item card headline too long: %s", item_name[i]);
   for (int z = 0; z < g.w.nzone; z++) { // a sigil for every sigil door, so no door can be left shut for want of one
     int sigils = 0, doors = 0;
