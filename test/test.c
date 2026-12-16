@@ -874,6 +874,62 @@ static void test_cut(void) {
   CHECK(cells_of(KD_BOSS) == 14 && g.hearts == START_HEARTS && game_said(&g, "gives only to the crown"), "tower: a cut with no command in it took a name (%d letters of 14)", cells_of(KD_BOSS));
 }
 
+// every boss asks for the new thing of its place: no way through that leaves it out. the seam was cut from below
+// by a hero who came down the ladder and never leapt, and the jar read true with the beast's name written by hand
+static void test_new_item(void) {
+  in_room("seam", "");
+  g.items = kit_of(&g.w.scr[g.scr]), g.vi.keys = item_keys(g.items);
+  feed("G2kd4k");
+  CHECK(cells_of(KD_BOSS) == 20 && g.hearts == START_HEARTS && game_said(&g, "gives only to the stride"), "seam: cut from below with no leap in the stroke (%d letters of 20)", cells_of(KD_BOSS));
+  feed("4kd}");
+  CHECK(room_foes(&g) == 0, "seam: d} from its first stitch did not take the seam (%d left)", room_foes(&g));
+  in_room("jar5", "");
+  g.items = kit_of(&g.w.scr[g.scr]), g.vi.keys = item_keys(g.items);
+  g.hearts = g.max_hearts = 40; // the rat bites meanwhile, and that is not what is asked here
+  feed("2j3ddjo");
+  CHECK(g.vi.buf.n == 7 && g.vi.mode == MODE_NORMAL && game_said(&g, "takes only what the bottle"), "jar: a row was opened in it by hand (%d rows)", g.vi.buf.n);
+  feed("Agraumok");
+  CHECK(room_locks(&g, true) == 0 && game_said(&g, "takes only what the bottle"), "jar: the beast's name went in by hand");
+  feed("<Esc>p");
+  CHECK(room_locks(&g, true) == 1 && game_said(&g, "the lock reads true"), "jar: the beast poured from the bottle did not fill it");
+  in_room("jar5", "");
+  g.hearts = g.max_hearts = 40;
+  feed("2j3ddjp\"aylx");
+  CHECK(room_locks(&g, true) == 0 && !game_said(&g, "takes only"), "jar: a letter poured in could not be cut out again");
+  feed("ig");
+  CHECK(room_locks(&g, true) == 0 && game_said(&g, "takes only what the bottle"), "jar: a letter went in by hand where one was cut out");
+  feed("<Esc>l\"aP");
+  char row[BUF_COLS + 1] = "";
+  for (int c = 0; c < g.vi.buf.row[g.vi.cur.r].len; c++) row[c] = g.vi.buf.row[g.vi.cur.r].c[c].ch, row[c + 1] = 0;
+  CHECK(strstr(row, "graumok") && !game_said(&g, "takes only"), "jar: a letter poured back from a named bottle was turned away: %s", row); // the rat may stand in the jar by now
+  in_room("jar5", "");
+  g.hearts = g.max_hearts = 40;
+  feed("2j3ddjpjddki<C-r>\"");
+  CHECK(!game_said(&g, "takes only"), "jar: ^R poured the bottle while writing, and was turned away");
+  feed("z");
+  CHECK(game_said(&g, "takes only what the bottle"), "jar: a letter written after ^R went in on its back");
+  // whoever holds all but the new thing gets nowhere, whatever they type
+  static const struct { const char *room; int item; } need[] = {
+    {"stair6", IT_TALLY}, {"briar1", IT_BLADE}, {"briar6", IT_BLADE}, {"hedge", IT_BLADE}, {"seam", IT_STRIDE}, {"page6", IT_QUILL}, {"glass5", IT_LENS},
+    {"jar5", IT_BOTTLE}, {"hollow3", IT_ECHO}, {"lode7", IT_STONE}, {"pass9", IT_CHALK}, {"gloam2", IT_LANTERN}, {"gloam5", IT_LANTERN}, {"gloam7", IT_LANTERN},
+    {"mill5", IT_REEL}, {"mill6", IT_REEL}, {"court5", IT_CROWN}, {"tower5", IT_LANTERN}, {"tower6", IT_CROWN},
+  };
+  static const char keys[] = "hjklwbe0$^GggxXdddDcCsSiaoOJr~pPyYu.\x12" "vVv\x16" "{}()%fty;,/?nN*#:&gq@am'`\r\r\x1b\x1b\x1b" "123459 |<>=!-+_" "graumok theendshut";
+  for (unsigned i = 0; i < sizeof need / sizeof *need; i++) {
+    in_room(need[i].room, "");
+    int scr = g.scr;
+    uint32_t held = kit_of(&g.w.scr[scr]) & ~(1u << need[i].item);
+    bool through = false;
+    for (int k = 0; k < 8000 && !through; k++) {
+      if (g.state != ST_PLAY || g.scr != scr) in_room(need[i].room, "");
+      g.items = held, g.vi.keys = item_keys(held), g.hearts = g.max_hearts = 40;
+      game_key(&g, keys[rng() % (sizeof keys - 1)]);
+      through = g.opened[scr];
+    }
+    CHECK(!through, "%s: beaten by a hero who does not hold the %s", need[i].room, item_name[need[i].item]);
+  }
+}
+
 // :e! winds a room back to how it was found, and a door it found sealed is sealed again. it did not: the door
 // stayed open, and the coil that takes its own door with it never asked for u
 static void test_rewind(void) {
@@ -3369,6 +3425,7 @@ int main(int argc, char **argv) {
     test_bosses();
     test_turned();
     test_cut();
+    test_new_item();
     test_rewind();
     test_void();
     test_search();

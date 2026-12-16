@@ -296,6 +296,7 @@ int ins_key(Vi *v, int k) {
       v->locked = SK_IREG;
       return ev | EV_LOCKED;
     }
+    v->used |= 1ull << SK_IREG;
     v->ins_last = k;
     if (k == K_CTRL_A) return ev | ins_again(v, 0, 1, true, 0);
     return v->ins_reg = 1, ev | EV_PENDING;

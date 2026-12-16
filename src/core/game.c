@@ -81,7 +81,8 @@ static Vi kept;
 // u and ^R give back what was: they are never turned away
 static int stroke(Game *g, int k) {
   Vi *v = &g->vi;
-  if (v->mode == MODE_NORMAL && !v->vis && vi_idle(v)) v->used = 0; // a new stroke: what makes it is counted from here
+  // a new stroke: what makes it is counted from here. while writing, every key is one, but for ^R and the bottle it names
+  if (v->mode == MODE_INSERT ? !v->ins_reg && !v->ins_lit.on : v->mode == MODE_NORMAL && !v->vis && vi_idle(v)) v->used = 0;
   g->before = room_watched(g) ? &kept : NULL;
   if (g->before) kept = *v;
   int ev = vi_key(v, k);

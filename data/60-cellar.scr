@@ -113,7 +113,7 @@ title the beast in the jar
 zone cellar
 at 2 2
 ragged
-say graumok, three rows of it, one beast. the jar wants its name. what you cut is not gone: it is in your bottle.
+say graumok, three rows of it, one beast. the jar wants it back, and takes only what is poured. what you cut is not gone: it is in your bottle.
 hint 2j, then 3dd: the beast dies in one stroke, into your bottle. j onto the jar, then p. if you cut a rat first: "1p.
 map
 |  ^
@@ -139,6 +139,7 @@ tag
 |  W                             4
 door 4 slay
 lock graumok / graumok / graumok
+fill bottle
 proof 1 4 11 2j3ddjp3jxG
 
 screen jar6

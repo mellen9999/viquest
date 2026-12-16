@@ -140,6 +140,8 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
     int how = k < 0 ? d->cut : w->wave[d->wave + k].cut, it = how == CUT_BLOCK ? IT_LANTERN : how - CUT_ITEM;
     if (how && !(d->kit >> it & 1)) return fail(w, d, "cut asks for an item the kit does not hold");
   }
+  if (d->fill && !(d->kit >> (d->fill - CUT_ITEM) & 1)) return fail(w, d, "fill asks for an item the kit does not hold");
+  if (d->fill && !d->nlock) return fail(w, d, "fill, and no lock to fill");
   if ((picks > 0) != (d->pick != PK_NONE)) return fail(w, d, "a pick line and K tags go together");
   return true;
 }
@@ -256,6 +258,11 @@ bool world_parse(World *w, const char *src) {
       int it = item_find(arg), how = !strcmp(arg, "block") ? CUT_BLOCK : it >= 0 ? CUT_ITEM + it : CUT_ANY;
       if (!how) return fail(w, d, "cut wants an item, or block");
       *(wv ? &wv->cut : &d->cut) = how;
+    }
+    else if (!strcmp(key, "fill")) { // fill ITEM: a lock here takes only what a stroke of that item puts in it
+      word(s, arg, sizeof arg);
+      if (item_find(arg) < 0) return fail(w, d, "fill wants an item");
+      d->fill = CUT_ITEM + item_find(arg);
     }
     else if (!strcmp(key, "pair")) word(s, d->pair_name, sizeof d->pair_name); // pair SCREEN: its beacons and this one's must burn at once
     else if (!strcmp(key, "lock")) { // lock TEXT: what the next lock must read. " / " stands for a row end

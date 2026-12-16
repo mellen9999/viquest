@@ -75,6 +75,7 @@ typedef struct {
   int dark;                   // a lit lamp or beacon here goes out after this many ticks, 0 never
   bool night;                 // no light here but the hero's own: a foe is cut only by a stroke made over a selection
   int cut;                    // CUT_*: how a boss here must be cut, until a wave says its own
+  int fill;                   // CUT_ITEM + IT_*: a lock here takes only what a stroke of that item puts in it. 0: any
   int pair;                   // the screen whose beacons answer this one's: both rooms must burn at once. -1 none
   char pair_name[16];
   int wave, nwave;            // its waves, in order, in World.wave: a `then` line each

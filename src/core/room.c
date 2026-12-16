@@ -308,6 +308,7 @@ bool room_cut_how(const Game *g, char *to, int n) {
   static const char *const how[IT_N] = {
     [IT_TALLY] = "a number, then the cut",
     [IT_BLADE] = "d, then a move",
+    [IT_STRIDE] = "d, then } or {",
     [IT_QUILL] = "c, then a move: cut and write in one",
     [IT_LENS] = "d or c, then i or a, and what holds it",
     [IT_STONE] = "d, then / and a name",
@@ -326,18 +327,43 @@ bool room_cut_how(const Game *g, char *to, int n) {
 bool room_watched(const Game *g) {
   for (int i = 1; i <= g->nth; i++)
     if (g->th[i].hp && (is_foe(g->th[i].kind) || g->th[i].kind == KD_FRIEND)) return true;
-  return false;
+  return g->w.scr[g->scr].fill != 0;
 }
 
 // the room's say in what a key did, by the text as it was before it. a stroke is turned away when it
 //   took a letter from a foe with no light on it, where there is no light but the hero's own
 //   took a letter from a boss that gives only to one kind of stroke, and was not that kind
+//   put into a lock that takes only what one item puts there, with no key of that item. cutting out of one is free
 //   took a letter from a friend
 //   killed one part of a boss in parts and left another standing: one beast, one stroke
-// in that order. the first two cost nothing and say what the room wants, the last two cost a heart.
+// in that order. the first three cost nothing and say what the room wants, the last two cost a heart.
 // asked twice of every key: when vi is done with it, and again when the walls and the void have had theirs,
 // for a letter pushed into them is gone like one that was cut
-enum { TURN_NONE, TURN_DARK, TURN_CUT, TURN_FRIEND, TURN_LASH };
+enum { TURN_NONE, TURN_DARK, TURN_CUT, TURN_FILL, TURN_FRIEND, TURN_LASH };
+// what stands between a lock's posts in a text, row ends and all. false: the lock is not whole there
+static bool held(const Buf *b, int id, char *to, int max) {
+  int n = 0, posts = 0;
+  for (int r = 0; r < b->n; r++) {
+    for (int c = 0; c < b->row[r].len; c++) {
+      const Cell *x = &b->row[r].c[c];
+      if (x->kind == KD_LOCK && x->id == id) posts++;
+      else if (posts == 1 && n < max - 2) to[n++] = x->ch;
+    }
+    if (posts == 1 && n < max - 2) to[n++] = '\n';
+  }
+  to[n] = 0;
+  return posts == 2;
+}
+
+// is `now` what is left of `was` when letters are only taken out
+static bool only_cut(const char *was, const char *now) {
+  for (; *now; was++) {
+    if (!*was) return false;
+    if (*was == *now) now++;
+  }
+  return true;
+}
+
 static int turns(const Game *g, const Buf *was, int *who) {
   int had[MAX_THING] = {0}, has[MAX_THING] = {0};
   const Buf *b = &g->vi.buf;
@@ -361,6 +387,10 @@ static int turns(const Game *g, const Buf *was, int *who) {
   bool made = cut == CUT_BLOCK ? g->vi.lit == K_CTRL_V : cut && (g->vi.used & item_keys(1u << (cut - CUT_ITEM)));
   if (foe && g->w.scr[g->scr].night && !g->vi.lit) return *who = foe, TURN_DARK;
   if (boss && cut && !made) return *who = boss, TURN_CUT;
+  int fill = g->w.scr[g->scr].fill;
+  static char before[BUF_ROWS * (BUF_COLS + 1) + 2], after[BUF_ROWS * (BUF_COLS + 1) + 2];
+  for (int i = 1; fill && i <= g->nth && !(g->vi.used & item_keys(1u << (fill - CUT_ITEM))); i++)
+    if (g->th[i].kind == KD_LOCK && held(was, i, before, sizeof before) && held(b, i, after, sizeof after) && !only_cut(before, after)) return *who = i, TURN_FILL;
   if (friend) return *who = friend, TURN_FRIEND;
   if (fell && stands) return *who = stands, TURN_LASH;
   return TURN_NONE;
@@ -378,6 +408,8 @@ bool room_turned(Game *g) {
     char how[80];
     room_cut_how(g, how, sizeof how);
     game_say(g, "your stroke slides off the %s. here it gives only to %s.", name, how);
+  } else if (why == TURN_FILL) {
+    game_say(g, "the lock takes only what the %s pours: p, after a cut or a copy. nothing written by hand holds in it.", item_name[g->w.scr[g->scr].fill - CUT_ITEM]);
   } else if (why == TURN_FRIEND) {
     hurt(g, "the %s is no foe of yours. your stroke is turned away.", name);
   } else {
@@ -629,6 +661,8 @@ void room_tell(Game *g, int id) {
   if (g->th[id].wound) game_say(g, "this lock reads true.");
   else if (!line[0]) game_say(g, "this lock wants to stand empty.");
   else game_say(g, "this lock wants to read: %s", line);
+  int fill = g->w.scr[g->scr].fill;
+  if (fill && !g->th[id].wound) game_say(g, "and it takes only what the %s pours.", item_name[fill - CUT_ITEM]);
 }
 
 static void blank_kind(Game *g, int kind) {
