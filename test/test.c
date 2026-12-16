@@ -662,6 +662,24 @@ static void test_waves(void) {
   CHECK(g.wave == 0 && room_foes(&g) == 0, "wave: a root once beaten came back in parts again");
 }
 
+// the map card: how many of a glyph the map itself holds, and whether the card says some words anywhere
+static int on_map(const Screen *s, int ch) {
+  int n = 0;
+  for (int r = 4; r < SCR_H - 4; r++)
+    for (int c = 2; c < SCR_W - 2; c++) n += s->px[r][c].ch == ch;
+  return n;
+}
+
+static bool card_says(const Screen *s, const char *t) {
+  for (int r = 0; r < SCR_H; r++) {
+    char row[SCR_W + 1];
+    for (int c = 0; c < SCR_W; c++) row[c] = s->px[r][c].ch >= 32 && s->px[r][c].ch < 127 ? (char)s->px[r][c].ch : '#';
+    row[SCR_W] = 0;
+    if (strstr(row, t)) return true;
+  }
+  return false;
+}
+
 static void test_grid(void) {
   static Buf first;
   static Screen s;
@@ -685,12 +703,21 @@ static void test_grid(void) {
   in_room("stair1", "kkbkkk"); // the pillar, the plinth, the north door
   int stair1 = g.scr, z = g.w.scr[stair1].zid;
   CHECK(g.scr == stair1 && game_said(&g, "wants a sigil"), "grid: a sigil door let a hero with no sigil through");
+  // the map says which way a sigil still shuts by its glyph. by colour alone, a screen with none is told nothing
+  feed(":map<CR>");
+  game_draw(&g, &s);
+  CHECK(on_map(&s, 'x') == 1 && card_says(&s, "x sealed"), "grid: the map marks %d ways out of stair1 as shut by a sigil, not 1, or its legend does not name the mark", on_map(&s, 'x'));
+  feed("<Esc>");
   g.sigils[z] = 1;
   feed("jk");
   int past = g.scr;
   CHECK(past != stair1 && g.sigils[z] == 0 && game_said(&g, "the sigil fits"), "grid: a sigil did not open its door");
   feed("kj");
   CHECK(g.scr == stair1, "grid: the sigil door did not open from the far side");
+  feed(":map<CR>");
+  game_draw(&g, &s);
+  CHECK(on_map(&s, 'x') == 0, "grid: the map still marks a way as shut after its sigil was spent");
+  feed("<Esc>");
   feed("jk");
   CHECK(g.scr == past && g.sigils[z] == 0, "grid: an opened sigil door asked for a sigil again");
   feed("j");
@@ -712,10 +739,14 @@ static void test_grid(void) {
   CHECK(g.state == ST_CARD && g.card == CARD_MAP, "grid: :map did not open the map");
   game_draw(&g, &s);
   check_screen(&s);
-  int rooms = 0;
-  for (int r = 0; r < SCR_H; r++)
-    for (int c = 0; c < SCR_W; c++) rooms += s.px[r][c].ch == G_ROOM || s.px[r][c].ch == '@' || s.px[r][c].ch == 'c' || s.px[r][c].ch == G_HEART;
+  int dots = on_map(&s, G_DOT), rooms = dots + on_map(&s, G_ROOM) + on_map(&s, '@') + on_map(&s, 'c') + on_map(&s, G_HEART) + on_map(&s, '>');
   CHECK(rooms >= 7, "grid: with the chart the map shows every room (%d drawn)", rooms);
+  // a room on the chart that no one has walked is a dot, and a walked one a square: said by the glyph, not by blue
+  CHECK(dots > 0 && on_map(&s, G_ROOM) == 0 && card_says(&s, "not walked"), "grid: of the rooms only the chart knows, %d are dots and %d squares, or the legend does not name the dot", dots, on_map(&s, G_ROOM));
+  for (int i = 0; i < g.w.n; i++)
+    if (g.w.scr[i].zid == z) g.seen[i] = 1;
+  game_draw(&g, &s);
+  CHECK(on_map(&s, G_DOT) == 0 && on_map(&s, G_ROOM) == dots, "grid: walked, %d rooms are still dots and %d are squares, of %d", on_map(&s, G_DOT), on_map(&s, G_ROOM), dots);
   feed("<Esc>");
   CHECK(g.state == ST_PLAY, "grid: esc did not close the map");
 }

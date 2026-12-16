@@ -155,7 +155,9 @@ static void map(const Game *g, Screen *s, Lay l) {
 }
 
 // the zone as a grid of rooms, two cells a room: the room, and the door to its east. the row between
-// two rows of rooms holds the doors south. only rooms the hero has seen, until the chart is found
+// two rows of rooms holds the doors south. only rooms the hero has seen, until the chart is found.
+// a way a sigil still shuts is an x, and a room the chart knows that no one has walked is a dot: said by the
+// glyph, since a screen with no colour is told nothing by yellow and blue
 static void minimap(const Game *g, Screen *s, int top, int left, int h, int w) {
   const ScrDef *cur = &g->w.scr[g->scr];
   int z = cur->zid, x0 = 99, x1 = -99, y0 = 99, y1 = -99;
@@ -186,7 +188,7 @@ static void minimap(const Game *g, Screen *s, int top, int left, int h, int w) {
       if (!o->used || !g->w.scr[o->to_scr].placed || g->w.scr[o->to_scr].zid != z) continue;
       bool shut = o->sigil && !(g->unlocked[i] >> k & 1);
       if (o->crack && !(g->unlocked[i] >> k & 1)) continue; // no one has drawn a way through a wall
-      MPUT(r + dr[k], c + dc[k], dr[k] ? G_V : G_H, shut ? C_YELLOW : C_WHITE, 0);
+      MPUT(r + dr[k], c + dc[k], shut ? 'x' : dr[k] ? G_V : G_H, shut ? C_YELLOW : C_WHITE, 0);
     }
   }
   for (int i = 0; i < g->w.n; i++) { // rooms after doors: a room is never hidden by a door's stub
@@ -196,7 +198,7 @@ static void minimap(const Game *g, Screen *s, int top, int left, int h, int w) {
     if (i == g->scr) MPUT(r, c, '@', C_WHITE, A_REV | A_BOLD);
     else if (d->chest >= 0 && !g->chest_taken[i]) MPUT(r, c, 'c', C_YELLOW, A_BOLD);
     else if (d->has_heart && !g->heart_taken[i]) MPUT(r, c, G_HEART, C_RED, A_BOLD);
-    else MPUT(r, c, leads_out(&g->w, d) ? '>' : G_ROOM, g->seen[i] ? C_WHITE : C_BLUE, 0);
+    else MPUT(r, c, leads_out(&g->w, d) ? '>' : g->seen[i] ? G_ROOM : G_DOT, g->seen[i] ? C_WHITE : C_BLUE, 0);
   }
 #undef MPUT
 }
@@ -408,6 +410,10 @@ static void mapcard(const Game *g, Screen *s) {
     int c = text(s, LAST - 1, 2, "@ you   c chest   ", C_WHITE, 0);
     put(s, LAST - 1, c, G_HEART, C_RED, A_BOLD);
     text(s, LAST - 1, c + 1, " heart   > way out", C_WHITE, 0);
+    c = text(s, LAST - 2, 2, "x", C_YELLOW, 0);
+    c = text(s, LAST - 2, c, " sealed   ", C_WHITE, 0);
+    put(s, LAST - 2, c, G_DOT, C_BLUE, 0);
+    text(s, LAST - 2, c + 1, " not walked", C_WHITE, 0);
   } else {
     text(s, 4, 2, "no one has drawn this place yet.", C_WHITE, 0);
   }
