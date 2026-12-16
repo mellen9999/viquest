@@ -18,7 +18,10 @@ STAMP := build/stamp
 
 NEED := -std=c11 -D_DEFAULT_SOURCE -Isrc/core -DVIQUEST_VERSION='"$(VERSION)"' -DVIQUEST_COMMIT='"$(COMMIT)"'
 WARN := -Wall -Wextra -Wshadow -Wvla -Wstrict-prototypes
-DEBUG := -O1 -g -Werror -fsanitize=address,undefined -fno-omit-frame-pointer
+# the sanitizers, where the compiler can link them. a libc that ships none (musl) runs the same tests without.
+# asked once, and only by a target that builds for the tests
+SAN = $(eval SAN := $(shell mkdir -p build && echo 'int main(void) { return 0; }' | $(CC) -fsanitize=address,undefined -x c -o build/san - 2>/dev/null && echo -fsanitize=address,undefined))$(SAN)
+DEBUG = -O1 -g -Werror $(SAN) -fno-omit-frame-pointer
 CFLAGS ?= -O2
 
 all: build/debug/viquest build/debug/viquest-test build/debug/viquest-pty
@@ -26,7 +29,7 @@ all: build/debug/viquest build/debug/viquest-test build/debug/viquest-pty
 # changes when the version, commit, compiler or flags do, so a binary never keeps an old stamp
 $(STAMP): FORCE
 	@mkdir -p build
-	@echo '$(VERSION) $(COMMIT) $(CC) $(CFLAGS) $(LDFLAGS)' | cmp -s - $@ || echo '$(VERSION) $(COMMIT) $(CC) $(CFLAGS) $(LDFLAGS)' > $@
+	@[ "$$(cat $@ 2>/dev/null)" = '$(VERSION) $(COMMIT) $(CC) $(CFLAGS) $(LDFLAGS)' ] || echo '$(VERSION) $(COMMIT) $(CC) $(CFLAGS) $(LDFLAGS)' > $@
 FORCE:
 
 # the screens, embedded as a byte array. plain awk, so busybox can build it
@@ -60,6 +63,7 @@ static: $(GEN)
 # vim's answers are 30 MB and only the tests read them, so a release tarball leaves them out
 test: all
 	@[ -f test/golden.txt ] || { echo "viquest: test/golden.txt (vim's answers) is not in a release tarball. clone the repo to run the tests. a build proves itself without them: viquest --selfcheck" >&2; exit 1; }
+	@[ -n '$(SAN)' ] || echo "viquest: this compiler links no sanitizers. the tests run without them" >&2
 	build/debug/viquest-test test/golden.txt
 	build/debug/viquest --selfcheck
 	build/debug/viquest-pty build/debug/viquest test/terms.txt
