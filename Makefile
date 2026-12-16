@@ -21,7 +21,7 @@ WARN := -Wall -Wextra -Wshadow -Wvla -Wstrict-prototypes
 DEBUG := -O1 -g -Werror -fsanitize=address,undefined -fno-omit-frame-pointer
 CFLAGS ?= -O2
 
-all: build/debug/viquest build/debug/viquest-test
+all: build/debug/viquest build/debug/viquest-test build/debug/viquest-pty
 
 # changes when the version, commit, compiler or flags do, so a binary never keeps an old stamp
 $(STAMP): FORCE
@@ -42,6 +42,11 @@ build/debug/viquest-test: $(CORE) test/test.c $(GEN) $(HDR) $(STAMP)
 	@mkdir -p $(@D)
 	$(CC) $(NEED) $(WARN) $(DEBUG) -o $@ $(CORE) test/test.c $(GEN)
 
+# the far end of the wire, for the tests: terminals tmux cannot pretend to be
+build/debug/viquest-pty: test/pty.c $(STAMP)
+	@mkdir -p $(@D)
+	$(CC) -std=c11 $(WARN) $(DEBUG) -o $@ test/pty.c
+
 build/release/viquest: $(CORE) $(TTY) $(GEN) $(HDR) $(STAMP)
 	@mkdir -p $(@D)
 	$(CC) $(NEED) $(WARN) $(CFLAGS) -o $@ $(CORE) $(TTY) $(GEN) $(LDFLAGS)
@@ -57,6 +62,7 @@ test: all
 	@[ -f test/golden.txt ] || { echo "viquest: test/golden.txt (vim's answers) is not in a release tarball. clone the repo to run the tests. a build proves itself without them: viquest --selfcheck" >&2; exit 1; }
 	build/debug/viquest-test test/golden.txt
 	build/debug/viquest --selfcheck
+	build/debug/viquest-pty build/debug/viquest
 
 lint:
 	tools/lint.sh

@@ -1,0 +1,301 @@
+// the far end of the wire, played by a pty: the terminals tmux cannot pretend to be. one that is not utf-8
+// under a locale that says it is, one that never answers, one set to 8-bit controls, a line with its own
+// parity, old glass with no colour, and the ones that cannot draw the game at all.
+//   viquest-pty BINARY
+#define _XOPEN_SOURCE 700
+#define _DARWIN_C_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <poll.h>
+#include <signal.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/wait.h>
+#include <termios.h>
+#include <time.h>
+#include <unistd.h>
+
+static const char *bin;
+static char state[64];             // a save directory of the test's own
+static int fd = -1;                // the terminal's side
+static pid_t pid;
+static unsigned char out[1 << 18]; // everything the game has sent
+static size_t out_n, asked;        // asked: how far that has been searched for the question
+static int answer;                 // the column this terminal says its cursor is in after the probe. 0: it never says
+static bool hold;                  // it answers only once let go
+static struct termios before;      // the line as the game finds it
+static int checks, failed;
+
+#define CHECK(ok, ...) \
+  do { \
+    checks++; \
+    if (!(ok)) { \
+      failed++; \
+      printf("FAIL %s:%d: ", __FILE__, __LINE__); \
+      printf(__VA_ARGS__); \
+      putchar('\n'); \
+    } \
+  } while (0)
+
+static long now_ms(void) {
+  struct timespec t;
+  clock_gettime(CLOCK_MONOTONIC, &t);
+  return t.tv_sec * 1000L + t.tv_nsec / 1000000L;
+}
+
+static long find(const char *what, size_t n, size_t from) {
+  for (size_t i = from; i + n <= out_n; i++)
+    if (!memcmp(out + i, what, n)) return (long)i;
+  return -1;
+}
+
+static void send(const char *s, size_t n) {
+  if (write(fd, s, n) != (ssize_t)n) CHECK(false, "could not type into the terminal");
+}
+
+// read what the game sends for up to ms, and answer the question a terminal answers
+static void pump(int ms) {
+  struct pollfd p = {fd, POLLIN, 0};
+  if (poll(&p, 1, ms) > 0 && out_n < sizeof out) {
+    ssize_t n = read(fd, out + out_n, sizeof out - out_n);
+    if (n > 0) out_n += (size_t)n;
+  }
+  long q = find("\x1b[6n", 4, asked);
+  if (q >= 0 && answer && !hold) {
+    char r[24];
+    send(r, (size_t)snprintf(r, sizeof r, "\x1b[1;%dR", answer));
+    asked = (size_t)q + 4;
+  }
+}
+
+// true once the game has sent this text after `from`, within ms
+static bool shows(const char *text, size_t from, int ms) {
+  for (long end = now_ms() + ms; find(text, strlen(text), from) < 0;) {
+    if (now_ms() > end) return false;
+    pump(20);
+  }
+  return true;
+}
+
+static void type(const char *keys) {
+  send(keys, strlen(keys));
+  pump(150);
+}
+
+// run the game on a fresh pty, 80 by 24, with nothing in its environment but these
+static void start(const char *term, const char *lang, int col, tcflag_t iflag) {
+  out_n = asked = 0;
+  answer = col;
+  hold = false;
+  fd = posix_openpt(O_RDWR | O_NOCTTY);
+  if (fd < 0 || grantpt(fd) || unlockpt(fd)) {
+    perror("pty");
+    exit(2);
+  }
+  const char *name = ptsname(fd);
+  int line = open(name, O_RDWR | O_NOCTTY);
+  struct termios t;
+  struct winsize ws = {24, 80, 0, 0};
+  if (line < 0 || tcgetattr(line, &t)) {
+    perror("pty line");
+    exit(2);
+  }
+  t.c_iflag |= iflag;
+  tcsetattr(line, TCSANOW, &t);
+  tcgetattr(line, &before);
+  ioctl(line, TIOCSWINSZ, &ws);
+  pid = fork();
+  if (pid < 0) {
+    perror("fork");
+    exit(2);
+  }
+  if (!pid) {
+    setsid();
+    int tty = open(name, O_RDWR); // the first terminal a session leader opens is its own
+    if (tty < 0) _exit(126);
+    dup2(tty, 0);
+    dup2(tty, 1);
+    dup2(tty, 2);
+    for (int i = 3; i < 64; i++) close(i);
+    char e_term[64], e_lang[64], e_state[96];
+    snprintf(e_term, sizeof e_term, "TERM=%s", term);
+    snprintf(e_lang, sizeof e_lang, "LANG=%s", lang);
+    snprintf(e_state, sizeof e_state, "XDG_STATE_HOME=%s", state);
+    char *env[] = {e_term, e_lang, e_state, NULL};
+    char *argv[] = {(char *)bin, NULL};
+    execve(bin, argv, env);
+    _exit(127);
+  }
+  close(line);
+}
+
+// the game's exit status once it has gone, -1 if it would not go. what it sent on the way out is kept
+static int gone(void) {
+  int status = 0;
+  for (long end = now_ms() + 5000; now_ms() < end;) {
+    pump(20);
+    if (waitpid(pid, &status, WNOHANG) == pid) {
+      for (int i = 0; i < 10; i++) pump(10);
+      close(fd);
+      return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+    }
+  }
+  kill(pid, SIGKILL);
+  waitpid(pid, &status, 0);
+  close(fd);
+  return -1;
+}
+
+static bool high_after(size_t from) { // a byte past ascii
+  for (size_t i = from; i < out_n; i++)
+    if (out[i] >= 0x80) return true;
+  return false;
+}
+
+// a style with a colour in it: esc [ ... m holding 30-37 or 40-47
+static bool coloured(void) {
+  for (size_t i = 0; i + 2 < out_n; i++) {
+    if (out[i] != 0x1b || out[i + 1] != '[') continue;
+    size_t j = i + 2;
+    int v = 0;
+    bool any = false;
+    for (; j < out_n && (out[j] == ';' || (out[j] >= '0' && out[j] <= '9')); j++) {
+      if (out[j] != ';') {
+        v = v * 10 + (out[j] - '0');
+        continue;
+      }
+      any |= (v >= 30 && v <= 37) || (v >= 40 && v <= 47);
+      v = 0;
+    }
+    if (j < out_n && out[j] == 'm' && (any || (v >= 30 && v <= 37) || (v >= 40 && v <= 47))) return true;
+  }
+  return false;
+}
+
+// leaving wipes the picture, puts the cursor back and hands the first screen back, in that order and last of all
+static bool left_clean(void) {
+  static const char bye[] = "\x1b[0m\x1b[H\x1b[2J\x1b[?25h\x1b[?1049l";
+  size_t n = sizeof bye - 1;
+  return out_n >= n && !memcmp(out + out_n - n, bye, n);
+}
+
+int main(int argc, char **argv) {
+  if (argc != 2) return puts("usage: viquest-pty BINARY"), 2;
+  bin = argv[1];
+  snprintf(state, sizeof state, "/tmp/viquest-pty-XXXXXX");
+  if (!mkdtemp(state)) return perror("mkdtemp"), 2;
+  static const char box[] = "\xe2\x94\x8c"; // the frame's corner, as utf-8
+
+  // the locale says utf-8 and the terminal is latin-1: it draws the probe's two bytes as two characters
+  start("xterm", "en_US.UTF-8", 3, 0);
+  CHECK(shows("enter", 0, 3000), "latin-1 terminal: no title");
+  long q = find("\x1b[6n", 4, 0);
+  CHECK(q >= 0, "latin-1 terminal: it was never asked whether it reads utf-8");
+  CHECK(q >= 0 && !high_after((size_t)q), "latin-1 terminal: bytes past ascii were sent to a terminal that said it does not read utf-8");
+  CHECK(find("+--", 3, 0) >= 0, "latin-1 terminal: no ascii frame");
+  type("q");
+  CHECK(gone() == 0 && left_clean(), "latin-1 terminal: q at the title did not leave cleanly");
+
+  start("xterm", "en_US.UTF-8", 2, 0);
+  CHECK(shows("enter", 0, 3000) && find(box, 3, 0) >= 0, "utf-8 terminal: no box glyphs for a terminal that said it reads utf-8");
+  type("q");
+  CHECK(gone() == 0, "utf-8 terminal: q did not quit");
+
+  // silence decides nothing: the locale's word stands, and the wait is short
+  long t0 = now_ms();
+  start("xterm", "en_US.UTF-8", 0, 0);
+  CHECK(shows("enter", 0, 3000) && find(box, 3, 0) >= 0, "silent terminal: the locale's word did not stand");
+  CHECK(now_ms() - t0 < 2000, "silent terminal: the title took %ld ms", now_ms() - t0);
+  type("q");
+  CHECK(gone() == 0, "silent terminal: q did not quit");
+
+  // a key typed before the terminal answers is still a key. then the keys a terminal set to 8-bit controls sends
+  start("xterm", "en_US.UTF-8", 2, 0);
+  hold = true;
+  CHECK(shows("\x1b[6n", 0, 3000), "typed early: the terminal was not asked");
+  type("\r");
+  hold = false;
+  CHECK(shows("the hut", 0, 3000), "typed early: enter, typed before the terminal answered, was lost");
+  size_t mark = out_n;
+  type("\x1b[12;40R"); // a cursor report that comes late is an answer, not an arrow
+  CHECK(!shows("arrows", mark, 300), "8-bit keys: a late cursor report was taken for an arrow key");
+  type("\x9b" "A"); // the up arrow, as one csi byte and a letter
+  CHECK(shows("arrows", mark, 2000), "8-bit keys: csi A was not taken for an arrow");
+  CHECK(find("INSERT", 6, mark) < 0, "8-bit keys: the A of an arrow was typed as a key");
+  mark = out_n;
+  type("\x8f" "B"); // the down arrow in application mode: ss3 and a letter
+  CHECK(shows("arrows", mark, 2000), "8-bit keys: ss3 B was not taken for an arrow");
+  mark = out_n;
+  type("\xc3\xa9" "\xe2\x82\xac"); // letters that are not ascii: swallowed whole, tails and all
+  CHECK(!shows("arrows", mark, 300) && find("INSERT", 6, mark) < 0, "8-bit keys: a utf-8 letter was typed as keys");
+  type(":q\r");
+  CHECK(gone() == 0 && left_clean(), "8-bit keys: :q did not leave cleanly");
+
+  // old glass under a utf-8 locale: not asked, no colour, nothing past ascii, and the hero is its cursor
+  start("vt320", "en_US.UTF-8", 3, 0);
+  CHECK(shows("enter", 0, 3000), "vt320: no title");
+  CHECK(find("\x1b[6n", 4, 0) < 0, "vt320: old glass was asked about utf-8, which costs a slow line time");
+  type("\r");
+  CHECK(shows("the hut", 0, 3000), "vt320: enter did not start");
+  CHECK(shows("\x1b[?25h", 0, 1000), "vt320: the cursor was not switched on to be the hero");
+  CHECK(!high_after(0), "vt320: bytes past ascii");
+  CHECK(!coloured(), "vt320: a colour was sent to a terminal with none");
+  type(":q\r");
+  CHECK(gone() == 0 && left_clean(), "vt320: :q did not leave cleanly");
+
+  start("xterm", "en_US.UTF-8", 2, 0);
+  CHECK(shows("enter", 0, 3000) && coloured(), "xterm: no colour for a terminal that has it");
+  type("q");
+  gone();
+
+  // the name is no glob: vt520 and wy520 are mono glass, vt525 has colour, and none of them is a vt52
+  static const struct { const char *term; bool colour; } plays[] = {{"vt520", false}, {"wy520", false}, {"wyse520", false}, {"wy185", false}, {"vt100", false}, {"xterm-mono", false}, {"vt525", true}, {"wy370", true}, {"vte-256color", true}};
+  for (unsigned i = 0; i < sizeof plays / sizeof *plays; i++) {
+    start(plays[i].term, "C", 2, 0);
+    CHECK(shows("enter", 0, 3000), "%s: no title", plays[i].term);
+    CHECK(coloured() == plays[i].colour, "%s: colour is %s", plays[i].term, plays[i].colour ? "missing" : "sent to a terminal with none");
+    CHECK(!high_after(0), "%s: bytes past ascii under LANG=C", plays[i].term);
+    type("q");
+    CHECK(gone() == 0, "%s: q did not quit", plays[i].term);
+  }
+
+  // a terminal with no esc [ is told so in plain words, and is sent no code at all
+  static const char *const cannot[] = {"vt52", "vt52-x", "vt50h", "dumb", "wy60", "wyse50", "wy325-25"};
+  for (unsigned i = 0; i < sizeof cannot / sizeof *cannot; i++) {
+    start(cannot[i], "C", 2, 0);
+    CHECK(gone() == 2, "%s: a terminal that cannot draw the game was not turned away with 2", cannot[i]);
+    CHECK(find("\x1b", 1, 0) < 0, "%s: an escape code was sent to a terminal that cannot read one", cannot[i]);
+    CHECK(find("vt100", 5, 0) >= 0, "%s: it was not told what would work", cannot[i]);
+  }
+
+  // the line's own settings: seven bits and a parity stay (the stripping and the checking of them are the
+  // line's), ^S is switched off on a pty and back on at the end, and nothing is left changed
+  struct termios during, after;
+  start("xterm", "C", 2, ISTRIP | INPCK | IXON);
+  CHECK(shows("enter", 0, 3000), "line: no title");
+  tcgetattr(fd, &during);
+  CHECK((during.c_iflag & (ISTRIP | INPCK)) == (ISTRIP | INPCK), "line: the game changed how the line strips and checks its bits");
+  CHECK(during.c_cflag == before.c_cflag, "line: the game changed the size or the parity of a character");
+  CHECK(!(during.c_iflag & IXON) && !(during.c_lflag & (ICANON | ECHO | ISIG)), "line: not raw, or ^S can still freeze a pty");
+  type("q");
+  // the pty must still be open to be asked: wait for the game alone, then look
+  int status = 0;
+  for (long end = now_ms() + 5000; now_ms() < end && waitpid(pid, &status, WNOHANG) != pid;) pump(20);
+  tcgetattr(fd, &after);
+  CHECK(after.c_iflag == before.c_iflag && after.c_oflag == before.c_oflag && after.c_lflag == before.c_lflag && after.c_cflag == before.c_cflag, "line: the terminal was not put back how it was");
+  close(fd);
+
+  char save[96];
+  snprintf(save, sizeof save, "%s/viquest/save", state);
+  unlink(save);
+  snprintf(save, sizeof save, "%s/viquest/save.tmp", state);
+  unlink(save);
+  snprintf(save, sizeof save, "%s/viquest", state);
+  rmdir(save);
+  rmdir(state);
+  printf("pty: %d checks, %d failed\n", checks, failed);
+  return failed != 0;
+}
