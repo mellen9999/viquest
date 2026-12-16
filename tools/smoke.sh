@@ -4,8 +4,11 @@
 set -eu
 cd "$(dirname "$0")/.."
 BIN=${1:-build/debug/viquest}
-S="tmux -L vqsmoke-$$"
+for tool in tmux pkill; do
+  command -v "$tool" >/dev/null || { echo "smoke: needs $tool, and it is not installed" >&2; exit 2; }
+done
 STATE=$(mktemp -d)
+S="tmux -S $STATE/tmux" # a server of its own, on a socket of its own: no other tmux is touched, and none has to be allowed
 trap 'rm -rf "$STATE"' EXIT
 n=0
 fail() { echo "smoke FAIL: $1" >&2; $S capture-pane -p -t s >&2 2>/dev/null || true; $S kill-server 2>/dev/null || true; exit 1; }
@@ -22,10 +25,11 @@ await() { # a pattern: wait until the screen shows it, half a minute at most. a 
 }
 keys() { $S send-keys -t s -l "$1"; sleep 0.3; }
 enter() { $S send-keys -t s Enter; sleep 0.3; }
-has() { n=$((n + 1)); $S capture-pane -p -t s | grep -qF -- "$1" || fail "$2 (wanted: $1)"; }
+late() { i=$((i + 1)); [ "$i" -gt 50 ] || sleep 0.2; [ "$i" -le 50 ]; } # what must come is waited for, ten seconds at most
+has() { n=$((n + 1)); i=0; until $S capture-pane -p -t s | grep -qF -- "$1"; do late || fail "$2 (wanted: $1)"; done; }
 hasnt() { n=$((n + 1)); if $S capture-pane -p -t s | grep -qF -- "$1"; then fail "$2 (did not want: $1)"; fi; }
 E=$(printf '\033')
-drawn() { n=$((n + 1)); $S capture-pane -p -e -t s | grep -q -- "$E\[[0-9;]*$1" || fail "$2"; } # a style's last number and m, then the text it is on
+drawn() { n=$((n + 1)); i=0; until $S capture-pane -p -e -t s | grep -q -- "$E\[[0-9;]*$1"; do late || fail "$2"; done; } # a style's last number and m, then the text it is on
 cursor() { $S display-message -p -t s "$1"; }
 
 UTF="LANG=en_US.UTF-8 TERM=xterm-256color"
