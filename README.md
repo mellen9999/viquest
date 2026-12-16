@@ -131,8 +131,10 @@ the surface (three dungeons, four finds along the road), then under it the scrip
 make test      # engine vs vim's answers, room proofs, gate, grid and rule checks, full replay, saves, fuzz (every hint the shade gives is replayed)
 make smoke     # drives the real binary in tmux: sizes, terminals, the save file, the whole game typed in
                # (make test also plays the terminals tmux cannot be: latin-1, 8-bit keys, one that never answers)
+               # and reads every DEC and wyse terminal name the terminfo database has (test/terms.txt)
 make lint      # core stays pure, ansi 0-7 only, data is ascii
 make golden    # re-ask vim: nvim here, or VIQUEST_NVIM (tools/oracle.Dockerfile), or a machine named in VIQUEST_ORACLE
+make terms     # record the terminfo database's word on those terminals again (needs ncurses)
 make static    # one static binary at ./viquest
 tools/release.sh 1.2.3   # prove the tree, build the static binary, tag, push, publish the release
 tools/aur.sh             # after a release: point the arch package at it. `tools/aur.sh push` publishes it
