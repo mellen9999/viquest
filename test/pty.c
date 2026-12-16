@@ -403,9 +403,13 @@ int main(int argc, char **argv) {
   mark = out_n;
   type("v");
   CHECK(shows(" VISUAL ", mark, SOON), "the light: v lit nothing, so the planted save did not hand over the lantern");
+  // in the light the hero is the one cell not lit, on bare ground too: a steady block cursor there would be a
+  // reverse @ in a reverse bar, and going off and on with every step from ground to word tells nothing
+  CHECK(shows("\x1b[?25l", mark, SOON), "the light: on lit bare ground the cursor was not put away");
   mark = out_n;
   type("l");
-  CHECK(shows("\x1b[0;1;4mh", mark, SOON) && shows("\x1b[?25l", mark, SOON), "the light: on the lit h of the hay the hero is not that letter plain and underlined, with the cursor put away");
+  CHECK(shows("\x1b[0;1;4mh", mark, SOON), "the light: on the lit h of the hay the hero is not that letter plain and underlined");
+  CHECK(find("\x1b[?25h", 6, mark) < 0, "the light: the cursor came back on the lit h of the hay");
   CHECK(shows("\x1b[0;7m.", mark, SOON), "the light: the ground the hero lit and left is not in reverse");
   mark = out_n;
   type("l");
@@ -419,6 +423,9 @@ int main(int argc, char **argv) {
   CHECK(shows("\x1b[0;1;4;7mh", mark, SOON) && shows("\x1b[0;1;4;7my", mark, SOON), "the light: under V the hay either side of the hero is not in reverse and underlined");
   CHECK(find("\x1b[?25h", 6, mark) < 0, "the light: the cursor came back under V, with the hero on the hay");
   type("\x1b");
+  mark = out_n;
+  type("hh"); // off the hay, the light out: bare ground again
+  CHECK(shows("\x1b[0;1m@", mark, SOON) && shows("\x1b[?25h", mark, SOON), "the light: out of it and off the hay, the hero is not the cursor on a plain @ again");
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "the light: :q did not leave cleanly");
   unlink(save);

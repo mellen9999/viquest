@@ -1215,6 +1215,14 @@ static const Px *in_pane(const Screen *s, int ch) {
   return NULL;
 }
 
+// the one cell that says the hero stands there
+static const Px *hero(const Screen *s) {
+  for (int r = 0; r < SCR_H; r++)
+    for (int c = 0; c < SCR_W; c++)
+      if (s->px[r][c].attr & A_YOU) return &s->px[r][c];
+  return NULL;
+}
+
 // a screen with no colour (a vt320, NO_COLOR) is told everything a second time, in marks: what hurts is hot,
 // what is open, lit or there to take is on, and one cell says the hero stands there. and no room may tell
 // such a screen about a colour
@@ -1271,6 +1279,25 @@ static void test_marks(void) {
   m = drawn(&scr, 'u');
   CHECK(m && (m->attr & A_HOT) && (m->attr & A_REV), "marks: a lit foe is not hot and lit both");
   CHECK(scr.under.attr & A_REV, "marks: the hero stands in the light, and what is under it is handed over unlit");
+
+  // in the light the hero is the one cell that is not lit: bold and underlined, never in reverse. all the light
+  // falls on is a block of its own colour, and a white block among them cannot be told from lit text or ground
+  const Px *me = hero(&scr);
+  CHECK(me && !(me->attr & A_REV) && (me->attr & A_UNDER), "marks: on the lit murk the hero is in reverse, as all that is lit is");
+  feed("<Esc>");
+  game_draw(&g, &scr);
+  me = hero(&scr);
+  CHECK(me && (me->attr & A_REV), "marks: out of the light the hero is not a block again");
+  feed("wV"); // onto the words beside the murk: plain text, white as the hero is
+  game_draw(&g, &scr);
+  me = hero(&scr);
+  m = drawn(&scr, 's'); // the s of sun, in the same lit row
+  CHECK(me && me->ch == 't' && m && (m->attr & A_REV) && m->fg == me->fg && !(me->attr & A_REV), "marks: under V the hero on a lit word is a white block among white blocks");
+  feed("<Esc>0v"); // bare ground, and a light of one cell
+  game_draw(&g, &scr);
+  me = hero(&scr);
+  CHECK(me && me->ch == '@' && !(me->attr & A_REV) && (scr.under.attr & A_REV), "marks: on lit bare ground the hero is a white block, as the light there is");
+  feed("<Esc>");
 
   for (int i = 0; i < g.w.n; i++) {
     const ScrDef *d = &g.w.scr[i];

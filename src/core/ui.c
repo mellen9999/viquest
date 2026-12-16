@@ -146,7 +146,9 @@ static void map(const Game *g, Screen *s, Lay l) {
   bool writing = g->vi.mode == MODE_INSERT; // the hero is where the next letter goes
   int hr = oy + p.r - top, hc = ox + p.c - left;
   if (hr >= 0 && hr < SCR_H && hc >= 0 && hc < SCR_W) s->under = s->px[hr][hc];
-  put(s, hr, hc, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD | A_YOU);
+  // a block. but all the light falls on is a block too, of its own colour, and white for ground and plain words:
+  // in the light the hero is the one cell that is not lit, bold and underlined
+  put(s, hr, hc, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, (g->vi.vis ? A_UNDER : A_REV) | A_BOLD | A_YOU);
 }
 
 // the zone as a grid of rooms, two cells a room: the room, and the door to its east. the row between

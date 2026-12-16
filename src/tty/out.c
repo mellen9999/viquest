@@ -64,9 +64,10 @@ static bool same(Px a, Px b) { return a.ch == b.ch && a.fg == b.fg && a.bg == b.
 
 // the hero is the terminal's own cursor, and a block cursor is reverse itself: on a letter drawn in reverse
 // one terminal turns it plain and another blots the letter out, and on a letter drawn plain it is a foe's
-// look exactly. so on a letter that is in reverse without the hero (a foe, anything in the light) the cursor
-// is put away, and the hero is the one letter of the word drawn plain and underlined
-static bool put_away(Px p, Px under) { return p.ch == under.ch && (marks(under.attr) & A_REV); }
+// look exactly. so on anything that is in reverse without the hero (a foe, all that is in the light, its bare
+// ground too) the cursor is put away, and the hero is the one cell there not in reverse: on a letter that
+// letter plain and underlined, on lit ground a plain @
+static bool put_away(Px under) { return marks(under.attr) & A_REV; }
 
 // under the cursor nothing is ever in reverse. on bare ground the @ says it. on a letter the underline is
 // turned over, for a cursor that is only a line or a bar
@@ -116,7 +117,7 @@ void out_frame(const Screen *s, int w, int h, bool full) {
     int at = -1; // column the terminal cursor sits on in this row
     for (int c = 0; c < SCR_W; c++) {
       Px p = s->px[r][c];
-      if ((p.attr & A_YOU) && !put_away(p, s->under)) you_r = r, you_c = c;
+      if ((p.attr & A_YOU) && !put_away(s->under)) you_r = r, you_c = c;
       // the hero's cell is drawn from what is under it too, and that can change while the hero does not
       if (have && same(p, prev.px[r][c]) && (!(p.attr & A_YOU) || same(s->under, prev.under))) continue;
       if (at != c) {
