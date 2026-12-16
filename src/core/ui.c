@@ -30,6 +30,9 @@ static void put(Screen *s, int r, int c, int ch, int fg, int attr) {
   s->px[r][c] = (Px){(uint16_t)ch, (uint8_t)fg, C_BLACK, (uint8_t)attr};
 }
 
+// how a byte of the room is shown: itself, or as vim shows a key poured out as text, ^[ as a [. past ascii: ?
+static int shown(int ch) { return ch < 32 ? '@' + ch : ch >= 127 ? '?' : ch; }
+
 static int text(Screen *s, int r, int c, const char *t, int fg, int attr) {
   for (; *t; t++) put(s, r, c++, (unsigned char)*t, fg, attr);
   return c;
@@ -93,7 +96,7 @@ static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock
   switch (x->kind) {
   case KD_NONE:
     if (ch == ' ') ch = G_DOT, fg = C_BLUE;
-    else if (ch < 32 || ch >= 127) ch = ch < 32 ? '@' + ch : '?', attr = A_REV; // a key poured as text: vim's ^[ is a [ in reverse here
+    else if (ch < 32 || ch >= 127) ch = shown(ch), attr = A_REV; // a key poured as text: vim's ^[ is a [ in reverse here
     else if (lock) fg = g->th[lock].wound ? C_GREEN : C_YELLOW, attr = g->th[lock].wound ? A_ON : 0;
     break;
   case KD_LOCK: fg = t->wound ? C_GREEN : C_YELLOW; attr = A_BOLD | (t->wound ? A_ON : 0); break;
@@ -142,13 +145,13 @@ static void map(const Game *g, Screen *s, Lay l) {
     int end = b->row[r].len; // a lit break, or an empty row lit whole, shows as one lit cell
     if (lit && lz > end && la <= end && r >= top && end >= left && ox + end - left < MAP_C + MAP_W) put(s, oy + r - top, ox + end - left, ' ', C_WHITE, A_REV);
   }
-  int ch = buf_ch(b, p);
+  int ch = (unsigned char)buf_ch(b, p);
   bool writing = g->vi.mode == MODE_INSERT; // the hero is where the next letter goes
   int hr = oy + p.r - top, hc = ox + p.c - left;
   if (hr >= 0 && hr < SCR_H && hc >= 0 && hc < SCR_W) s->under = s->px[hr][hc];
   // a block. but all the light falls on is a block too, of its own colour, and white for ground and plain words:
   // in the light the hero is the one cell that is not lit, bold and underlined
-  put(s, hr, hc, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, (g->vi.vis ? A_UNDER : A_REV) | A_BOLD | A_YOU);
+  put(s, hr, hc, ch && ch != ' ' ? shown(ch) : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, (g->vi.vis ? A_UNDER : A_REV) | A_BOLD | A_YOU);
 }
 
 // the zone as a grid of rooms, two cells a room: the room, and the door to its east. the row between

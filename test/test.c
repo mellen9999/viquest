@@ -1299,6 +1299,14 @@ static void test_marks(void) {
   CHECK(me && me->ch == '@' && !(me->attr & A_REV) && (scr.under.attr & A_REV), "marks: on lit bare ground the hero is a white block, as the light there is");
   feed("<Esc>");
 
+  // a key poured out as text is drawn as vim draws it, ^[ as a [ in reverse. the hero on it is that glyph too.
+  // a reel kept and then poured ends on the esc that closed its writing
+  in_room("hut", "qaix<Esc>q\"ap");
+  game_draw(&g, &scr);
+  me = hero(&scr);
+  CHECK(scr.under.ch == '[' && (scr.under.attr & A_REV) && me && me->ch == '[', "marks: on a poured ^[ the hero is drawn as '%c' (%d), over a '%c'", me ? me->ch : '?', me ? me->ch : 0, scr.under.ch);
+  check_screen(&scr);
+
   for (int i = 0; i < g.w.n; i++) {
     const ScrDef *d = &g.w.scr[i];
     CHECK(!names_colour(d->say) || d->mono[0], "marks: %s says a colour and has no mono line for a screen with none", d->name);
