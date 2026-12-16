@@ -90,7 +90,7 @@ static int stroke(Game *g, int k) {
   g->before = room_watched(g) ? &kept : NULL;
   if (g->before) kept = *v;
   int ev = vi_key(v, k);
-  if (v->rewound) g->before = NULL;
+  if (v->rewound || v->unrow) g->before = NULL; // what takes back is never turned away: u, ^R, and U
   return room_turned(g) ? EV_BELL : ev;
 }
 
@@ -201,7 +201,7 @@ static void play_key(Game *g, int k) {
   }
   g->rewound = g->vi.rewound;
   g->wrote = (ev & EV_CHANGED) != 0;
-  g->vi.full = g->vi.wart = g->vi.rewound = g->vi.gap = false;
+  g->vi.full = g->vi.wart = g->vi.rewound = g->vi.unrow = g->vi.gap = false;
   g->vi.miss = 0;
   if (g->vi.ex_err) game_say(g, "%s", ex_why(g->vi.ex_err));
   g->vi.ex_err = 0;

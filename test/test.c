@@ -926,6 +926,11 @@ static void test_practice(void) {
   CHECK(room_locks(&g, true) == 3, "hollow: the dot was not still the hand's work after the room turned a stroke away (%d true)", room_locks(&g, true));
   in_room("hollow6", "3jYp..");
   CHECK(room_locks(&g, true) == 1 && !game_said(&g, "does its work once"), "hollow: a row poured once and echoed twice did not fill the lock");
+  // U takes back as u does, in the room of the echo that holds both: never turned away, and it frees the hand
+  in_room("hollow5", "2jA<Space>held<Esc>U");
+  CHECK(!game_said(&g, "does its work once") && g.vi.buf.row[g.vi.cur.r].len == 8, "hollow: U was turned away from the hand's own work (row of %d)", g.vi.buf.row[g.vi.cur.r].len);
+  feed("A<Space>held<Esc>j.j.");
+  CHECK(room_locks(&g, true) == 1 && !game_said(&g, "does its work once"), "hollow: U did not free the hand to write the row again");
   // a reel that came out wrong strands no one: u takes the hand's row back, and the hand may take another
   in_room("mill4", "2j^qaxqjqb^dw");
   CHECK(game_said(&g, "works one row") && room_foes(&g) == 8, "mill: a second row was cut by hand (%d mites)", room_foes(&g));

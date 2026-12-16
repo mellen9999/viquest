@@ -706,6 +706,7 @@ static int run(Vi *v, int k, int cmd) {
     if (cmd == 'U') { // the row U keeps back as it was, a change u takes back. a count means nothing to it
       undo_open(v);
       int ev = undo_line(v);
+      v->unrow = true;
       v->want = v->cur.c; // even when there is none: j and k aim at this column now (nv_Undo)
       return vi_finish(v, ev);
     }
