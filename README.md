@@ -52,7 +52,7 @@ make install     # builds it and puts `viquest` in ~/.local/bin
 viquest
 ```
 
-`make install PREFIX=/somewhere` puts it somewhere else, and `make uninstall` takes it away. on a bsd, `make` is `gmake`. it is built and played on linux (glibc and musl) and on termux. a mac or a bsd should build it as it is, and nobody has checked yet.
+if the shell then says it cannot find `viquest`, `~/.local/bin` is not on your PATH: `make install` says so, and `~/.local/bin/viquest` runs it. `make install PREFIX=/somewhere` puts it somewhere else, and `make uninstall` takes it away. on a bsd, `make` is `gmake`. it is built and played on linux (glibc and musl) and on termux. a mac or a bsd should build it as it is, and nobody has checked yet.
 
 the terminal has to be 60x20 or bigger. from a phone: ssh to the machine, then `viquest`.
 

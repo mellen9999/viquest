@@ -86,6 +86,7 @@ install: release
 	mkdir -p "$(DESTDIR)$(BINDIR)" "$(DESTDIR)$(MANDIR)/man6"
 	install -m 755 build/release/viquest "$(DESTDIR)$(BINDIR)/viquest"
 	install -m 644 viquest.6 "$(DESTDIR)$(MANDIR)/man6/viquest.6"
+	@[ -n "$(DESTDIR)" ] || case ":$$PATH:" in *":$(BINDIR):"*) ;; *) echo "viquest: it is at $(BINDIR)/viquest, and $(BINDIR) is not on your PATH. run it by that full name" ;; esac
 
 uninstall:
 	rm -f "$(DESTDIR)$(BINDIR)/viquest" "$(DESTDIR)$(MANDIR)/man6/viquest.6"
