@@ -491,6 +491,54 @@ static void test_save_old(void) {
 
 static void check_screen(const Screen *s);
 
+// a save changed by hand, by a disk, or by a version to come, with its sum made right again so that every line
+// of it is read. whatever is in it the game takes it or turns it down, and what it took is played and saved again
+static void test_save_fuzz(int rounds) {
+  static Game base, h;
+  static Screen s;
+  static char good[SAVE_MAX], t[SAVE_MAX + 512], out[SAVE_MAX];
+  static const char *const odd[] = {"-1", "0", "7", "12", "41", "64", "255", "30001", "65536", "2147483647", "-2147483648", "99999999999999999999"};
+  static const char keys[] = "hjklwbe0$^Gggxddpu.ia\x1b:/n*fo;%}vVy'`mAqa@a\"";
+  game_init(&base);
+  CHECK(game_selfcheck(&base), "save fuzz: the replay did not reach the end");
+  size_t n = game_save(&base, good, sizeof good);
+  CHECK(n, "save fuzz: the finished game would not save");
+  int took = 0;
+  for (int round = 0; n && round < rounds; round++) {
+    size_t o = 0;
+    for (const char *p = good; strncmp(p, "sum ", 4) && o < sizeof t - 300;) {
+      size_t len = strcspn(p, "\n");
+      uint32_t pick = rng() % 40; // most lines are left as they are
+      for (int times = pick == 0 ? 0 : pick == 1 ? 2 : 1; times > 0; times--) { // a line gone, or there twice
+        for (size_t i = 0; i < len; i++) {
+          if (pick == 2 && i && p[i - 1] == ' ' && p[i] >= '0' && p[i] <= '9') { // its numbers odd. a digit in a name is no number
+            o += (size_t)snprintf(t + o, 24, "%s", odd[rng() % (sizeof odd / sizeof *odd)]);
+            while (i + 1 < len && p[i + 1] >= '0' && p[i + 1] <= '9') i++;
+          } else {
+            t[o++] = pick == 3 && rng() % len == 0 ? (char)(32 + rng() % 95) : p[i]; // a letter wrong
+          }
+        }
+        t[o++] = '\n';
+      }
+      p += len + 1;
+    }
+    unsigned sum = 2166136261u;
+    for (size_t i = 0; i < o; i++) sum = (sum ^ (unsigned char)t[i]) * 16777619u;
+    snprintf(t + o, sizeof t - o, "sum %08x\n", sum);
+    game_init(&h);
+    if (!game_load(&h, t)) continue;
+    took++;
+    game_key(&h, K_ENTER);
+    for (int k = 0; k < 40 && h.state != ST_QUIT; k++) {
+      game_key(&h, keys[rng() % (sizeof keys - 1)]);
+      game_draw(&h, &s);
+      check_screen(&s);
+    }
+    CHECK(h.scr < 0 || game_save(&h, out, sizeof out), "save fuzz: a save that was taken could not be saved again");
+  }
+  CHECK(took > rounds / 2, "save fuzz: %d of %d changed saves were taken: the changes are too rough to reach the lines", took, rounds);
+}
+
 static bool whole_arena(void) {
   const Buf *b = &g.vi.buf;
   if (b->n != ROOM_H) return false;
@@ -3012,6 +3060,7 @@ int main(int argc, char **argv) {
     test_save();
     test_save_old();
     test_fuzz(400000);
+    test_save_fuzz(400);
   }
   printf("%d checks, %d failed\n", checks, fails);
   return fails ? 1 : 0;
