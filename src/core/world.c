@@ -220,6 +220,8 @@ bool world_parse(World *w, const char *src) {
       snprintf(w->replay + strlen(w->replay), sizeof w->replay - strlen(w->replay), "%s", s);
     } else if (!d) {
       return fail(w, NULL, "a line before the first screen");
+    } else if ((!strcmp(key, "say") || !strcmp(key, "mono") || !strcmp(key, "hint") || !strcmp(key, "then")) && strlen(s) >= TEXT_MAX) {
+      return fail(w, d, "a line of words is too long to keep whole"); // never cut short without a word
     } else if (!strcmp(key, "title")) snprintf(d->title, sizeof d->title, "%s", s);
     else if (!strcmp(key, "zone")) word(s, d->zone, sizeof d->zone);
     else if (!strcmp(key, "say")) snprintf(d->say, sizeof d->say, "%s", s);

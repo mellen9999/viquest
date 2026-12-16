@@ -177,6 +177,15 @@ static int longest_run(const char *keys) {
 }
 
 static void test_world(void) {
+  static World cut; // words too long to keep whole are refused when the world is read, never cut short
+  static char src[TEXT_MAX + 32];
+  int at = snprintf(src, sizeof src, "screen a\nsay ");
+  memset(src + at, 'x', TEXT_MAX);
+  src[at + TEXT_MAX] = '\n';
+  CHECK(!world_parse(&cut, src) && strstr(cut.err, "too long"), "world: a say of %d letters was not refused: %s", TEXT_MAX, cut.err);
+  src[at + TEXT_MAX - 1] = '\n';
+  src[at + TEXT_MAX] = 0;
+  CHECK(world_parse(&cut, src) || !strstr(cut.err, "too long"), "world: a say of %d letters, which fits, was refused", TEXT_MAX - 1);
   CHECK(game_init(&g), "world: %s", g.w.err);
   bool reach[MAX_SCR] = {true};
   for (bool more = true; more;) { // every screen can be walked to from the first
@@ -194,6 +203,7 @@ static void test_world(void) {
     int log_h = d->arena ? 5 : 3;
     CHECK(lines_needed(d->say, log_w) <= log_h, "%s: say does not fit the log", d->name);
     CHECK(lines_needed(d->hint, log_w) <= log_h, "%s: hint does not fit the log", d->name);
+    CHECK(lines_needed(d->mono, log_w) <= log_h, "%s: what it says with no colour does not fit the log", d->name);
     CHECK(strlen(d->title) <= 22, "%s: title is too long for the top bar", d->name);
     CHECK(d->rows <= RM_ROWS && d->cols <= RM_COLS, "%s: %dx%d does not fit the map pane", d->name, d->cols, d->rows);
     if (d->nwave) { // only a sealed room remembers that it was beaten
