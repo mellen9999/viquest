@@ -33,8 +33,8 @@
 #                          said, once nothing is left there to kill or to take. foes, friends, scenery, void.
 #                          a slay door stays sealed until the last wave is beaten. that is a boss in parts,
 #                          or a trap that springs when the chest or the pick is taken
-# mono TEXT                said in place of `say` on a screen with no colour (a vt320, NO_COLOR), where what
-#                          bites is drawn in reverse and what is open, lit or yours to take is underlined.
+# mono TEXT                said in place of `say` on a screen with no colour (a vt320, NO_COLOR), where a
+#                          foe is drawn in reverse and what is open, lit or yours to take is underlined.
 #                          only a `say` that names a colour needs one
 # proof ENTER LEAVE N KEYS   come in by door ENTER (0 = the @), type the N keys, be through door LEAVE
 #                            (0 = holding the heart) unhurt, with the chest and the pick taken. the tests
@@ -44,7 +44,8 @@ screen hut
 title the hut
 zone surface
 at 0 0
-say h j k l walk. a chest sits up and to the right. > is a door, far to the east.
+say h j k l walk. a chest sits up and to the right. > is a door, far to the east. red is a foe. the hay cannot hurt you: stand on it and x cuts a letter.
+mono h j k l walk. a chest sits up and to the right. > is a door, far to the east. highlighted is a foe. the hay cannot hurt you: stand on it and x cuts a letter.
 hint k twice, l three times: the chest. then w dashes from thing to thing: three of them and you are at the door. x cuts the letter under you: try the hay.
 map
 |                                            tree
@@ -69,8 +70,8 @@ screen field
 title the rat field
 zone surface
 at 1 0
-say red things bite. one beside you rears, then bites. step onto it, then x. the way on opens when they are dead.
-mono highlighted things bite. one beside you rears, then bites. step onto it, then x. the way on opens when they are dead.
+say these red things bite. one beside you rears, then bites. step onto it, then x. the way on opens when they are dead.
+mono these highlighted things bite. one beside you rears, then bites. step onto it, then x. the way on opens when they are dead.
 hint do not stand still next to one that blinks. step onto it: it cannot bite what stands on it. then x.
 map
 |

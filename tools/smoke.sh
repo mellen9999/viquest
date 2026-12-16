@@ -83,6 +83,7 @@ has "+--" "ascii frame on a vt320"
 # no colour there, so the marks say it: what hurts is in reverse, what is open or yours to take is underlined,
 # and the hero is the terminal's own cursor
 drawn "7mhay" "vt320: the hay, a thing to cut, is not in reverse"
+has "highlighted" "vt320: the first room does not say what its one mark means"
 drawn "4m\[chest\]" "vt320: the chest is not underlined"
 drawn "4m>" "vt320: the open door is not underlined"
 n=$((n + 1))

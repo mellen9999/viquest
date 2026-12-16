@@ -8,7 +8,7 @@ enum { A_BOLD = 1, A_UNDER = 2, A_REV = 4, A_BLINK = 8, A_DIM = 16 }; // dim: ha
 // what a cell means, said a second time for a screen that has no colour to say it with. a frontend with colour
 // may ignore all three: the colour already carries them
 enum {
-  A_HOT = 32, // it hurts: a foe
+  A_HOT = 32, // a foe: a thing to cut down. most of them bite
   A_ON = 64,  // it is open, lit, true, or yours to take
   A_YOU = 128 // the hero stands here
 };

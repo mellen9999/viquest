@@ -54,7 +54,7 @@ static void glyph(int ch) {
 
 // how a cell is drawn, as one number: two cells that agree need no new style between them.
 // with no colour, what the colours said moves to the three marks a vt320 has (bold is a shade more phosphor
-// there, and marks nothing). reverse: it hurts. the light is reverse too, so a lit foe turns plain and still
+// there, and marks nothing). reverse: a foe. the light is reverse too, so a lit foe turns plain and still
 // stands out of it. underline: open, lit, true, or yours to take. and the hero is the terminal's own cursor,
 // the one mark that is never anything else
 static unsigned look(Px p) {

@@ -401,6 +401,9 @@ static void test_rules(void) {
 
   in_room("hut", "wK");
   CHECK(game_said(&g, "hit point"), "rules: K on a monster does not say what it is");
+  // the first room says so in as many words
+  in_room("hut", "whkjkjkjkjlhlh");
+  CHECK(g.hearts == START_HEARTS && room_foes(&g) == 1, "rules: the hay hurt a hero who stood by it (%d hearts)", g.hearts);
 
   // u after a walker has moved on: it must not be there twice, and the stale copy is not a kill
   in_room("field", "lx");
@@ -1147,7 +1150,12 @@ static void test_marks(void) {
   game_mono(true);
   in_room("field", "");
   CHECK(game_said(&g, "highlighted things bite") && !game_said(&g, "red"), "marks: the field names a colour to a screen that has none");
+  // the first marked thing a player meets is the hay, and it is harmless: the room says what the mark is
+  in_room("hut", "");
+  CHECK(game_said(&g, "highlighted is a foe") && game_said(&g, "the hay cannot hurt you") && !game_said(&g, "red"), "marks: the hut does not say what its one mark means");
   game_mono(false);
+  in_room("hut", "");
+  CHECK(game_said(&g, "red is a foe") && game_said(&g, "the hay cannot hurt you"), "marks: the hut does not say what its one colour means");
 
   in_room("hut", "");
   game_draw(&g, &scr);
