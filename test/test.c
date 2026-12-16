@@ -878,6 +878,7 @@ static void test_practice(void) {
     {"mill4", HERE, "2jqa^dw$diwj^dw", "works one row"},
     {"mill4", HERE, "2jqa^dw$diwjqqb^dw", "works one row"},   // nor does a second reel start a second row
     {"mill4", HERE, "2jqa^d3j", "works one row"},             // nor one stroke that reaches down the rows
+    {"mill4", HERE, "2jJJJqa^dw/mite<CR>dw/mite<CR>dw", "works one row"}, // nor rows joined into one: a mite is of the row it was born on
     {"court1", FOE, "dw", "gives only to the crown"},
     {"court3", FOE, "dw", "gives only to the crown"},
     {"court4", FOE, "dw", "gives only to the crown"},
@@ -902,6 +903,7 @@ static void test_practice(void) {
     {"tower4", "2jw<C-v>I#<Space><Esc>j.j.Ggg"},
     {"mill4", "2jqa^dw$diwj^dw$diwj^dw$diwj^dw$diwqGgg"},
     {"mill1", "w<CR>5kqa$diwj$diwj$diwj$diwqgg"},
+    {"mill4", "2jJJJqa^dw/mite<CR>dw/mite<CR>dw/mite<CR>dw/mite<CR>dw/mite<CR>dw/mite<CR>dw/mite<CR>dwqGgg"},
   };
   for (unsigned i = 0; i < sizeof through / sizeof *through; i++) {
     in_room(through[i].room, "");

@@ -160,13 +160,14 @@ bool room_sealed(const Game *g, int door) {
 
 // one more letter of a thing. it joins the thing being built, or begins the next.
 // out of slots: plain text, never a crash
-static void add_letter(Game *g, Cell *x, bool joins, int *run) {
+static void add_letter(Game *g, Cell *x, bool joins, int *run, int r) {
   if (!joins) *run = g->nth + 1 < MAX_THING ? ++g->nth : 0;
   if (!*run) {
     x->kind = KD_NONE;
     return;
   }
   Thing *th = &g->th[*run];
+  if (!joins) th->home = (uint8_t)r;
   th->kind = x->kind;
   if (th->hp0 < sizeof th->name - 1) th->name[th->hp0] = x->ch;
   if (th->hp0 < 250) th->hp0++, th->hp++;
@@ -240,7 +241,7 @@ void room_enter(Game *g, int scr, int door) {
           open_lock = open_lock < 0 ? -open_lock : 0;
         }
       } else if (is_thing(x.kind)) {
-        add_letter(g, &x, x.kind != KD_RING && x.kind != KD_BEACON && c > 0 && d->tag[r][c - 1] == t && run, &run);
+        add_letter(g, &x, x.kind != KD_RING && x.kind != KD_BEACON && c > 0 && d->tag[r][c - 1] == t && run, &run, r);
       }
       bool here = door ? (x.kind == KD_DOOR && x.id == door) : t == '@';
       if (here && !found) {
@@ -391,17 +392,12 @@ static bool by(const Game *g, int how) {
   return how && (g->vi.used & item_keys(1u << (how - CUT_ITEM)));
 }
 
-// the foes that stand on one row with a foe, in a text
-static uint64_t row_of(const Buf *b, int id) {
-  for (int r = 0; r < b->n; r++)
-    for (int c = 0; c < b->row[r].len; c++) {
-      if (!is_foe(b->row[r].c[c].kind) || b->row[r].c[c].id != id) continue;
-      uint64_t set = 0;
-      for (int k = 0; k < b->row[r].len; k++)
-        if (is_foe(b->row[r].c[k].kind)) set |= 1ull << b->row[r].c[k].id % MAX_THING;
-      return set;
-    }
-  return 0;
+// the foes laid on one row with a foe. where they stand now is no matter: rows are joined, cut and poured
+static uint64_t row_of(const Game *g, int id) {
+  uint64_t set = 0;
+  for (int i = 1; i <= g->nth; i++)
+    if (is_foe(g->th[i].kind) && g->th[i].home == g->th[id].home) set |= 1ull << i;
+  return set;
 }
 
 static char lock_was[BUF_ROWS * (BUF_COLS + 1) + 2], lock_now[BUF_ROWS * (BUF_COLS + 1) + 2];
@@ -449,7 +445,7 @@ static int turns(const Game *g, const Buf *was, int *who, bool *work, uint64_t *
   if (foe && d->night && !g->vi.lit) return *who = foe, TURN_DARK;
   if (foe && cut && !made) return *who = foe, TURN_CUT;
   if (foe && cut == CUT_ITEM + IT_REEL && !(g->vi.used >> SK_MACRO & 1)) { // cut by hand, on a reel that is running
-    *row = g->hand && worked(g, was) != g->hand_was ? g->hand_set : row_of(was, foe);
+    *row = g->hand && worked(g, was) != g->hand_was ? g->hand_set : row_of(g, foe);
     if (hit & ~*row) return *who = foe, TURN_ROW;
   }
   // a backspace over what this same writing wrote takes nothing of the lock's
@@ -1069,7 +1065,7 @@ static void rise(Game *g) {
       Cell *at = &b->row[r].c[c], x = {v->map[r][c], (uint8_t)tag_kind(t), 0};
       if (t == ' ' || wall_door(at)) continue;
       if (x.kind == KD_VOID && same((Pos){r, c}, g->vi.cur)) continue; // never the floor from under the hero's feet
-      if (is_thing(x.kind)) add_letter(g, &x, c > 0 && v->tag[r][c - 1] == t && run, &run);
+      if (is_thing(x.kind)) add_letter(g, &x, c > 0 && v->tag[r][c - 1] == t && run, &run, r);
       *at = x;
     }
   name_things(g, first);

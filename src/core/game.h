@@ -14,6 +14,7 @@ enum { MSG_N = 8, MSG_PLAIN = 0, MSG_SHADE };
 
 typedef struct {
   uint8_t kind, hp0, hp, charge;
+  uint8_t home; // the row it was laid on. joined, cut and poured rows carry it about: it is still of that row
   bool wound; // a walker about to bite, a spitter about to spit, a lamp or a beacon that is lit
   bool slain; // it died once already. a thing brought back by u gives no flow the second time
   long t0;    // the tick a lamp was lit
