@@ -84,6 +84,7 @@ static void walls(const Game *g, Screen *s, Lay l) {
 }
 
 // one cell of the room: the glyph is always the text itself, only blank ground is drawn as a dot.
+// colour says what a thing is, and A_HOT and A_ON say the part that matters once more, for a screen with none
 // lock: the lock this cell lies in, 0 none. its text is yellow until it reads true, then green
 static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock, bool lit) {
   int ch = (unsigned char)x->ch, fg = C_WHITE, attr = 0;
@@ -92,27 +93,27 @@ static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock
   case KD_NONE:
     if (ch == ' ') ch = G_DOT, fg = C_BLUE;
     else if (ch < 32 || ch >= 127) ch = ch < 32 ? '@' + ch : '?', attr = A_REV; // a key poured as text: vim's ^[ is a [ in reverse here
-    else if (lock) fg = g->th[lock].wound ? C_GREEN : C_YELLOW;
+    else if (lock) fg = g->th[lock].wound ? C_GREEN : C_YELLOW, attr = g->th[lock].wound ? A_ON : 0;
     break;
-  case KD_LOCK: fg = t->wound ? C_GREEN : C_YELLOW; attr = A_BOLD; break;
+  case KD_LOCK: fg = t->wound ? C_GREEN : C_YELLOW; attr = A_BOLD | (t->wound ? A_ON : 0); break;
   case KD_VOID: fg = C_BLUE; attr = A_REV; break;
-  case KD_FOE: fg = C_RED; attr = A_BOLD; break;
-  case KD_WALKER: fg = C_RED; attr = A_BOLD | (t->wound ? A_BLINK : 0); break;
-  case KD_SPIT: fg = C_RED; attr = A_BOLD | A_UNDER | (t->wound ? A_BLINK : 0); break;
-  case KD_GROW: fg = C_MAGENTA; break;
-  case KD_BOSS: fg = C_MAGENTA; attr = A_BOLD; break;
-  case KD_CHEST: case KD_PICK: fg = C_YELLOW; attr = A_BOLD; break;
-  case KD_HEART: fg = C_RED; attr = A_BOLD; break;
+  case KD_FOE: fg = C_RED; attr = A_BOLD | A_HOT; break;
+  case KD_WALKER: fg = C_RED; attr = A_BOLD | A_HOT | (t->wound ? A_BLINK : 0); break;
+  case KD_SPIT: fg = C_RED; attr = A_BOLD | A_UNDER | A_HOT | (t->wound ? A_BLINK : 0); break;
+  case KD_GROW: fg = C_MAGENTA; attr = A_HOT; break;
+  case KD_BOSS: fg = C_MAGENTA; attr = A_BOLD | A_HOT; break;
+  case KD_CHEST: case KD_PICK: fg = C_YELLOW; attr = A_BOLD | A_ON; break;
+  case KD_HEART: fg = C_RED; attr = A_BOLD | A_ON; break;
   case KD_DOOR: // underlined: it answers only to its name
     fg = room_sealed(g, x->id) ? C_YELLOW : C_GREEN;
-    attr = A_BOLD | (g->w.scr[g->scr].door[x->id].call ? A_UNDER : 0);
+    attr = A_BOLD | (g->w.scr[g->scr].door[x->id].call ? A_UNDER : 0) | (room_sealed(g, x->id) ? 0 : A_ON);
     break;
   case KD_SCENE: fg = C_CYAN; break;
   case KD_FRIEND: fg = C_CYAN; attr = A_BOLD; break;
-  case KD_RING: case KD_BEACON: fg = C_YELLOW; attr = t->wound ? A_BOLD : 0; break;
+  case KD_RING: case KD_BEACON: fg = C_YELLOW; attr = t->wound ? A_BOLD | A_ON : 0; break;
   }
   bool foe = x->kind == KD_FOE || x->kind == KD_WALKER || x->kind == KD_BOSS || x->kind == KD_SPIT || x->kind == KD_GROW;
-  if (foe && g->w.scr[g->scr].night && !lit) fg = C_BLUE, attr &= A_BLINK; // in the dark a foe is only a shape, until the light finds it
+  if (foe && g->w.scr[g->scr].night && !lit) fg = C_BLUE, attr &= A_BLINK | A_HOT; // in the dark a foe is only a shape, until the light finds it
   put(s, r, c, ch, fg, attr | (lit ? A_REV : 0));
 }
 
@@ -141,7 +142,7 @@ static void map(const Game *g, Screen *s, Lay l) {
   }
   int ch = buf_ch(b, p);
   bool writing = g->vi.mode == MODE_INSERT; // the hero is where the next letter goes
-  put(s, oy + p.r - top, ox + p.c - left, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD);
+  put(s, oy + p.r - top, ox + p.c - left, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD | A_YOU);
 }
 
 // the zone as a grid of rooms, two cells a room: the room, and the door to its east. the row between

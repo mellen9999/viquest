@@ -8,6 +8,7 @@
 //   viquest-test fuzz KEYS [SEED]       a longer soak of random keys
 #include "game.h"
 #include "item.h"
+#include <ctype.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -639,17 +640,21 @@ static void test_grid(void) {
 }
 
 static void check_screen(const Screen *s) {
+  int you = 0;
   for (int r = 0; r < SCR_H; r++)
     for (int c = 0; c < SCR_W; c++) {
       Px p = s->px[r][c];
       bool glyph = (p.ch >= 32 && p.ch < 127) || p.ch == G_H || p.ch == G_V || p.ch == G_TL || p.ch == G_TR || p.ch == G_BL ||
                    p.ch == G_BR || p.ch == G_LT || p.ch == G_RT || p.ch == G_TT || p.ch == G_BT || p.ch == G_HEART || p.ch == G_DOT ||
                    p.ch == G_ROOM;
-      if (!glyph || p.fg > 7 || p.bg > 7 || p.attr > 31) {
+      you += (p.attr & A_YOU) != 0;
+      // a cell cannot both hurt and be there for the taking: a screen with no colour would draw it both ways
+      if (!glyph || p.fg > 7 || p.bg > 7 || ((p.attr & A_HOT) && (p.attr & A_ON))) {
         CHECK(false, "draw: bad cell %d,%d ch %x fg %d bg %d attr %d", r, c, p.ch, p.fg, p.bg, p.attr);
         return;
       }
     }
+  CHECK(you <= 1, "draw: %d cells say the hero stands there", you);
 }
 
 // random keys, forever-ish. the sanitizers catch memory errors, the checks catch broken promises
@@ -1102,6 +1107,75 @@ static void test_gloam(void) {
   in_room("gloam1", "3Gx");
   feed("K");
   CHECK(game_said(&g, "v lights from where you stand"), "gloam: K on a foe in the dark does not say how to light it");
+}
+
+// names a colour, as a whole word
+static bool names_colour(const char *t) {
+  static const char *const words[] = {"red", "green", "yellow", "purple", "blue", "cyan", "magenta", "orange", "white", "colour", "color"};
+  for (unsigned i = 0; i < sizeof words / sizeof *words; i++) {
+    size_t n = strlen(words[i]);
+    for (const char *p = t; (p = strstr(p, words[i])); p += n)
+      if ((p == t || !isalpha((unsigned char)p[-1])) && !isalpha((unsigned char)p[n])) return true;
+  }
+  return false;
+}
+
+// the door, the chest: the first cell of the room's rows drawn as ch, the walls' columns too
+static const Px *in_pane(const Screen *s, int ch) {
+  for (int r = 3; r < 10; r++)
+    for (int c = 0; c < SCR_W; c++)
+      if (s->px[r][c].ch == ch) return &s->px[r][c];
+  return NULL;
+}
+
+// a screen with no colour (a vt320, NO_COLOR) is told everything a second time, in marks: what hurts is hot,
+// what is open, lit or there to take is on, and one cell says the hero stands there. and no room may tell
+// such a screen about a colour
+static void test_marks(void) {
+  static Screen scr;
+  in_room("field", "");
+  game_draw(&g, &scr);
+  const Px *m = in_pane(&scr, 'r');
+  CHECK(m && (m->attr & A_HOT), "marks: a rat is not marked as a thing that hurts");
+  m = in_pane(&scr, '>');
+  CHECK(m && m->fg == C_YELLOW && !(m->attr & A_ON), "marks: a sealed door is marked open");
+  int you = 0;
+  for (int r = 0; r < SCR_H; r++)
+    for (int c = 0; c < SCR_W; c++) you += (scr.px[r][c].attr & A_YOU) != 0;
+  CHECK(you == 1, "marks: %d cells say the hero stands there, not 1", you);
+  CHECK(game_said(&g, "red things bite"), "marks: the field does not say its own words where there is colour");
+  game_mono(true);
+  in_room("field", "");
+  CHECK(game_said(&g, "highlighted things bite") && !game_said(&g, "red"), "marks: the field names a colour to a screen that has none");
+  game_mono(false);
+
+  in_room("hut", "");
+  game_draw(&g, &scr);
+  m = in_pane(&scr, '>');
+  CHECK(m && m->fg == C_GREEN && (m->attr & A_ON), "marks: an open door is not marked open");
+  m = in_pane(&scr, '[');
+  CHECK(m && (m->attr & A_ON) && !(m->attr & A_HOT), "marks: the chest is not marked as a thing to take");
+  m = in_pane(&scr, 'y');
+  CHECK(m && (m->attr & A_HOT), "marks: the hay is not marked as a thing to cut");
+
+  // the gloam: a foe in the dark keeps its mark, and the light adds reverse to it. a frontend with no colour
+  // draws the two together as plain, so a lit foe still stands out of the light around it
+  in_room("gloam1", "3G");
+  game_draw(&g, &scr);
+  m = drawn(&scr, 'u');
+  CHECK(m && (m->attr & A_HOT) && !(m->attr & A_REV), "marks: a foe in the dark lost its mark");
+  feed("ve");
+  game_draw(&g, &scr);
+  m = drawn(&scr, 'u');
+  CHECK(m && (m->attr & A_HOT) && (m->attr & A_REV), "marks: a lit foe is not hot and lit both");
+
+  for (int i = 0; i < g.w.n; i++) {
+    const ScrDef *d = &g.w.scr[i];
+    CHECK(!names_colour(d->say) || d->mono[0], "marks: %s says a colour and has no mono line for a screen with none", d->name);
+    CHECK(!names_colour(d->mono), "marks: the mono line of %s names a colour", d->name);
+    CHECK(!names_colour(d->hint), "marks: the hint of %s names a colour, and a hint has no mono line: say what the thing does", d->name);
+  }
+  for (int i = 0; i < g.w.nwaves; i++) CHECK(!names_colour(g.w.wave[i].say), "marks: a wave says a colour: \"%s\"", g.w.wave[i].say);
 }
 
 static void test_pass(void) {
@@ -2886,6 +2960,7 @@ int main(int argc, char **argv) {
     test_lode();
     test_pass();
     test_gloam();
+    test_marks();
     test_replay();
     test_save();
     test_save_old();

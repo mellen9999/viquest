@@ -223,6 +223,7 @@ bool world_parse(World *w, const char *src) {
     } else if (!strcmp(key, "title")) snprintf(d->title, sizeof d->title, "%s", s);
     else if (!strcmp(key, "zone")) word(s, d->zone, sizeof d->zone);
     else if (!strcmp(key, "say")) snprintf(d->say, sizeof d->say, "%s", s);
+    else if (!strcmp(key, "mono")) snprintf(d->mono, sizeof d->mono, "%s", s);
     else if (!strcmp(key, "hint")) snprintf(d->hint, sizeof d->hint, "%s", s);
     else if (!strcmp(key, "map")) block = wv ? 3 : 1;
     else if (!strcmp(key, "tag")) block = wv ? 4 : 2;

@@ -24,6 +24,9 @@ keys() { $S send-keys -t s -l "$1"; sleep 0.3; }
 enter() { $S send-keys -t s Enter; sleep 0.3; }
 has() { n=$((n + 1)); $S capture-pane -p -t s | grep -qF -- "$1" || fail "$2 (wanted: $1)"; }
 hasnt() { n=$((n + 1)); if $S capture-pane -p -t s | grep -qF -- "$1"; then fail "$2 (did not want: $1)"; fi; }
+E=$(printf '\033')
+drawn() { n=$((n + 1)); $S capture-pane -p -e -t s | grep -q -- "$E\[[0-9;]*$1" || fail "$2"; } # a style's last number and m, then the text it is on
+cursor() { $S display-message -p -t s "$1"; }
 
 UTF="LANG=en_US.UTF-8 TERM=xterm-256color"
 
@@ -32,6 +35,8 @@ has "enter" "title at 60x20"
 enter
 has "the hut" "first room at 60x20"
 has "┌" "box glyphs when the locale is utf-8"
+n=$((n + 1))
+[ "$(cursor '#{cursor_flag}')" = 0 ] || fail "with colour the hero is drawn, and the terminal's cursor stays off"
 keys "kklll"
 has "you found the boots" "the hut's chest"
 enter
@@ -75,6 +80,27 @@ has "the hut" "plays on a vt320"
 n=$((n + 1))
 if $S capture-pane -p -t s | LC_ALL=C grep -q '[^ -~]'; then fail "vt320 got non-ascii bytes"; fi
 has "+--" "ascii frame on a vt320"
+# no colour there, so the marks say it: what hurts is in reverse, what is open or yours to take is underlined,
+# and the hero is the terminal's own cursor
+drawn "7mhay" "vt320: the hay, a thing to cut, is not in reverse"
+drawn "4m\[chest\]" "vt320: the chest is not underlined"
+drawn "4m>" "vt320: the open door is not underlined"
+n=$((n + 1))
+if $S capture-pane -p -e -t s | grep -q "$E\[[0-9;]*3[1-6]m"; then fail "a vt320 was sent a colour"; fi
+n=$((n + 1))
+[ "$(cursor '#{cursor_flag}')" = 1 ] || fail "vt320: the cursor is off, and there it is the hero"
+n=$((n + 1))
+at=$($S capture-pane -p -t s | awk '{ i = index($0, "@"); if (i) { print i - 1 "," NR - 1; exit } }')
+[ "$(cursor '#{cursor_x},#{cursor_y}')" = "$at" ] || fail "vt320: the cursor is at $(cursor '#{cursor_x},#{cursor_y}'), the hero at $at"
+keys "kklll"
+enter
+keys "www"
+has "highlighted things bite" "vt320: the rat field names no colour"
+drawn "7mr" "vt320: a rat is not in reverse"
+keys ":q"
+enter
+has "EXITED 0" "vt320: :q quits cleanly"
+rm -rf "$STATE/viquest"
 
 start 80 24 LANG=C TERM=linux
 enter
@@ -82,6 +108,8 @@ has "+--" "ascii frame when the locale is not utf-8"
 
 start 80 24 $UTF NO_COLOR=1
 enter
+has "┌" "NO_COLOR keeps the box glyphs: no colour is not no utf-8"
+drawn "7mhay" "NO_COLOR: the hay is not in reverse"
 n=$((n + 1))
 if $S capture-pane -p -e -t s | grep -q "$(printf '\033')\[[0-9;]*3[1-6]m"; then fail "NO_COLOR still sent colour"; fi
 

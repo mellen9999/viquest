@@ -108,6 +108,7 @@ bool game_load(Game *g, const char *text);            // false: not a save this 
 // room.c: the rules of one screen
 void room_enter(Game *g, int scr, int door);
 void room_tick(Game *g);                  // one key went by: g->feet and g->ground are from before it
+void game_mono(bool on);                  // the frontend's screen has no colour: a room that names one says its mono line
 void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 void game_whisper(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3))); // the shade's voice
 bool game_said(const Game *g, const char *part);  // one of the messages from the last key holds this text

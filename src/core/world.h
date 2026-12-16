@@ -52,6 +52,7 @@ typedef struct {
 
 typedef struct {
   char name[16], title[30], zone[16], say[TEXT_MAX], hint[TEXT_MAX];
+  char mono[TEXT_MAX];        // what it says in place of say where the screen has no colour, if say names one
   int zid;                    // which zone, as an index into World.zone
   bool placed;                // it has a place on its zone's grid (an `at` line)
   int gx, gy;                 // x grows east, y grows south

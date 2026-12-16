@@ -14,6 +14,10 @@ static void push(Game *g, int kind, const char *fmt, va_list ap) {
   m->kind = (uint8_t)kind;
 }
 
+// the one thing here that is not the hero's: what kind of screen the words will be read on. a frontend sets it once
+static bool mono;
+void game_mono(bool on) { mono = on; }
+
 void game_say(Game *g, const char *fmt, ...) {
   va_list ap;
   va_start(ap, fmt);
@@ -269,7 +273,7 @@ void room_enter(Game *g, int scr, int door) {
   arrive(g, start);
   g->vi.keys = item_keys(g->items);
   vi_reset(&g->vi);
-  game_say(g, "%s", d->say);
+  game_say(g, "%s", mono && d->mono[0] ? d->mono : d->say);
   shade_begin(g);
 }
 

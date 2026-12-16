@@ -7,6 +7,7 @@ title the sunken stair
 zone stair
 at 1 3
 say three ways on. the door north is yellow: sealed, and it wants a sigil. the stair behind you leads back up.
+mono three ways on. the door north is not underlined: sealed, and it wants a sigil. the stair behind you leads back up.
 hint k k puts you on the pillar. from there b dashes west and w dashes east. the plinth in the middle is three steps under the north door.
 map
 |                            ^

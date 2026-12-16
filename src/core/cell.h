@@ -5,6 +5,13 @@
 
 enum { C_BLACK, C_RED, C_GREEN, C_YELLOW, C_BLUE, C_MAGENTA, C_CYAN, C_WHITE };
 enum { A_BOLD = 1, A_UNDER = 2, A_REV = 4, A_BLINK = 8, A_DIM = 16 }; // dim: half-bright, the one shade below plain
+// what a cell means, said a second time for a screen that has no colour to say it with. a frontend with colour
+// may ignore all three: the colour already carries them
+enum {
+  A_HOT = 32, // it hurts: a foe
+  A_ON = 64,  // it is open, lit, true, or yours to take
+  A_YOU = 128 // the hero stands here
+};
 enum { SCR_W = 60, SCR_H = 20 };
 
 typedef struct { uint16_t ch; uint8_t fg, bg, attr; } Px;

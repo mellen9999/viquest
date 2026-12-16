@@ -23,16 +23,48 @@ static bool env_has(const char *name, const char *part) {
   return v && strstr(v, part);
 }
 
-// box glyphs only when the locale says utf-8 and the terminal is not a real vt
-static bool want_ascii(void) {
-  const char *term = getenv("TERM");
-  if (getenv("VIQUEST_ASCII") || (term && !strncmp(term, "vt", 2))) return true;
+// the locale says utf-8. that is the system's word, not the terminal's: term_utf8 asks the terminal itself
+static bool says_utf8(void) {
   static const char *const vars[] = {"LC_ALL", "LC_CTYPE", "LANG"};
   for (int i = 0; i < 3; i++) {
     const char *v = getenv(vars[i]);
-    if (v && *v) return !(env_has(vars[i], "UTF-8") || env_has(vars[i], "utf8") || env_has(vars[i], "UTF8") || env_has(vars[i], "utf-8"));
+    if (v && *v) return env_has(vars[i], "UTF-8") || env_has(vars[i], "utf8") || env_has(vars[i], "UTF8") || env_has(vars[i], "utf-8");
   }
-  return true;
+  return false;
+}
+
+// what the terminal's name says it can do. colour is the default, and the lists name only what is known to lack
+// it: a terminal that drops a colour it has not got loses nothing, one wrongly denied colour loses it all.
+// they are closed lists. those lines of terminals ended in the nineties
+enum { TIER_COLOUR, TIER_MONO, TIER_NONE };
+
+static bool starts(const char *s, const char *with) { return !strncmp(s, with, strlen(with)); }
+
+static bool ends(const char *s, const char *with) {
+  size_t n = strlen(s), m = strlen(with);
+  return n >= m && !strcmp(s + n - m, with);
+}
+
+// that name, or it and a -variant. never a longer number: vt52 is not vt520
+static bool named(const char *s, const char *name) {
+  size_t n = strlen(name);
+  return !strncmp(s, name, n) && (!s[n] || s[n] == '-');
+}
+
+static int tier_of(const char *term) {
+  if (!term || !*term) return TIER_COLOUR;
+  // no esc [ at all: the vt52 and its kin place text with esc Y and cannot mark it, a dumb one cannot place it
+  if (!strcmp(term, "dumb") || named(term, "vt50") || named(term, "vt50h") || named(term, "vt52")) return TIER_NONE;
+  if (starts(term, "vt241") || starts(term, "vt340") || starts(term, "vt525")) return TIER_COLOUR; // the DEC terminals with colour
+  if (starts(term, "vt") && term[2] >= '0' && term[2] <= '9') return TIER_MONO;                     // and the rest of that line
+  if (ends(term, "-m") || ends(term, "-mono") || ends(term, "-nc")) return TIER_MONO;
+  if (starts(term, "wy")) { // wyse: the 75, 85, 185, 370 and 520 speak ansi. the others speak wyse's own codes
+    const char *model = term + (starts(term, "wyse") ? 4 : 2);
+    if (starts(model, "370")) return TIER_COLOUR;
+    if (starts(model, "75") || starts(model, "85") || starts(model, "185") || starts(model, "520")) return TIER_MONO;
+    return TIER_NONE;
+  }
+  return TIER_COLOUR;
 }
 
 // ---- the save file: $XDG_STATE_HOME/viquest/save, else $HOME/.local/state/viquest/save.
@@ -125,7 +157,7 @@ static int selfcheck(void) {
 }
 
 int main(int argc, char **argv) {
-  bool ascii = want_ascii();
+  bool ascii = getenv("VIQUEST_ASCII") != NULL;
   for (int i = 1; i < argc; i++) {
     if (!strcmp(argv[i], "--version")) return printf("viquest %s %s\n", VIQUEST_VERSION, VIQUEST_COMMIT), 0;
     if (!strcmp(argv[i], "--selfcheck")) return selfcheck();
@@ -137,6 +169,8 @@ int main(int argc, char **argv) {
            "  viquest --selfcheck  prove this binary works, no terminal needed\n"
            "  viquest --version\n\n"
            "NO_COLOR=1 turns colour off. needs a terminal of 60x20 or more.\n"
+           "with no colour (NO_COLOR, a vt320, a wyse): what bites is in reverse, what is open, lit\n"
+           "or yours to take is underlined, and you are the terminal's own cursor.\n"
            "the game saves itself to $XDG_STATE_HOME/viquest/save, or ~/.local/state/viquest/save.");
       return strcmp(argv[i], "--help") && strcmp(argv[i], "-h") ? 2 : 0; // asked for: 0. a word it does not know: 2
     }
@@ -149,14 +183,26 @@ int main(int argc, char **argv) {
     fprintf(stderr, "viquest: world data is broken: %s\n", game.w.err);
     return 1;
   }
+  const char *term = getenv("TERM"), *nc = getenv("NO_COLOR");
+  int tier = tier_of(term);
+  if (tier == TIER_NONE) {
+    fprintf(stderr, "viquest: this terminal (TERM=%s) cannot draw the game. it needs the esc [ codes of a vt100 or anything later.\n"
+                    "set the terminal to such a mode, and TERM to match. viquest --selfcheck runs anywhere.\n", term);
+    return 2;
+  }
+  // box glyphs when the locale says utf-8, the terminal is not old glass (which is latin-1 at best), and the
+  // terminal itself does not say otherwise
+  bool boxes = !ascii && tier == TIER_COLOUR && says_utf8();
+  if (nc && *nc) tier = TIER_MONO;
   save_where();
   save_read();
-  const char *nc = getenv("NO_COLOR");
-  out_setup(ascii, !(nc && *nc));
   if (!term_init()) {
     fputs("viquest: could not take over the terminal\n", stderr);
     return 2;
   }
+  if (boxes && !term_utf8()) boxes = false;
+  out_setup(!boxes, tier == TIER_COLOUR);
+  game_mono(tier != TIER_COLOUR);
   bool full = true;
   while (game.state != ST_QUIT) {
     int w, h;
