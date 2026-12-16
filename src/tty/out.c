@@ -55,20 +55,28 @@ static void glyph(int ch) {
 // how a cell is drawn, as one number: two cells that agree need no new style between them.
 // with no colour, what the colours said moves to the three marks a vt320 has (bold is a shade more phosphor
 // there, and marks nothing). reverse: a foe. the light is reverse too, so a lit foe turns plain and still
-// stands out of it. underline: open, lit, true, or yours to take. and the hero is the terminal's own cursor.
-// cursors differ: a block turns the cell under it over, a line underlines it, a bar is hardly there. so a
-// letter the hero stands on keeps its reverse, for the block to turn over, and has its underline turned over,
-// for the others. one that was underlined has both turned, or a line cursor would put back all that changed.
-// whichever cursor it is, the letter under the hero never looks as it does without the hero
+// stands out of it. underline: open, lit, true, or yours to take.
+static unsigned marks(unsigned attr) {
+  unsigned a = attr & (A_BOLD | A_UNDER | A_REV | A_BLINK | A_DIM);
+  if (attr & A_HOT) a ^= A_REV;
+  if (attr & A_ON) a |= A_UNDER;
+  return a;
+}
+
+// the hero is the terminal's own cursor, and a block cursor is reverse itself: on a letter drawn in reverse
+// one terminal turns it plain and another blots the letter out, and on a letter drawn plain it is a foe's
+// look exactly. so on a letter that is in reverse without the hero (a foe, anything in the light) the cursor
+// is put away, and the hero is the one letter of the word drawn plain and underlined
+static bool put_away(Px p, Px under) { return p.ch == under.ch && (marks(under.attr) & A_REV); }
+
+// under the cursor nothing is ever in reverse. on bare ground the @ says it. on a letter the underline is
+// turned over, for a cursor that is only a line or a bar
 static unsigned look(Px p, Px under) {
-  unsigned a = p.attr & (A_BOLD | A_UNDER | A_REV | A_BLINK | A_DIM);
-  if (colour) return a | (unsigned)(p.fg & 7) << 8 | (unsigned)(p.bg & 7) << 11;
-  if (p.attr & A_YOU) a = under.attr & (A_UNDER | A_REV), p.attr = (uint8_t)(under.attr | A_YOU);
-  if (p.attr & A_HOT) a ^= A_REV;
-  if (p.attr & A_ON) a |= A_UNDER;
-  if (!(p.attr & A_YOU)) return a;
-  if (p.ch == under.ch) a ^= a & A_UNDER ? A_UNDER | A_REV : A_UNDER; // a letter. on bare ground the @ says it
-  return a | A_BOLD;
+  if (colour) return (unsigned)(p.attr & (A_BOLD | A_UNDER | A_REV | A_BLINK | A_DIM)) | (unsigned)(p.fg & 7) << 8 | (unsigned)(p.bg & 7) << 11;
+  if (!(p.attr & A_YOU)) return marks(p.attr);
+  if (p.ch != under.ch) return A_BOLD;
+  unsigned was = marks(under.attr);
+  return A_BOLD | (was & A_REV || !(was & A_UNDER) ? A_UNDER : 0);
 }
 
 static void style(unsigned k) {
@@ -104,12 +112,12 @@ void out_frame(const Screen *s, int w, int h, bool full) {
   int oy = (h - SCR_H) / 2, ox = (w - SCR_W) / 2;
   unsigned last = ~0u; // no style sent yet
   bool drew = !have;
-  int you_r = -1, you_c = -1;
+  int you_r = -1, you_c = -1; // where the cursor goes to be the hero, if anywhere
   for (int r = 0; r < SCR_H; r++) {
     int at = -1; // column the terminal cursor sits on in this row
     for (int c = 0; c < SCR_W; c++) {
       Px p = s->px[r][c];
-      if (p.attr & A_YOU) you_r = r, you_c = c;
+      if ((p.attr & A_YOU) && !put_away(p, s->under)) you_r = r, you_c = c;
       // the hero's cell is drawn from what is under it too, and that can change while the hero does not
       if (have && !memcmp(&p, &prev.px[r][c], sizeof p) && (!(p.attr & A_YOU) || !memcmp(&s->under, &prev.under, sizeof s->under))) continue;
       if (at != c) {
@@ -131,7 +139,7 @@ void out_frame(const Screen *s, int w, int h, bool full) {
     if (!shown) emit("\x1b[?25h");
     shown = true;
     park_r = you_r, park_c = you_c;
-  } else if (shown) { // a card or the title: no hero to stand on
+  } else if (shown) { // a card or the title: no hero to stand on. or a letter the cursor would spoil
     emit("\x1b[?25l");
     shown = false;
   }

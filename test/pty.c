@@ -274,18 +274,19 @@ int main(int argc, char **argv) {
   CHECK(shows("\x1b[?25h", 0, 1000), "vt320: the cursor was not switched on to be the hero");
   CHECK(!high_after(0), "vt320: bytes past ascii");
   CHECK(!coloured(), "vt320: a colour was sent to a terminal with none");
-  // on a marked letter the hero must not look like the mark: a block cursor on a letter drawn plain is that
-  // letter in reverse. so the letter stays in reverse, for the block to turn over, and is underlined for a
-  // cursor that is no block. stepping off puts it back
+  // on a foe's letter the hero must not look like the foe, and a block cursor is reverse itself: on a letter
+  // drawn plain it is the foe's look, on one drawn in reverse some terminals blot the letter out. so there
+  // the cursor is put away and the letter is drawn plain and underlined. stepping off puts it all back
   mark = out_n;
   type("lllllllllllll"); // thirteen steps east of the start
-  CHECK(shows("\x1b[0;1;4;7mh", mark, 1000), "vt320: on the h of the hay the hero's cell is not reverse and underlined");
+  CHECK(shows("\x1b[0;1;4mh", mark, 1000) && shows("\x1b[?25l", mark, 1000), "vt320: on the h of the hay the hero is not that letter plain and underlined, with the cursor put away");
   mark = out_n;
   type("l");
-  CHECK(shows("\x1b[0;1;7mh", mark, 1000) && shows("\x1b[0;1;4;7ma", mark, 1000), "vt320: one step on, the h is not put back and the a not marked");
+  CHECK(shows("\x1b[0;1;7mh", mark, 1000) && shows("\x1b[0;1;4ma", mark, 1000), "vt320: one step on, the h is not put back and the a not marked");
+  CHECK(find("\x1b[?25h", 6, mark) < 0, "vt320: the cursor came back while the hero was still on the hay");
   mark = out_n;
   type("hh");
-  CHECK(shows("\x1b[0;1m@", mark, 1000), "vt320: on bare ground the hero is not a plain @ under the cursor");
+  CHECK(shows("\x1b[0;1m@", mark, 1000) && shows("\x1b[?25h", mark, 1000), "vt320: on bare ground the hero is not a plain @ under the cursor");
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "vt320: :q did not leave cleanly");
 
