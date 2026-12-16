@@ -350,6 +350,30 @@ int main(int argc, char **argv) {
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "no home: :q did not leave cleanly");
 
+  // two games on one save: the one that finds the other has saved since does not save over it, and says so
+  char save[96], held[64] = "";
+  snprintf(save, sizeof save, "%s/viquest/save", state);
+  unlink(save);
+  start("xterm", "C", 2, 0);
+  CHECK(shows("enter", 0, SOON), "two games: no title");
+  type("\r");
+  CHECK(shows("the hut", 0, SOON), "two games: enter did not start");
+  for (long end = now_ms() + SOON; now_ms() < end && access(save, F_OK);) pump(20);
+  static const char other[] = "the save of another game\n";
+  FILE *f = fopen(save, "w");
+  CHECK(f && fputs(other, f) >= 0 && !fclose(f), "two games: the save could not be written over from outside");
+  type("kklll"); // the chest: something new to save
+  type("\r");
+  mark = out_n;
+  type("\x0c");
+  CHECK(shows("another viquest has saved", mark, SOON), "two games: the game did not say another has saved since");
+  type(":q\r");
+  CHECK(gone() == 0 && left_clean(), "two games: :q did not leave cleanly");
+  f = fopen(save, "r");
+  CHECK(f && fgets(held, sizeof held, f) && !strcmp(held, other), "two games: the other game's save was written over");
+  if (f) fclose(f);
+  unlink(save);
+
   // a terminal too small is told so, and one that grows is drawn at once, with no key typed
   start("xterm", "C", 2, 0);
   CHECK(shows("enter", 0, SOON), "resize: no title");
@@ -389,8 +413,6 @@ int main(int argc, char **argv) {
   CHECK(after.c_iflag == before.c_iflag && after.c_oflag == before.c_oflag && after.c_lflag == before.c_lflag && after.c_cflag == before.c_cflag, "line: the terminal was not put back how it was");
   close(fd);
 
-  char save[96];
-  snprintf(save, sizeof save, "%s/viquest/save", state);
   unlink(save);
   snprintf(save, sizeof save, "%s/viquest/save.tmp", state);
   unlink(save);

@@ -123,7 +123,7 @@ the surface (three dungeons, four finds along the road), then under it the scrip
 - die and you wake at the door of the place with three hearts. what you carry stays
 - no colour? on a terminal that has none (a vt100 up to a vt520, a wyse 520, or anything with `NO_COLOR=1`) the same things are said in marks: a foe is drawn in reverse, what is open, lit, true or yours to take is underlined, and you are the terminal's own cursor. old glass gets a plain ascii frame, and a serial line keeps its own speed, parity and xon/xoff. a terminal with no `esc [` codes (a vt52, a wyse 60 in its own mode) cannot draw it and is told so: set it to a vt100 mode
 - `K` what you stand on, or a hint · `:h` the hint · `:keys` every key you hold · `:e!` wind the room back · `:q` or `ZZ` quit
-- it saves itself as you go, to `~/.local/state/viquest/save` (or `$XDG_STATE_HOME/viquest/save`)
+- it saves itself as you go, to `~/.local/state/viquest/save` (or `$XDG_STATE_HOME/viquest/save`). run it twice on one save and the game that finds the other has saved since says so and stops saving: neither wipes out what the other did
 
 ## dev
 

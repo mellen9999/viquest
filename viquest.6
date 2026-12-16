@@ -125,6 +125,8 @@ to match.
 .It Pa ~/.local/state/viquest/save
 The game saves itself as you go.
 Where neither can be written it says so once and plays on without a save.
+Two games at once on one save do not undo each other:
+the one that finds the other has saved since says so and saves no more.
 A save it cannot read is moved aside to
 .Pa save.bad ,
 never deleted.

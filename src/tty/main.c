@@ -101,11 +101,29 @@ static bool save_put(const char *text, size_t n) {
   return ok;
 }
 
+// the save on disk is no longer the one this game last read or wrote: a second game, in another window or on
+// another machine at the same files, has saved since. no save there at all is nothing to lose
+static bool save_moved(void) {
+  static char now[SAVE_MAX];
+  int fd = open(save_file, O_RDONLY | O_NOFOLLOW);
+  if (fd < 0) return false;
+  ssize_t n = read(fd, now, sizeof now);
+  close(fd);
+  return n >= 0 && ((size_t)n != saved_len || memcmp(now, saved, saved_len));
+}
+
 // after every key: if what would be saved has changed, save it. true when that failed, and the game said so
 static bool save_sync(void) {
   if (save_off) return false;
   size_t n = game_save(&game, fresh, sizeof fresh);
   if (!n || (n == saved_len && !memcmp(fresh, saved, n))) return false;
+  // two games on one save would each wipe out what the other did, turn about, with no word. the one that
+  // finds the other's save stops, and what is on disk stays whole
+  if (save_dir[0] && save_moved()) {
+    save_off = true;
+    game_say(&game, "another viquest has saved since. this one will not save over it: :q, then start again to go on from that save.");
+    return true;
+  }
   if (save_dir[0] && save_put(fresh, n)) {
     memcpy(saved, fresh, n);
     saved_len = n;

@@ -103,7 +103,7 @@ bool game_selfcheck(Game *g);             // play the embedded key log, true whe
 
 // save.c: the hero as text. no files here: a frontend decides where the text lives
 size_t game_save(const Game *g, char *out, size_t n); // 0: nothing worth saving yet, or it did not fit
-bool game_load(Game *g, const char *text);            // false: not a save this game can trust. g is left a fresh game
+bool game_load(Game *g, const char *text);            // into a game fresh from game_init. false: not a save this game can trust, and g is left fresh
 
 // room.c: the rules of one screen
 void room_enter(Game *g, int scr, int door);
