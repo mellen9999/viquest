@@ -43,10 +43,13 @@ static int checks, failed;
     } \
   } while (0)
 
+// since the first call: where a long is 32 bits, the machine's own count of milliseconds does not fit in one
 static long now_ms(void) {
+  static time_t first;
   struct timespec t;
   clock_gettime(CLOCK_MONOTONIC, &t);
-  return t.tv_sec * 1000L + t.tv_nsec / 1000000L;
+  if (!first) first = t.tv_sec;
+  return (long)(t.tv_sec - first) * 1000L + t.tv_nsec / 1000000L;
 }
 
 static long find(const char *what, size_t n, size_t from) {
@@ -55,7 +58,7 @@ static long find(const char *what, size_t n, size_t from) {
   return -1;
 }
 
-static void send(const char *s, size_t n) {
+static void wire(const char *s, size_t n) {
   if (write(fd, s, n) != (ssize_t)n) CHECK(false, "could not type into the terminal");
 }
 
@@ -69,10 +72,14 @@ static void pump(int ms) {
   long q = find("\x1b[6n", 4, asked);
   if (q >= 0 && answer && !hold) {
     char r[24];
-    send(r, (size_t)snprintf(r, sizeof r, "\x1b[1;%dR", answer));
+    wire(r, (size_t)snprintf(r, sizeof r, "\x1b[1;%dR", answer));
     asked = (size_t)q + 4;
   }
 }
+
+// how long a thing that must come is waited for. only a check that fails waits it out, so it is long: the game
+// writes its save before it reads the next key, and a disk that is slow to take one holds that key back
+enum { SOON = 20000 };
 
 // true once the game has sent this text after `from`, within ms
 static bool shows(const char *text, size_t from, int ms) {
@@ -84,7 +91,7 @@ static bool shows(const char *text, size_t from, int ms) {
 }
 
 static void type(const char *keys) {
-  send(keys, strlen(keys));
+  wire(keys, strlen(keys));
   pump(150);
 }
 
@@ -138,7 +145,7 @@ static void start(const char *term, const char *lang, int col, tcflag_t iflag) {
 // the game's exit status once it has gone, -1 if it would not go. what it sent on the way out is kept
 static int gone(void) {
   int status = 0;
-  for (long end = now_ms() + 5000; now_ms() < end;) {
+  for (long end = now_ms() + SOON; now_ms() < end;) {
     pump(20);
     if (waitpid(pid, &status, WNOHANG) == pid) {
       for (int i = 0; i < 10; i++) pump(10);
@@ -222,7 +229,7 @@ int main(int argc, char **argv) {
 
   // the locale says utf-8 and the terminal is latin-1: it draws the probe's two bytes as two characters
   start("xterm", "en_US.UTF-8", 3, 0);
-  CHECK(shows("enter", 0, 3000), "latin-1 terminal: no title");
+  CHECK(shows("enter", 0, SOON), "latin-1 terminal: no title");
   long q = find("\x1b[6n", 4, 0);
   CHECK(q >= 0, "latin-1 terminal: it was never asked whether it reads utf-8");
   CHECK(q >= 0 && !high_after((size_t)q), "latin-1 terminal: bytes past ascii were sent to a terminal that said it does not read utf-8");
@@ -231,14 +238,14 @@ int main(int argc, char **argv) {
   CHECK(gone() == 0 && left_clean(), "latin-1 terminal: q at the title did not leave cleanly");
 
   start("xterm", "en_US.UTF-8", 2, 0);
-  CHECK(shows("enter", 0, 3000) && find(box, 3, 0) >= 0, "utf-8 terminal: no box glyphs for a terminal that said it reads utf-8");
+  CHECK(shows("enter", 0, SOON) && find(box, 3, 0) >= 0, "utf-8 terminal: no box glyphs for a terminal that said it reads utf-8");
   type("q");
   CHECK(gone() == 0, "utf-8 terminal: q did not quit");
 
   // silence decides nothing: the locale's word stands, and the wait is short
   long t0 = now_ms();
   start("xterm", "en_US.UTF-8", 0, 0);
-  CHECK(shows("enter", 0, 3000) && find(box, 3, 0) >= 0, "silent terminal: the locale's word did not stand");
+  CHECK(shows("enter", 0, SOON) && find(box, 3, 0) >= 0, "silent terminal: the locale's word did not stand");
   CHECK(now_ms() - t0 < 2000, "silent terminal: the title took %ld ms", now_ms() - t0);
   type("q");
   CHECK(gone() == 0, "silent terminal: q did not quit");
@@ -246,19 +253,19 @@ int main(int argc, char **argv) {
   // a key typed before the terminal answers is still a key. then the keys a terminal set to 8-bit controls sends
   start("xterm", "en_US.UTF-8", 2, 0);
   hold = true;
-  CHECK(shows("\x1b[6n", 0, 3000), "typed early: the terminal was not asked");
+  CHECK(shows("\x1b[6n", 0, SOON), "typed early: the terminal was not asked");
   type("\r");
   hold = false;
-  CHECK(shows("the hut", 0, 3000), "typed early: enter, typed before the terminal answered, was lost");
+  CHECK(shows("the hut", 0, SOON), "typed early: enter, typed before the terminal answered, was lost");
   size_t mark = out_n;
   type("\x1b[12;40R"); // a cursor report that comes late is an answer, not an arrow
   CHECK(!shows("arrows", mark, 300), "8-bit keys: a late cursor report was taken for an arrow key");
   type("\x9b" "A"); // the up arrow, as one csi byte and a letter
-  CHECK(shows("arrows", mark, 2000), "8-bit keys: csi A was not taken for an arrow");
+  CHECK(shows("arrows", mark, SOON), "8-bit keys: csi A was not taken for an arrow");
   CHECK(find("INSERT", 6, mark) < 0, "8-bit keys: the A of an arrow was typed as a key");
   mark = out_n;
   type("\x8f" "B"); // the down arrow in application mode: ss3 and a letter
-  CHECK(shows("arrows", mark, 2000), "8-bit keys: ss3 B was not taken for an arrow");
+  CHECK(shows("arrows", mark, SOON), "8-bit keys: ss3 B was not taken for an arrow");
   mark = out_n;
   type("\xc3\xa9" "\xe2\x82\xac"); // letters that are not ascii: swallowed whole, tails and all
   CHECK(!shows("arrows", mark, 300) && find("INSERT", 6, mark) < 0, "8-bit keys: a utf-8 letter was typed as keys");
@@ -267,11 +274,11 @@ int main(int argc, char **argv) {
 
   // old glass under a utf-8 locale: not asked, no colour, nothing past ascii, and the hero is its cursor
   start("vt320", "en_US.UTF-8", 3, 0);
-  CHECK(shows("enter", 0, 3000), "vt320: no title");
+  CHECK(shows("enter", 0, SOON), "vt320: no title");
   CHECK(find("\x1b[6n", 4, 0) < 0, "vt320: old glass was asked about utf-8, which costs a slow line time");
   type("\r");
-  CHECK(shows("the hut", 0, 3000), "vt320: enter did not start");
-  CHECK(shows("\x1b[?25h", 0, 1000), "vt320: the cursor was not switched on to be the hero");
+  CHECK(shows("the hut", 0, SOON), "vt320: enter did not start");
+  CHECK(shows("\x1b[?25h", 0, SOON), "vt320: the cursor was not switched on to be the hero");
   CHECK(!high_after(0), "vt320: bytes past ascii");
   CHECK(!coloured(), "vt320: a colour was sent to a terminal with none");
   // on a foe's letter the hero must not look like the foe, and a block cursor is reverse itself: on a letter
@@ -279,19 +286,19 @@ int main(int argc, char **argv) {
   // the cursor is put away and the letter is drawn plain and underlined. stepping off puts it all back
   mark = out_n;
   type("lllllllllllll"); // thirteen steps east of the start
-  CHECK(shows("\x1b[0;1;4mh", mark, 1000) && shows("\x1b[?25l", mark, 1000), "vt320: on the h of the hay the hero is not that letter plain and underlined, with the cursor put away");
+  CHECK(shows("\x1b[0;1;4mh", mark, SOON) && shows("\x1b[?25l", mark, SOON), "vt320: on the h of the hay the hero is not that letter plain and underlined, with the cursor put away");
   mark = out_n;
   type("l");
-  CHECK(shows("\x1b[0;1;7mh", mark, 1000) && shows("\x1b[0;1;4ma", mark, 1000), "vt320: one step on, the h is not put back and the a not marked");
+  CHECK(shows("\x1b[0;1;7mh", mark, SOON) && shows("\x1b[0;1;4ma", mark, SOON), "vt320: one step on, the h is not put back and the a not marked");
   CHECK(find("\x1b[?25h", 6, mark) < 0, "vt320: the cursor came back while the hero was still on the hay");
   mark = out_n;
   type("hh");
-  CHECK(shows("\x1b[0;1m@", mark, 1000) && shows("\x1b[?25h", mark, 1000), "vt320: on bare ground the hero is not a plain @ under the cursor");
+  CHECK(shows("\x1b[0;1m@", mark, SOON) && shows("\x1b[?25h", mark, SOON), "vt320: on bare ground the hero is not a plain @ under the cursor");
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "vt320: :q did not leave cleanly");
 
   start("xterm", "en_US.UTF-8", 2, 0);
-  CHECK(shows("enter", 0, 3000) && coloured(), "xterm: no colour for a terminal that has it");
+  CHECK(shows("enter", 0, SOON) && coloured(), "xterm: no colour for a terminal that has it");
   type("q");
   gone();
 
@@ -299,7 +306,7 @@ int main(int argc, char **argv) {
   static const struct { const char *term; bool colour; } plays[] = {{"vt420", false}, {"vt520", false}, {"wy520", false}, {"wyse520", false}, {"wy185", false}, {"vt100", false}, {"dec-vt220", false}, {"vt340", false}, {"wy99-ansi", false}, {"wy60-PC", false}, {"xterm-mono", false}, {"vt525", true}, {"wy370", true}, {"vte-256color", true}};
   for (unsigned i = 0; i < sizeof plays / sizeof *plays; i++) {
     start(plays[i].term, "C", 2, 0);
-    CHECK(shows("enter", 0, 3000), "%s: no title", plays[i].term);
+    CHECK(shows("enter", 0, SOON), "%s: no title", plays[i].term);
     CHECK(coloured() == plays[i].colour, "%s: colour is %s", plays[i].term, plays[i].colour ? "missing" : "sent to a terminal with none");
     CHECK(!high_after(0), "%s: bytes past ascii under LANG=C", plays[i].term);
     type("q");
@@ -319,7 +326,7 @@ int main(int argc, char **argv) {
   // line's), ^S is switched off on a pty and back on at the end, and nothing is left changed
   struct termios during, after;
   start("xterm", "C", 2, ISTRIP | INPCK | IXON);
-  CHECK(shows("enter", 0, 3000), "line: no title");
+  CHECK(shows("enter", 0, SOON), "line: no title");
   tcgetattr(fd, &during);
   CHECK((during.c_iflag & (ISTRIP | INPCK)) == (ISTRIP | INPCK), "line: the game changed how the line strips and checks its bits");
   CHECK(during.c_cflag == before.c_cflag, "line: the game changed the size or the parity of a character");
@@ -327,7 +334,7 @@ int main(int argc, char **argv) {
   type("q");
   // the pty must still be open to be asked: wait for the game alone, then look
   int status = 0;
-  for (long end = now_ms() + 5000; now_ms() < end && waitpid(pid, &status, WNOHANG) != pid;) pump(20);
+  for (long end = now_ms() + SOON; now_ms() < end && waitpid(pid, &status, WNOHANG) != pid;) pump(20);
   tcgetattr(fd, &after);
   CHECK(after.c_iflag == before.c_iflag && after.c_oflag == before.c_oflag && after.c_lflag == before.c_lflag && after.c_cflag == before.c_cflag, "line: the terminal was not put back how it was");
   close(fd);
