@@ -8,7 +8,7 @@ S="tmux -L vqsmoke-$$"
 STATE=$(mktemp -d)
 trap 'rm -rf "$STATE"' EXIT
 n=0
-fail() { echo "smoke FAIL: $1" >&2; $S capture-pane -p -t s 2>/dev/null >&2 || true; $S kill-server 2>/dev/null || true; exit 1; }
+fail() { echo "smoke FAIL: $1" >&2; $S capture-pane -p -t s >&2 2>/dev/null || true; $S kill-server 2>/dev/null || true; exit 1; }
 start() { # cols rows [VAR=value...]
   cols=$1; rows=$2; shift 2
   $S kill-server 2>/dev/null || true
