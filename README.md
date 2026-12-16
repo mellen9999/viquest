@@ -19,9 +19,9 @@ a dungeon made of text. you are the cursor, and you walk and fight with real vi 
 │                                         │                │
 │                                         │                │
 │                                         │                │
-│ red things bite. one beside you rears,  │                │
-│ then bites. step onto it, then x. the   │                │
-│ way on opens when they are dead.        │                │
+│ these red things bite. one beside you   │                │
+│ rears, then bites. step onto it, then   │                │
+│ x. the way on opens when they are dead. │                │
 └ NORMAL ──────────────── K hint · :keys · :map · :e! · :q ┘
 ```
 
@@ -93,7 +93,7 @@ the surface (three dungeons, four finds along the road), then under it the scrip
 
 ## how it works
 
-- you are `@`. red things bite. `~` is the void: land on it and you fall back to the door. it never moves, whatever you cut or write. green `>` `<` `^` `v` are doors
+- you are `@`. red things are foes. `~` is the void: land on it and you fall back to the door. it never moves, whatever you cut or write. green `>` `<` `^` `v` are doors
 - a monster is its word and its hit points are its letters. `x` cuts one. a number first cuts that many: `7x`
 - one standing next to you blinks before it bites. step onto it and `x`. keep moving and nothing can bite you
 - underlined ones spit down their row if you stay in sight. purple ones grow cut letters back, so cut them whole
@@ -121,7 +121,7 @@ the surface (three dungeons, four finds along the road), then under it the scrip
 - a room's walls hold: cut or write what you like, it stays 58 by 7 and its doors stay in its walls
 - the shade speaks in cyan when a walk or a kill cost you two keys more than it had to, and names the shorter keys. it only names what you hold, and only what it has tried. play well and it says nothing
 - die and you wake at the door of the place with three hearts. what you carry stays
-- no colour? on a terminal that has none (a vt100 up to a vt520, a wyse 520, or anything with `NO_COLOR=1`) the same things are said in marks: what bites is drawn in reverse, what is open, lit, true or yours to take is underlined, and you are the terminal's own cursor. old glass gets a plain ascii frame, and a serial line keeps its own speed, parity and xon/xoff. a terminal with no `esc [` codes (a vt52, a wyse 60 in its own mode) cannot draw it and is told so: set it to a vt100 mode
+- no colour? on a terminal that has none (a vt100 up to a vt520, a wyse 520, or anything with `NO_COLOR=1`) the same things are said in marks: a foe is drawn in reverse, what is open, lit, true or yours to take is underlined, and you are the terminal's own cursor. old glass gets a plain ascii frame, and a serial line keeps its own speed, parity and xon/xoff. a terminal with no `esc [` codes (a vt52, a wyse 60 in its own mode) cannot draw it and is told so: set it to a vt100 mode
 - `K` what you stand on, or a hint · `:h` the hint · `:keys` every key you hold · `:e!` wind the room back · `:q` or `ZZ` quit
 - it saves itself as you go, to `~/.local/state/viquest/save` (or `$XDG_STATE_HOME/viquest/save`)
 
