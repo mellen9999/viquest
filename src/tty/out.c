@@ -55,15 +55,20 @@ static void glyph(int ch) {
 // how a cell is drawn, as one number: two cells that agree need no new style between them.
 // with no colour, what the colours said moves to the three marks a vt320 has (bold is a shade more phosphor
 // there, and marks nothing). reverse: a foe. the light is reverse too, so a lit foe turns plain and still
-// stands out of it. underline: open, lit, true, or yours to take. and the hero is the terminal's own cursor,
-// the one mark that is never anything else
-static unsigned look(Px p) {
+// stands out of it. underline: open, lit, true, or yours to take. and the hero is the terminal's own cursor.
+// cursors differ: a block turns the cell under it over, a line underlines it, a bar is hardly there. so a
+// letter the hero stands on keeps its reverse, for the block to turn over, and has its underline turned over,
+// for the others. one that was underlined has both turned, or a line cursor would put back all that changed.
+// whichever cursor it is, the letter under the hero never looks as it does without the hero
+static unsigned look(Px p, Px under) {
   unsigned a = p.attr & (A_BOLD | A_UNDER | A_REV | A_BLINK | A_DIM);
   if (colour) return a | (unsigned)(p.fg & 7) << 8 | (unsigned)(p.bg & 7) << 11;
+  if (p.attr & A_YOU) a = under.attr & (A_UNDER | A_REV), p.attr = (uint8_t)(under.attr | A_YOU);
   if (p.attr & A_HOT) a ^= A_REV;
   if (p.attr & A_ON) a |= A_UNDER;
-  if (p.attr & A_YOU) a &= ~(unsigned)A_REV;
-  return a;
+  if (!(p.attr & A_YOU)) return a;
+  if (p.ch == under.ch) a ^= a & A_UNDER ? A_UNDER | A_REV : A_UNDER; // a letter. on bare ground the @ says it
+  return a | A_BOLD;
 }
 
 static void style(unsigned k) {
@@ -105,12 +110,13 @@ void out_frame(const Screen *s, int w, int h, bool full) {
     for (int c = 0; c < SCR_W; c++) {
       Px p = s->px[r][c];
       if (p.attr & A_YOU) you_r = r, you_c = c;
-      if (have && !memcmp(&p, &prev.px[r][c], sizeof p)) continue;
+      // the hero's cell is drawn from what is under it too, and that can change while the hero does not
+      if (have && !memcmp(&p, &prev.px[r][c], sizeof p) && (!(p.attr & A_YOU) || !memcmp(&s->under, &prev.under, sizeof s->under))) continue;
       if (at != c) {
         snprintf(mv, sizeof mv, "\x1b[%d;%dH", oy + r + 1, ox + c + 1);
         emit(mv);
       }
-      if (look(p) != last) style(last = look(p));
+      if (look(p, s->under) != last) style(last = look(p, s->under));
       glyph(p.ch);
       at = c + 1;
       drew = true;

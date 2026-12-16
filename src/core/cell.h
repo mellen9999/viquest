@@ -15,7 +15,9 @@ enum {
 enum { SCR_W = 60, SCR_H = 20 };
 
 typedef struct { uint16_t ch; uint8_t fg, bg, attr; } Px;
-typedef struct { Px px[SCR_H][SCR_W]; } Screen;
+// under: the cell the hero stands on, as it would be drawn were the hero not there. where the terminal's own
+// cursor is the hero, this is what is drawn beneath it
+typedef struct { Px px[SCR_H][SCR_W]; Px under; } Screen;
 
 // every glyph past ascii is in cp437, so the linux console font has it
 enum {

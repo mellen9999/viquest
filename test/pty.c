@@ -274,6 +274,18 @@ int main(int argc, char **argv) {
   CHECK(shows("\x1b[?25h", 0, 1000), "vt320: the cursor was not switched on to be the hero");
   CHECK(!high_after(0), "vt320: bytes past ascii");
   CHECK(!coloured(), "vt320: a colour was sent to a terminal with none");
+  // on a marked letter the hero must not look like the mark: a block cursor on a letter drawn plain is that
+  // letter in reverse. so the letter stays in reverse, for the block to turn over, and is underlined for a
+  // cursor that is no block. stepping off puts it back
+  mark = out_n;
+  type("lllllllllllll"); // thirteen steps east of the start
+  CHECK(shows("\x1b[0;1;4;7mh", mark, 1000), "vt320: on the h of the hay the hero's cell is not reverse and underlined");
+  mark = out_n;
+  type("l");
+  CHECK(shows("\x1b[0;1;7mh", mark, 1000) && shows("\x1b[0;1;4;7ma", mark, 1000), "vt320: one step on, the h is not put back and the a not marked");
+  mark = out_n;
+  type("hh");
+  CHECK(shows("\x1b[0;1m@", mark, 1000), "vt320: on bare ground the hero is not a plain @ under the cursor");
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "vt320: :q did not leave cleanly");
 

@@ -1165,6 +1165,11 @@ static void test_marks(void) {
   CHECK(m && (m->attr & A_ON) && !(m->attr & A_HOT), "marks: the chest is not marked as a thing to take");
   m = in_pane(&scr, 'y');
   CHECK(m && (m->attr & A_HOT), "marks: the hay is not marked as a thing to cut");
+  // what the hero stands on is handed over too: a screen whose cursor is the hero draws it beneath the cursor
+  CHECK(scr.under.ch == G_DOT && !(scr.under.attr & (A_HOT | A_ON | A_REV | A_YOU)), "marks: bare ground under the hero is handed over as '%c' with marks %d", scr.under.ch, scr.under.attr);
+  feed("w");
+  game_draw(&g, &scr);
+  CHECK(scr.under.ch == 'h' && (scr.under.attr & A_HOT) && !(scr.under.attr & A_YOU), "marks: the hero is on the hay, and what is under it is handed over as '%c' with marks %d", scr.under.ch, scr.under.attr);
 
   // the gloam: a foe in the dark keeps its mark, and the light adds reverse to it. a frontend with no colour
   // draws the two together as plain, so a lit foe still stands out of the light around it
@@ -1176,6 +1181,7 @@ static void test_marks(void) {
   game_draw(&g, &scr);
   m = drawn(&scr, 'u');
   CHECK(m && (m->attr & A_HOT) && (m->attr & A_REV), "marks: a lit foe is not hot and lit both");
+  CHECK(scr.under.attr & A_REV, "marks: the hero stands in the light, and what is under it is handed over unlit");
 
   for (int i = 0; i < g.w.n; i++) {
     const ScrDef *d = &g.w.scr[i];

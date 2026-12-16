@@ -42,6 +42,7 @@ static void rule(Screen *s, int r, int left, int right) {
 }
 
 static void frame(Screen *s) {
+  s->under = (Px){' ', C_WHITE, C_BLACK, 0};
   for (int r = 0; r < SCR_H; r++)
     for (int c = 0; c < SCR_W; c++) put(s, r, c, ' ', C_WHITE, 0);
   for (int r = 1; r < LAST; r++) {
@@ -142,7 +143,9 @@ static void map(const Game *g, Screen *s, Lay l) {
   }
   int ch = buf_ch(b, p);
   bool writing = g->vi.mode == MODE_INSERT; // the hero is where the next letter goes
-  put(s, oy + p.r - top, ox + p.c - left, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD | A_YOU);
+  int hr = oy + p.r - top, hc = ox + p.c - left;
+  if (hr >= 0 && hr < SCR_H && hc >= 0 && hc < SCR_W) s->under = s->px[hr][hc];
+  put(s, hr, hc, ch && ch != ' ' ? ch : writing ? '_' : '@', writing ? C_GREEN : C_WHITE, A_REV | A_BOLD | A_YOU);
 }
 
 // the zone as a grid of rooms, two cells a room: the room, and the door to its east. the row between
