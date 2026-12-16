@@ -67,7 +67,8 @@ everything after that is taught inside.
 ## how it plays
 
 - a monster is its word, and its hit points are its letters. `x` cuts one, `7x` cuts seven
-- a boss grows a letter back with every key, and a boss in parts is one beast: only one stroke that takes all of it ends it. some give only to the item their place teaches
+- a boss grows a letter back with every key, and a boss in parts is one beast: only one stroke that takes all of it ends it
+- a room that teaches a thing asks for it: its foes and locks give only to that item's stroke, and the long way round is turned away at no cost and told what the room wants
 - a stroke the room will not have is turned away whole: one that would cut a friend, or one part of a boss alone
 - there is no clock: the world waits for your key. a foe beside you rears before it bites, and it cannot bite what stands on it. step on, then cut
 - deeper down, doors listen to locks: text between two posts that has to read as the lock wants. you edit the room until it does

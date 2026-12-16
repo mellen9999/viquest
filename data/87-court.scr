@@ -25,6 +25,7 @@ tag
 door 5 mill7 5
 door 1 slay
 chest crown
+cut crown
 proof 5 1 16 w<CR>2k:s/rat//g<CR>gg
 
 screen court2
@@ -78,6 +79,7 @@ tag
 |  KKKKKKK
 door 2 slay
 pick chart
+cut crown
 proof 2 2 12 :g/rat/d<CR>Ggg
 
 screen court4
@@ -105,6 +107,7 @@ tag
 |  KKKKKKK
 door 4 slay
 pick sigil
+cut crown
 proof 4 4 18 2j:s/mite//g<CR>g&Ggg
 
 screen court5
@@ -161,6 +164,7 @@ tag
 |            3
 door 2 slay
 lock bell rung / bell rung / bell rung
+fill crown
 proof 3 2 23 :g/bell/norm<Space>A<Space>rung<CR>gg$
 
 screen court7

@@ -89,8 +89,8 @@ replay 2jci[none<Esc>f[ci[short<Esc>Ggg
 replay 2j0ci"come<Space>in<Esc>ci(once<Esc>G
 replay ^
 replay 2kci<open<Esc>ci'yes<Esc>da(ggG
-replay 2j2wdaw2wdwG
-replay j}d}G
+replay 2j2wdaw2wdawG
+replay 5jdapG
 replay 2jci{shut<Esc>G
 replay G<CR>$
 # the cellar

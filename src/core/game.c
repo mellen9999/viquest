@@ -43,7 +43,8 @@ static void look(Game *g) {
   if (id) room_tell(g, id);
   else if (foe && g->w.scr[g->scr].night) game_say(g, "it hides in the dark, and no stroke cuts what it cannot see. v lights from where you stand, a move spreads the light, then d.");
   else if (x && x->kind == KD_BEACON && dark) game_say(g, "%s here it burns %d keys, until all burn at once.", what[KD_BEACON], dark);
-  else if (x && x->kind == KD_BOSS && room_cut_how(g, how, sizeof how)) game_say(g, "%s", what[KD_BOSS]), game_say(g, "and here it gives only to %s.", how);
+  else if (foe && room_cut_how(g, how, sizeof how)) game_say(g, "%s", what[x->kind]), game_say(g, "and here it gives only to %s.", how);
+  else if (foe && g->w.scr[g->scr].once) game_say(g, "%s", what[x->kind]), game_say(g, "and here your hand cuts once: the echo's dot does the rest.");
   else if (x && x->kind < sizeof what / sizeof *what && what[x->kind]) game_say(g, "%s", what[x->kind]);
   else hint(g);
 }
@@ -83,6 +84,9 @@ static int stroke(Game *g, int k) {
   Vi *v = &g->vi;
   // a new stroke: what makes it is counted from here. while writing, every key is one, but for ^R and the bottle it names
   if (v->mode == MODE_INSERT ? !v->ins_reg && !v->ins_lit.on : v->mode == MODE_NORMAL && !v->vis && vi_idle(v)) v->used = 0;
+  if (v->mode == MODE_NORMAL && !v->vis && vi_idle(v)) g->hand_live = false;
+  g->hand_new = false;
+  if (v->taping >= 0) v->used |= 1ull << SK_MACRO; // what a reel is taking down is the reel's work, as what it plays is
   g->before = room_watched(g) ? &kept : NULL;
   if (g->before) kept = *v;
   int ev = vi_key(v, k);

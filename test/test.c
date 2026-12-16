@@ -826,6 +826,115 @@ static void test_crack(void) {
   CHECK(game_said(&g, "the cracked wall comes down") && (g.unlocked[g.scr] >> 2 & 1), "briar: D on the crack did not bring the wall down");
 }
 
+// the first cell of a kind, or the cell after a lock's first post: where a stroke that tries the long way begins
+static void on_kind(int kind) {
+  for (int r = 0; r < g.vi.buf.n; r++)
+    for (int c = 0; c < g.vi.buf.row[r].len; c++)
+      if (g.vi.buf.row[r].c[c].kind == kind) {
+        bool in = kind == KD_LOCK;
+        g.vi.cur = in && c + 1 >= g.vi.buf.row[r].len ? (Pos){r + 1, 0} : (Pos){r, c + in};
+        g.vi.want = g.vi.cur.c;
+        return;
+      }
+}
+
+// a room that teaches a thing is not passed without it. the long way round each one, typed out: an older key
+// that reaches as far, the same work done again by hand, the words written out where a bottle, a reel, a
+// command or a block should write them. each is turned away at no cost and told what the room wants
+static void test_practice(void) {
+  enum { HERE, FOE, THORN, LOCK };
+  static const struct { const char *room; int at; const char *keys, *said; } by[] = {
+    {"briar2", THORN, "5x", "gives only to the blade"},
+    {"briar3", THORN, "5x", "gives only to the blade"},
+    {"briar4", THORN, "5x", "gives only to the blade"},
+    {"briar5", THORN, "5x", "gives only to the blade"},
+    {"briar9", THORN, "6x", "gives only to the blade"},
+    {"glass1", HERE, "w<CR>4jcw", "comes out only by the lens"},
+    {"glass2", HERE, "2jf\"lc2e", "comes out only by the lens"},
+    {"glass3", THORN, "dw", "gives only to the lens"},
+    {"glass4", HERE, "j}d}", "comes out only by the lens"},
+    {"glass7", LOCK, "x", "comes out only by the lens"},
+    {"glass8", LOCK, "x", "comes out only by the lens"},
+    {"jar1", HERE, "w<CR>Gaz", "takes only what the bottle"},
+    {"jar2", LOCK, "rx", "takes only what the bottle"},
+    {"jar3", LOCK, "ix", "takes only what the bottle"},
+    {"jar4", LOCK, "ix", "takes only what the bottle"},
+    {"jar7", LOCK, "ix", "takes only what the bottle"},
+    {"jar8", LOCK, "ix", "takes only what the bottle"},
+    {"hollow1", HERE, "w<CR>2jci[open<Esc>jci[", "does its work once"},
+    {"hollow2", HERE, "2jfbdw;dw", "does its work once"},
+    {"hollow5", HERE, "2jA<Space>held<Esc>jAx", "does its work once"},
+    {"hollow6", HERE, "3joecho<Esc>o", "does its work once"},
+    {"hollow6", HERE, "3joecho<CR>", "does its work once"}, // no second row in the same writing
+    {"hollow6", HERE, "3jY3p", "does its work once"},       // nor three rows poured in one stroke
+    {"lode4", HERE, "2jf-dw", "comes out only by the lodestone"},
+    {"lode5", HERE, "4j^dw", "comes out only by the lodestone"},
+    {"lode6", HERE, "/shut<CR>cwopen<Esc>ncw", "does its work once"},
+    {"mill1", FOE, "diw", "gives only to the reel"},
+    {"mill3", FOE, "dw", "gives only to the reel"},
+    {"mill3", HERE, "2jA<Space>", "takes only what a reel writes"},
+    {"mill4", FOE, "dw", "gives only to the reel"},
+    {"court1", FOE, "dw", "gives only to the crown"},
+    {"court3", FOE, "dw", "gives only to the crown"},
+    {"court4", FOE, "dw", "gives only to the crown"},
+    {"court6", LOCK, "A<Space>", "takes only what a command writes"},
+    {"tower4", HERE, "2jwI#", "takes only what a block writes"},
+  };
+  for (unsigned i = 0; i < sizeof by / sizeof *by; i++) {
+    in_room(by[i].room, "");
+    if (by[i].at) on_kind(by[i].at == FOE ? KD_FOE : by[i].at == THORN ? KD_GROW : KD_LOCK);
+    feed(by[i].keys);
+    CHECK(game_said(&g, by[i].said) && !g.opened[g.scr] && g.hearts == START_HEARTS, "%s: %s was not turned away with '%s' (%d hearts)", by[i].room, by[i].keys, by[i].said, g.hearts);
+  }
+  // five that went all the way through, start to door
+  static const struct { const char *room, *keys; } through[] = {
+    {"jar1", "w<CR>Gazq7Xk2vW9<Esc>$"},
+    {"glass2", "2jf\"lc2ecome<Space>in<Esc>f(lcwonce<Esc>G"},
+    {"mill4", "2j^dw$diwj^dw$diwj^dw$diwj^dw$diwGgg"},
+    {"court6", "5kA<Space>rung<Esc>j.j.gg$"},
+    {"tower4", "2jwI#<Space><Esc>j.j.Ggg"},
+  };
+  for (unsigned i = 0; i < sizeof through / sizeof *through; i++) {
+    in_room(through[i].room, "");
+    int scr = g.scr;
+    feed(through[i].keys);
+    CHECK(g.scr == scr && !g.opened[scr] && !(g.unlocked[scr] & 0x7e), "%s: %s still gets through", through[i].room, through[i].keys);
+  }
+  // the hand's one piece of work can be taken back, by u or by cutting it out, and done again
+  in_room("hollow1", "w<CR>2jci[opne<Esc>jci[");
+  CHECK(game_said(&g, "does its work once"), "hollow: a second lock was worked by hand");
+  feed("kuci[open<Esc>j.j.");
+  CHECK(room_locks(&g, true) == 3 && g.opened[g.scr], "hollow: u did not free the hand to write the first lock again (%d true)", room_locks(&g, true));
+  in_room("hollow5", "2jA<Space>hled<Esc>F<Space>D");
+  CHECK(game_said(&g, "does its work once"), "hollow: the hand mended by hand what it wrote, a second piece of work");
+  feed("uA<Space>held<Esc>j.j.");
+  CHECK(room_locks(&g, true) == 1, "hollow: u did not free the hand to write the row again");
+  in_room("hollow1", "w<CR>2jci[open<Esc>jci[");
+  CHECK(game_said(&g, "does its work once") && g.vi.mode == MODE_NORMAL, "hollow: the second lock was emptied by hand before the room spoke");
+  feed(".j.");
+  CHECK(room_locks(&g, true) == 3, "hollow: the dot was not still the hand's work after the room turned a stroke away (%d true)", room_locks(&g, true));
+  in_room("hollow6", "3jYp..");
+  CHECK(room_locks(&g, true) == 1 && !game_said(&g, "does its work once"), "hollow: a row poured once and echoed twice did not fill the lock");
+  // a slip of the quill while writing is the quill's to take back, and nothing of the lock's goes with it
+  in_room("glass1", "w<CR>4jciwopx<BS>en<Esc>");
+  CHECK(room_locks(&g, true) == 1, "lens: a backspace over what was just written was turned away");
+  in_room("glass1", "w<CR>4jea<BS>");
+  CHECK(game_said(&g, "comes out only by the lens") && room_locks(&g, true) == 0, "lens: a backspace took a letter the lock held");
+  // the room says it to whoever looks
+  in_room("glass2", "");
+  on_kind(KD_LOCK);
+  feed("K");
+  CHECK(game_said(&g, "comes out only by the lens"), "lens: K on the lock does not say how it is emptied");
+  in_room("hollow1", "");
+  on_kind(KD_LOCK);
+  feed("K");
+  CHECK(game_said(&g, "your hand writes once"), "hollow: K on the lock does not say the hand writes once");
+  in_room("mill4", "");
+  on_kind(KD_FOE);
+  feed("K");
+  CHECK(game_said(&g, "gives only to the reel"), "mill: K on a mite does not say what it gives to");
+}
+
 // a boss room may ask for the one way its boss is cut: the stroke the room teaches. an older move that
 // reaches as far is turned away, at no cost, and told what the room wants
 static void test_cut(void) {
@@ -924,6 +1033,9 @@ static void test_new_item(void) {
     {"stair6", IT_TALLY}, {"briar1", IT_BLADE}, {"briar6", IT_BLADE}, {"hedge", IT_BLADE}, {"seam", IT_STRIDE}, {"page6", IT_QUILL}, {"glass5", IT_LENS},
     {"jar5", IT_BOTTLE}, {"hollow3", IT_ECHO}, {"lode7", IT_STONE}, {"pass9", IT_CHALK}, {"gloam2", IT_LANTERN}, {"gloam5", IT_LANTERN}, {"gloam7", IT_LANTERN},
     {"mill5", IT_REEL}, {"mill6", IT_REEL}, {"court5", IT_CROWN}, {"tower5", IT_LANTERN}, {"tower6", IT_CROWN},
+    // and the rooms on the way to each
+    {"briar2", IT_BLADE}, {"briar3", IT_BLADE}, {"briar4", IT_BLADE}, {"briar5", IT_BLADE}, {"briar9", IT_BLADE}, {"glass3", IT_LENS}, {"hollow2", IT_ECHO},
+    {"mill1", IT_REEL}, {"mill3", IT_REEL}, {"mill4", IT_REEL}, {"court1", IT_CROWN}, {"court3", IT_CROWN}, {"court4", IT_CROWN},
   };
   static const char keys[] = "hjklwbe0$^GggxXdddDcCsSiaoOJr~pPyYu.\x12" "vVv\x16" "{}()%fty;,/?nN*#:&gq@am'`\r\r\x1b\x1b\x1b" "123459 |<>=!-+_" "graumok theendshut";
   for (unsigned i = 0; i < sizeof need / sizeof *need; i++) {
@@ -1392,8 +1504,10 @@ static void test_tower(void) {
   CHECK(room_foes(&g) == 4, "tower: a cut with no light found the moths in the library (%d left)", room_foes(&g));
   feed("vi(d");
   CHECK(room_foes(&g) == 2 && cells_of(KD_FRIEND) == 20, "tower: vi(d did not cut both moths in the bracket and only them (%d left)", room_foes(&g));
-  in_room("tower4", ":g/fire/norm<Space>I#<Space><CR>Ggg");
-  CHECK(g.scr == world_find(&g.w, "tower2"), "tower: the braziers did not open to :g/fire/norm I# ");
+  in_room("tower4", ":g/fire/norm<Space>I#<Space><CR>");
+  CHECK(room_locks(&g, true) == 0 && game_said(&g, "takes only what a block writes"), "tower: the braziers took a # that no block wrote");
+  feed("2jw<C-v>2jI#<Space><Esc>Ggg");
+  CHECK(g.scr == world_find(&g.w, "tower2"), "tower: the braziers did not open to a block of #");
   in_room("tower5", "4k$diw");
   CHECK(g.hearts == START_HEARTS && cells_of(KD_BOSS) == 18 && game_said(&g, "gives only to a block"), "tower: a warden cut by hand was not turned away for want of a block (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
   in_room("tower6", ":%s/blot//g<CR>");
@@ -3438,6 +3552,7 @@ int main(int argc, char **argv) {
     test_cut();
     test_new_item();
     test_crack();
+    test_practice();
     test_rewind();
     test_void();
     test_search();

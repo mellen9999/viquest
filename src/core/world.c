@@ -136,12 +136,14 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
     }
   }
   if (posts != 2 * d->nlock) return fail(w, d, "every lock line needs two L posts in the tag layer");
-  for (int k = -1; k < d->nwave; k++) { // a boss may ask only for what every hero who gets here holds
-    int how = k < 0 ? d->cut : w->wave[d->wave + k].cut, it = how == CUT_BLOCK ? IT_LANTERN : how - CUT_ITEM;
-    if (how && !(d->kit >> it & 1)) return fail(w, d, "cut asks for an item the kit does not hold");
+  unsigned kit = d->kit | (d->chest >= 0 ? 1u << d->chest : 0); // a room may ask only for what every hero in it holds, or finds in its chest
+  for (int k = -1; k < d->nwave; k++) {
+    int how = k < 0 ? d->cut : w->wave[d->wave + k].cut;
+    if (how && !(kit >> (how == CUT_BLOCK ? IT_LANTERN : how - CUT_ITEM) & 1)) return fail(w, d, "cut asks for an item the kit does not hold");
   }
-  if (d->fill && !(d->kit >> (d->fill - CUT_ITEM) & 1)) return fail(w, d, "fill asks for an item the kit does not hold");
+  if (d->fill && !(kit >> (d->fill == CUT_BLOCK ? IT_LANTERN : d->fill - CUT_ITEM) & 1)) return fail(w, d, "fill asks for an item the kit does not hold");
   if (d->fill && !d->nlock) return fail(w, d, "fill, and no lock to fill");
+  if (d->once && !(kit >> IT_ECHO & 1)) return fail(w, d, "once, and the kit holds no echo to do the rest");
   if ((picks > 0) != (d->pick != PK_NONE)) return fail(w, d, "a pick line and K tags go together");
   return true;
 }
@@ -253,16 +255,17 @@ bool world_parse(World *w, const char *src) {
     }
     else if (!strcmp(key, "dark")) d->dark = number(&s);
     else if (!strcmp(key, "night")) d->night = true;
-    else if (!strcmp(key, "cut")) { // cut ITEM | block: the only way a boss here falls. after a `then`: in that wave
+    else if (!strcmp(key, "once")) d->once = true;
+    else if (!strcmp(key, "cut")) { // cut ITEM | block: the only way a foe here is cut and a lock emptied. after a `then`: in that wave
       word(s, arg, sizeof arg);
       int it = item_find(arg), how = !strcmp(arg, "block") ? CUT_BLOCK : it >= 0 ? CUT_ITEM + it : CUT_ANY;
       if (!how) return fail(w, d, "cut wants an item, or block");
       *(wv ? &wv->cut : &d->cut) = how;
     }
-    else if (!strcmp(key, "fill")) { // fill ITEM: a lock here takes only what a stroke of that item puts in it
+    else if (!strcmp(key, "fill")) { // fill ITEM | block: a lock here takes only what a stroke of that kind puts in it
       word(s, arg, sizeof arg);
-      if (item_find(arg) < 0) return fail(w, d, "fill wants an item");
-      d->fill = CUT_ITEM + item_find(arg);
+      if (strcmp(arg, "block") && item_find(arg) < 0) return fail(w, d, "fill wants an item, or block");
+      d->fill = !strcmp(arg, "block") ? CUT_BLOCK : CUT_ITEM + item_find(arg);
     }
     else if (!strcmp(key, "pair")) word(s, d->pair_name, sizeof d->pair_name); // pair SCREEN: its beacons and this one's must burn at once
     else if (!strcmp(key, "lock")) { // lock TEXT: what the next lock must read. " / " stands for a row end

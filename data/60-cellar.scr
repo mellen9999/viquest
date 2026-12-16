@@ -24,6 +24,7 @@ door 5 glass6 5
 door 2 slay
 chest bottle
 lock zq7Xk2vW9
+fill bottle
 proof 5 2 11 w<CR>2j$yiwGp$
 
 screen jar2
@@ -58,6 +59,7 @@ tag
 door 3 slay
 lock open
 lock the gate / is / open
+fill bottle
 proof 4 3 12 2jfexp4jddpG
 
 screen jar3
@@ -83,6 +85,7 @@ tag
 |  2
 door 2 slay
 lock knock / knock / knock
+fill bottle
 proof 1 2 6 3jYppG
 
 screen jar4
@@ -106,6 +109,7 @@ tag
 |  L    L                        3
 door 3 sigil slay
 lock Kq2zzV7mWx9bT4
+fill bottle
 proof 4 3 16 2j$yiwGf]di["0P$
 
 screen jar5
@@ -197,6 +201,7 @@ door 4 slay
 pick sigil
 lock amber
 lock birch
+fill bottle
 proof 4 4 27 2j$"ayiwj$"byiw2j"aPj"bPGgg
 
 screen jar8
@@ -229,4 +234,5 @@ tag
 door 2 slay
 pick chart
 lock ready / set / go
+fill bottle
 proof 2 2 10 6jyy4kPGgg

@@ -30,6 +30,7 @@ chest echo
 lock open
 lock open
 lock open
+once
 proof 5 3 17 w<CR>2jci[open<Esc>j.j.G
 
 screen hollow2
@@ -53,6 +54,7 @@ tag
 |  3
 door 3 sigil slay
 lock the gate is open
+once
 proof 1 3 11 2jfbdw;.;.G
 
 screen hollow3
@@ -133,6 +135,7 @@ tag
 door 2 slay
 pick sigil
 lock gate held / door held / wall held
+once
 proof 2 2 16 2jA<Space>held<Esc>j.j.Ggg
 
 screen hollow6
@@ -161,4 +164,5 @@ tag
 door 4 slay
 pick chart
 lock echo / echo / echo / echo
+once
 proof 4 4 13 3joecho<Esc>..Ggg

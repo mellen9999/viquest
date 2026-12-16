@@ -29,11 +29,17 @@
 # pair SCREEN              this room's beacons and that room's must burn at once. both rooms say it
 # night                    no light here but the hero's own: a foe is cut only by a stroke made over a
 #                          selection (v or V, moves, then the stroke). any other cut of one is turned away
-# cut ITEM | block         the one way a boss here is cut: by a stroke that a key of that item had a part in, or
-#                          by one over a block (ctrl-v). any other that takes a letter of one is turned away, and
-#                          told what the room wants. after a `then` it is that wave's. the kit must hold the item
-# fill ITEM                a lock here takes only what a stroke of that item puts in it: the bottle's p, not the
-#                          quill. cutting out of the lock is free
+# a room that teaches a thing can ask for it. a stroke made some other way is turned away whole, at no cost, and
+# told what the room wants. the kit, or the room's own chest, must hold the item
+# cut ITEM | block         the one way a foe here is cut and a lock emptied: by a stroke that a key of that item
+#                          had a part in, or by one over a block (ctrl-v). writing into the lock is free, and so is
+#                          a backspace over what was just written. after a `then` it is that wave's.
+#                          the reel's part is to play a stroke, or to be taking it down (qa ... q)
+# fill ITEM | block        a lock here takes only what a stroke of that kind puts in it: the bottle's p, a
+#                          command's line, a block's I, and not the quill by hand. cutting out of the lock is free
+# once                     the hand does one piece of work here, a row at most: the first stroke, or writing,
+#                          that cuts a foe or changes what a lock holds. every other is the echo's dot. the
+#                          work taken back (u) frees the hand
 # then TEXT                an arena's next wave: the map and tag that follow are laid over the room, and TEXT
 #                          said, once nothing is left there to kill or to take. foes, friends, scenery, void.
 #                          a slay door stays sealed until the last wave is beaten. that is a boss in parts,

@@ -28,6 +28,7 @@ door 5 colophon 5
 door 3 slay
 chest lens
 lock my open gate
+cut lens
 proof 5 3 13 w<CR>4jciwopen<Esc>G
 
 screen glass2
@@ -51,6 +52,7 @@ tag
 |  4
 door 4 slay
 lock the sign says "come in" (once)
+cut lens
 proof 1 4 22 2jci"come<Space>in<Esc>ci(once<Esc>G
 
 screen glass3
@@ -59,7 +61,7 @@ zone lens
 at 0 1
 ragged
 say thorns have grown into the lock. a thorn cut in part grows back. aw is a word and the gap beside it.
-hint 2j drops you into the middle of a thorn: daw takes all of it, from anywhere in it. 2w puts you at the start of the next, where dw will do.
+hint 2j drops you into the middle of a thorn: daw takes all of it, from anywhere in it. 2w puts you on the next: daw again.
 map
 |  ^      >
 |
@@ -74,7 +76,8 @@ tag
 |  3
 door 3 slay
 lock the gate is open
-proof 2 3 10 2jdaw2wdwG
+cut lens
+proof 2 3 11 2jdaw2wdawG
 
 screen glass4
 title the crowded page
@@ -82,7 +85,7 @@ zone lens
 at 0 2
 ragged
 say a page lock, with rows that do not belong. ip is a block of rows. ap takes the empty row after it too.
-hint 5j stands in the block that is wrong. dap: the block and one empty row go. dip would leave two. (} and d} can do it too.)
+hint 5j stands in the block that is wrong. dap: the block and one empty row go. dip would leave two.
 map
 |  ^
 |
@@ -109,7 +112,8 @@ tag
 |  2
 door 2 sigil slay
 lock the gate is open /  / now go
-proof 1 2 5 j}d}G
+cut lens
+proof 1 2 6 5jdapG
 
 screen glass5
 title the eye
@@ -185,6 +189,7 @@ tag
 door 3 slay
 pick sigil
 lock set <open> 'yes'
+cut lens
 proof 3 3 23 2kci<open<Esc>ci'yes<Esc>da(ggG
 
 screen glass8
@@ -209,4 +214,5 @@ tag
 door 4 slay
 pick chart
 lock the list [none] is [short]
+cut lens
 proof 4 4 24 2jci[none<Esc>f[ci[short<Esc>Ggg

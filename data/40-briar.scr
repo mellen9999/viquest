@@ -52,6 +52,7 @@ tag
 |
 door 1 slay
 chest blade
+cut blade
 proof 2 1 7 b<CR>bdwgg
 
 screen briar3
@@ -77,6 +78,7 @@ tag
 |            SSSS
 |
 door 2 crack
+cut blade
 proof 4 2 3 wD$
 
 screen briar4
@@ -103,6 +105,7 @@ tag
 |                            3
 door 2 crack
 door 1 sigil slay
+cut blade
 proof 3 1 7 4kd2kgg
 
 screen briar5
@@ -129,6 +132,7 @@ tag
 |                            3
 door 1 slay
 door 2 slay
+cut blade
 proof 3 2 10 3k0wdtawD$
 
 screen briar6
@@ -283,6 +287,7 @@ tag
 |                            3
 door 3 slay
 pick chart
+cut blade
 proof 3 3 9 3kBdWdWbG
 
 screen briar10

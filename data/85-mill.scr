@@ -30,6 +30,7 @@ tag
 door 5 gloam8 5
 door 1 slay
 chest reel
+cut reel
 proof 5 1 17 w<CR>5kqa$diwjq3@agg
 
 
@@ -84,6 +85,8 @@ tag
 door 2 slay
 pick chart
 lock sack tied / sack tied / sack tied
+cut reel
+fill reel
 proof 2 2 22 2jqa^dwA<Space>tied<Esc>jq2@aGgg
 
 
@@ -114,6 +117,7 @@ tag
 |  KKKKKKK
 door 4 slay
 pick sigil
+cut reel
 proof 4 4 19 2jqa^dw$diwjq3@aGgg
 
 

@@ -101,6 +101,7 @@ tag
 door 4 slay
 pick sigil
 lock # fire / # fire / # fire
+fill block
 proof 4 4 13 2jw<C-v>2jI#<Space><Esc>Ggg
 
 screen tower5
