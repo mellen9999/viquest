@@ -17,6 +17,13 @@ no "a colour outside ansi 0-7 (no 256-colour, no truecolour, no brights)" \
   grep -nE '\[(38|48)[;:]|\[(9|10)[0-7]m' src/tty/*.c
 no "data is not plain printable ascii" \
   env LC_ALL=C grep -nE '[^ -~]' data/*.scr
+no "a room's words write a control key as ^ and a letter. ^ is a key of its own there, so that reads as two keys: write ctrl-v" \
+  grep -nE '^(say|mono|hint|then) .*\^[A-Z]' data/*.scr
+no "a room's words name a colour or an underline, and no mono line follows to say it for a screen with no colour" \
+  awk 'FNR == 1 { want = 0 }
+       want && $1 != "mono" { print FILENAME ": " said; bad = 1 }
+       { want = $1 == "say" && $0 ~ /[^a-z](red|green|yellow|blue|magenta|cyan|underlined)([^a-z]|$)/; said = $0 }
+       END { exit !bad }' data/*.scr
 no "build stamps that change between identical builds" \
   grep -nE '__DATE__|__TIME__|__TIMESTAMP__' -r src
 # the tests hand keys straight to the game, so only this sees a control key the terminal never lets through

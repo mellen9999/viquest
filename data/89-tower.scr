@@ -79,7 +79,7 @@ zone tower
 at 2 2
 ragged
 say the door shuts behind you. three cold braziers, and the door opens when each has a # before its fire.
-hint 2jw stands on the first fire. ^V, then 2j lights a block down the three rows. I# and space writes on every row, esc. G is the sigil. gg is the door.
+hint 2jw stands on the first fire. ctrl-v, then 2j lights a block down the three rows. I# and space writes on every row, esc. G is the sigil. gg is the door.
 map
 |<
 |  {
@@ -109,7 +109,7 @@ zone tower
 at 1 1
 ragged
 say the wardens are one thing: cut one and the rest lash back. they stand in a column.
-hint 4k$ is the first warden's end. ^V, 2j, b: a block over all three. d. gg is the way on.
+hint 4k$ is the first warden's end. ctrl-v, 2j, b: a block over all three. d. gg is the way on.
 map
 |            ^
 |
