@@ -22,6 +22,7 @@
 #include "tier.h"
 
 static const char *bin;
+static bool nowait;                // the game is handed a terminal set not to wait
 static char state[64];             // a save directory of the test's own
 static int fd = -1;                // the terminal's side
 static pid_t pid;
@@ -126,6 +127,7 @@ static void start(const char *term, const char *lang, int col, tcflag_t iflag) {
     setsid();
     int tty = open(name, O_RDWR); // the first terminal a session leader opens is its own
     if (tty < 0) _exit(126);
+    if (nowait) fcntl(tty, F_SETFL, O_RDWR | O_NONBLOCK);
     dup2(tty, 0);
     dup2(tty, 1);
     dup2(tty, 2);
@@ -320,6 +322,27 @@ int main(int argc, char **argv) {
     CHECK(gone() == 2, "%s: a terminal that cannot draw the game was not turned away with 2", cannot[i]);
     CHECK(find("\x1b", 1, 0) < 0, "%s: an escape code was sent to a terminal that cannot read one", cannot[i]);
     CHECK(find("vt100", 5, 0) >= 0, "%s: it was not told what would work", cannot[i]);
+  }
+
+  // a program that ran here before can leave the terminal set not to wait. a read with no key waiting then
+  // answers at once with nothing, which is not the end of the terminal, and a write can be told to come back
+  nowait = true;
+  start("xterm", "en_US.UTF-8", 2, 0);
+  nowait = false;
+  CHECK(shows("enter", 0, SOON), "no-wait terminal: no title");
+  pump(300);
+  type("\r");
+  CHECK(shows("the hut", 0, SOON), "no-wait terminal: no key waiting was taken for the end of the terminal");
+  type(":q\r");
+  CHECK(gone() == 0 && left_clean(), "no-wait terminal: :q did not leave cleanly");
+
+  // killed from outside, by any of the signals that ask: the terminal is handed back as it was found
+  static const int asks[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT};
+  for (unsigned i = 0; i < sizeof asks / sizeof *asks; i++) {
+    start("xterm", "C", 2, 0);
+    CHECK(shows("enter", 0, SOON), "signal %d: no title", asks[i]);
+    kill(pid, asks[i]);
+    CHECK(gone() == 0 && left_clean(), "signal %d: the game did not put the terminal back and go", asks[i]);
   }
 
   // the line's own settings: seven bits and a parity stay (the stripping and the checking of them are the

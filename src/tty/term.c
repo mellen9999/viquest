@@ -27,12 +27,20 @@ static void later(int c) { // read after what already waits
   if (ahead_n < (int)sizeof ahead) ahead[ahead_n++] = (unsigned char)c;
 }
 
-static void put(const char *s, size_t n) {
+// all of it, whatever the line does meanwhile: a signal can cut a write short, and a program that ran here
+// before may have left the terminal set not to wait. only a terminal that is gone ends it early
+void term_write(const char *s, size_t n) {
   while (n) {
     ssize_t w = write(STDOUT_FILENO, s, n);
-    if (w <= 0) return;
-    s += w;
-    n -= (size_t)w;
+    if (w > 0) {
+      s += w;
+      n -= (size_t)w;
+    } else if (w < 0 && errno == EAGAIN) {
+      struct pollfd p = {STDOUT_FILENO, POLLOUT, 0};
+      poll(&p, 1, -1);
+    } else if (w == 0 || errno != EINTR) {
+      return;
+    }
   }
 }
 
@@ -42,7 +50,7 @@ void term_restore(void) {
   if (!raw) return;
   raw = 0;
   static const char leave[] = "\x1b[0m\x1b[H\x1b[2J\x1b[?25h\x1b[?1049l";
-  put(leave, sizeof leave - 1);
+  term_write(leave, sizeof leave - 1);
   tcsetattr(STDIN_FILENO, TCSAFLUSH, &saved);
 }
 
@@ -95,14 +103,14 @@ bool term_init(void) {
   sa.sa_handler = on_winch; // no SA_RESTART: a resize must wake the read
   sigaction(SIGWINCH, &sa, NULL);
   sa.sa_handler = on_gone;
-  sigaction(SIGHUP, &sa, NULL);
-  sigaction(SIGTERM, &sa, NULL);
+  static const int gone[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT}; // no key sends the last two here, but a kill can
+  for (unsigned i = 0; i < sizeof gone / sizeof *gone; i++) sigaction(gone[i], &sa, NULL);
   sa.sa_handler = on_fatal;
   static const int fatal[] = {SIGSEGV, SIGABRT, SIGBUS, SIGFPE, SIGILL};
   for (unsigned i = 0; i < sizeof fatal / sizeof *fatal; i++) sigaction(fatal[i], &sa, NULL);
 
   static const char enter[] = "\x1b[?1049h\x1b[?25l\x1b[2J";
-  put(enter, sizeof enter - 1);
+  term_write(enter, sizeof enter - 1);
   return true;
 }
 
@@ -115,14 +123,15 @@ void term_size(int *w, int *h) {
 
 // one byte off the terminal, or -1 when nothing comes within ms (ms < 0 waits forever)
 static int fresh(int ms) {
-  if (ms >= 0) {
-    struct pollfd p = {STDIN_FILENO, POLLIN, 0};
-    if (poll(&p, 1, ms) <= 0) return -1;
-  }
+  // the wait is poll's, never read's: a terminal left set not to wait answers a read at once with nothing,
+  // and that is no key and no end either
+  struct pollfd p = {STDIN_FILENO, POLLIN, 0};
+  int ready = poll(&p, 1, ms);
+  if (!ready || (ready < 0 && (ms >= 0 || errno == EINTR))) return -1;
   unsigned char c;
   ssize_t n = read(STDIN_FILENO, &c, 1);
   if (n == 1) return c;
-  return n < 0 && errno == EINTR ? -1 : -2; // -2: the terminal is gone
+  return n < 0 && (errno == EINTR || errno == EAGAIN) ? -1 : -2; // -2: the terminal is gone
 }
 
 // the next byte: one handed back, else a fresh one
@@ -154,7 +163,7 @@ static int report(const unsigned char *b, int n, int *from) {
 // what was typed meanwhile is kept
 int term_utf8(void) {
   static const char ask[] = "\r\xc2\xb7\x1b[6n";
-  put(ask, sizeof ask - 1);
+  term_write(ask, sizeof ask - 1);
   unsigned char got[48];
   int n = 0, col = -1, from = 0;
   while (col < 0 && n < (int)sizeof got) {

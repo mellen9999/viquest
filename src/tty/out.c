@@ -4,7 +4,6 @@
 #include "term.h"
 #include <stdio.h>
 #include <string.h>
-#include <unistd.h>
 
 static bool ascii, colour = true, have;
 static bool shown;          // the terminal's own cursor is on: where there is no colour, it is the hero
@@ -20,11 +19,7 @@ void out_setup(bool want_ascii, bool want_colour) {
 }
 
 static void flush(void) {
-  for (size_t off = 0; off < len;) {
-    ssize_t w = write(STDOUT_FILENO, buf + off, len - off);
-    if (w <= 0) break;
-    off += (size_t)w;
-  }
+  term_write(buf, len);
   len = 0;
 }
 
