@@ -345,6 +345,8 @@ bool room_watched(const Game *g) {
 // the room's say in what a key did, by the text as it was before it. a stroke is turned away when it
 //   took a letter from a foe with no light on it, where there is no light but the hero's own
 //   took a letter from a foe, or anything out of a lock, where the room gives only to one kind of stroke
+//   cut by hand a foe of a second row, where foes give only to the reel: the hand has one row to show it, and
+//   the reel plays that on the rest. the row taken back (u) frees the hand for another
 //   put into a lock that takes only what one kind of stroke puts there. cutting out of that one is free
 //   was the hand's second piece of work in a room that says once, or more than a row of its first: the echo
 //   does the rest there. the work taken back (u) frees the hand
@@ -353,7 +355,7 @@ bool room_watched(const Game *g) {
 // in that order. the first four cost nothing and say what the room wants, the last two cost a heart.
 // asked twice of every key: when vi is done with it, and again when the walls and the void have had theirs,
 // for a letter pushed into them is gone like one that was cut
-enum { TURN_NONE, TURN_DARK, TURN_CUT, TURN_EMPTY, TURN_FILL, TURN_ONCE, TURN_FRIEND, TURN_LASH };
+enum { TURN_NONE, TURN_DARK, TURN_CUT, TURN_ROW, TURN_EMPTY, TURN_FILL, TURN_ONCE, TURN_FRIEND, TURN_LASH };
 // what stands between a lock's posts in a text, row ends and all. false: the lock is not whole there
 static bool held(const Buf *b, int id, char *to, int max) {
   int n = 0, posts = 0;
@@ -381,8 +383,25 @@ static bool only_cut(const char *was, const char *now) {
 // was the stroke of the kind a rule names: a key of the item had a part in it, or it ran over a block, lit or
 // being written down
 static bool by(const Game *g, int how) {
-  if (how == CUT_BLOCK) return g->vi.lit == K_CTRL_V || g->before->bins.op;
+  if (how == CUT_BLOCK) { // more than one row deep: a block of one cell is the hand's way with a ^V before it
+    const Vi *v = &g->vi, *was = g->before;
+    return (was->bins.op ? was->bins.k.bot - was->bins.k.top + 1 : v->lit == K_CTRL_V && v->dot.vis == K_CTRL_V ? v->dot.rows : 0) > 1;
+  }
+  if (how == CUT_ITEM + IT_REEL && g->taped) return true; // what a reel is taking down is the reel's work, as what it plays is
   return how && (g->vi.used & item_keys(1u << (how - CUT_ITEM)));
+}
+
+// the foes that stand on one row with a foe, in a text
+static uint64_t row_of(const Buf *b, int id) {
+  for (int r = 0; r < b->n; r++)
+    for (int c = 0; c < b->row[r].len; c++) {
+      if (!is_foe(b->row[r].c[c].kind) || b->row[r].c[c].id != id) continue;
+      uint64_t set = 0;
+      for (int k = 0; k < b->row[r].len; k++)
+        if (is_foe(b->row[r].c[k].kind)) set |= 1ull << b->row[r].c[k].id % MAX_THING;
+      return set;
+    }
+  return 0;
 }
 
 static char lock_was[BUF_ROWS * (BUF_COLS + 1) + 2], lock_now[BUF_ROWS * (BUF_COLS + 1) + 2];
@@ -403,8 +422,9 @@ static uint64_t worked(const Game *g, const Buf *b) {
   return sum;
 }
 
-// work: the stroke cut a foe or changed what a lock holds, and no dot made it. in a room that says once, that is the hand's
-static int turns(const Game *g, const Buf *was, int *who, bool *work) {
+// work: the stroke cut a foe or changed what a lock holds, and no dot made it. in a room that says once, that is the
+// hand's. row: where foes give only to the reel, the foes the hand may cut while its strokes are taken down
+static int turns(const Game *g, const Buf *was, int *who, bool *work, uint64_t *row) {
   const ScrDef *d = &g->w.scr[g->scr];
   int had[MAX_THING] = {0}, has[MAX_THING] = {0};
   const Buf *b = &g->vi.buf;
@@ -415,10 +435,11 @@ static int turns(const Game *g, const Buf *was, int *who, bool *work) {
     for (int c = 0; c < b->row[r].len; c++)
       if (is_foe(b->row[r].c[c].kind) || b->row[r].c[c].kind == KD_FRIEND) has[b->row[r].c[c].id % MAX_THING]++;
   int foe = 0, friend = 0, fell = 0, stands = 0, wrote = 0;
+  uint64_t hit = 0;
   for (int i = g->nth; i >= 1; i--) {
     int kind = g->th[i].kind;
     bool cut = has[i] < had[i];
-    if (cut && is_foe(kind)) foe = i;
+    if (cut && is_foe(kind)) foe = i, hit |= 1ull << i % MAX_THING;
     if (cut && kind == KD_FRIEND) friend = i;
     if (kind == KD_BOSS && had[i] && !has[i]) fell = i;
     if (kind == KD_BOSS && has[i]) stands = i;
@@ -427,6 +448,10 @@ static int turns(const Game *g, const Buf *was, int *who, bool *work) {
   bool made = by(g, cut);
   if (foe && d->night && !g->vi.lit) return *who = foe, TURN_DARK;
   if (foe && cut && !made) return *who = foe, TURN_CUT;
+  if (foe && cut == CUT_ITEM + IT_REEL && !(g->vi.used >> SK_MACRO & 1)) { // cut by hand, on a reel that is running
+    *row = g->hand && worked(g, was) != g->hand_was ? g->hand_set : row_of(was, foe);
+    if (hit & ~*row) return *who = foe, TURN_ROW;
+  }
   // a backspace over what this same writing wrote takes nothing of the lock's
   bool own = g->before->mode == MODE_INSERT && g->vi.mode == MODE_INSERT && (g->vi.cur.r > g->before->ins_from.r || (g->vi.cur.r == g->before->ins_from.r && g->vi.cur.c >= g->before->ins_from.c));
   for (int i = 1; (cut || d->fill || d->once) && i <= g->nth; i++) {
@@ -448,7 +473,9 @@ static int turns(const Game *g, const Buf *was, int *who, bool *work) {
 bool room_turned(Game *g) {
   int who = 0;
   bool work = false;
-  int why = g->before ? turns(g, &g->before->buf, &who, &work) : TURN_NONE;
+  uint64_t row = 0;
+  int why = g->before ? turns(g, &g->before->buf, &who, &work, &row) : TURN_NONE;
+  if (!why && row && (!g->hand || row != g->hand_set)) g->hand = true, g->hand_set = row, g->hand_was = worked(g, &g->before->buf); // the hand's row
   if (!why && work) { // the hand's one piece of work here begins, or goes on
     if (!g->hand_live) g->hand_was = worked(g, &g->before->buf), g->hand_new = true;
     g->hand = g->hand_live = true;
@@ -464,6 +491,8 @@ bool room_turned(Game *g) {
     game_say(g, "your blade finds no %s in the dark. light it first: v, then a move, then the stroke.", name);
   } else if (why == TURN_CUT) {
     game_say(g, "your stroke slides off the %s. here it gives only to %s.", name, how);
+  } else if (why == TURN_ROW) {
+    game_say(g, "your hand works one row here, and the reel has its strokes. play them on the rest: @ and the reel's name. u takes the row back.");
   } else if (why == TURN_EMPTY) {
     game_say(g, "the lock gives up nothing to that stroke. here what it holds comes out only by %s.", how);
   } else if (why == TURN_FILL) {

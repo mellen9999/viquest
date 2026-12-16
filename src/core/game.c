@@ -86,7 +86,7 @@ static int stroke(Game *g, int k) {
   if (v->mode == MODE_INSERT ? !v->ins_reg && !v->ins_lit.on : v->mode == MODE_NORMAL && !v->vis && vi_idle(v)) v->used = 0;
   if (v->mode == MODE_NORMAL && !v->vis && vi_idle(v)) g->hand_live = false;
   g->hand_new = false;
-  if (v->taping >= 0) v->used |= 1ull << SK_MACRO; // what a reel is taking down is the reel's work, as what it plays is
+  g->taped = v->taping >= 0;
   g->before = room_watched(g) ? &kept : NULL;
   if (g->before) kept = *v;
   int ev = vi_key(v, k);

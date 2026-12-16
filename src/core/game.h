@@ -88,6 +88,8 @@ typedef struct {
   bool hand, hand_live, hand_new; // in a room that says once: the hand has done its work. live: the stroke, or the writing, that did it is
                             // not over. new: it began on this key, which the room weighs twice
   uint64_t hand_was;        // what the foes and locks came to before it: back at that (u), the hand is free
+  uint64_t hand_set;        // where foes give only to the reel: the foes of the one row the hand cuts, as its strokes are taken down
+  bool taped;               // a reel was taking this key down
   bool picked[MAX_SCR], seen[MAX_SCR]; // the pick here was taken; the hero has been here
   uint8_t unlocked[MAX_SCR];           // bit per door a sigil has opened, or a blade has cut out of a cracked wall
   uint8_t sigils[MAX_ZONE];            // sigils in hand, per zone: one opens one door there

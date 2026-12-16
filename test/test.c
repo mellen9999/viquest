@@ -874,11 +874,17 @@ static void test_practice(void) {
     {"mill3", FOE, "dw", "gives only to the reel"},
     {"mill3", HERE, "2jA<Space>", "takes only what a reel writes"},
     {"mill4", FOE, "dw", "gives only to the reel"},
+    {"mill1", HERE, "w<CR>5kqa$diwj$diw", "works one row"}, // a reel left running takes down one row, not the room
+    {"mill4", HERE, "2jqa^dw$diwj^dw", "works one row"},
+    {"mill4", HERE, "2jqa^dw$diwjqqb^dw", "works one row"},   // nor does a second reel start a second row
+    {"mill4", HERE, "2jqa^d3j", "works one row"},             // nor one stroke that reaches down the rows
     {"court1", FOE, "dw", "gives only to the crown"},
     {"court3", FOE, "dw", "gives only to the crown"},
     {"court4", FOE, "dw", "gives only to the crown"},
     {"court6", LOCK, "A<Space>", "takes only what a command writes"},
     {"tower4", HERE, "2jwI#", "takes only what a block writes"},
+    {"tower4", HERE, "2jw<C-v>I#", "takes only what a block writes"}, // one cell lit is no block: it is the hand's way with a ^V before it
+    {"tower5", HERE, "4k$<C-v>bd", "gives only to a block"},
   };
   for (unsigned i = 0; i < sizeof by / sizeof *by; i++) {
     in_room(by[i].room, "");
@@ -886,13 +892,16 @@ static void test_practice(void) {
     feed(by[i].keys);
     CHECK(game_said(&g, by[i].said) && !g.opened[g.scr] && g.hearts == START_HEARTS, "%s: %s was not turned away with '%s' (%d hearts)", by[i].room, by[i].keys, by[i].said, g.hearts);
   }
-  // five that went all the way through, start to door
+  // those that went all the way through, start to door
   static const struct { const char *room, *keys; } through[] = {
     {"jar1", "w<CR>Gazq7Xk2vW9<Esc>$"},
     {"glass2", "2jf\"lc2ecome<Space>in<Esc>f(lcwonce<Esc>G"},
     {"mill4", "2j^dw$diwj^dw$diwj^dw$diwj^dw$diwGgg"},
     {"court6", "5kA<Space>rung<Esc>j.j.gg$"},
     {"tower4", "2jwI#<Space><Esc>j.j.Ggg"},
+    {"tower4", "2jw<C-v>I#<Space><Esc>j.j.Ggg"},
+    {"mill4", "2jqa^dw$diwj^dw$diwj^dw$diwj^dw$diwqGgg"},
+    {"mill1", "w<CR>5kqa$diwj$diwj$diwj$diwqgg"},
   };
   for (unsigned i = 0; i < sizeof through / sizeof *through; i++) {
     in_room(through[i].room, "");
@@ -915,6 +924,13 @@ static void test_practice(void) {
   CHECK(room_locks(&g, true) == 3, "hollow: the dot was not still the hand's work after the room turned a stroke away (%d true)", room_locks(&g, true));
   in_room("hollow6", "3jYp..");
   CHECK(room_locks(&g, true) == 1 && !game_said(&g, "does its work once"), "hollow: a row poured once and echoed twice did not fill the lock");
+  // a reel that came out wrong strands no one: u takes the hand's row back, and the hand may take another
+  in_room("mill4", "2j^qaxqjqb^dw");
+  CHECK(game_said(&g, "works one row") && room_foes(&g) == 8, "mill: a second row was cut by hand (%d mites)", room_foes(&g));
+  feed("qujqb^dw");
+  CHECK(room_foes(&g) == 7 && !game_said(&g, "works one row"), "mill: u did not free the hand for another row (%d mites)", room_foes(&g));
+  feed("$diwjq2@b3G@b");
+  CHECK(room_foes(&g) == 0, "mill: the second reel did not take the rest (%d mites)", room_foes(&g));
   // a slip of the quill while writing is the quill's to take back, and nothing of the lock's goes with it
   in_room("glass1", "w<CR>4jciwopx<BS>en<Esc>");
   CHECK(room_locks(&g, true) == 1, "lens: a backspace over what was just written was turned away");
