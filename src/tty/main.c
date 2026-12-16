@@ -155,9 +155,11 @@ int main(int argc, char **argv) {
            "  viquest --selfcheck  prove this binary works, no terminal needed\n"
            "  viquest --version\n\n"
            "NO_COLOR=1 turns colour off. needs a terminal of 60x20 or more.\n"
-           "with no colour (NO_COLOR, or old glass: a vt100 to a vt520, a wyse 520): a foe is in\n"
-           "reverse, what is open, lit or yours to take is underlined, and you are its cursor.\n"
-           "the game saves itself to $XDG_STATE_HOME/viquest/save, or ~/.local/state/viquest/save.");
+           "with no colour (NO_COLOR, or old glass: a vt100 to a vt520, a wyse 520):\n"
+           "a foe is in reverse, what is open, lit or yours to take is underlined,\n"
+           "and you are its cursor.\n"
+           "the game saves itself to $XDG_STATE_HOME/viquest/save,\n"
+           "or ~/.local/state/viquest/save."); // no line past 79: old glass is 80 wide, and many a one does not wrap
       return strcmp(argv[i], "--help") && strcmp(argv[i], "-h") ? 2 : 0; // asked for: 0. a word it does not know: 2
     }
   }
@@ -172,8 +174,10 @@ int main(int argc, char **argv) {
   const char *term = getenv("TERM"), *nc = getenv("NO_COLOR");
   int tier = tier_of(term);
   if (tier == TIER_NONE) {
-    fprintf(stderr, "viquest: this terminal (TERM=%s) cannot draw the game. it needs the esc [ codes of a vt100 or anything later.\n"
-                    "set the terminal to such a mode, and TERM to match. viquest --selfcheck runs anywhere.\n", term);
+    // read on the very screen it turns away, which is 80 wide and may not wrap: short lines
+    fprintf(stderr, "viquest: this terminal (TERM=%.40s) cannot draw the game.\n"
+                    "it needs the esc [ codes of a vt100 or anything later. set the terminal\n"
+                    "to such a mode, and TERM to match. viquest --selfcheck runs anywhere.\n", term);
     return 2;
   }
   // box glyphs when the locale says utf-8, the terminal is not old glass (which is latin-1 at best), and the

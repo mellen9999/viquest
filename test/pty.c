@@ -323,6 +323,10 @@ int main(int argc, char **argv) {
     CHECK(gone() == 2, "%s: a terminal that cannot draw the game was not turned away with 2", cannot[i]);
     CHECK(find("\x1b", 1, 0) < 0, "%s: an escape code was sent to a terminal that cannot read one", cannot[i]);
     CHECK(find("vt100", 5, 0) >= 0, "%s: it was not told what would work", cannot[i]);
+    size_t wide = 0;
+    for (size_t at = 0, from = 0; at <= out_n; at++)
+      if (at == out_n || out[at] == '\r' || out[at] == '\n') wide = at - from > wide ? at - from : wide, from = at + 1;
+    CHECK(wide <= 79, "%s: it was told so in a line %d wide, and its screen is 80 and may not wrap", cannot[i], (int)wide);
   }
 
   // a program that ran here before can leave the terminal set not to wait. a read with no key waiting then

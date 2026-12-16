@@ -192,6 +192,8 @@ n=$((n + 1))
 for flag in --help -h; do
   n=$((n + 1))
   "$BIN" "$flag" | grep -q -- '--selfcheck' || { echo "smoke FAIL: $flag did not print the help" >&2; exit 1; }
+  n=$((n + 1))
+  if "$BIN" "$flag" | grep -q '.\{80\}'; then echo "smoke FAIL: $flag prints a line too wide for a screen of 80" >&2; exit 1; fi
 done
 n=$((n + 1))
 rc=0
