@@ -212,7 +212,7 @@ static bool holds(const Vi *v, int cmd) {
 int vi_gate(Vi *v, int cmd) {
   int sk = skill(cmd);
   if (sk < 0) return -1;
-  if (v->keys & (1ull << sk)) return v->used |= 1ull << sk, 0;
+  if (v->keys & (1ull << sk)) return v->used |= cmd == 'm' ? 0 : 1ull << sk, 0; // chalking a mark steers no stroke
   v->locked = sk;
   return vi_finish(v, EV_LOCKED);
 }

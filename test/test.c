@@ -828,6 +828,7 @@ static void test_cut(void) {
     {"glass5", "2j2wc]}", "the lens", 21},       // the twin's way out of the braces
     {"court5", "4k^diw", "the crown", 12},
     {"court5", "4k^3x", "the crown", 12},        // not a letter of one, any other way
+    {"pass9", "3Gvmaed", "the chalk", 52},       // chalking a mark steers no cut: only flying to one does
   };
   for (unsigned i = 0; i < sizeof by / sizeof *by; i++) {
     in_room(by[i].room, by[i].keys);
