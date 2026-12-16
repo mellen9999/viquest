@@ -59,6 +59,7 @@ typedef struct {
   World w;
   int state, card, card_arg;
   Vi vi;
+  const Vi *before;    // vi as it was before this key, while the room may still turn the key away. NULL: it will not
   Thing th[MAX_THING]; // things on this screen, by cell id. 0 is unused
   int nth;
   int scr, hearts, max_hearts, flow;
@@ -113,7 +114,8 @@ void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)
 void game_whisper(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3))); // the shade's voice
 bool game_said(const Game *g, const char *part);  // one of the messages from the last key holds this text
 int room_foes(const Game *g);
-int room_cut_foe(const Game *g, const Buf *was); // the first foe with fewer letters now than in that text, 0 none
+bool room_watched(const Game *g);          // a foe or a friend stands here: a key may be turned away
+bool room_turned(Game *g);                 // the room will not have what this key did: all is as g->before has it, and it is said why
 int room_lamps(const Game *g, bool lit);         // lamps and beacons
 bool room_beacons(const Game *g);                // this room has beacons
 int room_locks(const Game *g, bool done);

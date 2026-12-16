@@ -414,7 +414,7 @@ static void test_rules(void) {
   in_room("page3", "4jjA<Space>open<Space><Space><Esc>jIit<Space><Esc>0i<Space><Space><Esc>");
   CHECK(room_locks(&g, true) == 1, "rules: blanks at the ends of a lock's rows were counted");
   in_room("page6", "3jdd");
-  CHECK(g.hearts == START_HEARTS - 2, "rules: two blots left standing did not strike back (%d hearts)", g.hearts);
+  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_BOSS) == 12 && game_said(&g, "lashes back"), "rules: one blot cut alone was not turned away at the cost of a heart (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
 
   in_room("hut", "wK");
   CHECK(game_said(&g, "hit point"), "rules: K on a monster does not say what it is");
@@ -717,6 +717,92 @@ static void test_bosses(void) {
   char row[ROOM_W + 1] = "";
   for (int c = 0; c < g.vi.buf.row[g.vi.cur.r].len && c < ROOM_W; c++) row[c] = (char)g.vi.buf.row[g.vi.cur.r].c[c].ch, row[c + 1] = 0;
   CHECK(g.wave == 2 && cells_of(KD_BOSS) == 7 && strstr(row, " rat king "), "the rat king in halves: x after x left %d letters in: %s", cells_of(KD_BOSS), row);
+}
+
+// what a room will not have of a stroke, it turns away whole. a boss in parts is one beast: no part of it dies
+// alone, at any count of hearts. no friend loses a letter. and what the walls and the void take counts as a cut
+static void test_turned(void) {
+  // every part of every boss in parts, cut by itself: turned away, and all of it stands
+  game_init(&g);
+  static char name[MAX_SCR][16];
+  int n = g.w.n, rooms = 0;
+  for (int i = 0; i < n; i++) snprintf(name[i], sizeof name[i], "%s", g.w.scr[i].name);
+  for (int i = 0; i < n; i++) {
+    in_room(name[i], "");
+    g.hearts = g.max_hearts = 40;
+    Pos head[MAX_THING];
+    int parts = 0, letters = cells_of(KD_BOSS), friends = cells_of(KD_FRIEND);
+    bool met[MAX_THING] = {false};
+    for (int r = 0; r < g.vi.buf.n; r++)
+      for (int c = 0; c < g.vi.buf.row[r].len; c++) {
+        const Cell *x = &g.vi.buf.row[r].c[c];
+        if (x->kind == KD_BOSS && !met[x->id]) met[x->id] = true, head[parts++] = (Pos){r, c};
+      }
+    if (parts < 2) continue;
+    rooms++;
+    for (int k = 0; k < parts && g.state == ST_PLAY; k++) {
+      g.vi.cur = head[k];
+      int hearts = g.hearts;
+      feed(g.w.scr[g.scr].night ? "ved" : "dw");
+      bool paid = game_said(&g, "lashes back") || game_said(&g, "no foe of yours");
+      CHECK(cells_of(KD_BOSS) == letters && cells_of(KD_FRIEND) == friends && g.vi.mode == MODE_NORMAL && paid && g.hearts < hearts,
+            "%s: part %d cut by itself: %d letters of %d stand, %d hearts gone", name[i], k, cells_of(KD_BOSS), letters, hearts - g.hearts);
+      if (g.vi.vis) feed("<Esc>"); // a light stays lit when its stroke is turned away: move it on and cut again
+    }
+  }
+  CHECK(rooms == 18, "turned: %d rooms had a boss in parts", rooms);
+  // the toll that hearts outgrew: with eight of them the mill kings fell one at a time, and no reel was played
+  in_room("mill6", "");
+  g.hearts = g.max_hearts = 8;
+  feed("4k$diwj$diwj$diw");
+  CHECK(cells_of(KD_BOSS) == 12 && g.hearts == 5 && game_said(&g, "lashes back"), "mill: cut a king at a time, %d letters of 12 stand and %d hearts of 8 are left", cells_of(KD_BOSS), g.hearts);
+  // a part is all of a part: letters of one may be cut, and grow back
+  in_room("mill6", "4k$x");
+  CHECK(g.hearts == START_HEARTS && cells_of(KD_BOSS) == 12 && game_said(&g, "the king is cut"), "mill: one letter of a king was not just cut (%d hearts)", g.hearts);
+  // friends: the stroke that would cut one never happened
+  in_room("glass5", "2jx");
+  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_FRIEND) == 12 && game_said(&g, "no foe of yours"), "lens: x on a scribe took a letter of it (%d left, %d hearts)", cells_of(KD_FRIEND), g.hearts);
+  feed("u");
+  CHECK(cells_of(KD_FRIEND) == 12 && cells_of(KD_BOSS) == 21 && g.hearts == START_HEARTS - 1, "lens: u after a stroke turned away took something back");
+  in_room("lode7", "/vein<CR>d/ned<CR>");
+  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_FRIEND) == 14 && cells_of(KD_BOSS) == 44 && g.vi.mode == MODE_NORMAL, "lode: a cut that ran on into old ned stood (%d hearts, %d veins)", g.hearts, cells_of(KD_BOSS));
+  feed("d/old<CR>");
+  CHECK(room_foes(&g) == 0, "lode: the stroke the room asks for did not take it after one turned away (%d left)", room_foes(&g));
+  // written into the east wall a letter at a time, a trunk of the hedge dies alone. that is turned away as a cut is
+  in_room("hedge", "");
+  g.hearts = g.max_hearts = 20;
+  g.vi.cur = (Pos){1, 0};
+  feed("i");
+  for (int i = 0; i < 40; i++) feed("a");
+  CHECK(room_foes(&g) == 5 && g.hearts < 20 && g.state == ST_PLAY && game_said(&g, "lashes back"), "hedge: a trunk was written through the wall (%d trunks stand, %d hearts)", room_foes(&g), g.hearts);
+  in_room("tower6", "");
+  g.hearts = g.max_hearts = 20;
+  g.vi.cur = (Pos){1, 0};
+  feed("i");
+  for (int i = 0; i < 16; i++) feed("a");
+  CHECK(cells_of(KD_FRIEND) == 12 && g.hearts < 20 && game_said(&g, "no foe of yours"), "tower: a page was written through the wall (%d of 12 letters)", cells_of(KD_FRIEND));
+  // and whatever is typed in a room with a boss in parts, by a hero who holds everything: no part falls alone, no
+  // friend loses a letter
+  static const char keys[] = "hjklwbe0$^GggxXdddDcCsSiaoOJr~pPyYu.\x12" "vVv\x16" "{}()%fty;,/?nN*#:&gq@am'`\r\r\x1b\x1b\x1b" "123459 |<>=!-+_";
+  for (int i = 0; i < n; i++) {
+    in_room(name[i], "");
+    int scr = g.scr, parts = 0;
+    for (int t = 1; t <= g.nth; t++) parts += g.th[t].kind == KD_BOSS;
+    for (int k = 0; parts > 1 && k < 6000; k++) {
+      if (g.state != ST_PLAY || g.scr != scr || g.opened[scr]) in_room(name[i], "");
+      g.hearts = g.max_hearts = 40;
+      int friends = cells_of(KD_FRIEND), wave = g.wave, key = keys[rng() % (sizeof keys - 1)], had[MAX_THING];
+      for (int t = 0; t < MAX_THING; t++) had[t] = g.th[t].hp;
+      game_key(&g, key);
+      if (g.state != ST_PLAY || g.scr != scr || g.wave != wave || g.rewound || g.opened[scr]) continue;
+      int fell = 0, stand = 0;
+      for (int t = 1; t <= g.nth; t++) fell += g.th[t].kind == KD_BOSS && had[t] && !g.th[t].hp, stand += g.th[t].kind == KD_BOSS && g.th[t].hp;
+      if ((fell && stand) || cells_of(KD_FRIEND) < friends) {
+        CHECK(false, "%s: key %d of %d random ones: %d parts of the boss fell and %d stand, friends %d of %d letters", name[i], key, k, fell, stand, cells_of(KD_FRIEND), friends);
+        break;
+      }
+    }
+  }
 }
 
 // the map card: how many of a glyph the map itself holds, and whether the card says some words anywhere
@@ -1101,7 +1187,7 @@ static void test_reel(void) {
 // the mill: spokes that lash back when cut one by one, and a reel that cuts them all in one stroke of the world
 static void test_mill(void) {
   in_room("mill5", "4k$diw");
-  CHECK(g.hearts == START_HEARTS - 2 && game_said(&g, "lashes back"), "mill: one spoke cut by hand did not make the others lash back (%d hearts)", g.hearts);
+  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_BOSS) == 15 && game_said(&g, "lashes back"), "mill: one spoke cut by hand was not turned away at the cost of a heart (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
   in_room("mill5", "5kqa$diwjq3@a");
   CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS && game_said(&g, "3 fall to one stroke"), "mill: the reel did not cut the spokes at once (%d left)", room_foes(&g));
   in_room("mill5", "5kqa$diwjqu");
@@ -1121,7 +1207,7 @@ static void test_court(void) {
   feed(":map<CR>");
   CHECK(g.state == ST_CARD && g.card == CARD_MAP, "court: :map wanted the crown");
   in_room("court5", "4k^diw");
-  CHECK(g.hearts == START_HEARTS - 2 && game_said(&g, "lashes back"), "court: one lord cut by hand did not make the others lash back (%d hearts)", g.hearts);
+  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_BOSS) == 12 && game_said(&g, "lashes back"), "court: one lord cut by hand was not turned away at the cost of a heart (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
   in_room("court5", ":%s/lord//g<CR>");
   CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS && game_said(&g, "3 fall to one stroke") && cells_of(KD_FRIEND) == 10, "court: :%%s did not cut every lord at once and only lords (%d left)", room_foes(&g));
   feed("u");
@@ -1149,7 +1235,7 @@ static void test_tower(void) {
   in_room("tower4", ":g/fire/norm<Space>I#<Space><CR>Ggg");
   CHECK(g.scr == world_find(&g.w, "tower2"), "tower: the braziers did not open to :g/fire/norm I# ");
   in_room("tower5", "4k$diw");
-  CHECK(g.hearts == START_HEARTS - 2 && game_said(&g, "lashes back"), "tower: one warden cut by hand did not make the others lash back");
+  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_BOSS) == 18 && game_said(&g, "lashes back"), "tower: one warden cut by hand was not turned away at the cost of a heart (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
   in_room("tower6", ":%s/blot//g<CR>");
   CHECK(room_foes(&g) == 4 && cells_of(KD_FRIEND) == 12 && game_said(&g, "a column"), "tower: the blot did not come back as a column (%d)", room_foes(&g));
   feed("n<C-v>3jed");
@@ -1206,7 +1292,7 @@ static void test_lode(void) {
   feed("2#");
   CHECK(g.scr == world_find(&g.w, "lode5"), "lode: 2# from the last sump did not reach the door");
   in_room("lode7", "/vein<CR>dw");
-  CHECK(g.hearts == 0 && g.state == ST_CARD, "lode: ten veins left standing took %d hearts of three", START_HEARTS - g.hearts);
+  CHECK(g.hearts == START_HEARTS - 1 && cells_of(KD_BOSS) == 44 && game_said(&g, "lashes back"), "lode: one vein cut by hand was not turned away at the cost of a heart (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
 }
 
 // how a letter of the room is drawn: the first cell that shows it, from the map pane down
@@ -1548,7 +1634,17 @@ static void test_fuzz(int rounds) {
     for (int t = 1; t <= g.nth; t++) burned += g.th[t].kind == KD_BEACON && g.th[t].wound;
     bool arena = g.state == ST_PLAY && g.scr >= 0 && g.w.scr[g.scr].arena && g.vi.buf.n == ROOM_H;
     if (arena) held = g.vi.buf;
+    int friends = g.state == ST_PLAY ? cells_of(KD_FRIEND) : 0, had[MAX_THING];
+    for (int t = 0; t < MAX_THING; t++) had[t] = g.th[t].hp;
     game_key(&g, k);
+    if (g.state == ST_PLAY && g.scr == scr && g.wave == wave && g.steps > 0 && !g.rewound) { // what no key may do, whatever the key
+      int fell = 0, stand = 0;
+      for (int t = 1; t <= g.nth; t++) fell += g.th[t].kind == KD_BOSS && had[t] && !g.th[t].hp, stand += g.th[t].kind == KD_BOSS && g.th[t].hp;
+      if ((fell && stand) || cells_of(KD_FRIEND) < friends) {
+        CHECK(false, "fuzz: round %d key %d in %s: %d parts of a boss fell and %d stand, friends %d of %d letters", i, k, g.w.scr[g.scr].name, fell, stand, cells_of(KD_FRIEND), friends);
+        return;
+      }
+    }
     if (arena && g.state == ST_PLAY && g.scr == scr && g.steps == steps + 1 && g.wave == wave && !g.rewound && !void_held(&held)) {
       CHECK(false, "fuzz: round %d key %d moved the void in %s", i, k, g.w.scr[g.scr].name);
       return;
@@ -3178,6 +3274,7 @@ int main(int argc, char **argv) {
     test_grid();
     test_waves();
     test_bosses();
+    test_turned();
     test_void();
     test_search();
     test_over();

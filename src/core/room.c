@@ -49,21 +49,6 @@ int room_foes(const Game *g) {
   return n;
 }
 
-// the first foe with fewer letters in the text now than it had in `was`, 0 none
-int room_cut_foe(const Game *g, const Buf *was) {
-  int left[MAX_THING] = {0};
-  for (int r = 0; r < was->n; r++)
-    for (int c = 0; c < was->row[r].len; c++)
-      if (is_foe(was->row[r].c[c].kind)) left[was->row[r].c[c].id % MAX_THING]++;
-  const Buf *b = &g->vi.buf;
-  for (int r = 0; r < b->n; r++)
-    for (int c = 0; c < b->row[r].len; c++)
-      if (is_foe(b->row[r].c[c].kind)) left[b->row[r].c[c].id % MAX_THING]--;
-  for (int i = 1; i <= g->nth; i++)
-    if (is_foe(g->th[i].kind) && left[i] > 0) return i;
-  return 0;
-}
-
 // a lamp cut away is no lamp. a beacon cut away is a dark one: no cut lights a room
 int room_lamps(const Game *g, bool lit) {
   int n = 0;
@@ -307,8 +292,62 @@ static void killed(Game *g, Thing *t, bool quiet) {
     game_say(g, "the %s dies.", t->name);
   }
   if (t->kind != KD_BOSS) return;
-  for (int i = 1; i <= g->nth; i++) // linked: the ones still standing strike back
+  for (int i = 1; i <= g->nth; i++) // linked. no stroke gets this far (room_turned): should one part die alone some other way, the rest strike
     if (g->th[i].kind == KD_BOSS && g->th[i].hp > 0 && g->hearts > 0) hurt(g, "the %s lashes back. cut them all in one stroke.", g->th[i].name);
+}
+
+bool room_watched(const Game *g) {
+  for (int i = 1; i <= g->nth; i++)
+    if (g->th[i].hp && (is_foe(g->th[i].kind) || g->th[i].kind == KD_FRIEND)) return true;
+  return false;
+}
+
+// the room's say in what a key did, by the text as it was before it. a stroke is turned away when it
+//   took a letter from a foe with no light on it, where there is no light but the hero's own
+//   took a letter from a friend
+//   killed one part of a boss in parts and left another standing: one beast, one stroke
+// in that order. the first costs nothing and says what the room wants, the last two cost a heart.
+// asked twice of every key: when vi is done with it, and again when the walls and the void have had theirs,
+// for a letter pushed into them is gone like one that was cut
+enum { TURN_NONE, TURN_DARK, TURN_FRIEND, TURN_LASH };
+static int turns(const Game *g, const Buf *was, int *who) {
+  int had[MAX_THING] = {0}, has[MAX_THING] = {0};
+  const Buf *b = &g->vi.buf;
+  for (int r = 0; r < was->n; r++)
+    for (int c = 0; c < was->row[r].len; c++)
+      if (is_foe(was->row[r].c[c].kind) || was->row[r].c[c].kind == KD_FRIEND) had[was->row[r].c[c].id % MAX_THING]++;
+  for (int r = 0; r < b->n; r++)
+    for (int c = 0; c < b->row[r].len; c++)
+      if (is_foe(b->row[r].c[c].kind) || b->row[r].c[c].kind == KD_FRIEND) has[b->row[r].c[c].id % MAX_THING]++;
+  int foe = 0, friend = 0, fell = 0, stands = 0;
+  for (int i = g->nth; i >= 1; i--) {
+    int kind = g->th[i].kind;
+    bool cut = has[i] < had[i];
+    if (cut && is_foe(kind)) foe = i;
+    if (cut && kind == KD_FRIEND) friend = i;
+    if (kind == KD_BOSS && had[i] && !has[i]) fell = i;
+    if (kind == KD_BOSS && has[i]) stands = i;
+  }
+  if (foe && g->w.scr[g->scr].night && !g->vi.lit) return *who = foe, TURN_DARK;
+  if (friend) return *who = friend, TURN_FRIEND;
+  if (fell && stands) return *who = stands, TURN_LASH;
+  return TURN_NONE;
+}
+
+bool room_turned(Game *g) {
+  int who = 0, why = g->before ? turns(g, &g->before->buf, &who) : TURN_NONE;
+  if (!why) return false;
+  g->vi = *g->before;
+  if (g->vi.mode == MODE_SEARCH || (g->vi.mode == MODE_NORMAL && !vi_idle(&g->vi))) vi_key(&g->vi, K_ESC); // a line, or a stroke, half typed
+  const char *name = g->th[who].name;
+  if (why == TURN_DARK) {
+    game_say(g, "your blade finds no %s in the dark. light it first: v, then a move, then the stroke.", name);
+  } else if (why == TURN_FRIEND) {
+    hurt(g, "the %s is no foe of yours. your stroke is turned away.", name);
+  } else {
+    hurt(g, "the %s lashes back, and what you cut is whole again. take them all in one stroke.", name);
+  }
+  return true;
 }
 
 // put an arena back in shape: 7 rows of 58, its wall doors lifted out and set back where the walls are.
@@ -915,6 +954,7 @@ void room_tick(Game *g) {
   const ScrDef *d = &g->w.scr[g->scr];
   if (g->flow && g->tick - g->last_kill > FLOW_GAP) g->flow = 0; // the chain went cold
   mend(g);
+  room_turned(g); // what the walls and the void took of a boss or a friend is turned away too
   undo_amend(&g->vi);
   census(g);
   if (dies(g)) return; // the cut itself was the end: no door, no chest after that

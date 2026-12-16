@@ -27,10 +27,10 @@ static void look(Game *g) {
   static const char *const what[] = {
     [KD_FOE] = "it stays where it is. every letter is a hit point: x cuts one, a bigger cut takes more.",
     [KD_WALKER] = "it steps toward you with every key. beside you it rears, then bites. standing on it pins it: x.",
-    [KD_BOSS] = "it grows its letters back, and all of its kind here are one beast: cut one alone and the rest strike. take them in one stroke.",
+    [KD_BOSS] = "it grows its letters back, and all of its kind here are one beast: cut one alone, the rest strike and it is whole again. take them in one stroke.",
     [KD_SPIT] = "it spits down its row at whoever stays in its sight for three keys. text in the way blinds it. here, on top of it, you are safe.",
     [KD_GROW] = "a thorn. it grows a letter back with every key. cut the whole word in one stroke.",
-    [KD_FRIEND] = "no foe of yours. cutting it costs you a heart.",
+    [KD_FRIEND] = "no foe of yours. a stroke that would cut it is turned away, and costs you a heart.",
     [KD_RING] = "a lamp on a ring. it holds only a hero who came by f t ; or ,",
     [KD_BEACON] = "a beacon. it lights only for one who flies to it by a mark: ma here, then `a from anywhere.",
     [KD_SCENE] = "only a thing to dash to. it does nothing.",
@@ -74,19 +74,16 @@ static void marks(Game *g) {
 // game or one key lives on in it
 static Vi kept;
 
-// vi takes the key. in a room with no light but the hero's own, a key that would take a letter from a
-// foe is turned away whole unless the stroke was made over a selection: the text, the cursor and the
-// bottles are as they were, and a stroke half typed is dropped
+// vi takes the key, and the room has its say in what the key did: a stroke it will not have is turned away whole
+// (room_turned). the text, the cursor and the bottles are as they were, and a stroke half typed is dropped.
+// u and ^R give back what was: they are never turned away
 static int stroke(Game *g, int k) {
-  bool night = g->w.scr[g->scr].night && room_foes(g) > 0;
-  if (night) kept = g->vi;
-  int ev = vi_key(&g->vi, k);
-  int foe = night && !g->vi.lit && !g->vi.rewound ? room_cut_foe(g, &kept.buf) : 0;
-  if (!foe) return ev;
-  g->vi = kept;
-  if (g->vi.mode == MODE_NORMAL && !vi_idle(&g->vi)) vi_key(&g->vi, K_ESC);
-  game_say(g, "your blade finds no %s in the dark. light it first: v, then a move, then the stroke.", g->th[foe].name);
-  return EV_BELL;
+  Vi *v = &g->vi;
+  g->before = room_watched(g) ? &kept : NULL;
+  if (g->before) kept = *v;
+  int ev = vi_key(v, k);
+  if (v->rewound) g->before = NULL;
+  return room_turned(g) ? EV_BELL : ev;
 }
 
 // a line after : that vi does not know: the game's own words, or none at all
