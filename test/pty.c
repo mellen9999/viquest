@@ -23,6 +23,7 @@
 
 static const char *bin;
 static bool nowait;                // the game is handed a terminal set not to wait
+static bool homeless;              // and no word on where a save could go
 static char state[64];             // a save directory of the test's own
 static int fd = -1;                // the terminal's side
 static pid_t pid;
@@ -136,7 +137,7 @@ static void start(const char *term, const char *lang, int col, tcflag_t iflag) {
     snprintf(e_term, sizeof e_term, "TERM=%s", term);
     snprintf(e_lang, sizeof e_lang, "LANG=%s", lang);
     snprintf(e_state, sizeof e_state, "XDG_STATE_HOME=%s", state);
-    char *env[] = {e_term, e_lang, e_state, NULL};
+    char *env[] = {e_term, e_lang, homeless ? NULL : e_state, NULL};
     char *argv[] = {(char *)bin, NULL};
     execve(bin, argv, env);
     _exit(127);
@@ -335,6 +336,32 @@ int main(int argc, char **argv) {
   CHECK(shows("the hut", 0, SOON), "no-wait terminal: no key waiting was taken for the end of the terminal");
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "no-wait terminal: :q did not leave cleanly");
+
+  // nowhere to keep a save, not even a home: the game says so, as it does when a write fails, and plays on
+  homeless = true;
+  start("xterm", "C", 2, 0);
+  homeless = false;
+  CHECK(shows("enter", 0, SOON), "no home: no title");
+  type("\r");
+  CHECK(shows("the hut", 0, SOON), "no home: enter did not start");
+  mark = out_n;
+  type("\x0c"); // drawn whole: only the cells that changed are sent, and words in pieces cannot be looked for
+  CHECK(shows("no save this run", mark, SOON), "no home: the game did not say it cannot save");
+  type(":q\r");
+  CHECK(gone() == 0 && left_clean(), "no home: :q did not leave cleanly");
+
+  // a terminal too small is told so, and one that grows is drawn at once, with no key typed
+  start("xterm", "C", 2, 0);
+  CHECK(shows("enter", 0, SOON), "resize: no title");
+  struct winsize small = {15, 50, 0, 0}, big = {30, 90, 0, 0};
+  mark = out_n;
+  ioctl(fd, TIOCSWINSZ, &small);
+  CHECK(shows("needs 60x20", mark, SOON), "resize: a terminal that shrank too far was not told what the game needs");
+  mark = out_n;
+  ioctl(fd, TIOCSWINSZ, &big);
+  CHECK(shows("enter", mark, SOON), "resize: the title was not drawn again when the terminal grew");
+  type("q");
+  CHECK(gone() == 0, "resize: q did not quit");
 
   // killed from outside, by any of the signals that ask: the terminal is handed back as it was found
   static const int asks[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT};

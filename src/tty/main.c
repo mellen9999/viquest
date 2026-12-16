@@ -38,15 +38,16 @@ static bool says_utf8(void) {
 // a save that cannot be read or written is never an error: the game just runs without one.
 static char save_dir[400], save_file[420], save_tmp[420], saved[SAVE_MAX], fresh[SAVE_MAX];
 static size_t saved_len;
-static bool save_off; // nowhere to write, or a write failed: stop trying, say so once
+static bool save_off; // a write failed, or there is nowhere to write: said once, and not tried again
 
+// where the save goes. nowhere (no home, or a path too long to hold): save_dir is left empty
 static void save_where(void) {
   const char *x = getenv("XDG_STATE_HOME"), *h = getenv("HOME");
   int n = -1;
   if (x && x[0] == '/') n = snprintf(save_dir, sizeof save_dir, "%s/viquest", x);
   else if (h && h[0] == '/') n = snprintf(save_dir, sizeof save_dir, "%s/.local/state/viquest", h);
   if (n < 0 || (size_t)n >= sizeof save_dir) {
-    save_off = true;
+    save_dir[0] = 0;
     return;
   }
   snprintf(save_file, sizeof save_file, "%s/save", save_dir);
@@ -55,7 +56,7 @@ static void save_where(void) {
 
 // read the save, if there is a good one. a damaged one is moved aside, never deleted
 static void save_read(void) {
-  if (save_off) return;
+  if (!save_dir[0]) return;
   int fd = open(save_file, O_RDONLY | O_NOFOLLOW);
   if (fd < 0) return;
   ssize_t n = read(fd, saved, sizeof saved - 1);
@@ -105,7 +106,7 @@ static bool save_sync(void) {
   if (save_off) return false;
   size_t n = game_save(&game, fresh, sizeof fresh);
   if (!n || (n == saved_len && !memcmp(fresh, saved, n))) return false;
-  if (save_put(fresh, n)) {
+  if (save_dir[0] && save_put(fresh, n)) {
     memcpy(saved, fresh, n);
     saved_len = n;
     return false;
