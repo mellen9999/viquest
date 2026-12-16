@@ -12,7 +12,20 @@
 
 static struct termios saved;
 static volatile sig_atomic_t raw, resized;
-static int pushed = -1, pushed2 = -1; // bytes read ahead and handed back
+// bytes read and handed back, the next one to read first: the rest of a key that was no arrow after all, and
+// what was typed while the terminal was being asked a question
+static unsigned char ahead[64];
+static int ahead_n;
+
+static void unread(int c) { // read next
+  if (c < 0 || ahead_n >= (int)sizeof ahead) return;
+  memmove(ahead + 1, ahead, (size_t)ahead_n++);
+  ahead[0] = (unsigned char)c;
+}
+
+static void later(int c) { // read after what already waits
+  if (ahead_n < (int)sizeof ahead) ahead[ahead_n++] = (unsigned char)c;
+}
 
 static void put(const char *s, size_t n) {
   while (n) {
@@ -23,10 +36,12 @@ static void put(const char *s, size_t n) {
   }
 }
 
+// the picture is wiped before the screen is handed back: a terminal with no second screen (a vt320, a wyse)
+// would keep it under the prompt
 void term_restore(void) {
   if (!raw) return;
   raw = 0;
-  static const char leave[] = "\x1b[0m\x1b[?25h\x1b[?1049l";
+  static const char leave[] = "\x1b[0m\x1b[H\x1b[2J\x1b[?25h\x1b[?1049l";
   put(leave, sizeof leave - 1);
   tcsetattr(STDIN_FILENO, TCSAFLUSH, &saved);
 }
@@ -50,12 +65,25 @@ static void on_winch(int sig) {
   resized = 1;
 }
 
+// a line with modem wires is a real serial line, and the terminal at its far end says wait (xoff) when it
+// cannot keep up. a pty and a console have no wires, and nothing at their far end to overrun
+static bool wired(void) {
+#ifdef TIOCMGET
+  int wires;
+  return !ioctl(STDIN_FILENO, TIOCMGET, &wires);
+#else
+  return false;
+#endif
+}
+
 bool term_init(void) {
   if (tcgetattr(STDIN_FILENO, &saved)) return false;
   struct termios t = saved;
-  t.c_iflag &= ~(tcflag_t)(BRKINT | ICRNL | INPCK | ISTRIP | IXON);
+  // only what the game needs: every key at once, unechoed, none of them a signal. how big a character is, its
+  // parity and the speed belong to the line, and a line set to seven bits and a parity must stay that way
+  t.c_iflag &= ~(tcflag_t)(BRKINT | ICRNL);
+  if (!wired()) t.c_iflag &= ~(tcflag_t)IXON; // ^S here would only freeze the picture. on a wire it is the terminal's own
   t.c_oflag &= ~(tcflag_t)OPOST;
-  t.c_cflag |= CS8;
   t.c_lflag &= ~(tcflag_t)(ECHO | ICANON | IEXTEN | ISIG);
   t.c_cc[VMIN] = 1;
   t.c_cc[VTIME] = 0;
@@ -85,14 +113,8 @@ void term_size(int *w, int *h) {
   *h = ok ? ws.ws_row : 24;
 }
 
-// one byte, or -1 when nothing comes within ms (ms < 0 waits forever)
-static int byte(int ms) {
-  if (pushed >= 0) {
-    int c = pushed;
-    pushed = pushed2;
-    pushed2 = -1;
-    return c;
-  }
+// one byte off the terminal, or -1 when nothing comes within ms (ms < 0 waits forever)
+static int fresh(int ms) {
   if (ms >= 0) {
     struct pollfd p = {STDIN_FILENO, POLLIN, 0};
     if (poll(&p, 1, ms) <= 0) return -1;
@@ -101,6 +123,48 @@ static int byte(int ms) {
   ssize_t n = read(STDIN_FILENO, &c, 1);
   if (n == 1) return c;
   return n < 0 && errno == EINTR ? -1 : -2; // -2: the terminal is gone
+}
+
+// the next byte: one handed back, else a fresh one
+static int byte(int ms) {
+  if (!ahead_n) return fresh(ms);
+  int c = ahead[0];
+  memmove(ahead, ahead + 1, (size_t)--ahead_n);
+  return c;
+}
+
+// b[0..n) ends in R. if its tail is a cursor report (esc [ ROW ; COL R, or the one-byte csi a terminal set to
+// 8-bit controls sends), the column, and where the report begins. -1: that R was something else
+static int report(const unsigned char *b, int n, int *from) {
+  int i = n - 2, col = 0, mul = 1, cols = 0, rows = 0;
+  for (; i >= 0 && b[i] >= '0' && b[i] <= '9' && cols < 5; i--, cols++, mul *= 10) col += (b[i] - '0') * mul;
+  if (!cols || i < 0 || b[i] != ';') return -1;
+  for (i--; i >= 0 && b[i] >= '0' && b[i] <= '9'; i--) rows++;
+  if (!rows || i < 0) return -1;
+  if (b[i] == 0x9b) return *from = i, col;
+  if (b[i] == '[' && i > 0 && b[i - 1] == 0x1b) return *from = i - 1, col;
+  return -1;
+}
+
+// does this terminal read utf-8? no name can say: the encoding belongs to the terminal, not to the system it
+// hangs off. so ask it. one character goes out that is two bytes in utf-8 and two printable ones in latin-1,
+// then the question where the cursor is: column 2 and it read one character, further and it drew the bytes.
+// U+00B7 and no box glyph: the tail bytes of every three-byte character are C1 controls to an eight-bit terminal.
+// 1 yes, 0 no, -1 it did not say (a slow link, no cursor report), and the caller's guess stands.
+// what was typed meanwhile is kept
+int term_utf8(void) {
+  static const char ask[] = "\r\xc2\xb7\x1b[6n";
+  put(ask, sizeof ask - 1);
+  unsigned char got[48];
+  int n = 0, col = -1, from = 0;
+  while (col < 0 && n < (int)sizeof got) {
+    int c = fresh(300);
+    if (c < 0) break;
+    got[n++] = (unsigned char)c;
+    if (c == 'R') col = report(got, n, &from);
+  }
+  for (int i = 0; i < (col < 0 ? n : from); i++) later(got[i]);
+  return col < 0 ? -1 : col == 2;
 }
 
 int term_key(void) {
@@ -112,21 +176,29 @@ int term_key(void) {
     int c = byte(-1);
     if (c == -2) return T_EOF;
     if (c < 0) continue;
+    // an arrow or a function key begins esc [ or esc O. a terminal set to 8-bit controls sends one byte for each
+    int lead = c == 0x9b ? '[' : c == 0x8f ? 'O' : 0;
     if (c == 0x1b) {
       int d = byte(40); // a lone escape, or the start of an arrow key?
       if (d < 0) return K_ESC;
       if (d != '[' && d != 'O') {
-        pushed = d;
+        unread(d);
         return K_ESC;
       }
-      if (d == 'O') { // esc then O is also what a writer types. only the few keys a terminal sends this way count
-        int e = byte(40);
-        if (e > 0 && strchr("ABCDHFPQRS", e)) return K_OTHER;
-        pushed = 'O';
-        pushed2 = e > 0 ? e : -1;
-        return K_ESC;
-      }
+      lead = d;
+    }
+    if (lead == 'O') { // esc then O is also what a writer types. only the few keys a terminal sends this way count
+      int e = byte(40);
+      if (e > 0 && strchr("ABCDHFPQRS", e)) return K_OTHER;
+      unread(e);
+      if (c != 0x1b) continue;
+      unread('O');
+      return K_ESC;
+    }
+    if (lead == '[') {
+      int d;
       while ((d = byte(40)) >= 0 && (d < 0x40 || d > 0x7e)) {}
+      if (d == 'R') continue; // a cursor report that came late: an answer, not a key
       return K_OTHER;
     }
     if (c == '\r' || c == '\n') return K_ENTER;
@@ -136,9 +208,13 @@ int term_key(void) {
     // every control key the game has (cell.h). one left out here is a key that does nothing: tools/lint.sh checks the two agree
     if (c == K_CTRL_A || c == K_CTRL_D || c == K_TAB || c == K_CTRL_O || c == K_CTRL_R || c == K_CTRL_T || c == K_CTRL_U || c == K_CTRL_V || c == K_CTRL_W || c == K_CTRL_X) return c;
     if (c >= 32 && c < 127) return c;
-    if (c >= 0xc0) { // a utf-8 character: not a vi key here, swallow all of it
-      while ((c = byte(0)) >= 0x80 && c < 0xc0) {}
-      if (c >= 0) pushed = c;
+    if (c >= 0xc0) { // a utf-8 character: not a vi key here. its tail is swallowed too, and a slow line brings it late
+      for (int more = c >= 0xf0 ? 3 : c >= 0xe0 ? 2 : 1; more > 0; more--) {
+        int d = byte(40);
+        if (d >= 0x80 && d < 0xc0) continue;
+        unread(d);
+        break;
+      }
     }
   }
 }
