@@ -98,7 +98,10 @@ static void run_cmd(Game *g, const char *c) {
       g->state = ST_QUIT;
       return;
     }
-  if (!strcmp(c, "e!")) {
+  if (!strcmp(c, "e!")) { // how it was found: a door that was sealed then is sealed again, and what it held back is back
+    const ScrDef *d = &g->w.scr[g->scr];
+    g->opened[g->scr] = g->found_open;
+    if (d->pair >= 0) g->opened[d->pair] = g->found_twin;
     room_enter(g, g->scr, g->entry_door);
     game_say(g, "the room winds back to how you found it.");
   } else if (!strcmp(c, "h") || !strcmp(c, "help")) {

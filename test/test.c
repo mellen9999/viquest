@@ -874,6 +874,30 @@ static void test_cut(void) {
   CHECK(cells_of(KD_BOSS) == 14 && g.hearts == START_HEARTS && game_said(&g, "gives only to the crown"), "tower: a cut with no command in it took a name (%d letters of 14)", cells_of(KD_BOSS));
 }
 
+// :e! winds a room back to how it was found, and a door it found sealed is sealed again. it did not: the door
+// stayed open, and the coil that takes its own door with it never asked for u
+static void test_rewind(void) {
+  in_room("hollow3", "2jdG");
+  CHECK(room_foes(&g) == 0 && g.opened[g.scr], "hollow: dG did not take the coil");
+  feed(":e!<CR>");
+  CHECK(room_foes(&g) == 5 && !g.opened[g.scr] && room_sealed(&g, 2), "hollow: :e! left the door open that it found sealed (%d coils)", room_foes(&g));
+  feed("4j$");
+  CHECK(g.scr == world_find(&g.w, "hollow3"), "hollow: :e! was a way through the coil");
+  feed("gg2jdGu3$");
+  CHECK(g.scr == world_find(&g.w, "hollow4"), "hollow: u after the stroke is no longer the way through");
+  // a room found open stays open: what was beaten before this visit is not fought again
+  in_room("hollow3", "2jdGu3$");
+  int next = g.scr, coil = world_find(&g.w, "hollow3");
+  room_enter(&g, coil, 2);
+  feed(":e!<CR>");
+  CHECK(next != coil && g.opened[coil] && !room_sealed(&g, 2), "hollow: :e! sealed a door it found open");
+  // and death keeps what was opened, as the card says
+  in_room("hollow3", "2jdG");
+  g.hearts = 0;
+  feed("l<CR>");
+  CHECK(g.opened[world_find(&g.w, "hollow3")], "hollow: dying shut a door that was open");
+}
+
 // the map card: how many of a glyph the map itself holds, and whether the card says some words anywhere
 static int on_map(const Screen *s, int ch) {
   int n = 0;
@@ -3345,6 +3369,7 @@ int main(int argc, char **argv) {
     test_bosses();
     test_turned();
     test_cut();
+    test_rewind();
     test_void();
     test_search();
     test_over();

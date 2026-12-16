@@ -84,6 +84,7 @@ typedef struct {
   bool resumed;             // this game came from a save
   Msg msg[MSG_N];           // the log, newest last. wrapped when drawn
   bool opened[MAX_SCR], chest_taken[MAX_SCR], heart_taken[MAX_SCR];
+  bool found_open, found_twin; // opened[] of this room and of its pair, as the hero found them on coming in: :e! winds back to that
   bool picked[MAX_SCR], seen[MAX_SCR]; // the pick here was taken; the hero has been here
   uint8_t unlocked[MAX_SCR];           // bit per door a sigil has opened, or a blade has cut out of a cracked wall
   uint8_t sigils[MAX_ZONE];            // sigils in hand, per zone: one opens one door there

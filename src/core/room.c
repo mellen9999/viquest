@@ -199,6 +199,7 @@ void room_enter(Game *g, int scr, int door) {
     g->resp_scr = scr;
     g->resp_door = door;
   }
+  if (g->scr != scr) g->found_open = g->opened[scr], g->found_twin = d->pair >= 0 && g->opened[d->pair]; // not for :e!, nor for a death here
   g->scr = scr;
   g->seen[scr] = true;
   g->entry_door = door;
