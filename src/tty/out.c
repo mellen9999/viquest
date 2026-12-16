@@ -62,6 +62,9 @@ static unsigned marks(unsigned attr) {
 // one terminal turns it plain and another blots the letter out, and on a letter drawn plain it is a foe's
 // look exactly. so on a letter that is in reverse without the hero (a foe, anything in the light) the cursor
 // is put away, and the hero is the one letter of the word drawn plain and underlined
+// field by field: a cell has a byte of padding, and what is in it says nothing
+static bool same(Px a, Px b) { return a.ch == b.ch && a.fg == b.fg && a.bg == b.bg && a.attr == b.attr; }
+
 static bool put_away(Px p, Px under) { return p.ch == under.ch && (marks(under.attr) & A_REV); }
 
 // under the cursor nothing is ever in reverse. on bare ground the @ says it. on a letter the underline is
@@ -114,7 +117,7 @@ void out_frame(const Screen *s, int w, int h, bool full) {
       Px p = s->px[r][c];
       if ((p.attr & A_YOU) && !put_away(p, s->under)) you_r = r, you_c = c;
       // the hero's cell is drawn from what is under it too, and that can change while the hero does not
-      if (have && !memcmp(&p, &prev.px[r][c], sizeof p) && (!(p.attr & A_YOU) || !memcmp(&s->under, &prev.under, sizeof s->under))) continue;
+      if (have && same(p, prev.px[r][c]) && (!(p.attr & A_YOU) || same(s->under, prev.under))) continue;
       if (at != c) {
         snprintf(mv, sizeof mv, "\x1b[%d;%dH", oy + r + 1, ox + c + 1);
         emit(mv);
