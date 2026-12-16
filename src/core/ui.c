@@ -115,6 +115,7 @@ static void cell(const Game *g, Screen *s, int r, int c, const Cell *x, int lock
   }
   bool foe = x->kind == KD_FOE || x->kind == KD_WALKER || x->kind == KD_BOSS || x->kind == KD_SPIT || x->kind == KD_GROW;
   if (foe && g->w.scr[g->scr].night && !lit) fg = C_BLUE, attr &= A_BLINK | A_HOT; // in the dark a foe is only a shape, until the light finds it
+  if (lit && ch == G_DOT) fg = C_WHITE; // the light on bare ground is a white bar. left blue it is the void's look, all but the glyph
   put(s, r, c, ch, fg, attr | (lit ? A_REV : 0));
 }
 

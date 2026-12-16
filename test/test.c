@@ -1177,6 +1177,12 @@ static void test_gloam(void) {
   feed("<Esc>V");
   game_draw(&g, &scr);
   CHECK(on_bar(&scr, " VISUAL LINE "), "gloam: V does not say so on the bar");
+  // the light on bare ground is a white bar. the void is a blue block, and the light must never be taken for it
+  int bar = 0, blue = 0;
+  for (int r = 3; r < 10; r++)
+    for (int c = 1; c < SCR_W - 1; c++)
+      if (scr.px[r][c].ch == G_DOT && (scr.px[r][c].attr & A_REV)) bar++, blue += scr.px[r][c].fg != C_WHITE;
+  CHECK(bar && !blue, "gloam: of %d cells of lit ground %d are not white, and a blue one is the void's look", bar, blue);
   feed("<Esc><C-v>");
   game_draw(&g, &scr);
   CHECK(on_bar(&scr, " VISUAL BLOCK ") && g.vi.vis == K_CTRL_V, "gloam: ^V does not say so on the bar");
