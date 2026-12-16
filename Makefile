@@ -1,6 +1,6 @@
 # viquest. targets: all (default, debug + tests built) test lint smoke static release golden terms install uninstall clean
 # CC, CFLAGS and LDFLAGS from the command line are honoured as given.
-VERSION := 1.0.1
+VERSION := 1.1.0
 # the commit a build came from. a release tarball carries it in .commit (git archive writes it there), and that
 # is read before git is asked: a tarball unpacked inside some other repo must not take that repo's commit
 COMMIT ?= $(shell c=$$(grep -xE '[0-9a-f]{40}' .commit 2>/dev/null | cut -c1-7); [ -n "$$c" ] && echo "$$c" || git rev-parse --short HEAD 2>/dev/null || echo unknown)
