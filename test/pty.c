@@ -252,7 +252,7 @@ int main(int argc, char **argv) {
   gone();
 
   // the name is no glob: vt520 and wy520 are mono glass, vt525 has colour, and none of them is a vt52
-  static const struct { const char *term; bool colour; } plays[] = {{"vt520", false}, {"wy520", false}, {"wyse520", false}, {"wy185", false}, {"vt100", false}, {"xterm-mono", false}, {"vt525", true}, {"wy370", true}, {"vte-256color", true}};
+  static const struct { const char *term; bool colour; } plays[] = {{"vt420", false}, {"vt520", false}, {"wy520", false}, {"wyse520", false}, {"wy185", false}, {"vt100", false}, {"xterm-mono", false}, {"vt525", true}, {"wy370", true}, {"vte-256color", true}};
   for (unsigned i = 0; i < sizeof plays / sizeof *plays; i++) {
     start(plays[i].term, "C", 2, 0);
     CHECK(shows("enter", 0, 3000), "%s: no title", plays[i].term);
