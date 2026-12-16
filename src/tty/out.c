@@ -49,11 +49,12 @@ static void glyph(int ch) {
 
 // how a cell is drawn, as one number: two cells that agree need no new style between them.
 // with no colour, what the colours said moves to the three marks a vt320 has (bold is a shade more phosphor
-// there, and marks nothing). reverse: a foe. the light is reverse too, so a lit foe turns plain and still
-// stands out of it. underline: open, lit, true, or yours to take.
+// there, and marks nothing). reverse: a foe, always. underline: open, lit, true, or yours to take.
+// the light is reverse too, and a foe handed over in reverse already is in it: lit, so underlined as well.
+// were the two reverses to undo each other, lighting a foe would put it out
 static unsigned marks(unsigned attr) {
   unsigned a = attr & (A_BOLD | A_UNDER | A_REV | A_BLINK | A_DIM);
-  if (attr & A_HOT) a ^= A_REV;
+  if (attr & A_HOT) a |= a & A_REV ? A_UNDER : A_REV;
   if (attr & A_ON) a |= A_UNDER;
   return a;
 }

@@ -1250,7 +1250,7 @@ static void test_marks(void) {
   CHECK(scr.under.ch == 'h' && (scr.under.attr & A_HOT) && !(scr.under.attr & A_YOU), "marks: the hero is on the hay, and what is under it is handed over as '%c' with marks %d", scr.under.ch, scr.under.attr);
 
   // the gloam: a foe in the dark keeps its mark, and the light adds reverse to it. a frontend with no colour
-  // draws the two together as plain, so a lit foe still stands out of the light around it
+  // reads the two together as a foe in the light: still in reverse, and underlined
   in_room("gloam1", "3G");
   game_draw(&g, &scr);
   m = drawn(&scr, 'u');

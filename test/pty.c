@@ -14,6 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/stat.h>
 #include <sys/wait.h>
 #include <termios.h>
 #include <time.h>
@@ -197,6 +198,15 @@ static bool left_clean(void) {
 
 // the terminfo database's word on every DEC and wyse terminal (TERMS, recorded by tools/terms.sh), held against
 // what the game reads from the name alone. and the names that are neither: colour, unless they say otherwise
+// a save of the test's own making, its sum made right: the hero is as the lines say
+static bool plant(const char *path, const char *lines) {
+  unsigned h = 2166136261u;
+  for (const char *s = lines; *s; s++) h = (h ^ (unsigned char)*s) * 16777619u;
+  FILE *f = fopen(path, "w");
+  bool ok = f && fprintf(f, "%ssum %08x\n", lines, h) > 0;
+  return f && !fclose(f) && ok;
+}
+
 static void names(const char *path) {
   static const char *const word[] = {[TIER_COLOUR] = "colour", [TIER_MONO] = "mono", [TIER_NONE] = "none"};
   FILE *f = fopen(path, "r");
@@ -376,6 +386,41 @@ int main(int argc, char **argv) {
   f = fopen(save, "r");
   CHECK(f && fgets(held, sizeof held, f) && !strcmp(held, other), "two games: the other game's save was written over");
   if (f) fclose(f);
+  unlink(save);
+
+  // the light where there is no colour. it is reverse, and so is a foe: a foe in the light keeps its reverse
+  // and is underlined as far as the light reaches. the hero on it is, as on any foe, that letter plain and
+  // underlined with the cursor put away. a save of the test's own hands the hero the lantern, in the hut
+  char dir[96];
+  snprintf(dir, sizeof dir, "%s/viquest", state);
+  mkdir(dir, 0700);
+  CHECK(plant(save, "viquest save 2\nhearts 3\ndeaths 0\nitem hands\nitem knife\nitem lantern\nat hut 0\n"), "the light: no save could be planted");
+  start("vt320", "C", 3, 0);
+  CHECK(shows("enter", 0, SOON), "the light: no title");
+  type("\r");
+  CHECK(shows("the hut", 0, SOON), "the light: enter did not go on from the planted save");
+  type("llllllllllll"); // twelve steps east of the start: beside the hay
+  mark = out_n;
+  type("v");
+  CHECK(shows(" VISUAL ", mark, SOON), "the light: v lit nothing, so the planted save did not hand over the lantern");
+  mark = out_n;
+  type("l");
+  CHECK(shows("\x1b[0;1;4mh", mark, SOON) && shows("\x1b[?25l", mark, SOON), "the light: on the lit h of the hay the hero is not that letter plain and underlined, with the cursor put away");
+  CHECK(shows("\x1b[0;7m.", mark, SOON), "the light: the ground the hero lit and left is not in reverse");
+  mark = out_n;
+  type("l");
+  CHECK(shows("\x1b[0;1;4;7mh", mark, SOON) && shows("\x1b[0;1;4ma", mark, SOON), "the light: the lit h is not in reverse and underlined, or the hero on the a not plain and underlined");
+  CHECK(find("\x1b[?25h", 6, mark) < 0, "the light: the cursor came back while the hero stood on the lit hay");
+  mark = out_n;
+  type("\x1b");
+  CHECK(shows("\x1b[0;1;7mh", mark, SOON) && shows("\x1b[0m.", mark, SOON), "the light: put out, the h is not a foe's plain reverse again, or the ground not plain");
+  mark = out_n;
+  type("V");
+  CHECK(shows("\x1b[0;1;4;7mh", mark, SOON) && shows("\x1b[0;1;4;7my", mark, SOON), "the light: under V the hay either side of the hero is not in reverse and underlined");
+  CHECK(find("\x1b[?25h", 6, mark) < 0, "the light: the cursor came back under V, with the hero on the hay");
+  type("\x1b");
+  type(":q\r");
+  CHECK(gone() == 0 && left_clean(), "the light: :q did not leave cleanly");
   unlink(save);
 
   // a terminal too small is told so, and one that grows is drawn at once, with no key typed
