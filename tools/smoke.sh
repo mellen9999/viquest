@@ -120,9 +120,11 @@ if $S capture-pane -p -e -t s | grep -q "$(printf '\033')\[[0-9;]*3[1-6]m"; then
 
 start 50 15 $UTF
 has "needs 60x20" "too-small message"
-$S resize-window -t s -x 90 -y 30
-sleep 0.5
-has "enter" "redraws after the terminal grows"
+if $S resize-window -t s -x 90 -y 30 2>/dev/null; then
+  has "enter" "redraws after the terminal grows"
+else # a tmux from before 2.9
+  echo "smoke: this tmux cannot resize a window, so that one check is left to make test" >&2
+fi
 
 start 80 24 $UTF
 enter
