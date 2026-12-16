@@ -431,7 +431,8 @@ static void reshape(Game *g) {
       if (wall_door(&b->row[r].c[c])) stands[b->row[r].c[c].id] = true, buf_del(b, r, c, 1);
   for (int k = DR_N; k <= DR_W; k++) {
     if (!d->door[k].crack || !barred(g, k) || stands[k] || !g->wrote || g->rewound) continue;
-    if (g->items >> IT_BLADE & 1) unbar(g, k), game_say(g, "the cracked wall comes down. there is a way through.");
+    if (g->vi.used & item_keys(g->items & 1u << IT_BLADE)) unbar(g, k), game_say(g, "the cracked wall comes down. there is a way through.");
+    else if (g->items >> IT_BLADE & 1) game_say(g, "that stroke only scratches the crack. it wants the blade's own: d and a move, or D.");
     else game_say(g, "the knife only scratches the crack. it wants a blade.");
   }
   if (b->n > ROOM_H) buf_del_rows(b, ROOM_H, b->n - ROOM_H);

@@ -816,6 +816,16 @@ static void on_boss(void) {
       }
 }
 
+// a cracked wall comes down to a stroke of the blade, and to no other, whatever the hand holds
+static void test_crack(void) {
+  in_room("briar3", "$x");
+  CHECK(game_said(&g, "only scratches the crack") && !(g.unlocked[g.scr] & 0x7e), "briar: the knife's x brought the cracked wall down");
+  feed("l");
+  CHECK(g.scr == world_find(&g.w, "briar3"), "briar: the hero walked through a crack no blade had cut");
+  feed("$D");
+  CHECK(game_said(&g, "the cracked wall comes down") && (g.unlocked[g.scr] >> 2 & 1), "briar: D on the crack did not bring the wall down");
+}
+
 // a boss room may ask for the one way its boss is cut: the stroke the room teaches. an older move that
 // reaches as far is turned away, at no cost, and told what the room wants
 static void test_cut(void) {
@@ -3427,6 +3437,7 @@ int main(int argc, char **argv) {
     test_turned();
     test_cut();
     test_new_item();
+    test_crack();
     test_rewind();
     test_void();
     test_search();

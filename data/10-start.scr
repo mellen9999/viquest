@@ -17,8 +17,8 @@
 #     call: answers only to its name, opens only to a hero who came by / ? n N * #. such a door is
 #     most often a word: every cell of the word carries the door's number
 #     sigil: sealed until a sigil is spent on it, from either side. out: one way
-#     crack: a weak place in an arena's wall, drawn : and shut until a blade cuts that cell out
-#     (D reaches the east wall, d0 the west, dgg the north, dG the south). open for good after
+#     crack: a weak place in an arena's wall, drawn : and shut until a stroke of the blade (d, D) cuts that
+#     cell out (D reaches the east wall, d0 the west, dgg the north, dG the south). open for good after
 # pick sigil | chart       what the K cells are
 # far N | far heart | far pick   that door / the heart / the pick must NOT be reachable from the way in with
 #                          what every hero holds: h j k l, and in an arena the boots' w b e. the tests check it
