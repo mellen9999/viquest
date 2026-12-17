@@ -443,6 +443,28 @@ int main(int argc, char **argv) {
   type("q");
   CHECK(gone() == 0, "resize: q did not quit");
 
+  // and no key is played on a screen too small to show what it did: a phone's keyboard sliding up mid-fight
+  // would walk the hero blind. q is the one way out
+  start("xterm", "C", 2, 0);
+  CHECK(shows("enter", 0, SOON), "blind: no title");
+  type("\r");
+  mark = out_n;
+  ioctl(fd, TIOCSWINSZ, &small);
+  CHECK(shows("keys do nothing here. q quits", mark, SOON), "blind: a screen too small does not say that keys wait and q quits");
+  type("K"); // the room's hint, were it played
+  mark = out_n;
+  ioctl(fd, TIOCSWINSZ, &big);
+  CHECK(shows("the hut", mark, SOON), "blind: the room was not drawn again when the terminal grew");
+  CHECK(!shows("k twice", mark, 400), "blind: a key typed on a screen too small was played");
+  type("K");
+  mark = out_n;
+  type("\x0c"); // drawn whole again: a frame sends only what changed, and half the hint's cells did not
+  CHECK(shows("k twice", mark, SOON), "blind: a key typed once the screen fits was not played");
+  ioctl(fd, TIOCSWINSZ, &small);
+  pump(150);
+  type("q");
+  CHECK(gone() == 0 && left_clean(), "blind: q on a screen too small did not leave cleanly");
+
   // killed from outside, by any of the signals that ask: the terminal is handed back as it was found
   static const int asks[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT};
   for (unsigned i = 0; i < sizeof asks / sizeof *asks; i++) {

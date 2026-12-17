@@ -204,7 +204,9 @@ int main(int argc, char **argv) {
     int k = term_key();
     if (k == T_EOF) break;
     if (k == T_RESIZE || k == T_REDRAW) full = true;
-    else game_key(&game, k);
+    else if (w < SCR_W || h < SCR_H) { // too small to show what a key did: none is played blind, and one way out is left
+      if (k == 'q') break;
+    } else game_key(&game, k);
   }
   save_sync();
   term_restore();

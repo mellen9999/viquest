@@ -93,7 +93,7 @@ static void style(unsigned k) {
 }
 
 void out_frame(const Screen *s, int w, int h, bool full) {
-  char mv[48];
+  char mv[96];
   if (w != prev_w || h != prev_h) full = true;
   prev_w = w;
   prev_h = h;
@@ -103,7 +103,7 @@ void out_frame(const Screen *s, int w, int h, bool full) {
     have = false;
   }
   if (w < SCR_W || h < SCR_H) {
-    snprintf(mv, sizeof mv, "\x1b[1;1Hneeds %dx%d, this is %dx%d", SCR_W, SCR_H, w, h);
+    snprintf(mv, sizeof mv, "\x1b[1;1Hneeds %dx%d, this is %dx%d. make it bigger: keys do nothing here. q quits", SCR_W, SCR_H, w, h);
     emit(mv);
     have = false;
     flush();
