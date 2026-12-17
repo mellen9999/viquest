@@ -1735,6 +1735,44 @@ static void test_search(void) {
   TYPE("G3");
   CHECK((vi_key(&v, 'V') & EV_BELL) && v.vis == 'V' && v.cur.r == 5 && v.cur.c == 0, "count v: 3V on the last row in a new game did not beep, or left the selection shut");
   TYPE("<Esc>");
+  // a reel that plays itself and never fails: vim would spin until ctrl-c, so the answer key holds no such case.
+  // here it stops after a bound, with a beep when typed, and inside a :normal the rest of the line is dropped
+  load_text(&v, "ab cd\\nef");
+  TYPE("lqa0@aq@");
+  CHECK((vi_key(&v, 'a') & EV_BELL) && vi_idle(&v) && v.cur.c == 0, "reel: one that plays itself did not stop with a beep");
+  TYPE("l:norm<Space>@al<CR>");
+  CHECK(vi_idle(&v) && !v.ahead_n && v.cur.c == 0, "reel: one that plays itself inside a :normal did not stop, or the rest of the line ran");
+  // ^T and ^D while writing shift the row: without the quill they are refused like >> and <<, and nothing moves
+  load_text(&v, "ab");
+  v.keys &= ~(1ull << SK_SHIFT);
+  TYPE("i");
+  CHECK((vi_key(&v, K_CTRL_T) & EV_LOCKED) && v.locked == SK_SHIFT && v.buf.row[0].len == 2, "shift: ^T while writing ran without the quill");
+  CHECK((vi_key(&v, K_CTRL_D) & EV_LOCKED) && v.locked == SK_SHIFT && v.buf.row[0].len == 2, "shift: ^D while writing ran without the quill");
+  TYPE("<Esc>");
+  // the registers share one pool, and a room yanked whole five times fills it. vim has no such bound, so the answer
+  // key holds no such case. the oldest cuts go first, then the named from z down, and the rest stay whole
+  char big[8 * 102 + 1], *o = big;
+  for (int r = 0; r < 8; r++) {
+    if (r) *o++ = '\\', *o++ = 'n';
+    memset(o, 'x', 100);
+    o += 100;
+  }
+  *o = 0;
+  load_text(&v, big);
+  TYPE("dGudGudGugg\"ayGggrb\"byG");
+  CHECK(v.regs[1].rows == 8 && v.regs[2].rows == 8 && v.regs[3].rows == 8 && v.regs[REG_A].rows == 8 && v.regs[REG_A + 1].rows == 8, "registers: five rooms did not fit the pool");
+  TYPE("ggrc\"cyG");
+  CHECK(!v.regs[3].rows && v.regs[2].rows == 8 && v.regs[1].rows == 8 && v.regs[REG_A].rows == 8 && v.regs[REG_A + 2].rows == 8, "registers: a sixth room did not push out the oldest cut alone");
+  TYPE("ggrd\"dyGggre\"eyG");
+  CHECK(!v.regs[2].rows && !v.regs[1].rows && v.regs[REG_A].rows == 8 && v.regs[REG_A + 3].rows == 8 && v.regs[REG_A + 4].rows == 8, "registers: two rooms more did not push out the two cuts left");
+  TYPE("ggrf\"fyG");
+  CHECK(!v.regs[REG_A + 4].rows && v.regs[REG_A + 5].rows == 8 && v.regs[REG_A + 3].rows == 8 && v.regs[REG_A].rows == 8, "registers: with no cut left, the last named before the new one was not the one pushed out");
+  TYPE("G\"bp");
+  CHECK(v.buf.n == 16 && v.buf.row[8].c[0].ch == 'b' && v.buf.row[8].len == 100 && v.buf.row[15].len == 100, "registers: b did not come through the squeeze whole");
+  TYPE("uG\"dp");
+  CHECK(v.buf.n == 16 && v.buf.row[8].c[0].ch == 'd' && v.buf.row[15].c[99].ch == 'x', "registers: d did not come through the squeeze whole");
+  TYPE("u\"e");
+  CHECK((vi_key(&v, 'p') & EV_BELL) && v.buf.n == 8, "registers: e, pushed out, still put something");
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never
