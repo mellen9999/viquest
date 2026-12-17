@@ -13,7 +13,7 @@
 # door N [SCREEN M] [slay] [hook] [call] [sigil] [crack] [out]
 #     door N leads to door M of SCREEN. 5 and 6 are stairs: they always name where they lead.
 #     slay: sealed until all monsters are dead, all lamps lit, all locks true.
-#     hook: hangs over the void, holds only a hero who came by f t ; ,
+#     hook: hangs over the void, holds only a hero who came by f t F T ; ,
 #     call: answers only to its name, opens only to a hero who came by / ? n N * #. such a door is
 #     most often a word: every cell of the word carries the door's number
 #     sigil: sealed until a sigil is spent on it, from either side. out: one way
