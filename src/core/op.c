@@ -295,8 +295,8 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
     put_cells(&b->row[base], b->row[base].len, text);
     for (int i = 1; i < rows; i++) put_cells(&b->row[base + i], 0, row_at(text, i));
   }
-  *last = (Pos){r + total, tail > 1 ? tail - 1 : 0};
-  mark_span(v, *first, past && tail == 1 ? (Pos){last->r, 1} : *last); // gp marks one cell further when one came in (do_put)
+  *last = (Pos){r + total, tail > 1 ? tail - 1 : past ? tail : 0}; // gp ends one cell further when one came in (do_put): '] and gv both go by it
+  mark_span(v, *first, *last);
   v->cur = past ? (Pos){r + total, tail} : (Pos){r, col};
   rest(v);
   return EV_CHANGED | moved(v, from);

@@ -32023,6 +32023,39 @@ abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ :2;/zzz/y<CR> x	abcdefgh\n
 abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
 abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;'z<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
 abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:0;/zzz/y<CR> x	bcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v gp gv	\n{1c  x .,{)}a\nxcc.(b) \n  \n _1\n )  ,}	3,1,v,2,6
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v 2gp gv	\n{1c  x .,{)}a\nxcc.(b) \n ) \n  \n _1\n )  ,}	4,1,v,2,6
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v gP gv	\n{1c  x .,{)}a\nxcc.(b) \n  \n _1\n )  ,}	3,1,v,2,6
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v 3gP gv	\n{1c  x .,{)}a\nxcc.(b) \n ) \n ) \n  \n _1\n )  ,}	5,1,v,2,6
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v p gv	\n{1c  x .,{)}a\nxcc.(b) \n  \n _1\n )  ,}	3,0,v,2,6
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v P gv	\n{1c  x .,{)}a\nxcc.(b) \n  \n _1\n )  ,}	3,0,v,2,6
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge gp `] x	\n{1c  x .,{)}a\nxcc.(b)) \n \n _1\n )  ,}	3,0
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge gP `] x	\n{1c  x .,{)}a\nxcc.(b) \n  \n _1\n )  ,}	3,1
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge 2gp `] x	\n{1c  x .,{)}a\nxcc.(b)) \n ) \n \n _1\n )  ,}	4,0
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge p `] x	\n{1c  x .,{)}a\nxcc.(b)) \n \n _1\n )  ,}	3,0
+abc\ndef\nghi\njkl	0,1	vjhy G v gp gv	abc\ndef\nghi\nbc\ndkl	4,1,v,3,0
+abc\ndef\nghi\njkl	0,1	vjhy G v 2gp gv	abc\ndef\nghi\nbc\ndbc\ndkl	5,1,v,3,0
+abc\ndef\nghi\njkl	0,1	vjhy G v gP gv	abc\ndef\nghi\nbc\ndkl	4,1,v,3,0
+abc\ndef\nghi\njkl	0,1	vjhy G gp `] x	abc\ndef\nghi\njbc\ndl	4,1
+abc\ndef\nghi\njkl	0,1	vjhy G gP `] x	abc\ndef\nghi\nbc\ndkl	4,1
+abc\ndef\nghi\njkl	0,1	vjy G v gp gv	abc\ndef\nghi\nbc\ndekl	4,1,v,3,0
+abc\ndef\nghi\njkl	0,1	vjy G gp `] x	abc\ndef\nghi\njbc\ndkl	4,1
+abc\ndef\nghi\njkl	0,1	vjhy G <C-v> gp gv	abc\ndef\nghi\nbc\ndkl	4,1,b,3,0
+abc\ndef\nghi\njkl	0,1	vjhy G V gp gv	abc\ndef\nghi\nbc\nd	4,0,V,3,0
+abc\ndef\nghi\njkl	0,1	vjhy G v gp `] x	abc\ndef\nghi\nbc\ndl	4,1
+abc\ndef\nghi\njkl	0,1	vjhy G v gp `[ x	abc\ndef\nghi\nc\ndkl	3,0
+abc\ndef\nghi\njkl	0,1	vjhy G v gp gv d	abc\ndef\nghi\nl	3,0
+abc\ndef\nghi\njkl	0,1	vjhy G $ v gp gv	abc\ndef\nghi\njkbc\nd	4,1,v,3,2
+abc\ndef\nghi\njkl	0,1	vjhy G $ gp `] x	abc\ndef\nghi\njklbc\n	4,0
+abc\ndef\nghi\njkl	0,1	vjly G v gp gv	abc\ndef\nghi\nbc\ndefkl	4,2,v,3,0
+abc\ndef\nghi\njkl	0,1	vjhy G v p gv	abc\ndef\nghi\nbc\ndkl	4,0,v,3,0
+abc\ndef\nghi\njkl	0,1	vjhy G v l gp gv o	abc\ndef\nghi\nbc\ndl	3,0,v,4,1
+ab\n\ncd\nef	0,1	vjy G v gp gv	ab\n\ncd\nb\n\nf	5,0,v,3,0
+ab\n\ncd\nef	0,1	vjy G gp `] x	ab\n\ncd\neb\n\n	5,0
+ab\n\ncd\nef	0,1	vjy G v gP gv	ab\n\ncd\nb\n\nf	5,0,v,3,0
+ab\n\ncd\nef	0,1	vjjhy G v gp gv	ab\n\ncd\nb\n\ncf	5,1,v,3,0
+ab\n\ncd\nef	0,1	vjjhy G gp `] x	ab\n\ncd\neb\n\nc	5,0
+ab\n\ncd\nef	0,1	vjjhy G v 2gp gv d	ab\n\ncd\n	3,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

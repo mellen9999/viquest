@@ -32081,3 +32081,37 @@ abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ :2;/zzz/y<CR> x
 abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;<CR> x
 abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;'z<CR> x
 abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:0;/zzz/y<CR> x
+# gp and gP of text with a row's end in it end one cell further when one cell came in on the last row, and what gv lights after a put over a selection ends there too, as '] does (do_put, nv_put)
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v gp gv
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v 2gp gv
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v gP gv
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v 3gP gv
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v p gv
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge v P gv
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge gp `] x
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge gP `] x
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge 2gp `] x
+\n{1c  x .,{)}a\nxcc.(b) \n _1\n )  ,}	3,0	yge p `] x
+abc\ndef\nghi\njkl	0,1	vjhy G v gp gv
+abc\ndef\nghi\njkl	0,1	vjhy G v 2gp gv
+abc\ndef\nghi\njkl	0,1	vjhy G v gP gv
+abc\ndef\nghi\njkl	0,1	vjhy G gp `] x
+abc\ndef\nghi\njkl	0,1	vjhy G gP `] x
+abc\ndef\nghi\njkl	0,1	vjy G v gp gv
+abc\ndef\nghi\njkl	0,1	vjy G gp `] x
+abc\ndef\nghi\njkl	0,1	vjhy G <C-v> gp gv
+abc\ndef\nghi\njkl	0,1	vjhy G V gp gv
+abc\ndef\nghi\njkl	0,1	vjhy G v gp `] x
+abc\ndef\nghi\njkl	0,1	vjhy G v gp `[ x
+abc\ndef\nghi\njkl	0,1	vjhy G v gp gv d
+abc\ndef\nghi\njkl	0,1	vjhy G $ v gp gv
+abc\ndef\nghi\njkl	0,1	vjhy G $ gp `] x
+abc\ndef\nghi\njkl	0,1	vjly G v gp gv
+abc\ndef\nghi\njkl	0,1	vjhy G v p gv
+abc\ndef\nghi\njkl	0,1	vjhy G v l gp gv o
+ab\n\ncd\nef	0,1	vjy G v gp gv
+ab\n\ncd\nef	0,1	vjy G gp `] x
+ab\n\ncd\nef	0,1	vjy G v gP gv
+ab\n\ncd\nef	0,1	vjjhy G v gp gv
+ab\n\ncd\nef	0,1	vjjhy G gp `] x
+ab\n\ncd\nef	0,1	vjjhy G v 2gp gv d
