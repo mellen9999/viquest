@@ -1238,6 +1238,31 @@ static void test_rewind(void) {
   CHECK(g.opened[world_find(&g.w, "hollow3")], "hollow: dying shut a door that was open");
 }
 
+// what takes back is never turned away, and it is a taking back only when the text it leaves is the one a u, a ^R
+// or a U alone would have left. a row traded back that a foe was joined into since, a reel or a line that takes
+// back and then does more: each is a stroke like any other, and weighed as one
+static void test_back(void) {
+  in_room("mill1", "w<CR>6kix<Esc>JU");
+  CHECK(room_foes(&g) == 4 && game_said(&g, "slides off"), "back: a row joined and traded back took a rat by hand (%d rats)", room_foes(&g));
+  in_room("court1", "w<CR>3kix<Esc>JU");
+  CHECK(room_foes(&g) == 4 && g.hearts == g.max_hearts && cells_of(KD_FRIEND) == 9, "back: U took the court's row, cats and all (%d rats, %d hearts)", room_foes(&g), g.hearts);
+  in_room("pass9", "ggix<Esc>JU");
+  CHECK(cells_of(KD_FRIEND) == 29 && g.hearts == g.max_hearts - 1 && game_said(&g, "turned away"), "back: U cut a pilgrim (%d letters, %d hearts)", cells_of(KD_FRIEND), g.hearts);
+  in_room("court1", "w<CR>qaudwq2k0wix<Esc>@a");
+  CHECK(room_foes(&g) == 4 && game_said(&g, "slides off"), "back: a reel that takes back and then cuts took a rat the crown's room keeps (%d rats)", room_foes(&g));
+  in_room("mill1", "w<CR>3kix<Esc>:u|d<CR>");
+  CHECK(room_foes(&g) == 4 && game_said(&g, "slides off"), "back: a line that takes back and then cuts took a rat the reel's room keeps (%d rats)", room_foes(&g));
+  in_room("stairhead", "ix<Esc>:u|s/^/xxxx/<CR>");
+  CHECK(g.vi.buf.row[3].c[24].kind == KD_VOID && g.vi.buf.row[3].c[28].kind != KD_VOID, "back: a line that takes back and then writes moved the void");
+  // a taking back by another spelling is one still: a line, and a reel that holds nothing else
+  in_room("hollow5", "2jA<Space>hled<Esc>:u<CR>A<Space>held<Esc>j.j.");
+  CHECK(room_locks(&g, true) == 1 && !game_said(&g, "does its work once"), "back: :u did not free the hand to write the row again");
+  in_room("hollow5", "2jA<Space>hled<Esc>qauqA<Space>held<Esc>j.j.");
+  CHECK(room_locks(&g, true) == 1 && !game_said(&g, "does its work once"), "back: u taken down by a reel did not free the hand");
+  in_room("hollow5", "qbuq2jA<Space>hled<Esc>@bA<Space>held<Esc>j.j.");
+  CHECK(room_locks(&g, true) == 1 && !game_said(&g, "does its work once"), "back: a reel of u alone did not free the hand");
+}
+
 // the map card: how many of a glyph the map itself holds, and whether the card says some words anywhere
 static int on_map(const Screen *s, int ch) {
   int n = 0;
@@ -3858,6 +3883,7 @@ int main(int argc, char **argv) {
     test_save_old();
     test_cards();
     test_whys();
+    test_back();
     test_blanked();
     test_fuzz(400000);
     test_save_fuzz(400);

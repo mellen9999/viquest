@@ -78,7 +78,8 @@ typedef struct {
   int steps;                // keys spent on this visit
   int wave;                 // waves that have risen on this visit
   long seq;                 // keys pressed in all, for telling new messages from old
-  bool rewound;             // this key was a u or a ^R that put rows back
+  bool rewound;             // this key gave a whole earlier text back and did no more: u, ^R
+  bool unrow;               // this key traded one row back and did no more: U
   bool wrote;               // this key changed the text
   bool warned;              // told once that a door or a lock's post was cut away
   int in_lock;              // the lock the hero stands in, 0 none: stepping into one makes it speak

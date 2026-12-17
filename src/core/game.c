@@ -77,9 +77,36 @@ static void marks(Game *g) {
 // game or one key lives on in it
 static Vi kept;
 
+static bool same_text(const Buf *a, const Buf *b) {
+  if (a->n != b->n || a->bare != b->bare) return false;
+  for (int r = 0; r < a->n; r++)
+    if (a->row[r].len != b->row[r].len || memcmp(a->row[r].c, b->row[r].c, (size_t)a->row[r].len * sizeof(Cell))) return false;
+  return true;
+}
+
+// what a key took back. it is a taking back only when the text it left is the very one that u or ^R, some number
+// of times, or U would have left alone: however it was typed, by hand, in a line or from a reel. a key that
+// takes back and then does more is a stroke like any other
+enum { BACK_NONE, BACK_TIME, BACK_ROW };
+static int took_back(const Vi *was, const Vi *now) {
+  static Vi t;
+  if (now->unrow) {
+    t = *was;
+    undo_line(&t);
+    if (same_text(&t.buf, &now->buf)) return BACK_ROW;
+  }
+  for (int redo = 0; now->rewound && redo < 2; redo++) {
+    t = *was;
+    while (vi_undo(&t, 1, redo) & EV_CHANGED)
+      if (same_text(&t.buf, &now->buf)) return BACK_TIME;
+  }
+  return BACK_NONE;
+}
+
 // vi takes the key, and the room has its say in what the key did: a stroke it will not have is turned away whole
 // (room_turned). the text, the cursor and the bottles are as they were, and a stroke half typed is dropped.
-// u and ^R give back what was: they are never turned away
+// u and ^R give back a whole earlier text: they are never turned away. U gives back one row, and whatever came
+// into that row since goes with it: the hand's own work it may take back, the living it may not (turns)
 static int stroke(Game *g, int k) {
   Vi *v = &g->vi;
   // a new stroke: what makes it is counted from here. while writing, every key is one, but for ^R and the bottle it names
@@ -87,10 +114,13 @@ static int stroke(Game *g, int k) {
   if (v->mode == MODE_NORMAL && !v->vis && vi_idle(v)) g->hand_live = false;
   g->hand_new = false;
   g->taped = v->taping >= 0;
+  kept = *v;
   g->before = room_watched(g) ? &kept : NULL;
-  if (g->before) kept = *v;
   int ev = vi_key(v, k);
-  if (v->rewound || v->unrow) g->before = NULL; // what takes back is never turned away: u, ^R, and U
+  int back = v->rewound || v->unrow ? took_back(&kept, v) : BACK_NONE;
+  g->rewound = back == BACK_TIME;
+  g->unrow = back == BACK_ROW;
+  if (g->rewound) g->before = NULL;
   return room_turned(g) ? EV_BELL : ev;
 }
 
@@ -200,7 +230,6 @@ static void play_key(Game *g, int k) {
   }
   case MISS_MARK_ODD: game_say(g, "the chalk writes a to z and A to Z. [ ] < > ^ chalk themselves."); break;
   }
-  g->rewound = g->vi.rewound;
   g->wrote = (ev & EV_CHANGED) != 0;
   g->vi.full = g->vi.wart = g->vi.rewound = g->vi.unrow = g->vi.gap = false;
   g->vi.miss = 0;

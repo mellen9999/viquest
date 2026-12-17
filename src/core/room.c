@@ -449,7 +449,7 @@ static int turns(const Game *g, const Buf *was, int *who, bool *work, uint64_t *
   }
   // a backspace over what this same writing wrote takes nothing of the lock's
   bool own = g->before->mode == MODE_INSERT && g->vi.mode == MODE_INSERT && (g->vi.cur.r > g->before->ins_from.r || (g->vi.cur.r == g->before->ins_from.r && g->vi.cur.c >= g->before->ins_from.c));
-  for (int i = 1; (cut || d->fill || d->once) && i <= g->nth; i++) {
+  for (int i = 1; !g->unrow && (cut || d->fill || d->once) && i <= g->nth; i++) { // U takes back what the hand wrote, as u does
     if (g->th[i].kind != KD_LOCK || !held(was, i, lock_was, sizeof lock_was) || !held(b, i, lock_now, sizeof lock_now)) continue;
     bool took = !only_cut(lock_now, lock_was), gave = !only_cut(lock_was, lock_now);
     if (took && cut && !made && !(own && !gave)) return *who = i, TURN_EMPTY;
