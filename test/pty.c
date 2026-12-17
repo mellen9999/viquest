@@ -163,6 +163,24 @@ static int gone(void) {
   return -1;
 }
 
+// a key vi has not, typed in the hut of a game begun for it: it is told what it is, an arrow or some other key,
+// never taken for the other kind, and no byte of it is played
+static void odd_key(const char *seq, bool arrow, const char *what) {
+  const char *says = arrow ? "arrows are dead" : "that key is dead", *other = arrow ? "that key is dead" : "arrows are dead";
+  start("xterm", "en_US.UTF-8", 2, 0);
+  CHECK(shows("enter", 0, SOON), "odd keys: no title for %s", what);
+  type("\r");
+  CHECK(shows("the hut", 0, SOON), "odd keys: the hut did not come for %s", what);
+  size_t mark = out_n;
+  type(seq);
+  type("\x0c"); // drawn whole: only the cells that changed are sent, and words in pieces cannot be looked for
+  CHECK(shows(says, mark, SOON), "odd keys: %s was not told what it is", what);
+  CHECK(!shows("you need the", mark, 300) && find("INSERT", 6, mark) < 0, "odd keys: a byte of %s was played as a key", what);
+  CHECK(find(other, strlen(other), 0) < 0, "odd keys: %s was taken for the other kind", what);
+  type(":q\r");
+  CHECK(gone() == 0, "odd keys: :q did not quit after %s", what);
+}
+
 static bool high_after(size_t from) { // a byte past ascii
   for (size_t i = from; i < out_n; i++)
     if (out[i] >= 0x80) return true;
@@ -377,22 +395,20 @@ int main(int argc, char **argv) {
   mark = out_n;
   type("\xc3\xa9" "\xe2\x82\xac"); // letters that are not ascii: swallowed whole, tails and all
   CHECK(!shows("arrows", mark, 300) && find("INSERT", 6, mark) < 0, "8-bit keys: a utf-8 letter was typed as keys");
-  mark = out_n;
-  type("\x1b[[A"); // f1 on the linux console: esc [ [ and a letter
-  CHECK(shows("arrows", mark, SOON), "console keys: f1 was not taken for a key vi has not");
-  CHECK(!shows("you need the", mark, 300) && find("INSERT", 6, mark) < 0, "console keys: the A of f1 was typed as a key");
-  static const char *const odd[] = {"\x1bOa", "\x1bOE", "\x8fM"}; // rxvt's up arrow with ctrl held, the keypad's middle key, enter on a keypad set to send its own
-  for (unsigned i = 0; i < sizeof odd / sizeof *odd; i++) {
-    mark = out_n;
-    type("K"); // the room's hint between two of these: said twice running, the second changes nothing on the screen
-    CHECK(shows("twice", mark, SOON), "odd keys: K gave no hint");
-    mark = out_n;
-    type(odd[i]);
-    CHECK(shows("arrows", mark, SOON), "odd keys: key %u was not taken for a key vi has not", i);
-    CHECK(!shows("you need the", mark, 300) && find("INSERT", 6, mark) < 0, "odd keys: the letter of key %u was typed as a key", i);
-  }
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "8-bit keys: :q did not leave cleanly");
+
+  // the keys vi has not, as terminals send them: none is played as a stroke, an arrow is told it is one, and any
+  // other is not called an arrow. a game each, for a line said before is drawn again as the log moves
+  odd_key("\x1b[C", true, "the right arrow");
+  odd_key("\x1b[1;5C", true, "the right arrow with ctrl held");
+  odd_key("\x1bOa", true, "rxvt's up arrow with ctrl held");
+  odd_key("\x1b[[A", false, "f1 on the linux console");
+  odd_key("\x1bOP", false, "f1");
+  odd_key("\x1b[3~", false, "delete");
+  odd_key("\x1b[H", false, "home");
+  odd_key("\x1bOE", false, "the keypad's middle key");
+  odd_key("\x8fM", false, "enter on a keypad set to send its own");
 
   // old glass under a utf-8 locale: asked once, and it does not read utf-8. no colour, nothing past ascii but
   // the question, and the hero is its cursor. the frame and the bare ground come from its own line drawing set:

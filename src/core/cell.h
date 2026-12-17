@@ -26,4 +26,4 @@ enum {
 };
 
 // keys a frontend sends in. printable ascii is itself
-enum { K_CTRL_A = 1, K_CTRL_C = 3, K_CTRL_D = 4, K_TAB = 9, K_NL = 10, K_ENTER = 13, K_CTRL_O = 15, K_CTRL_R = 18, K_CTRL_T = 20, K_CTRL_U = 21, K_CTRL_V = 22, K_CTRL_W = 23, K_CTRL_X = 24, K_ESC = 27, K_BS = 127, K_OTHER = 256 };
+enum { K_CTRL_A = 1, K_CTRL_C = 3, K_CTRL_D = 4, K_TAB = 9, K_NL = 10, K_ENTER = 13, K_CTRL_O = 15, K_CTRL_R = 18, K_CTRL_T = 20, K_CTRL_U = 21, K_CTRL_V = 22, K_CTRL_W = 23, K_CTRL_X = 24, K_ESC = 27, K_BS = 127, K_OTHER = 256, K_ARROW };

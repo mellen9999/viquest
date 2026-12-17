@@ -206,7 +206,7 @@ int term_key(void) {
     // with ctrl held. the one byte is no writer's: whatever follows it is the key's
     if (lead == 'O') {
       int e = byte(40);
-      if (e > 0 && (c != 0x1b || strchr("ABCDEFHPQRSabcd", e))) return K_OTHER;
+      if (e > 0 && (c != 0x1b || strchr("ABCDEFHPQRSabcd", e))) return strchr("ABCDabcd", e) ? K_ARROW : K_OTHER;
       unread(e);
       if (c != 0x1b) continue;
       unread('O');
@@ -217,7 +217,7 @@ int term_key(void) {
       if (d == '[') d = '~', byte(40); // the linux console's f1 to f5: a second [ and one letter, and the letter is no key
       while (d >= 0 && (d < 0x40 || d > 0x7e)) d = byte(40);
       if (d == 'R') continue; // a cursor report that came late: an answer, not a key
-      return K_OTHER;
+      return d > 0 && strchr("ABCDabcd", d) ? K_ARROW : K_OTHER; // an arrow, whatever was held with it: the game has a word for those
     }
     if (c == '\r' || c == '\n') return K_ENTER;
     if (c == 8 || c == 127) return K_BS;

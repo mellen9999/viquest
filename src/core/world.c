@@ -27,7 +27,7 @@ int tag_kind(char t) {
 int keys_next(const char **s) {
   static const struct { const char *name; int key; } named[] = {
     {"<CR>", K_ENTER}, {"<Esc>", K_ESC}, {"<BS>", K_BS}, {"<Space>", ' '}, {"<lt>", '<'}, {"<C-r>", K_CTRL_R}, {"<C-v>", K_CTRL_V}, {"<C-c>", K_CTRL_C}, {"<C-u>", K_CTRL_U}, {"<C-a>", K_CTRL_A}, {"<C-x>", K_CTRL_X}, {"<C-w>", K_CTRL_W}, {"<C-t>", K_CTRL_T}, {"<C-d>", K_CTRL_D}, {"<C-o>", K_CTRL_O}, {"<C-i>", K_TAB}, {"<Tab>", K_TAB},
-    {"<Left>", K_OTHER}, {"<Right>", K_OTHER}, {"<Up>", K_OTHER}, {"<Down>", K_OTHER}}; // keys vi has not: the arrows
+    {"<Left>", K_ARROW}, {"<Right>", K_ARROW}, {"<Up>", K_ARROW}, {"<Down>", K_ARROW}, {"<F1>", K_OTHER}}; // keys vi has not: the arrows, and one of the rest
   if (!**s) return 0;
   for (unsigned i = 0; i < sizeof named / sizeof *named; i++) {
     size_t n = strlen(named[i].name);

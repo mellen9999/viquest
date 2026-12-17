@@ -122,7 +122,7 @@ static void test_golden(const char *path) {
         if (v.mode != MODE_INSERT) s += strcspn(s, " ");
       } else {
         int key = keys_next(&s);
-        if (key == K_OTHER) odd = true; // an arrow: vim's, and no key of this engine's
+        if (key >= K_OTHER) odd = true; // an arrow: vim's, and no key of this engine's
         int ev = vi_key(&v, key);
         if (v.miss == MISS_ODD || v.miss == MISS_MARK_ODD) odd = true;
         if (ev & EV_HOST) odd = true; // a line the game reads (vim's :read, say, saves for u before it fails): vim's answer is no key to it
@@ -1392,6 +1392,16 @@ static void test_whys(void) {
   CHECK(game_said(&g, "no such command: nosuch") && game_said(&g, "(vim: E492)") && !game_said(&g, "E492:"), "why: a word the game does not know after : is answered in vim's words alone");
   feed("p");
   CHECK(game_said(&g, "that bottle is empty") && !game_said(&g, "E353:"), "why: p with nothing cut or copied is answered in vim's words alone");
+  // a key vi has not: an arrow is told it is one, and any other key is not called an arrow
+  in_room("hut", "<Left>");
+  CHECK(game_said(&g, "arrows are dead here") && !game_said(&g, "that key"), "why: an arrow was not told it is one");
+  in_room("hut", "<F1>");
+  CHECK(game_said(&g, "that key is dead here") && !game_said(&g, "arrows"), "why: a key that is no arrow was called one");
+  // and a key the land has no use for, now or later, is not promised for later: one line, vim's own key or not
+  in_room("hut", "\\");
+  CHECK(game_said(&g, "\\ does nothing in this land") && !game_said(&g, "yet"), "why: a key no item ever holds was said to do nothing yet");
+  in_room("hut", "Q");
+  CHECK(game_said(&g, "this land has not learned it.") && !game_said(&g, "does nothing") && !game_said(&g, "yet"), "why: a key of vim's left out was promised for later, or told twice");
 }
 
 static void test_grid(void) {
@@ -1944,9 +1954,9 @@ static void test_gloam(void) {
   game_draw(&g, &scr);
   CHECK(on_bar(&scr, " VISUAL BLOCK ") && g.vi.vis == K_CTRL_V, "gloam: ^V does not say so on the bar");
   feed(".");
-  CHECK(!game_said(&g, "has not learned it yet") && g.vi.vis == K_CTRL_V, "gloam: . with a selection open did not just beep, as vim's does");
+  CHECK(!game_said(&g, "has not learned it") && g.vi.vis == K_CTRL_V, "gloam: . with a selection open did not just beep, as vim's does");
   feed("<Esc>vr<CR>");
-  CHECK(game_said(&g, "has not learned it yet") && g.vi.vis == 'v', "gloam: r and enter over v did not say it is not here yet");
+  CHECK(game_said(&g, "has not learned it") && g.vi.vis == 'v', "gloam: r and enter over v did not say it is not here");
   feed("<Esc>");
   in_room("gloam1", "3Gx");
   feed("K");

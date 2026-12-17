@@ -164,7 +164,7 @@ static void play_key(Game *g, int k) {
     return;
   }
   if (k >= K_OTHER) {
-    game_say(g, "arrows are dead here. walk with h j k l.");
+    game_say(g, k == K_ARROW ? "arrows are dead here. walk with h j k l." : "that key is dead here. K gives a hint.");
     return;
   }
   if (g->vi.mode != MODE_INSERT && g->vi.mode != MODE_SEARCH && !g->vi.vis) { // where a writing or a light began is where the hero stood, and a line typed under a light keeps that
@@ -207,7 +207,8 @@ static void play_key(Game *g, int k) {
     else game_say(g, "this spot is where `` leads back to now.");
   }
   if (g->vi.full) game_say(g, "the page is full. nothing more fits here.");
-  if (g->vi.gap) game_say(g, "that stroke is vim's, and this land has not learned it yet.");
+  bool gap = g->vi.gap; // vim's, and left out for good or for now: the line makes no promise
+  if (gap) game_say(g, "that stroke is vim's, and this land has not learned it.");
   switch (g->vi.miss) {
   case MISS_PAT: game_say(g, "nothing here is named %s.", g->vi.pat); break;
   case MISS_OLD: game_say(g, "no name to look for yet. type / and a name, then enter."); break;
@@ -241,7 +242,7 @@ static void play_key(Game *g, int k) {
   if (g->vi.ex_err) game_say(g, "%s", ex_why(g->vi.ex_err));
   g->vi.ex_err = 0;
   if (ev & EV_LOCKED) game_say(g, "you need the %s for that. (%s)", item_name[key_item[g->vi.locked]], key_keys[g->vi.locked]);
-  else if (ev & EV_NOKEY && k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
+  else if (ev & EV_NOKEY && !gap && k > 32 && k < 127) game_say(g, "%c does nothing in this land.", k);
   // the world waits while a line is typed after / ? or :, and for one dropped. enter is the stroke
   bool typing = g->vi.mode == MODE_SEARCH || (lined && k != K_ENTER && k != K_NL);
   bool due = !(ev & (EV_LOCKED | EV_NOKEY)) || (ev & (EV_REEL | EV_CHANGED)); // a reel that met a key not yet held stops there, and what it did stands. so does a change a key made before it (^V42 and a key that is none)
