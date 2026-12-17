@@ -855,7 +855,7 @@ static bool land(Game *g) {
   int by = x->kind == KD_DOOR ? d->by_door[x->id] : x->kind == KD_HEART ? d->by_heart : x->kind == KD_PICK ? d->by_pick : 0;
   bool came = !by || g->knock || (g->came & item_keys(1u << (by - 1)));
   if (x->kind == KD_BEACON && marked) g->shade.over = true; // flown to: the shade knows no shorter way than a mark
-  else if (!ground && onto && came && (!hook || hooked) && (!call || called)) shade_landed(g, hook ? 'f' : call ? '/' : 0);
+  else if (!ground && onto && came && (!hook || hooked) && (!call || called)) shade_landed(g, hook ? 'f' : call ? '/' : by ? SHADE_BY + by - 1 : 0);
   if (!came) { // not let in, and turned back as a call door turns one back
     turn_back(g, x->kind == KD_DOOR ? "the way does not open. it answers only to a hero who came by" : "it stays where it is. it answers only to a hero who came by", by - 1);
     return false;

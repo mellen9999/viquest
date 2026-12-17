@@ -880,6 +880,18 @@ static void test_by(void) {
     feed(k ? "j" : "l");
     CHECK(g.scr == g.w.scr[at].door[n].to_scr, "%s: the door a hero came in by did not let them back out", room);
   }
+  // the shade knows what such a thing answers to: the shorter way it names ends in a key of the item, or it
+  // names none. it said l for the stair and G for the cairns' door, which are turned back
+  in_room("stairhead", "11l");
+  shade_begin(&g); // a stretch that begins one step from the stair
+  feed("hhhw");
+  CHECK(g.scr == world_find(&g.w, "stair1") && game_said(&g, "shade: w walks that in 1 key, not 4.") && !game_said(&g, "shade: l "), "stairhead: the shade did not name the boots' way onto the stair, or named a step");
+  in_room("cairns", "w<CR>");
+  shade_begin(&g);
+  feed("hhll5}");
+  CHECK(g.scr != world_find(&g.w, "cairns") && !game_said(&g, "shade: G "), "cairns: the shade named the ladder's way to a door that answers to the stride");
+  in_room("stones", "lllhw"); // and where one item alone crosses the void it names no walk at all
+  CHECK(g.state == ST_CARD && g.shade.told == 0, "stones: the shade named a shorter walk in a room whose void one item crosses");
   in_room("cairns", "w<CR>jL");
   CHECK(g.vi.cur.r == 1 && game_said(&g, "came by the stride"), "cairns: turned back from the door, the hero was not set down on the bare row they left (row %d)", g.vi.cur.r);
   in_room("stones", "w<CR>%l%l7e");

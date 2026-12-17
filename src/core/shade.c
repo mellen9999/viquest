@@ -14,6 +14,7 @@ static bool same(Pos a, Pos b) { return a.r == b.r && a.c == b.c; }
 static bool plain(int kind) { return kind == KD_NONE || kind == KD_SCENE || kind == KD_LOCK; } // ground a walk may touch
 static bool finds(int cmd) { return cmd == 'f' || cmd == 't' || cmd == 'F' || cmd == 'T'; }
 static bool seeks(int cmd) { return cmd == 'n' || cmd == 'N' || cmd == '*' || cmd == '#'; }
+static bool lands(Step s, int by); // the stroke is of the kind a thing asks for
 static int cost(Step s) { return 1 + (s.cmd == 'g') + (s.ch != 0) + (s.n > 9 ? 2 : s.n > 0); }
 
 static int spell(Step s, char *out) {
@@ -23,6 +24,13 @@ static int spell(Step s, char *out) {
   if (s.ch) out[n++] = (char)s.ch;
   out[n] = 0;
   return n;
+}
+
+static bool lands(Step s, int by) {
+  if (by < SHADE_BY) return by == 'f' ? finds(s.cmd) : seeks(s.cmd);
+  char cmd[3] = {(char)s.cmd, s.cmd == 'g' ? 'g' : 0, 0};
+  int sk = key_skill(cmd);
+  return sk >= 0 && key_item[sk] == by - SHADE_BY;
 }
 
 // a stretch begins: after a stop, on coming in, after a fall. the text is kept as it stands
@@ -67,7 +75,7 @@ typedef struct {
   bool goal[CELLS]; // any of these cells will do: a thing is reached by any of its letters
   int best, max;    // the goal cell reached in the fewest keys so far, -1 none
   int start, want;  // where the search began, and the column j and k aimed for there
-  int by;           // f: the last stroke must be a find. /: it must be a search. 0: any will do
+  int by;           // f: the last stroke must be a find. /: a search. SHADE_BY + an item: a key of that item. 0: any will do
   Hits hits;        // where n and N go on this page, when seek says there is a pattern to go by
   bool seek;
   Pos word;         // the goal as a word, for * and #: only from a word like it can they land there
@@ -85,7 +93,7 @@ static void relax(Search *q, Pos from, int d, Step s) {
   }
   if (s.n && to.r != from.r && strchr("wbeWBE", s.cmd)) return; // a counted hop is read off one row. across rows it is a guess
   int t = to.r * BUF_COLS + to.c, nd = d + cost(s);
-  if (nd > q->max || nd >= q->dist[t] || (q->goal[t] && q->by && !(q->by == 'f' ? finds(s.cmd) : seeks(s.cmd)))) return;
+  if (nd > q->max || nd >= q->dist[t] || (q->goal[t] && q->by && !lands(s, q->by))) return;
   q->dist[t] = (uint8_t)nd;
   q->prev[t] = (uint16_t)(from.r * BUF_COLS + from.c);
   q->how[t] = s;
@@ -133,12 +141,14 @@ static void strokes(Search *q, Pos p, int d) {
 static bool walks(const Game *g, Vi *v, const char *keys, Pos to, int by) {
   scratch(g, v);
   for (const char *k = keys; *k; k++) {
+    if (vi_idle(v)) v->used = 0; // the keys of each stroke, and at the end those of the last
     int ev = vi_key(v, (unsigned char)*k);
     if (ev & (EV_BELL | EV_LOCKED | EV_NOKEY | EV_CHANGED)) return false;
     const Cell *x = buf_at(&v->buf, v->cur);
     if (k[1] && vi_idle(v) && !(ev & EV_PENDING) && !(x && plain(x->kind))) return false;
   }
-  return vi_idle(v) && same(v->cur, to) && (by == 'f' ? vi_hooked(v) : by != '/' || vi_called(v));
+  bool came = by == 'f' ? vi_hooked(v) : by == '/' ? vi_called(v) : by < SHADE_BY || (v->used & item_keys(1u << (by - SHADE_BY)));
+  return vi_idle(v) && same(v->cur, to) && came;
 }
 
 // the fewest keys from one cell to a goal, at most max, landing between strokes only on plain ground.
@@ -202,7 +212,7 @@ static int walk(const Game *g, Pos *to, bool whole, int max, int by, bool one, c
 
   const char *pat = g->vi.pat;
   int typed = (int)strlen(pat) + 2;
-  if (!one && by != 'f' && (v->keys >> SK_SEARCH & 1) && pat[0] && !strchr(pat, '\\') && typed <= max && typed + REACH * 4 < SHADE_TIP && (!len || typed < len)) {
+  if (!one && by != 'f' && by < SHADE_BY && (v->keys >> SK_SEARCH & 1) && pat[0] && !strchr(pat, '\\') && typed <= max && typed + REACH * 4 < SHADE_TIP && (!len || typed < len)) {
     char raw2[SHADE_TIP], show2[2 * SHADE_TIP];
     scratch(g, v);
     int ev = vi_key(v, g->vi.pat_dir);
@@ -242,7 +252,7 @@ static void tell(Game *g, int kind, const char *raw, const char *show, int len, 
 static void walk_tip(Game *g, int kind, Pos to, int n, int by) {
   char raw[SHADE_TIP], show[2 * SHADE_TIP];
   const Cell *x = buf_at(&g->shade.buf, to);
-  if (g->shade.dim) return;
+  if (g->shade.dim || g->w.scr[g->scr].over) return; // where one item alone crosses the void, a shorter walk is not the shade's to reckon
   if (kind == TIP_CUT && !(x && plain(x->kind))) return; // where the cutting began was not ground to stand on then
   if (!by && g->shade.lined) by = '/';
   int len = n > WASTE ? walk(g, &to, kind == TIP_WALK, n - WASTE, by, g->shade.live, raw, show) : 0;
