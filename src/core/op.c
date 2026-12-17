@@ -148,8 +148,7 @@ int op_run(Vi *v, int op, Range g) {
     }
   }
   if (op == 'y') { // a copy marks what it took: rows whole, else up to the last letter. into the black hole it marks nothing
-    Pos till = incl ? z : mark_dec(b, z);
-    if (till.r < z.r && till.c > 0) till.c--; // stepped back over a row's end: onto its last letter, not past it (decl)
+    Pos till = incl ? z : mark_decl(b, z); // stepped back over a row's end: onto its last letter, not past it
     if (v->reg != REG_HOLE) mark_span(v, line ? (Pos){a.r, 0} : a, line ? (Pos){z.r, MARK_EOL} : till);
     v->cur = a;
     rest(v);

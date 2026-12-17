@@ -303,6 +303,7 @@ void mark_rows(Vi *v, int r1, int r2, int by, int after); // rows r1..r2 moved b
 void mark_cols(Vi *v, int r, int rows, int cols, int gone); // row r became part of the row `rows` away: its marks move that far and `cols` along. gone: the blanks it lost in front
 void mark_span(Vi *v, Pos a, Pos z);                      // '[ and '] are set: the last command's text ran from a to z
 Pos mark_dec(const Buf *b, Pos p);                        // one cell back, onto the end of the row above from a row's start (dec)
+Pos mark_decl(const Buf *b, Pos p);                       // the same, and from a row's start onto the last letter of the row above, not past it (decl)
 
 // operators (op.c). a is where the range starts, z where the move ended. each returns EV_* bits
 typedef struct { Pos a, z; bool incl, line, one, vis, keep; } Range; // one: a move whose cut always goes to register 1. vis: it was a selection.

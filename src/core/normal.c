@@ -510,7 +510,7 @@ static int operate(Vi *v, int op, Mo m) {
     bool hole = v->reg == REG_HOLE;
     int ev = vis_forced(v, op, m.from, m.to, want, !m.incl && meet);
     if (op == 'y' && !hole && !m.incl && !(ev & EV_BELL)) { // an exclusive move, rows among them: '] one short of the far corner (op_yank)
-      Pos p = mark_dec(&v->buf, (Pos){z->r, z->c});
+      Pos p = mark_decl(&v->buf, (Pos){z->r, z->c});
       *z = (Spot){(int16_t)p.r, (int16_t)p.c};
     }
     return ev;

@@ -41,6 +41,12 @@ Pos mark_dec(const Buf *b, Pos p) {
   return p;
 }
 
+Pos mark_decl(const Buf *b, Pos p) {
+  Pos q = mark_dec(b, p);
+  if (q.r < p.r && q.c > 0) q.c--;
+  return q;
+}
+
 static bool earlier(Spot a, Spot b) { return a.r < b.r || (a.r == b.r && a.c < b.c); }
 
 void mark_jump(Vi *v) {

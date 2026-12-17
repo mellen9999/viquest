@@ -32355,6 +32355,65 @@ ab cd ef\nxy z	1,1	k 3$ j yvy P	ab cd ef\nxy z	1,3
   a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/a/s<CR>	  X b X b a\n  c X c ] 	1,2
   a b a b a\n  c a c ] 	1,2	$ :1>|&&<CR>	    a b a b a\n  c a c ] 	0,4
   a b a b a\n  c a c ] 	1,2	$ :1d|~<CR>	  c a c ] 	0,2
+abc def\n ghi\njk	1,0	y<C-v>k <C-v> `]	abc def\n ghi\njk	0,6,b,0,0
+abc def\n ghi\njk	1,0	y<C-v>k v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>k `]	abc def\n ghi\njk	0,6
+abc def\n ghi\njk	1,0	y<C-v>k ']	abc def\n ghi\njk	0,0
+abc def\n ghi\njk	1,0	y<C-v>y v `]	abc def\n ghi\njk	0,6,v,1,0
+abc def\n ghi\njk	1,0	y<C-v>b v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>- v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>gg v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	1,0	"ay<C-v>k v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	1,0	"_y<C-v>k v `]	abc def\n ghi\njk	0,0,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>k <C-v> `] gv `>	abc def\n ghi\njk	0,6,b,1,0
+abc def\n ghi\njk	1,0	y<C-v>k `] x	abc de\n ghi\njk	0,5
+abc def\n ghi\njk	1,0	y<C-v>k v `] d	\n ghi\njk	0,0
+abc def\n ghi\njk	1,0	y<C-v>B <C-v> `]	abc def\n ghi\njk	1,3,b,0,0
+abc def\n ghi\njk	1,0	y<C-v>ge v `]	abc def\n ghi\njk	1,4,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>( v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>{ v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>h v `]	abc def\n ghi\njk	0,6,v,1,0
+abc def\n ghi\njk	1,0	y<C-v>j v `]	abc def\n ghi\njk	1,3,v,1,0
+abc def\n ghi\njk	1,0	yvk v `]	abc def\n ghi\njk	0,7,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>k V `]	abc def\n ghi\njk	0,6,V,0,0
+abc def\n ghi\njk	1,0	y<C-v>k v `[	abc def\n ghi\njk	0,0,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>k P v `]	aabc def\n  ghi\njk	1,0,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>k u v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	1,0	y<C-v>k gv	abc def\n ghi\njk	0,0,b,1,0
+abc def\n ghi\njk	0,0	y<C-v>j v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>j <C-v> `]	abc def\n ghi\njk	0,6,b,0,0
+abc def\n ghi\njk	0,0	y<C-v>2j v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>j `]	abc def\n ghi\njk	0,6
+abc def\n ghi\njk	0,0	2y<C-v>y v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	0,0	3y<C-v>y <C-v> `]	abc def\n ghi\njk	1,3,b,0,0
+abc def\n ghi\njk	0,0	y<C-v>G v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>+ v `]	abc def\n ghi\njk	1,0,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>} v `]	abc def\n ghi\njk	2,1,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>2+ <C-v> `]	abc def\n ghi\njk	1,3,b,0,0
+abc def\n ghi\njk	0,0	y<C-v>2w v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>3w v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>) v `]	abc def\n ghi\njk	2,1,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>L v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>M <C-v> `]	abc def\n ghi\njk	1,0,b,0,0
+abc def\n ghi\njk	0,0	y<C-v>/g<CR> v `]	abc def\n ghi\njk	1,0,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>/j<CR> v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>/^<CR> v `]	abc def\n ghi\njk	0,6,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>3_ v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	0,0	y<C-v>2_ <C-v> `]	abc def\n ghi\njk	0,6,b,0,0
+abc def\n ghi\njk	2,0	y<C-v>k v `]	abc def\n ghi\njk	1,3,v,1,0
+abc def\n ghi\njk	2,0	y<C-v>2k <C-v> `]	abc def\n ghi\njk	1,3,b,0,0
+abc def\n ghi\njk	2,0	y<C-v>gg v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	2,0	y<C-v>b v `]	abc def\n ghi\njk	2,0,v,1,0
+abc def\n ghi\njk	2,0	y<C-v>2b v `]	abc def\n ghi\njk	2,1,v,0,0
+abc def\n ghi\njk	2,0	y<C-v>H v `]	abc def\n ghi\njk	1,3,v,0,0
+abc def\n ghi\njk	2,0	y<C-v>?c<CR> v `]	abc def\n ghi\njk	2,1,v,0,0
+abc def\n ghi\njk	2,0	y<C-v>?^<CR> v `]	abc def\n ghi\njk	1,3,v,1,0
+abc def\n ghi\njk	2,0	y<C-v>- <C-v> `]	abc def\n ghi\njk	2,0,b,1,0
+abc def\n ghi\njk	2,0	y<C-v>{ v `]	abc def\n ghi\njk	1,3,v,0,0
+-{].{a[ {b\n[{ _    ]\n 1[ }bca  	1,0	"13yv1<C-v>y <C-v> `]	-{].{a[ {b\n[{ _    ]\n 1[ }bca  	1,8,b,1,0
+-{].{a[ {b\n[{ _    ]\n 1[ }bca  	1,0	"13yv1<C-v>y '] <C-r> <C-v> '<lt> `]	-{].{a[ {b\n[{ _    ]\n 1[ }bca  	1,8,b,1,0
+} ,[   () a1\n 1 [ {ab 	1,0	2yv1<C-v>4b <C-v> `] gv `>	} ,[   () a1\n 1 [ {ab 	0,11,b,1,0
+} ,[   () a1\n 1 [ {ab 	1,0	yaw 2yv1<C-v>4b <C-v> 4h `] gv O O `>	} ,[   () a1\n 1 [ {ab 	0,11,b,1,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2
