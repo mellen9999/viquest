@@ -107,6 +107,7 @@ static void begin(Vi *v, int line) {
   v->cur.r = line - 1;
   v->cur.c = mot_first(&v->buf, v->cur.r);
   v->want = v->cur.c;
+  v->want_due = true; // and read anew by whatever reads it next: a :g that moves on after this leaves it where it stops
 }
 
 // check_cursor: on a row that is there, not past its last letter (with a selection open: its end)

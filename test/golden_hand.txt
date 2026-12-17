@@ -32183,3 +32183,54 @@ abc\nde\nfgh\n\nij	2,0	ma l y`a gg v `]
 abc\nde\nfgh\n\nij	2,0	y0 gg v ']
 abc\nde\nfgh\n\nij	2,0	y0 gg y`] P
 abc\nde\nfgh\n\nij	2,0	y0 gg d`]
+# a row command that puts the cursor on a row's first thing lets go of the column j and k aim for: read late, from wherever the cursor stands when the line is done. a :g that moves on to a row where its command fails leaves it there (beginline, update_curswant)
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5g/./j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5g/./j<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/./j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j|4<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2d|3y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j|3y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j|3ka<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/c/j|4<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2,3g/./d<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[cg]/j|y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2|4y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ce]/s/x/y/e<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ce]/>|y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ce]/m0<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ce]/t.<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2,3g/./norm<Space>x<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	$ :g/[ce]/y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	$ :3,5g/./j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5g/./j!<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5v/zz/j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j<CR> gg j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ci]/j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/d|y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ei]/d|j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|>|<<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|ka<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|norm<Space>ma<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|norm<Space>l<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|norm<Space>j<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|norm<Space>ix<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|norm<Space>ma<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|s/x/y/e<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|s/i/y/e<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./s/[gi]/y/|y<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./d<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|pu<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|t0<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5g/./j|2<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/g/2j|5<CR> k
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/g/2j|5y<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j|5y<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2,3j|5ka<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2><CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2>|5y<CR> j
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/c/>|5y<CR> j

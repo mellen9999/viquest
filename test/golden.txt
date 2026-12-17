@@ -32122,6 +32122,56 @@ abc\nde\nfgh\n\nij	2,0	ma l y`a gg v `]	abc\nde\nfgh\n\nij	2,0,v,0,0
 abc\nde\nfgh\n\nij	2,0	y0 gg v ']	abc\nde\nfgh\n\nij	1,0,v,0,0
 abc\nde\nfgh\n\nij	2,0	y0 gg y`] P	abc\ndabc\nde\nfgh\n\nij	0,0
 abc\nde\nfgh\n\nij	2,0	y0 gg d`]	e\nfgh\n\nij	0,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5g/./j<CR> k	  ab\n  cd\n  ef gh\n  ij	2,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5g/./j<CR> j	  ab\n  cd\n  ef gh\n  ij	3,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/./j<CR> k	  ab cd\n  ef gh\n  ij	1,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j<CR> k	  ab\n  cd ef\n  gh\n  ij	0,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j|4<CR> k	  ab\n  cd ef\n  gh\n  ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2d|3y<CR> k	  ab\n  ef\n  gh\n  ij	0,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j|3y<CR> k	  ab\n  cd ef\n  gh\n  ij	0,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j|3ka<CR> k	  ab\n  cd ef\n  gh\n  ij	0,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/c/j|4<CR> k	  ab\n  cd ef\n  gh\n  ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2,3g/./d<CR> k	  ab\n  gh\n  ij	0,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[cg]/j|y<CR> k	  ab\n  cd ef\n  gh ij	1,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2<CR> k	  ab\n  cd\n  ef\n  gh\n  ij	0,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2|4y<CR> k	  ab\n  cd\n  ef\n  gh\n  ij	0,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ce]/s/x/y/e<CR> k	  ab\n  cd\n  ef\n  gh\n  ij	1,3
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ce]/>|y<CR> k	  ab\n    cd\n    ef\n  gh\n  ij	1,4
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ce]/m0<CR> j	  ef\n  cd\n  ab\n  gh\n  ij	1,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ce]/t.<CR> k	  ab\n  cd\n  cd\n  ef\n  ef\n  gh\n  ij	3,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2,3g/./norm<Space>x<CR> k	  ab\n cd\n ef\n  gh\n  ij	1,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	$ :g/[ce]/y<CR> k	  ab\n  cd\n  ef\n  gh\n  ij	1,3
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	$ :3,5g/./j<CR> k	  ab\n  cd\n  ef gh\n  ij	2,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5g/./j!<CR> k	  ab\n  cd\n  ef  gh\n  ij	2,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5v/zz/j<CR> k	  ab\n  cd\n  ef gh\n  ij	2,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j<CR> gg j	  ab\n  cd\n  ef\n  gh ij	1,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ci]/j<CR> k	  ab\n  cd ef\n  gh\n  ij	2,0
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|y<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/d|y<CR> k	  ab\n  cd\n  ef	1,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[ei]/d|j<CR> k	  ab\n  cd\n  gh ij	1,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|>|<<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|ka<CR> j	  ab\n  cd\n  ef\n  gh ij	3,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|norm<Space>ma<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|norm<Space>l<CR> k	  ab\n  cd\n  ef\n  gh ij	2,3
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|norm<Space>j<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/[gi]/j|norm<Space>ix<CR> k	  ab\n  cd\n  ef\n  xgh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|norm<Space>ma<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|s/x/y/e<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|s/i/y/e<CR> k	  ab\n  cd\n  ef\n  gh yj	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./s/[gi]/y/|y<CR> k	  ab\n  cd\n  ef\n  yh\n  yj	3,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./d<CR> k	  ab\n  cd\n  ef	1,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|pu<CR> k	  ab\n  cd\n  ef\n  gh ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:4,5g/./j|t0<CR> j	  gh ij\n  ab\n  cd\n  ef\n  gh ij	1,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:3,5g/./j|2<CR> j	  ab\n  cd\n  ef gh\n  ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/g/2j|5<CR> k	  ab\n  cd ef\n  gh\n  ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/g/2j|5y<CR> j	  ab\n  cd ef\n  gh\n  ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2j|5y<CR> j	  ab\n  cd ef\n  gh\n  ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2,3j|5ka<CR> j	  ab\n  cd ef\n  gh\n  ij	2,2
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2><CR> j	  ab\n    cd\n  ef\n  gh\n  ij	2,3
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:2>|5y<CR> j	  ab\n    cd\n  ef\n  gh\n  ij	2,3
+  ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/c/>|5y<CR> j	  ab\n    cd\n  ef\n  gh\n  ij	2,3
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2
