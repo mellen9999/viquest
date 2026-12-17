@@ -114,7 +114,7 @@ title the stair head
 zone surface
 at 2 0
 say ~ is the void. land in it and you fall back to the door. it never moves, whatever you cut or write. the # is a stair down.
-hint the heart and the way east are past the void, and w would land you in it. nothing you hold crosses it yet. take the stair: w.
+hint w from the door is the stair down. the heart and the way east lie past the void: a second w lands in it. with the tally, 2w from the stair clears it.
 map
 |                        ~~~~
 |        cairn           ~~~~
