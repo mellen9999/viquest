@@ -32270,6 +32270,91 @@ ab cd ef\nxy z	1,1	k 2$	ab cd ef\nxy z	1,3
 ab cd ef\nxy z	1,1	k 3$ j yvy P	ab cd ef\nxy z	1,3
  ) \n]]  b\n  b1.{a , ]	0,2	dVe 4D 1yv1y p	  bb1.{a , 1.{a , ]	0,10
  ) \n]]  b\n  b1.{a , ]	0,2	c<C-v>%<F5><BS><BS>,"<Esc> c2*<F5>ax<Space>(<Esc> dVe 4D 1yv1y v 2f<Space> p	  b1.{a , ]	0,9
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	9$ :0s/a/X/|s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :s/c/X/|s<CR>	  a b a b a\n  X a X ] 	1,9
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s|s<CR>	  X b X b X\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|&<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|&&<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|~<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/<CR> :s<CR>	  X b X b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/<CR> &	  X b X b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|norm<Space>&<CR>	  X b X b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1<CR>	  X b a b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1d|s/a/X/|s<CR>	  c X c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1>|s/a/X/|s<CR>	    X b X b a\n  c a c ] 	0,12
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<CR> j	  X b X b a\n  c a c ] 	1,9
+  a b a b a\n  c a c ] 	1,2	$ :2s/a/X/|s<CR> k	  a b a b a\n  c X c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :g/a/s/a/X/|s<CR>	  X b X b a\n  c X c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/b/s<CR>	  X X a b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2<CR>	  X b a b a\n  c a c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2|1s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|j|s<CR>	  X b X b a c a c ] 	0,19
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|m0|s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|t0|s<CR>	  X b X b a\n  X b a b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|y|s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|pu|s<CR>	  X b a b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|k<Space>a|s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	:1s/a/X/|s<CR>	  X b X b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	k $ j :1s/a/X/|s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<Space>2<CR>	  X b X b a\n  c X c ] 	1,9
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|sg<CR>	  X b X b X\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/e|s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/q/X/e|s<CR>	  a b a b a\n  c a c ] 	1,9
+  a b a b a\n  c a c ] 	1,2	$ :1|s<CR>	  a b a b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s|norm<Space>j<CR>	  X b X b a\n  c a c ] 	1,9
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|norm<Space>j<CR>	  X b a b a\n  c a c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :2s/c/X/|-s<CR>	  a b a b a\n  X a c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a*//|s<CR>	  a b a b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s/b/Y/|s<CR>	  X Y a Y a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|d|s<CR>	  c X c ] 	0,9
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|<|s<CR>	X b X b a\n  c a c ] 	0,8
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|sr<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|&&|&&<CR>	  X b X b X\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s|u<CR>	  a b a b a\n  c a c ] 	0,0
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<CR> u	  a b a b a\n  c a c ] 	0,0
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<CR> .	  X b X b \n  c a c ] 	0,9
+  a b a b a\n  c a c ] 	1,2	$ :1,2s/a/X/|s<CR>	  X b a b a\n  c X c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|%s<CR>	  X b X b a\n  c X c ] 	1,9
+  a b a b a\n  c a c ] 	1,2	2| :1s/a/X/|s<CR>	  X b X b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :norm<Space>:1s/a/X/<C-v>|s<C-v><CR><CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s|s|s<CR> j	  X b X b X\n  c a c ] 	1,9
+ x) a{ c \n c ] 	1,2	:.,$t3<CR> qQ 3:d<Space>A<CR> r<Space> 2g& 9$ :0s/a*//|s<CR>	 x) a{ c \n c ] 	0,8
+ x) a{ c \n c ] 	1,2	9$ :0s/a*//|s<CR>	 x) a{ c \n c ] 	0,8
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|sor|s<CR>	  X b X b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/c/d|s<CR>	  X b a b a	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/c/>|1s<CR>	  X b a b a\n    c a c ] 	1,4
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|v/c/s<CR>	  X b a b a\n  c a c ] 	0,0
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/c/j|s<CR>	  X b a b a\n  X a c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2d|1s<CR>	  X b X b a	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2>|-s<CR>	  X b X b a\n    c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1,2<|s<CR>	X b a b a\nc X c ] 	1,7
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2pu|1s<CR>	  X b a b a\n  c a c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2m0|s<CR>	  c X c ] \n  X b a b a	0,9
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1t1|s<CR>	  X b a b a\n  X b X b a\n  c a c ] 	1,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1,2j|s<CR>	  X b X b a c a c ] 	0,19
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|d|pu|s<CR>	  c a c ] \n  X b X b a	1,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|>|s|<|s<CR>	  X b X b X\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|d<CR> k	  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|><CR> j	    X b a b a\n  c a c ] 	1,4
+  a b a b a\n  c a c ] 	1,2	$ :2><CR> k	  a b a b a\n    c a c ] 	0,4
+  a b a b a\n  c a c ] 	1,2	$ :1d<CR> j	  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1j<CR> j	  a b a b a c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :2m0<CR> j	  c a c ] \n  a b a b a	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1t.<CR> k	  a b a b a\n  c a c ] \n  a b a b a	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1pu<CR> k	  a b a b a\n  c a c ] 	0,9
+  a b a b a\n  c a c ] 	1,2	$ :sor<CR> j	  a b a b a\n  c a c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1,2sor<CR> k	  a b a b a\n  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :5d<CR> k	  a b a b a\n  c a c ] 	0,10
+  a b a b a\n  c a c ] 	1,2	$ :1d|norm<Space>j<CR>	  c a c ] 	0,2
+  a b a b a\n  c a c ] 	1,2	$ :1>|norm<Space>j<CR>	    a b a b a\n  c a c ] 	1,4
+  a b a b a\n  c a c ] 	1,2	$ :1m1|norm<Space>j<CR>	  a b a b a\n  c a c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :g/a/><CR> k	    a b a b a\n    c a c ] 	0,4
+  a b a b a\n  c a c ] 	1,2	$ :g/a/s//X/|s<CR>	  X b X b a\n  c X c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/a/s<CR>	  X b X b a\n  c X c ] 	1,2
+  a b a b a\n  c a c ] 	1,2	$ :1>|&&<CR>	    a b a b a\n  c a c ] 	0,4
+  a b a b a\n  c a c ] 	1,2	$ :1d|~<CR>	  c a c ] 	0,2
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

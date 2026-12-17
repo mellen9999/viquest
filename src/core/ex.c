@@ -102,12 +102,13 @@ static int gap(Vi *v) {
   return EV_BELL;
 }
 
-// beginline: the cursor onto a row's first thing, and the column held for j and k let go
+// beginline: the cursor onto a row's first thing, and the column held for j and k let go. it is read anew by whatever
+// reads it next: a :g that moves on after this leaves it where it stops, and until then the old one stands, which a
+// :s with no pattern after a | still takes for a $
 static void begin(Vi *v, int line) {
   v->cur.r = line - 1;
   v->cur.c = mot_first(&v->buf, v->cur.r);
-  v->want = v->cur.c;
-  v->want_due = true; // and read anew by whatever reads it next: a :g that moves on after this leaves it where it stops
+  v->want_due = true;
 }
 
 // check_cursor: on a row that is there, not past its last letter (with a selection open: its end)
@@ -955,14 +956,16 @@ static int one(Vi *v, char *p, char **next, int *id) {
   switch (k) {
   case X_S: case X_AMP: case X_TILDE: return sub(v, &c, next);
   case X_G: case X_V: return global(v, &c);
-  case X_D: case X_Y: return cut(v, &c);
-  case X_M: case X_T: return copymove(v, &c);
-  case X_J: return join(v, &c);
-  case X_PU: return put(v, &c);
   case X_NORM: return normal(v, &c);
-  case X_SORT: return sort(v, &c, next);
   case X_K: return mark(v, &c);
-  case X_SHIFT: return shift(v, &c, *named == '<');
+  case X_D: case X_Y: case X_M: case X_T: case X_J: case X_PU: case X_SORT: case X_SHIFT: {
+    // each ends by beginline, which lets go of the column j and k aim for and reads no new one: the old one stands
+    // until something reads it, whatever the strokes these share with normal mode made of it on the way
+    int want = v->want;
+    int ev = k == X_D || k == X_Y ? cut(v, &c) : k == X_M || k == X_T ? copymove(v, &c) : k == X_J ? join(v, &c) : k == X_PU ? put(v, &c) : k == X_SORT ? sort(v, &c, next) : shift(v, &c, *named == '<');
+    if (v->want_due) v->want = want;
+    return ev;
+  }
   case X_P:
     if (b->bare) return fail(v, EXE_EMPTY);
     mark_jump(v);

@@ -32334,3 +32334,89 @@ ab cd ef\nxy z	1,1	k 2$
 ab cd ef\nxy z	1,1	k 3$ j yvy P
  ) \n]]  b\n  b1.{a , ]	0,2	dVe 4D 1yv1y p
  ) \n]]  b\n  b1.{a , ]	0,2	c<C-v>%<F5><BS><BS>,"<Esc> c2*<F5>ax<Space>(<Esc> dVe 4D 1yv1y v 2f<Space> p
+# a row command that ends on a row's first thing lets go of the column j and k aim for without reading a new one: the old one stands until something reads it, and a :s with no pattern after a | still takes it for a $ and leaves the cursor at the row's end (do_sub, beginline)
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	9$ :0s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :s/c/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|&<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|&&<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|~<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/<CR> :s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/<CR> &
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|norm<Space>&<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1d|s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1>|s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<CR> j
+  a b a b a\n  c a c ] 	1,2	$ :2s/a/X/|s<CR> k
+  a b a b a\n  c a c ] 	1,2	$ :g/a/s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/b/s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2|1s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|j|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|m0|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|t0|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|y|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|pu|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|k<Space>a|s<CR>
+  a b a b a\n  c a c ] 	1,2	:1s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	k $ j :1s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<Space>2<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|sg<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/e|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/q/X/e|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s|norm<Space>j<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|norm<Space>j<CR>
+  a b a b a\n  c a c ] 	1,2	$ :2s/c/X/|-s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a*//|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s/b/Y/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|d|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|<|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|sr<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|&&|&&<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s|u<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<CR> u
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s<CR> .
+  a b a b a\n  c a c ] 	1,2	$ :1,2s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|%s<CR>
+  a b a b a\n  c a c ] 	1,2	2| :1s/a/X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :norm<Space>:1s/a/X/<C-v>|s<C-v><CR><CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|s|s|s<CR> j
+ x) a{ c \n c ] 	1,2	:.,$t3<CR> qQ 3:d<Space>A<CR> r<Space> 2g& 9$ :0s/a*//|s<CR>
+ x) a{ c \n c ] 	1,2	9$ :0s/a*//|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|sor|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/c/d|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/c/>|1s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|v/c/s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/c/j|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2d|1s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2>|-s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1,2<|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2pu|1s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|2m0|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1t1|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|1,2j|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|d|pu|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|>|s|<|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|d<CR> k
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|><CR> j
+  a b a b a\n  c a c ] 	1,2	$ :2><CR> k
+  a b a b a\n  c a c ] 	1,2	$ :1d<CR> j
+  a b a b a\n  c a c ] 	1,2	$ :1j<CR> j
+  a b a b a\n  c a c ] 	1,2	$ :2m0<CR> j
+  a b a b a\n  c a c ] 	1,2	$ :1t.<CR> k
+  a b a b a\n  c a c ] 	1,2	$ :1pu<CR> k
+  a b a b a\n  c a c ] 	1,2	$ :sor<CR> j
+  a b a b a\n  c a c ] 	1,2	$ :1,2sor<CR> k
+  a b a b a\n  c a c ] 	1,2	$ :5d<CR> k
+  a b a b a\n  c a c ] 	1,2	$ :1d|norm<Space>j<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1>|norm<Space>j<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1m1|norm<Space>j<CR>
+  a b a b a\n  c a c ] 	1,2	$ :g/a/><CR> k
+  a b a b a\n  c a c ] 	1,2	$ :g/a/s//X/|s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1s/a/X/|g/a/s<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1>|&&<CR>
+  a b a b a\n  c a c ] 	1,2	$ :1d|~<CR>
