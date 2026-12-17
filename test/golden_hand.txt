@@ -33595,3 +33595,5 @@ r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x
 r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G o<F5>a<Esc> H
 r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G o<F5>a<Esc> M
 r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G o<F5>a<Esc> L
+# a text that vim lets grow past every bound is one line of the answer key still, ten thousand letters long: the engine refuses to grow and the case is set aside, but the line has to be read whole (test_golden)
+a	0,0	:s/./&&&&&&&&&&/g<CR> g& g& g&

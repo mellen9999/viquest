@@ -88,10 +88,13 @@ static void test_golden(const char *path, bool few) {
   FILE *f = fopen(path, "r");
   CHECK(f != NULL, "cannot open %s (run: make golden)", path);
   if (!f) return;
-  char line[4096], got[BUF_ROWS * (BUF_COLS + 2)];
+  char *line = NULL, got[BUF_ROWS * (BUF_COLS + 2)];
+  size_t cap = 0;
   int n = 0, full = 0;
   static Vi v;
-  while (fgets(line, sizeof line, f)) {
+  // a line may be any length: a text that vim let grow past all bounds (a :s that writes itself in again, played
+  // over and over) is one line still, and a case like any other. the engine refused to grow, and it is set aside
+  while (getline(&line, &cap, f) >= 0) {
     line[strcspn(line, "\n")] = 0;
     char *fld[5];
     int k = 0;
@@ -149,6 +152,7 @@ static void test_golden(const char *path, bool few) {
           v.vis_at.r, v.vis_at.c);
     n++;
   }
+  free(line);
   fclose(f);
   CHECK(few || n >= 100, "golden: only %d cases in %s", n, path);
   CHECK(n < 100 || full * 50 <= n, "golden: %d cases were set aside", full);
