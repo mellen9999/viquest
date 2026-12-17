@@ -209,6 +209,7 @@ void room_enter(Game *g, int scr, int door) {
   g->seen[scr] = true;
   g->entry_door = door;
   g->was_ok = false; // the rows the last key began from were another room's
+  g->before = NULL;  // and so is the text a stroke would be turned back to: flown here, nothing of this room is weighed against it
   g->steps = 0;
   g->wave = 0;
   g->nth = 0;

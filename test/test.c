@@ -2082,6 +2082,16 @@ static void test_pass(void) {
   CHECK(room_foes(&g) == 0 && g.hearts == START_HEARTS && game_said(&g, "a door grinds open") && g.shade.told == 0, "pass: d`a did not fell the beast whole (%d left, %d hearts)", room_foes(&g), g.hearts);
   in_room("pass9", "2k2wma3Gd'a");
   CHECK(g.hearts == START_HEARTS - 1 && game_said(&g, "no foe of yours"), "pass: d'a took whole rows and the pilgrim on one went unharmed");
+
+  // flown from a room that is watched into one whose things have fewer letters: the room flown to is the one that stands
+  in_room("gloam4", "mA");
+  int ring = g.scr, hollow = world_find(&g.w, "gloam5");
+  room_enter(&g, hollow, 4);
+  feed("`A");
+  char row[ROOM_W + 1] = "";
+  for (int c = 0; c < g.vi.buf.row[1].len && c < ROOM_W; c++) row[c] = (char)g.vi.buf.row[1].c[c].ch;
+  CHECK(g.scr == ring && strstr(row, "(wisp wisp wisp wisp)") && cells_of(KD_FRIEND) == 0 && g.hearts == START_HEARTS && !game_said(&g, "in the dark"),
+        "pass: `A out of the far hollow left its rows standing in the ring of stones (%s)", row);
 }
 
 static void test_fuzz(int rounds) {
@@ -2141,6 +2151,15 @@ static void test_fuzz(int rounds) {
         CHECK(false, "fuzz: round %d cursor %d,%d rows %d hearts %d/%d", i, p.r, p.c, b->n, g.hearts, g.max_hearts);
         return;
       }
+      for (int r = 0; r < b->n; r++) // every letter of a thing is a thing of this room's: no text of another room stands here
+        for (int c = 0; c < b->row[r].len; c++) {
+          const Cell *x = &b->row[r].c[c];
+          bool thing = x->kind == KD_FOE || x->kind == KD_WALKER || x->kind == KD_BOSS || x->kind == KD_FRIEND || x->kind == KD_LOCK || x->kind == KD_BEACON || x->kind == KD_RING;
+          if (thing && (x->id < 1 || x->id > g.nth || g.th[x->id].kind != x->kind)) {
+            CHECK(false, "fuzz: round %d key %d in %s: the letter at %d,%d is of a thing the room does not hold (kind %d, thing %d of %d)", i, k, g.w.scr[g.scr].name, r, c, x->kind, x->id, g.nth);
+            return;
+          }
+        }
       bool whole = !g.w.scr[g.scr].arena || b->n == ROOM_H; // an arena keeps its shape whatever is typed
       for (int r = 0; whole && r < b->n && g.w.scr[g.scr].arena; r++) whole = b->row[r].len == ROOM_W;
       if (!whole) {
