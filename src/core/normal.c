@@ -346,6 +346,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   }
   case 'H': case 'M': case 'L': // the room is the window: its top row, its middle one, its bottom one (nv_scroll)
     m.line = true;
+    m.odd = v->rolled; // nvim's window may stand lower by now: its rows are not the room's
     p->r = cmd == 'H' ? (n < b->n ? n - 1 : b->n - 1) : cmd == 'L' ? (n < b->n ? b->n - n : 0) : (b->n + 1) / 2 - 1;
     p->c = mot_first(b, p->r);
     break;
@@ -752,6 +753,7 @@ static int run(Vi *v, int k, int cmd) {
   Mo m = motion(v, cmd, n, counted, op);
   if (m.res == MO_FAIL && in("/?nN*#", cmd)) v->miss = !find_pat(v)[0] ? MISS_OLD : m.odd ? MISS_ODD : MISS_PAT;
   if (m.res != MO_FAIL && m.odd) v->wart = true;
+  if (m.res != MO_FAIL && counted && in("'`", cmd)) v->rolled = true; // nvim's own: a count before a mark's jump brings back the window as it stood (nv_gomark, mark_view_restore). vim's is thrown away, and so is this one
   if (m.res == MO_FAIL && in("'`", cmd)) {
     Spot why;
     mark_get(v, v->mark_ch, &why);

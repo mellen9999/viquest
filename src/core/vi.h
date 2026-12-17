@@ -112,6 +112,7 @@ typedef struct {
   Spot jl[JL_N];       // the jump list: where each jump began, the latest last. ^O walks back along it, ^I on again
   int jl_n, jl_at;     // how many, and where ^O ^I stand in it (jl_n: past the end, at the newest)
   bool jl_lost;        // an object made more jumps than it kept note of: the list is not vim's now
+  bool rolled;         // a count came before a mark's jump: nvim rolls its window to where it stood when the mark was made, and H M L there are not this engine's
   Spot span[2];        // '[ and ']: where the text the last command changed or copied begins and ends. they stay put as the text moves
   Spot stop;           // '^: where insert mode was last left. it moves with the rows, as a-z do
   Pos ins_from;        // where the writing now going on began (Insstart): '[ once it is over

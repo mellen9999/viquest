@@ -1632,6 +1632,14 @@ static void test_search(void) {
   CHECK((vi_key(&v, 'q') & EV_BELL) && v.gap, "brackets: ]q, nvim's own, was not set aside");
   TYPE("]]");
   CHECK(v.cur.r == 1 && v.cur.c == 0, "brackets: ]] landed at %d,%d", v.cur.r, v.cur.c);
+  // a count before a mark's jump: nvim rolls its window, and what H M L say after is set aside. the room is still the window here
+  load_text(&v, "a\\nb\\nc\\nd\\ne");
+  v.wart = false;
+  TYPE("jma'aM");
+  CHECK(!v.wart && v.cur.r == 2, "marks: M after a plain jump was set aside, or landed on row %d", v.cur.r);
+  TYPE("2'aM");
+  CHECK(v.wart && v.cur.r == 2, "marks: M after a counted jump was not set aside, or landed on row %d", v.cur.r);
+  v.wart = false;
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never
