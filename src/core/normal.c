@@ -57,6 +57,13 @@ void vi_reset(Vi *v) {
   if (v->mode == MODE_SEARCH) v->mode = MODE_NORMAL;
 }
 
+// the column j and k aim for, read anew from where the cursor is if a name found for a range let go of it: before
+// the first stroke a :normal runs, and when the line is done (update_curswant)
+void vi_want(Vi *v) {
+  if (v->want_due) v->want = v->cur.c;
+  v->want_due = false;
+}
+
 bool vi_idle(const Vi *v) { return !v->count && !v->op && !v->wait && v->reg == REG_NONE && v->mode == MODE_NORMAL; }
 
 static bool in(const char *set, int k) { return k > 0 && k < 127 && strchr(set, k); }

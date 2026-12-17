@@ -4941,7 +4941,8 @@ abc\nx	0,1	:s/^/!/g<CR>	!abc\nx	0,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/a/<C-v>|<CR>	  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	4,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>i<C-v><CR>z<CR>	  abc\nz def\nxyz abc\n  abc abc\nend\nab_c (x)	1,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/<C-v><CR>/<CR>	  ab\n def\nxyz abc\n  abc abc\nend\nab_c (x)	1,1
-  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/\<C-v><CR>/<CR>	  ab def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/\<C-v><CR>/<CR>	  ab
+ def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/X<CR>	  X def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc<CR>	   def\nxyz abc\n  abc abc\nend\nab_c (x)	0,3
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/<CR>	   def\nxyz abc\n  abc abc\nend\nab_c (x)	0,3
@@ -31949,6 +31950,82 @@ abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|d<CR> 2@: @:	abc\nabd\nabe\nabd\nabd\nabd\na
 abc\nabd\nabe	0,0	:2t3<CR> qa :s/zz/y/|d<CR> q @a @:	abc\nabd\nabe\nabd\nabd	3,0
 abc\nabd\nabe	0,0	:2t3<CR> :s/a/q/|s/zz/y/|d<CR> u @:	abc\nabd\nabe\nabd\nabd	3,0
 abc\nabd\nabe	0,0	:2t3<CR> :d|s/zz/y/|d<CR> . @:	abc\nabd\nbe\nabd	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :4y<CR> j x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/norm<Space>jx<CR>	abcdefgh\nab\nabcdefgh\nxyz\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :4norm<Space>jx<CR>	abcdefgh\nab\nabcdefgh\nxyz\nabcdefg\nabcdefgh	4,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/abc/,/xyz/norm<Space>jx<CR>	abcdefgh\nab\nabcdefgh\nyz\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :3,4norm<Space>jx<CR>	abcdefgh\nab\nabcdefgh\nxy\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/g/x/norm<Space>kx<CR>	abcdefgh\nab\nbcdefgh\nxyz\nabcdefgh\nabcdefgh	2,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :4g/x/norm<Space>kx<CR>	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :?abc?y<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/k<Space>a<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/<CR> k x	abcdefgh\nab\nbcdefgh\nxyz\nabcdefgh\nabcdefgh	2,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/zzz/y<CR> j x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y|norm<Space>jx<CR>	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :4y|norm<Space>jx<CR>	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/;+1norm<Space>jx<CR>	abcdefgh\nab\nabcdefgh\nxyz\nbcdefgh\nbcdefgh	5,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :g/xyz/norm<Space>kx<CR>	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/abc/,/xyz/g/a/norm<Space>jx<CR>	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :3,4g/a/norm<Space>jx<CR>	abcdefgh\nab\nabcdefgh\nxy\nabcdefgh\nabcdefgh	3,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/pu<CR> j x	abcdefgh\nab\nabcdefgh\nxyz\nacdefgh\nabcdefgh	4,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/norm<Space>j<CR> x	abcdefgh\nab\nabcdefgh\nxyz\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/norm<Space>k<CR> x	abcdefgh\nab\nbcdefgh\nxyz\nabcdefgh\nabcdefgh	2,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :4norm<Space>k<CR> x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y<CR> k x	acdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/norm<Space>ma<CR> j x	abcdefgh\nab\nabcdefgh\nxyz\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :\/y<CR> j x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :4;/abc/y<CR> j x	abcdefgh\nab\nabcdefgh\nxyz\nacdefgh\nabcdefgh	4,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y<CR> x	abcdefgh\na\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	1,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/s/zz/q/e<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/s/zz/q/<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/&&<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/><CR> j x	abcdefgh\nab\nabcdefgh\n  xyz\nabdefgh\nabcdefgh	4,2
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/t.<CR> j x	abcdefgh\nab\nxyz\nbcdefgh\nxyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/m.<CR> j x	abcdefgh\nab\nxyz\nbcdefgh\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/norm<Space>x<CR> j x	abcdefgh\nab\nabcdefgh\nyz\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	/xyz<CR> gg $ j :\/y<CR> j x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	/xyz<CR> gg $ j :\?y<CR> j x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:s/ab/ab/<CR> gg $ j :\&y<CR> j x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	/xyz<CR> gg $ j :\/norm<Space>jx<CR>	abcdefgh\nab\nabcdefgh\nxyz\nabcdefg\nabcdefgh	4,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/norm<Space>j$<CR> k x	abcdefgh\nab\nabcdefgh\nxy\nabcdefgh\nabcdefgh	3,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/norm<Space>j3|<CR> k x	abcdefgh\nab\nabcdefgh\nxy\nabcdefgh\nabcdefgh	3,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y|4y<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y|norm<Space>$<CR> j x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/zzz/y|norm<Space>j<CR> j x	abcdefgh\nab\nabcdefg\nxyz\nabcdefgh\nabcdefgh	2,6
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/,/zzz/y<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/g/zzz/d<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/g/x/y<CR> j x	abcdefgh\nab\nabcdefgh\nxyz\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/g/x/norm<Space>ma<CR> j x	abcdefgh\nab\nabcdefgh\nxyz\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/abc/,/xyz/g/a/norm<Space>k<CR> x	abcdefgh\nb\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	1,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/d<CR> k x	abcdefgh\nab\nbcdefgh\nabcdefgh\nabcdefgh	2,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/j<CR> k x	abcdefgh\nab\nbcdefgh\nxyz abcdefgh\nabcdefgh	2,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/norm<Space>:/abc/y<C-v><CR>j<CR> x	abcdefgh\nab\nabcdefgh\nxyz\nbcdefgh\nabcdefgh	4,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/k<Space>a|norm<Space>j<CR> x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :g/abc/+1y<CR> j x	abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nbcdefgh	5,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :g/ab/norm<Space>:/xyz/y<C-v><CR>j<CR> x	abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nbcdefgh	5,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j qa :/xyz/y<CR> j q u @a x	abcdefgh\nab\nabcdefgh\nxz\nabcdefgh\nabcdefgh	3,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y<CR> u j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j v :/xyz/y<CR> j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y<CR> @: j x	abcdefgh\nab\nacdefgh\nxyz\nabcdefgh\nabcdefgh	2,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/y<CR> $ j @: j x	abcdefgh\nab\nabcdefgh\nxy\nabcdefgh\nabcdefgh	3,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ j :/xyz/;/zzz/y<CR> j x	abcdefgh\nab\nabcdefgh\nxyz\nacdefgh\nabcdefgh	4,1
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;/zzz/y<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;'zy<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;99y<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;/zzz/<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:3;4;/zzz/d<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;?zzz?,5d<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;\/d<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;/zzz/norm<Space>x<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;+9y<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;/zzz/y|d<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:g/ab$/4;/zzz/d<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:norm<Space>:4;/zzz/y<C-v><CR>x<CR>	abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	$ :2;/zzz/y<CR> x	abcdefgh\na\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	1,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:4;'z<CR> x	abcdefgh\nab\nabcdefgh\nyz\nabcdefgh\nabcdefgh	3,0
+abcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0	:0;/zzz/y<CR> x	bcdefgh\nab\nabcdefgh\nxyz\nabcdefgh\nabcdefgh	0,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

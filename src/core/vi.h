@@ -78,6 +78,7 @@ typedef struct {
   Pos cur;
   int want;            // the column j and k aim for
   bool held;           // the last stroke left it as it was. one that set it clears this, and :normal over rows reads it
+  bool want_due;       // a name found for a range let go of it: whatever reads it next takes the cursor's column (w_set_curswant)
   int mode;
   int count, opcount;  // digits typed now, and digits typed before the operator. 0 = none
   int op;              // an operator waiting for its move (d c y), 0 none
@@ -206,6 +207,7 @@ void vi_init(Vi *v);         // an empty buffer, no keys owned, no history
 void vi_fresh(Vi *v);        // forget undo history (after loading new text). the marks stay: mark_reset drops them
 void vi_reset(Vi *v);        // drop anything half typed
 bool vi_idle(const Vi *v);   // nothing half typed
+void vi_want(Vi *v);         // the column j and k aim for, read anew if a name found for a range let go of it
 int vi_key(Vi *v, int key);  // returns EV_* bits
 bool vi_hooked(const Vi *v); // the last command was a find (f t F T ; ,) that moved the cursor
 bool vi_called(const Vi *v); // the last command was a search (/ ? n N * #) that found its match, be it right where the cursor stood

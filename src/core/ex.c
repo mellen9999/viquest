@@ -208,6 +208,7 @@ static bool address(Addr *x, char **pp, bool look, int *out) {
         }
         v->pat_dir = c;
         if (!seek_row(v, v->pat, c == '?', lnum != MAXL && lnum > 0 ? lnum : x->cl, &lnum)) return false;
+        v->want_due = true; // do_search found it: the column held for j and k is let go, wherever the cursor is then
         if (v->off_line) lnum = lnum + v->off < 1 ? 1 : lnum + v->off > v->buf.n ? v->buf.n : lnum + v->off; // and its rows, kept for n
       }
     } else if (*p == '\\') { // \/ \? \&: the search or the :s pattern again, from here
@@ -541,6 +542,7 @@ static int normal(Vi *v, Cmd *c) {
     // j or k or $, leaves it be, and so does the first row: the column was read before the line was typed
     if (c->n && row && !v->held) v->want = 0;
     v->held = true;
+    vi_want(v);
     ev |= vi_norm(v, c->arg);
     if (!c->n || line > c->l2) break;
   }
@@ -875,11 +877,12 @@ static int one(Vi *v, char *p, char **next, int *id) {
   Cmd c = {.reg = REG_NONE};
   bool print = false;
   char *named = skip_range(p); // the name is read past all that looks like a range, so what the range stops short of is passed over
-  if (!range(&x, &p, id != NULL, &c)) {
+  bool ranged = range(&x, &p, id != NULL, &c);
+  if (x.moved) v->cur.r = x.cl < 1 ? 0 : x.cl - 1, fit(v); // a ; has moved the cursor by then, whatever comes of the range after it
+  if (!ranged) {
     if (id) *id = X_GOTO;
     return v->ex_err || v->gap ? EV_BELL : 0;
   }
-  if (x.moved) v->cur.r = x.cl < 1 ? 0 : x.cl - 1, fit(v);
   while (*p == ' ' || *p == '\t' || *p == ':') p++;
   int k = X_GOTO;
   if (*p && *p != '"' && *p != '|') c.stray = p != named, p = named, k = *p ? name(&p, &print) : X_NONE;
@@ -1001,6 +1004,7 @@ static int line_do(Vi *v, const char *src, bool *cut) {
   }
   if (v->mode == MODE_NORMAL) fit(v);
   if (from.r != v->cur.r || from.c != v->cur.c) ev |= EV_MOVED;
+  vi_want(v);
   return vi_finish(v, ev);
 }
 
