@@ -2685,6 +2685,18 @@ static void test_fuzz(int rounds) {
         CHECK(false, "fuzz: round %d key %d in %s: thing %d (%s, kind %d) has %d letters and began with %d", i, k, g.w.scr[g.scr].name, t, g.th[t].name, g.th[t].kind, g.th[t].hp, g.th[t].hp0);
         return;
       }
+    // and the count the header shows is the letters on the page, thing by thing
+    int drawn[MAX_THING] = {0};
+    for (int r = 0; g.state == ST_PLAY && g.scr >= 0 && r < g.vi.buf.n; r++)
+      for (int c = 0; c < g.vi.buf.row[r].len; c++) {
+        const Cell *x = &g.vi.buf.row[r].c[c];
+        if (x->id && x->id <= g.nth && x->kind == g.th[x->id].kind) drawn[x->id]++;
+      }
+    for (int t = 1; g.state == ST_PLAY && g.scr >= 0 && t <= g.nth; t++)
+      if (drawn[t] != g.th[t].hp) {
+        CHECK(false, "fuzz: round %d key %d in %s: thing %d (%s, kind %d) counts %d letters and %d are on the page", i, k, g.w.scr[g.scr].name, t, g.th[t].name, g.th[t].kind, g.th[t].hp, drawn[t]);
+        return;
+      }
     if (i % 64 == 0) {
       game_draw(&g, &s);
       check_screen(&s);
