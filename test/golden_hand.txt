@@ -32828,3 +32828,20 @@ ab\nab\nab\ncd	0,0	yyP G :g/a/norm<Space>u<CR> j
     \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/|-s<CR>
     \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/$/\r-/|s<CR>
     \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/$/-\r/|s<CR>
+# no case leans on the one before it. a . of a capital command on a selection (vA, vI) leaves a kind behind that the next selection used takes for its own, and the setup before each case uses one up: each pair here is a case that leaves the kind and a case that would read it from '< '> or gv (v_visop, restore_visual_mode)
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	v A<F5>x<Esc> .
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	m<lt> `<lt>
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	v A<F5>x<Esc> .
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	$ m> 0 `>
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	v I<F5>x<Esc> j .
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	m<lt> m> gv
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	v A<F5>x<Esc> .
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	m<lt> d`<lt>
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	v A<F5>x<Esc> u .
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	m> $ y`> P
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	V A<F5>x<Esc> v <Esc> j .
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	m<lt> `<lt>
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	v A<F5>x<Esc> . v l y
+ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	m<lt> `<lt>
+a)([,b {\n c1b xab_{]1b\n. .)	2,3	3<C-v> 2E # I<F5>y<Esc> '^ c1iB<F5>)<BS><BS><Esc> 3. V V
+ c"< b) "ba	0,6	gi<F5>)<BS>)"<Esc> 1J m<lt> n ""1c`<lt><F5>(<Esc>

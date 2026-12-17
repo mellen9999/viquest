@@ -39,7 +39,10 @@ for line in cases:gmatch('[^\n]+') do
     feed('<C-a>')
     vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'a' })
     feed('x')
-    -- and a known last selection for a count before v to take again: one cell, by the letter, on an empty row
+    -- and a known last selection for a count before v to take again: one cell, by the letter, on an empty row.
+    -- twice: a . that ran a capital command on a selection (vA, VD) leaves a kind behind that the next selection
+    -- used takes for its own (v_visop, restore_visual_mode), and the first of these is the one that takes it
+    feed('vy')
     feed('vy')
     -- an emptied register still knows whether it last held rows, and a selection replaced from it (vp) breaks
     -- the row in two if it did. so each is first made to hold plain text: empty the way a new vim's are
