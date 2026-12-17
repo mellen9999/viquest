@@ -32,12 +32,6 @@ void game_whisper(Game *g, const char *fmt, ...) {
   va_end(ap);
 }
 
-bool game_said(const Game *g, const char *part) {
-  for (int i = 0; i < MSG_N; i++)
-    if (g->msg[i].seq == g->seq && g->msg[i].text[0] && strstr(g->msg[i].text, part)) return true;
-  return false;
-}
-
 static bool is_foe(int kind) { return kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS || kind == KD_SPIT || kind == KD_GROW; }
 static bool is_thing(int kind) { return is_foe(kind) || kind == KD_RING || kind == KD_FRIEND || kind == KD_LOCK || kind == KD_BEACON; }
 static bool blank(int ch) { return ch == ' ' || ch == '\t'; }
@@ -108,7 +102,8 @@ int room_lock_at(const Game *g, Pos p) {
   return 0;
 }
 
-const char *room_want(const Game *g, int id) { return g->w.scr[g->scr].want[g->th[id].charge]; }
+// what that lock must read
+static const char *room_want(const Game *g, int id) { return g->w.scr[g->scr].want[g->th[id].charge]; }
 
 // does the text between a lock's posts read as it wants? blanks at either end of a row do not count,
 // and neither does an empty first or last row: posts may stand on rows of their own. a walker that has

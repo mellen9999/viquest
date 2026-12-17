@@ -30,6 +30,13 @@ static bool same_pos(Pos a, Pos b) { return a.r == b.r && a.c == b.c; }
 
 static Game g; // big, so not on the stack
 
+// one of the messages from the last key holds this text
+static bool game_said(const Game *gm, const char *part) {
+  for (int i = 0; i < MSG_N; i++)
+    if (gm->msg[i].seq == gm->seq && gm->msg[i].text[0] && strstr(gm->msg[i].text, part)) return true;
+  return false;
+}
+
 static uint32_t rng_state = 0x9e3779b9u;
 static uint32_t rng(void) {
   rng_state ^= rng_state << 13;

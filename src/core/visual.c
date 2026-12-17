@@ -23,7 +23,7 @@ static int max(int a, int b) { return a > b ? a : b; }
 
 // the block a ^V selection covers (get_op_vcol). . lays one out from where it began, as wide as the first.
 // aimed at row ends ($), it reaches the end of the longest of its rows
-Blk blk_of(const Vi *v) {
+static Blk blk_of(const Vi *v) {
   const Buf *b = &v->buf;
   Pos s = v->vis_at, e = v->cur;
   Blk k = {min(s.r, e.r), max(s.r, e.r), min(s.c, e.c), max(s.c, e.c), v->want == WANT_END};

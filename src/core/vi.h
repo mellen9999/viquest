@@ -326,7 +326,6 @@ void ins_over(Vi *v, int was);                 // a letter written over in place
 
 // registers (reg.c)
 void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line, int width); // width >= 0: a block that wide less one
-const Reg *reg_get(const Vi *v);              // what p would put, NULL when nothing
 bool reg_read(const Vi *v, Reg *g, uint8_t *text); // the same, copied out into text (REG_POOL bytes), for whoever changes the registers before putting. false: nothing
 int reg_name(int key);                        // the register a key names after ", less than REG_QUOTE when none
 bool reg_tape(Vi *v, int i, bool up, const uint8_t *keys, int n); // what q recorded, as one row of text. false: too long
@@ -357,7 +356,6 @@ int vis_gn(Vi *v, int op, Pos from);          // the operator waiting takes the 
 // empty: an exclusive move that went nowhere, which d cuts nothing of and c only writes at
 int vis_forced(Vi *v, int op, Pos from, Pos to, int want, bool empty);
 void vis_redo(Vi *v, const Rec *d);           // . lays out a selection as big as the one the command was typed over
-Blk blk_of(const Vi *v);                      // the block the open selection covers
 
 // block mode (block.c). op: d c y r ~ u U I A over block k, the cursor on its top row. ch: the letter for r. n: the count for I A
 int blk_run(Vi *v, int op, int ch, int n, Blk k);
@@ -371,7 +369,6 @@ int vi_gate(Vi *v, int cmd);                  // 0 when the hero may use the com
 void vi_rec(Vi *v, int key);
 void vi_commit(Vi *v);                        // the command just typed is now what . repeats
 int vi_finish(Vi *v, int ev);
-int vi_step(Vi *v, int key);                  // one key as normal, insert or the line takes it, with nothing played after it
 int vi_undo(Vi *v, int n, bool redo);         // u and ^R, n times. EV_* bits
 bool vi_setmark(Vi *v, int key);              // m and a key: the cursor's place becomes that mark. false: no such mark here
 int vi_norm(Vi *v, const char *keys);         // :normal: the keys typed as commands, then esc for one left half typed. EV_* bits

@@ -1012,8 +1012,6 @@ static bool failed(int ev, int k, bool writing) {
   return !writing && ((ev & (EV_BELL | EV_LOCKED)) || ((ev & EV_NOKEY) && k != K_ESC && k != K_CTRL_C));
 }
 
-int vi_step(Vi *v, int k) { return step(v, k); }
-
 // :normal (ex_normal, exec_normal_cmd). its keys wait in front of whatever else waits, and a failure drops only
 // them (vim puts the rest aside). they are not typed by hand: q does not keep them. when they run out with a command
 // half typed, it gets an esc, or ^C on a line, as vim's typeahead gives then. a selection stays open

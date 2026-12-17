@@ -120,7 +120,6 @@ void room_tick(Game *g);                  // one key went by: g->feet and g->gro
 void game_mono(bool on);                  // the frontend's screen has no colour: a room that names one says its mono line
 void game_say(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 void game_whisper(Game *g, const char *fmt, ...) __attribute__((format(printf, 2, 3))); // the shade's voice
-bool game_said(const Game *g, const char *part);  // one of the messages from the last key holds this text
 int room_foes(const Game *g);
 int room_cut(const Game *g);               // CUT_*: how a boss must be cut here and now
 bool room_cut_how(const Game *g, char *to, int n); // that in words, false when any cut will do
@@ -130,7 +129,6 @@ int room_lamps(const Game *g, bool lit);         // lamps and beacons
 bool room_beacons(const Game *g);                // this room has beacons
 int room_locks(const Game *g, bool done);
 int room_lock_at(const Game *g, Pos p);          // the lock around a cell, 0 none
-const char *room_want(const Game *g, int id);    // what that lock must read
 void room_tell(Game *g, int id);                 // say it
 bool room_clear(const Game *g);
 bool room_sealed(const Game *g, int door);

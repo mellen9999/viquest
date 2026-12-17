@@ -104,6 +104,5 @@ typedef struct {
 extern const char world_src[];
 bool world_parse(World *w, const char *src);
 int world_find(const World *w, const char *name);
-int world_at(const World *w, int zid, int gx, int gy); // the screen at that place on a zone's grid, -1 none
 int tag_kind(char t);                       // tag letter -> KD_*
 int keys_next(const char **s);              // read one key from "jj3w<CR><Esc>", 0 at the end

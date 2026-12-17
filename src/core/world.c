@@ -45,7 +45,8 @@ int world_find(const World *w, const char *name) {
   return -1;
 }
 
-int world_at(const World *w, int zid, int gx, int gy) {
+// the screen at that place on a zone's grid, -1 none
+static int world_at(const World *w, int zid, int gx, int gy) {
   for (int i = 0; i < w->n; i++)
     if (w->scr[i].placed && w->scr[i].zid == zid && w->scr[i].gx == gx && w->scr[i].gy == gy) return i;
   return -1;

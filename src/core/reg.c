@@ -160,6 +160,13 @@ int reg_keys(const Vi *v, int i, int *out, int cap) {
   return n;
 }
 
+// what p would put, NULL when nothing
+static const Reg *reg_get(const Vi *v) {
+  int i = v->reg == REG_NONE || v->reg == REG_QUOTE ? v->reg_last : v->reg;
+  if (i < 0 || i >= REG_N || !v->regs[i].rows) return NULL;
+  return &v->regs[i];
+}
+
 bool reg_read(const Vi *v, Reg *g, uint8_t *text) {
   if (v->reg == REG_HOLE) { // the black hole pours one empty run of text, as vim's does
     *g = (Reg){.len = 1, .rows = 1};
@@ -180,10 +187,4 @@ bool reg_read(const Vi *v, Reg *g, uint8_t *text) {
   *g = *have;
   memcpy(text, v->rpool + g->off, g->len);
   return true;
-}
-
-const Reg *reg_get(const Vi *v) {
-  int i = v->reg == REG_NONE || v->reg == REG_QUOTE ? v->reg_last : v->reg;
-  if (i < 0 || i >= REG_N || !v->regs[i].rows) return NULL;
-  return &v->regs[i];
 }
