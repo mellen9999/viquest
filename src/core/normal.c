@@ -81,6 +81,7 @@ int vi_finish(Vi *v, int ev) {
     else if (v->uopen && !v->uheld && (v->usaved_n || v->uforce)) v->uheld = true, v->uhold_cur = v->ucur; // u goes back to where the first change began
     mark_check(v);
   }
+  if (ev & (EV_CHANGED | EV_YANKED | EV_MOVED)) v->held = false; // a move that keeps the column says so itself (go)
   vi_reset(v);
   return ev;
 }
@@ -476,6 +477,7 @@ static int go(Vi *v, int cmd, Mo m) {
   bool moved = from.r != v->cur.r || from.c != v->cur.c;
   int ev = (m.res == MO_OK ? 0 : EV_BELL) | (moved ? EV_MOVED : 0);
   ev = vi_finish(v, ev);
+  v->held = !(m.want == W_SET || (m.want == W_OK && m.res == MO_OK));
   v->via = moved || (m.res == MO_OK && in("/?nN*#'`", cmd)) ? cmd : 0; // a search may find the very place it began at, and so may a mark
   return ev;
 }
@@ -1005,6 +1007,7 @@ static int step(Vi *v, int k) {
   v->ufresh = false;
   v->locked = -1;
   v->via = v->lit = 0;
+  if (vi_idle(v)) v->held = true; // a stroke begins: vim has read the column by now (update_curswant), and only this stroke can set it anew
   if (k == K_NL && v->mode != MODE_NORMAL) k = K_ENTER; // writing, or on the search line, a line feed is enter
   int ev = v->mode == MODE_INSERT ? ins_key(v, k) : v->mode == MODE_SEARCH ? line_key(v, k) : normal(v, k);
   if (v->vis) v->vis_kind = v->vis;

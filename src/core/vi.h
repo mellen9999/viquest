@@ -77,6 +77,7 @@ typedef struct {
   Buf buf;
   Pos cur;
   int want;            // the column j and k aim for
+  bool held;           // the last stroke left it as it was. one that set it clears this, and :normal over rows reads it
   int mode;
   int count, opcount;  // digits typed now, and digits typed before the operator. 0 = none
   int op;              // an operator waiting for its move (d c y), 0 none

@@ -31942,3 +31942,34 @@ abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o <Esc> x
 abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o l d
 abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o h d
 abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o iw d
+# :normal over rows puts the cursor at each row's start, and j and k then aim anew from there when the last stroke on the row before set the column: one that kept it, or the first row, leaves it be (ex_normal, update_curswant)
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,2norm<Space>jx<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	l :1,2norm<Space>jx<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	j k :1,2norm<Space>jx<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	$ :1,2norm<Space>jx<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jr-<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>j~<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jyl<CR> x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>j<CR> x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jma<CR> x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jxma<CR> x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,2norm<Space>jx<CR> j x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>kx<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:2,4norm<Space>kx<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jllx<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>j.<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jp<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jX<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jylp<CR>
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>j$<CR> x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>j3|<CR> x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>xj<CR> x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jvly<CR> x
+abcdefgh\nabcdefgh\nabcdefgh\nabcdefgh\nabcdefgh	0,4	:1,3g/a/norm<Space>jx<CR>
+abcdefgh\nab\nabcdefgh\n\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jx<CR>
+abcdefgh\nab\nabcdefgh\n\nabcdefgh\nabcdefgh	0,4	:2,5norm<Space>jx<CR> x
+abcdefgh\nab\nabcdefgh\n\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jyy<CR> x
+abcdefgh\nab\nabcdefgh\n\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jJx<CR>
+  abc def\n  abc def\nabc\n  abc def gh\na\n  abc def	1,1	ma $ :1,3norm<Space>jx<CR> j x
+  abc def\n  abc def\nabc\n  abc def gh\na\n  abc def	1,1	ma $ :2,5norm<Space>jdw<CR> j x
+  abc def\n  abc def\nabc\n  abc def gh\na\n  abc def	1,1	ma $ :1,3norm<Space>jwx<CR> j x

@@ -534,8 +534,13 @@ static int normal(Vi *v, Cmd *c) {
   if (v->norm_depth >= NORM_DEEP) return v->gap = true, fail(v, EXE_DEEP);
   v->norm_depth++;
   int ev = 0;
-  for (int line = c->l1;;) {
+  for (int line = c->l1, row = 0;; row++) {
     if (c->n) v->cur = (Pos){line++ - 1, 0}, fit(v);
+    // the column j and k aim for is read anew at the row's start when the last stroke run on the row before set it
+    // (ex_normal moves the cursor, and exec_normal's update_curswant reads the column from there). one that kept it,
+    // j or k or $, leaves it be, and so does the first row: the column was read before the line was typed
+    if (c->n && row && !v->held) v->want = 0;
+    v->held = true;
     ev |= vi_norm(v, c->arg);
     if (!c->n || line > c->l2) break;
   }
