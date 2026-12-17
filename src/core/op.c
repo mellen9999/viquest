@@ -91,6 +91,8 @@ int op_run(Vi *v, int op, Range g) {
     }
   }
   if (shift) { // > <: the rows the move reached, whole (op_shift). refused, the cursor stays
+    int last = b->row[a.r].len - 1; // k aims past a short row's end and vim's cursor stops on its last letter: '[ is there, however far the row is pushed
+    if (!g.vis && a.c > last) a.c = last < 0 ? 0 : last;
     v->cur = a;
     int ev = op_shift(v, op == '<', 1, a.r, z.r, a, NULL, true);
     if (ev & EV_BELL) v->cur = from;

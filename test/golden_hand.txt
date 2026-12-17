@@ -32845,3 +32845,45 @@ ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	v A<F5>x<Esc> . v l y
 ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	m<lt> `<lt>
 a)([,b {\n c1b xab_{]1b\n. .)	2,3	3<C-v> 2E # I<F5>y<Esc> '^ c1iB<F5>)<BS><BS><Esc> 3. V V
  c"< b) "ba	0,6	gi<F5>)<BS>)"<Esc> 1J m<lt> n ""1c`<lt><F5>(<Esc>
+# > and < over rows that k reached mark '[ where vim's cursor stopped in the top row: on its last letter when the column j and k aim for lies past its end, however far the row is pushed after (op_shift, cursor_up)
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	>> >> >> >k `[
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> 3>k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k u
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k u <C-r>
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k `]
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k '[
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> <lt>k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k . `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k j . `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k gv
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k v `[ d
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k d`[
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k y`[ P
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	$ >k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	$ <lt>k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	$ >2k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G >k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G $ >k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G $ >2k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >j `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ <lt>k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >2k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >3k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ k >> `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ k k >j `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k u
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k u <C-r>
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k u `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ :-1>|norm<Space>`[x<CR>
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k `[ i<F5>Q<Esc>
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ g~k `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k U
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k k U
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k `[ m[ `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ k k k $ j >j `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >{ `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >gg `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >1G `[ x
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >H `[ x

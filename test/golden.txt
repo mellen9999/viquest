@@ -32773,6 +32773,47 @@ ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	v A<F5>x<Esc> . v l y	ab cd ef\ngh ix
 ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3	m<lt> `<lt>	ab cd ef\ngh ij kl\nmn op qr\nst uv wx	1,3
 a)([,b {\n c1b xab_{]1b\n. .)	2,3	3<C-v> 2E # I<F5>y<Esc> '^ c1iB<F5>)<BS><BS><Esc> 3. V V	a)([,b {\n c1b xab_{]1b\nyy. .)	2,0
  c"< b) "ba	0,6	gi<F5>)<BS>)"<Esc> 1J m<lt> n ""1c`<lt><F5>(<Esc>	 c"< b)(") "ba	0,7
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	>> >> >> >k `[	  Aa aA\n        abb\n A\n\n      xy z\nq	0,4
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k `[ x	  a aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> 3>k `[ x	  a aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k u	Aa aA\n  abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k u <C-r>	  Aa aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k `]	  Aa aA\n    abb\n   A\n\n        xy z\nq	1,6
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k '[	  Aa aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> <lt>k `[ x	AaaA\nabb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k . `[ x	  a aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k j . `[ x	   Aa aA\n      abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k gv	  Aa aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k v `[ d	  a aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k d`[	  Aa aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k y`[ P	  Aa aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	$ >k `[ x	  AaaA\n  abb\n A\n\n      xy z\nq	0,4
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	$ <lt>k `[ x	Aa a\nabb\n A\n\n      xy z\nq	0,3
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	$ >2k `[ x	  AaaA\n  abb\n A\n\n      xy z\nq	0,4
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G >k `[ x	Aa aA\nabb\n A\n\n       xy z\n  q	4,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G $ >k `[ x	Aa aA\nabb\n A\n\n        x z\n  q	4,9
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G $ >2k `[ x	Aa aA\nabb\n A\n\n        xy z\n  q	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k `[ x	Aa aA\nabb\n A\n\n        xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >j `[ x	Aa aA\nabb\n A\n\n        x z\n  q	4,9
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ <lt>k `[ x	Aa aA\nabb\n A\n\n    xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >2k `[ x	Aa aA\nabb\n  A\n\n        xy z\nq	2,1
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >3k `[ x	Aa aA\n  bb\n   A\n\n        xy z\nq	1,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ k >> `[ x	Aa aA\nabb\n A\n\n      xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ k k >j `[ x	Aa aA\nabb\n  A\n\n      xy z\nq	2,1
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k u	Aa aA\nabb\n A\n\n      xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k u <C-r>	Aa aA\nabb\n A\n\n        xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k u `[ x	Aa aA\nabb\n A\n\n      xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ :-1>|norm<Space>`[x<CR>	Aa aA\nabb\n A\n\n      xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k `[ i<F5>Q<Esc>	Aa aA\nabb\n A\nQ\n        xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ g~k `[ x	Aa aA\nabb\n A\n\n      XY Z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k U	Aa aA\nabb\n A\n\n        xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >k k U	Aa aA\nabb\n A\n\n        xy z\nq	2,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	4>> >k `[ m[ `[ x	  a aA\n    abb\n   A\n\n        xy z\nq	0,2
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ k k k $ j >j `[ x	Aa aA\nabb\n  A\n\n      xy z\nq	2,1
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >{ `[ x	Aa aA\nabb\n A\n\n        xy z\nq	3,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >gg `[ x	 Aa aA\n  abb\n   A\n\n        xy z\nq	0,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >1G `[ x	 Aa aA\n  abb\n   A\n\n        xy z\nq	0,0
+Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >H `[ x	 Aa aA\n  abb\n   A\n\n        xy z\nq	0,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2
