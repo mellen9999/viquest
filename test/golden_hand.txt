@@ -31910,3 +31910,19 @@ abc def\nghi jkl\nmno pqr	0,4	rx u ".p
 abc def\nghi jkl\nmno pqr	0,4	rx <C-v>jIq<Esc> ".p
 abc def\nghi jkl\nmno pqr	0,4	2rx ".p
 abc def\nghi jkl\nmno pqr	0,4	rx 3. ".p
+# a count before v lights as much as the last light an operator took, and the one gn lit is such a light (resel_VIsual)
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 2v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/bar<CR> dgn gg 1v y P
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> dgn j 3v x
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> ygn 0 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> cgn<F5>xy<Esc> 0 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	vld /foo<CR> dgn 0 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	Vjy /foo<CR> dgn gg 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 1V d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 2<C-v> d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> gn d 0 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn . 0 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> 2dgn gg 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn j 1v d
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 3v y $ p

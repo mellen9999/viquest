@@ -31860,6 +31860,21 @@ abc def\nghi jkl\nmno pqr	0,4	rx u ".p	abc dxef\nghi jkl\nmno pqr	0,5
 abc def\nghi jkl\nmno pqr	0,4	rx <C-v>jIq<Esc> ".p	abc qqxef\nghi qjkl\nmno pqr	0,5
 abc def\nghi jkl\nmno pqr	0,4	2rx ".p	abc xxxf\nghi jkl\nmno pqr	0,6
 abc def\nghi jkl\nmno pqr	0,4	rx 3. ".p	abc xxxx\nghi jkl\nmno pqr	0,7
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 1v d	 bar \nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 2v d	r \nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/bar<CR> dgn gg 1v y P	foofoo  foo\nbaz foo\n\nfoofoo x	0,2
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/o*<CR> dgn j 3v x	f bar foo\nb\n\nfoofoo x	1,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> ygn 0 1v d	 bar foo\nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> cgn<F5>xy<Esc> 0 1v d	 bar xy\nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	vld /foo<CR> dgn 0 1v d	ar \nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	Vjy /foo<CR> dgn gg 1v d	 bar \nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 1V d	 bar \nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 2<C-v> d	r \nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> gn d 0 1v d	 bar \nbaz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn . 0 1v d	foo bar \n \n\nfoofoo x	1,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> 2dgn gg 1v d	oo bar foo\nbz foo\n\nfoofoo x	0,0
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn j 1v d	foo bar \nbaz fo\nfoofoo x	1,5
+foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 3v y $ p	foo bar foo bar \n\nbaz foo\n\nfoofoo x	0,8
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

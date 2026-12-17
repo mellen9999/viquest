@@ -111,16 +111,17 @@ static Range take(Vi *v, int mode, bool whole) {
     if (mode == 'V') s.c = 0;
   }
   Pos a = before(s, v->cur) ? s : v->cur, z = before(s, v->cur) ? v->cur : s;
+  int rows = z.r - a.r + 1, cols = v->want == WANT_END ? WANT_END : z.r == a.r ? z.c - a.c + 1 : z.c;
   if (!v->vis_gn) {
     v->rec.vis = mode;
-    v->rec.rows = z.r - a.r + 1;
-    v->rec.cols = v->want == WANT_END ? WANT_END : z.r == a.r ? z.c - a.c + 1 : z.c;
+    v->rec.rows = rows;
+    v->rec.cols = cols;
     v->rec.count = 0;
   }
-  if (!v->vis_redo) { // what a count before v will take again, and the columns vim's operator keeps measuring
+  if (!v->vis_redo) { // what a count before v will take again, and the columns vim's operator keeps measuring. gn's too
     v->sel_mode = mode;
-    v->sel_rows = v->rec.rows;
-    v->sel_cols = v->rec.cols;
+    v->sel_rows = rows;
+    v->sel_cols = cols;
     if (v->want != WANT_END) {
       v->evcol = z.c;
       if (z.r == a.r) v->svcol = a.c;
