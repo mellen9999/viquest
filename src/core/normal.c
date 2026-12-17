@@ -731,11 +731,13 @@ static int run(Vi *v, int k, int cmd) {
       int ev = undo_line(v);
       v->unrow = true;
       v->want = v->cur.c; // even when there is none: j and k aim at this column now (nv_Undo)
+      v->held = false;    // and a :normal that goes on to another row reads it anew at that row's start
       return vi_finish(v, ev);
     }
     if (cmd == 'u' || cmd == K_CTRL_R) {
       int ev = vi_undo(v, n, cmd != 'u');
       v->want = v->cur.c; // even with nothing to take back, the column held for j and k is let go (nv_kundo). :u keeps it
+      v->held = false;    // and a :normal that goes on to another row reads it anew at that row's start
       return vi_finish(v, ev);
     }
     undo_open(v);

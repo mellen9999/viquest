@@ -33072,3 +33072,52 @@ ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	V :<Esc> <Esc> j :<CR> @:
 ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	V j :t.<Esc> <Esc> gg :<CR> @:
 ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :<Space><Esc> :<CR> @:
 ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :3<CR> @: k @:
+# u, U and ^R with nothing to take back still let go of the column j and k aim for: a :normal that goes on to another row reads it anew where that row begins (u_undo, u_undoline, w_set_curswant)
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	2:norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	2:norm<Space>jU<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	2:norm<Space>j<C-v><C-r><CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3:norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3:norm<Space>jU<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3:norm<Space>j<C-v><C-r><CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	x u 2:norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	x u 2:norm<Space>j<C-v><C-r><C-v><C-r><CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	x 2:norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	x 3:norm<Space>juu<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:2,3norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:1,2norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:2,3norm<Space>ku<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:3,4norm<Space>kU<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:2,4norm<Space>k<C-v><C-r><CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	2:norm<Space>ju<CR> u
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	2:norm<Space>ju<CR> j
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	2:norm<Space>ju<CR> k
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:1,2norm<Space>jul<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:1,3norm<Space>$ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:1,3norm<Space>$jU<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	:1,3norm<Space>$j<C-v><C-r><CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	$ :1,3norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	$ :1,3norm<Space>jU<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	$ :2,4norm<Space>ku<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	$ :1,3norm<Space>j<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>j2u<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>jU<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3g/^/norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3g/^/norm<Space>jU<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :g/^/norm<Space>ku<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :g/1/norm<Space>ju<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>uj<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>Uj<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>u<CR> j
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>U<CR> j
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>u<CR> k
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l u j
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l U j
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l <C-r> j
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	j 3l :1,2norm<Space>ju<CR> :1,2norm<Space>j<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	j 3l :1,2norm<Space>jU<CR> :1,2norm<Space>k<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l qaj0uq :2,3norm<Space>@a<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>jxu<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>jxuu<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l x :1,3norm<Space>juu<CR>
+  _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l x :1,3norm<Space>ju<C-v><C-r><C-v><C-r><CR>
