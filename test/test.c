@@ -637,6 +637,12 @@ static void test_void(void) {
   in_room("shelves", "h6j07lmA3k$'A");
   under = buf_at(&g.vi.buf, g.vi.cur);
   CHECK(game_said(&g, "it stays where it is") && !g.heart_taken[g.scr] && !(under && under->kind == KD_HEART), "void: a hero turned back from a heart they flew to was set down on it, at %d,%d", g.vi.cur.r, g.vi.cur.c);
+  // a reel that writes past the east wall and ends with a light on: the wall takes what was written, the light stays
+  // lit, and the end it began at stands inside the wall. o goes there
+  in_room("hut", "qgLIabcdefgh<Esc>V0q<Esc>gg@g");
+  CHECK(g.vi.vis == 'V' && g.vi.vis_at.c < g.vi.buf.row[g.vi.vis_at.r].len, "void: a light begun past a wall was left beginning there, at %d,%d in a row of %d", g.vi.vis_at.r, g.vi.vis_at.c, g.vi.buf.row[g.vi.vis_at.r].len);
+  feed("o");
+  CHECK(g.vi.cur.c < ROOM_W, "void: o under that light set the hero past the wall, at %d,%d", g.vi.cur.r, g.vi.cur.c);
 }
 
 // the grid's promises: walls that hold, doors that stay, sigils that open one door for good

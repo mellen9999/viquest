@@ -558,6 +558,9 @@ static void reshape(Game *g) {
   if (cur->r >= ROOM_H) cur->r = ROOM_H - 1;
   bool past = (g->vi.mode == MODE_INSERT || g->vi.vis) && !(d->door[DR_E].used && cur->r == DOOR_ROW);
   if (cur->c > ROOM_W - !past) cur->c = ROOM_W - !past;
+  Pos *far = &g->vi.vis_at; // and so does the end a light began at
+  if (far->r >= ROOM_H) far->r = ROOM_H - 1;
+  if (far->c >= ROOM_W) far->c = ROOM_W - 1;
 }
 
 // an arena's walls hold. it is 58 wide and 7 deep whatever is cut or written: ground comes in from the
