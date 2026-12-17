@@ -31926,3 +31926,19 @@ foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn . 0 1v d
 foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> 2dgn gg 1v d
 foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn j 1v d
 foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 3v y $ p
+# g& runs under a light and may shorten the row the light began in: past that row's end is its end
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o rX
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o y P
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o o d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v j g& o d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u j $ v k 0 g& o d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ <C-v> 0 g& o d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ <C-v> j g& O d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ V g& o d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& <Esc> gv d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o <Esc> x
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o l d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o h d
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o iw d

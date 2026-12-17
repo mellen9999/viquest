@@ -31875,6 +31875,21 @@ foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn . 0 1v d	foo bar \n \n\nfoofoo
 foo bar foo\nbaz foo\n\nfoofoo x	0,0	/a<CR> 2dgn gg 1v d	oo bar foo\nbz foo\n\nfoofoo x	0,0
 foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn j 1v d	foo bar \nbaz fo\nfoofoo x	1,5
 foo bar foo\nbaz foo\n\nfoofoo x	0,0	/foo<CR> dgn 0 3v y $ p	foo bar foo bar \n\nbaz foo\n\nfoofoo x	0,8
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o d	qabc xyzxyzoo q\nend	0,11
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o rX	qabc xyzxyz\nXoo q\nend	0,10
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& d	qabc xyzxyzoo q\nend	0,11
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o y P	qabc xyzxy\nfz\nfoo q\nend	0,9
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o o d	qabc xyzxyzoo q\nend	0,11
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v j g& o d	qabc xyzxyzoo q\nend	0,11
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u j $ v k 0 g& o d	qabc xyzxyz\nend	1,0
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ <C-v> 0 g& o d	\n\nend	0,0
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ <C-v> j g& O d	yzxyz\n\nend	0,0
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ V g& o d	end	0,0
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& <Esc> gv d	qabc xyzxyzoo q\nend	0,11
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o <Esc> x	qabc xyzxy\nfoo q\nend	0,9
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o l d	qabc xyzxyzoo q\nend	0,11
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o h d	qabc xyzxyoo q\nend	0,10
+abcabc xyzxyz\nfoo abc\nend	0,0	:s/abc/q/<CR> u $ v 0 g& o iw d	qabc oo q\nend	0,5
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

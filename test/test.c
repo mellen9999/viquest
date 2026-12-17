@@ -2221,7 +2221,10 @@ static void test_fuzz(int rounds) {
     if (g.state != ST_PLAY && rng() % 2) k = K_ENTER, word = NULL;
     if (g.state == ST_PLAY && rng() % 3000 == 0) {
       int to = (int)(rng() % (uint32_t)g.w.n); // drawn one at a time: which of two arguments is worked out first is the compiler's choice
-      room_enter(&g, to, (int)(rng() % 3));
+      int door = (int)(rng() % 3);
+      for (int d = 1; !g.w.scr[to].door[door].used && d <= MAX_DOOR; d++) // by a door the room has: one it has not sets the hero down in a corner, on whatever lies there
+        if (g.w.scr[to].door[d].used) door = d;
+      room_enter(&g, to, door);
     }
     if (g.scr >= 0 && g.shade.keys == 0) begun = g; // a stretch begins here
     int told = g.shade.told, burned = 0, burns = 0, scr = g.scr, steps = g.steps, wave = g.wave;
@@ -2256,8 +2259,18 @@ static void test_fuzz(int rounds) {
       const Buf *b = &g.vi.buf;
       Pos p = g.vi.cur;
       bool inside = p.r >= 0 && p.r < b->n && p.c >= 0 && p.c <= b->row[p.r].len;
+      Pos a = g.vi.vis_at; // and where a light began, while it is lit
+      if (g.vi.vis && !(a.r >= 0 && a.r < b->n && a.c >= 0 && a.c <= b->row[a.r].len)) inside = false;
       if (!inside || g.hearts > g.max_hearts || g.hearts < 1 || b->n < 1 || b->n > BUF_ROWS) {
         CHECK(false, "fuzz: round %d cursor %d,%d rows %d hearts %d/%d", i, p.r, p.c, b->n, g.hearts, g.max_hearts);
+        return;
+      }
+      // with nothing lit and nothing being written or typed, the hero has landed: never left in the void, nor on a chest or
+      // a heart, which are taken by landing on them (a sigil may be held fast, and stood on)
+      const Cell *on = buf_at(b, p);
+      if (g.vi.mode == MODE_NORMAL && !g.vi.vis && g.steps > 0 && on && (on->kind == KD_VOID || on->kind == KD_CHEST || on->kind == KD_HEART)) {
+        CHECK(false, "fuzz: round %d key %d in %s the hero rests at %d,%d on a thing of kind %d and has not landed", i, k, g.w.scr[g.scr].name, p.r, p.c, on->kind);
+        show();
         return;
       }
       for (int r = 0; r < b->n; r++) // every letter of a thing is a thing of this room's: no text of another room stands here

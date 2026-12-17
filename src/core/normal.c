@@ -606,7 +606,12 @@ static int amp(Vi *v, int cmd) {
   else if (n > 1) memcpy(line, ".,.+", 4), memcpy(line + put_num(line, 4, n - 1), "s", 2);
   vi_reset(v);
   if (cmd == '&' && !v->playing && !v->norm_depth) memcpy(v->cmd_last, line, sizeof line); // a typed & types its :s, and @: plays that
-  return ex_do(v, line);
+  int ev = ex_do(v, line);
+  if (v->vis) { // the row the light began in may be shorter now: past its end is its end
+    if (v->vis_at.r >= v->buf.n) v->vis_at.r = v->buf.n - 1;
+    if (v->vis_at.c > row_len(v, v->vis_at.r)) v->vis_at.c = row_len(v, v->vis_at.r);
+  }
+  return ev;
 }
 
 // a whole command has been read: k is its last key, cmd what it asks for
