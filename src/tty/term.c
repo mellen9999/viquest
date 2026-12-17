@@ -149,8 +149,11 @@ bool term_init(void) {
   struct sigaction sa = {0};
   sa.sa_handler = on_winch; // no SA_RESTART: a resize must wake the read
   sigaction(SIGWINCH, &sa, NULL);
-  sa.sa_handler = on_stop; // neither restarts a read: the frame drawn whole is the main loop's to draw
-  sigaction(SIGTSTP, &sa, NULL);
+  // neither restarts a read: the frame drawn whole is the main loop's to draw. and where whoever started the
+  // game said nothing under it stops (a shell with no job control), a stop stays nothing
+  struct sigaction was;
+  sa.sa_handler = on_stop;
+  if (!sigaction(SIGTSTP, NULL, &was) && was.sa_handler != SIG_IGN) sigaction(SIGTSTP, &sa, NULL);
   sa.sa_handler = on_cont;
   sigaction(SIGCONT, &sa, NULL);
   sigaddset(&sa.sa_mask, SIGTSTP); // not stopped half way out: set going again, it would take the terminal and then go

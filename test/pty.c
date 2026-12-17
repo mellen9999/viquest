@@ -717,6 +717,17 @@ int main(int argc, char **argv) {
   CHECK(shows("the hut", mark, SOON), "stop: no key is played after it");
   kill(pid, SIGTERM);
   CHECK(gone() == 0 && left_clean(), "stop: killed after it, the game did not put the terminal back and go");
+  // whoever started it may have said that nothing under it stops (a shell with no job control): then a stop is
+  // still nothing at all, as it was. the game does not take that word back
+  signal(SIGTSTP, SIG_IGN);
+  start("xterm", "C", 2, 0);
+  signal(SIGTSTP, SIG_DFL);
+  CHECK(shows("enter", 0, SOON), "stop: no title");
+  mark = out_n;
+  kill(pid, SIGTSTP);
+  CHECK(!shows("\x1b[?1049l", mark, 600), "stop: told that nothing stops, the game gave the terminal back all the same");
+  type("q");
+  CHECK(gone() == 0 && left_clean(), "stop: told that nothing stops, q did not leave cleanly after one");
 
   // the line's own settings: seven bits and a parity stay (the stripping and the checking of them are the
   // line's), ^S is switched off on a pty and back on at the end, and nothing is left changed
