@@ -535,6 +535,7 @@ static int mark(Vi *v, Cmd *c) {
   v->cur = (Pos){c->l2 - 1, mot_first(&v->buf, c->l2 - 1)};
   bool ok = vi_setmark(v, (unsigned char)*a);
   v->cur = keep_cur;
+  v->want_due = true; // it went to the row by beginline and came back: the column j and k aim for is let go all the same (ex_mark)
   if (!ok) return *a == '"' || digit(*a) ? gap(v) : fail(v, EXE_MARKARG);
   return 0;
 }

@@ -32694,6 +32694,69 @@ ab\nab\nab\ncd	0,0	dd :g/a/u|red<CR>	ab\nab\ncd	0,0
 ab\nab\nab\ncd	0,0	yyP G :g/a/u<CR>	ab\nab\nab\ncd	2,0
 ab\nab\nab\ncd	0,0	yyP G :g/a/norm<Space>u<CR> j	ab\nab\nab\ncd	3,0
    \n\n'" x '"\n   b'	3,0	mb 1I<BS><Esc> 1R<F5><BS>yy<Esc> :.,+0p|<BS><CR> mb :2,3t1<CR> 3:g/[x]/norm<Space>nu<CR>	   \n\n'" x '"\n  b'	3,1
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> j	  a b a b a\n  c a c ] \nxy	2,1
+  a b a b a\n  c a c ] \nxy	1,2	$ :1ka<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR>	  a b a b a\n  c a c ] \nxy	1,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :k<CR> k	  a b a b a\n  c a c ] \nxy	0,10
+  a b a b a\n  c a c ] \nxy	1,2	$ :kab<CR> k	  a b a b a\n  c a c ] \nxy	0,10
+  a b a b a\n  c a c ] \nxy	1,2	$ :k1<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :k[<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :mark<Space>a<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :ma<Space>a<CR> j	  a b a b a\n  c a c ] \nxy	2,1
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka|1s/a/X/|s<CR>	  X b X b a\n  c a c ] \nxy	0,10
+  a b a b a\n  c a c ] \nxy	1,2	$ :1s/a/X/|ka|s<CR>	  X b X b a\n  c a c ] \nxy	0,10
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> :1s/a/X/|s<CR>	  X b X b a\n  c a c ] \nxy	0,2
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka|norm<Space>k<CR>	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :g/c/ka<CR> k	  a b a b a\n  c a c ] \nxy	0,0
+  a b a b a\n  c a c ] \nxy	1,2	$ :g/c/ka|s/c/X/|s<CR>	  a b a b a\n  X a X ] \nxy	1,2
+  a b a b a\n  c a c ] \nxy	1,2	$ :1,2ka<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :3ka<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :9ka<CR> k	  a b a b a\n  c a c ] \nxy	0,10
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> :s/c/X/|s<CR>	  a b a b a\n  X a X ] \nxy	1,2
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> :s<CR>	  a b a b a\n  c a c ] \nxy	1,9
+  a b a b a\n  c a c ] \nxy	1,2	$ k :kb<CR> j	  a b a b a\n  c a c ] \nxy	1,9
+  a b a b a\n  c a c ] \nxy	1,2	k $ :kb<CR> j	  a b a b a\n  c a c ] \nxy	1,9
+  a b a b a\n  c a c ] \nxy	1,2	k $ j :kb<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :k<lt><CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :k'<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :k`<CR> k	  a b a b a\n  c a c ] \nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> $ k	  a b a b a\n  c a c ] \nxy	0,10
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka|k<Space>b<CR> j	  a b a b a\n  c a c ] \nxy	2,1
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> yvy P	  a b a b a\n  c a c ] \nxy	1,9
+  a b a b a\n  c a c ] \nxy	1,2	4$ :ka<CR> yvy P	  a b a b a\n  c a c ] \nxy	2,1
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> <C-v> k A<F5>q<Esc>	  a b a b qa\n  c a c ] q\nxy	0,9
+  a b a b a\n  c a c ] \nxy	1,2	$ <C-v> k :<C-u>ka<CR> gv A<F5>q<Esc>	  a b a b aq\n  c a c ] q\nxy	0,9
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$ 2:kb<CR> :%s/^/\r-/e|$s<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n\n--a'"b x" bxa	8,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2@w :%g/\\/s/\W^//g<CR> :%kA<CR> :%ka<CR> qe 2$ :s/<Space>\s//e<CR> 2:kb<CR> :%s/^/\r-/e|$s<CR> mb i"<Esc>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n\n"--a'"b x" bxa	8,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$	    \n\n <"cbb  '<' x\na'"b x" bxa	1,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$ 2:kb<CR>	    \n\n <"cbb  '<' x\na'"b x" bxa	1,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$ :%s/^/\r-/e|$s<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n\n--a'"b x" bxa	8,12
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$ :%s/^/\r-/e<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n-a'"b x" bxa	7,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	:%s/^/\r-/e|$s<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n\n--a'"b x" bxa	8,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/e|$s<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n\n--a'"b x" bxa	8,12
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/|$s<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n\n--a'"b x" bxa	8,12
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/<CR> :$s<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n\n--a'"b x" bxa	8,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/-/|$s<CR>	-    \n-\n- <"cbb  '<' x\n--a'"b x" bxa	3,12
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/-/|s<CR>	-    \n-\n- <"cbb  '<' x\n--a'"b x" bxa	3,12
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :s/^/\r-/|s<CR>	\n\n--    \n\n <"cbb  '<' x\na'"b x" bxa	2,5
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :s/^/\r-/|$s<CR>	\n-    \n\n <"cbb  '<' x\n\n-a'"b x" bxa	5,11
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/^/\r-/|s<CR>	    \n\n <"cbb  '<' x\n\n\n--a'"b x" bxa	5,12
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/^/\r-/<CR>	    \n\n <"cbb  '<' x\n\n-a'"b x" bxa	4,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/^/-\r/|s<CR>	    \n\n <"cbb  '<' x\n-\n-\na'"b x" bxa	5,10
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :s/^/-\r/|s<CR>	-\n-\n    \n\n <"cbb  '<' x\na'"b x" bxa	2,3
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :s/x/\r/|s<CR>	    \n\n <"cbb  '<' x\na'"b x" bxa	0,3
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/x/\r/|s<CR>	    \n\n <"cbb  '<' x\na'"b \n" b\na	5,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/x/\r/<CR>	    \n\n <"cbb  '<' x\na'"b \n" bxa	4,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :3s/x/\r/|s<CR>	    \n\n <"cbb  '<' \n\na'"b x" bxa	3,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :3s/ /\r/|s<CR>	    \n\n <"cbb  '<' x\na'"b x" bxa	0,3
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :3s/ /\r/|s|s<CR>	    \n\n <"cbb  '<' x\na'"b x" bxa	0,3
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :3s/ /\r/<CR>	    \n\n <"cbb  '<' x\na'"b x" bxa	0,3
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	:3s/ /\r/|s<CR>	    \n\n <"cbb  '<' x\na'"b x" bxa	0,2
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/|s<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n\n--a'"b x" bxa	8,12
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/|-s<CR>	\n-    \n\n-\n\n- <"cbb  '<' x\n\n-\n-a'"b x" bxa	7,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/$/\r-/|s<CR>	    \n-\n\n-\n <"cbb  '<' x\n-\na'"b x" bxa\n-\n-	8,0
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/$/-\r/|s<CR>	    -\n\n-\n\n <"cbb  '<' x-\n\na'"b x" bxa-\n-\n	8,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

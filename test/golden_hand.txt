@@ -32764,3 +32764,67 @@ ab\nab\nab\ncd	0,0	dd :g/a/u|red<CR>
 ab\nab\nab\ncd	0,0	yyP G :g/a/u<CR>
 ab\nab\nab\ncd	0,0	yyP G :g/a/norm<Space>u<CR> j
    \n\n'" x '"\n   b'	3,0	mb 1I<BS><Esc> 1R<F5><BS>yy<Esc> :.,+0p|<BS><CR> mb :2,3t1<CR> 3:g/[x]/norm<Space>nu<CR>
+# :k and :mark go to the row's first thing and come back: the column j and k aim for is let go all the same, and a :s with no pattern after a | no longer takes the old one for a $ (ex_mark, beginline)
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> j
+  a b a b a\n  c a c ] \nxy	1,2	$ :1ka<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR>
+  a b a b a\n  c a c ] \nxy	1,2	$ :k<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :kab<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :k1<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :k[<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :mark<Space>a<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :ma<Space>a<CR> j
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka|1s/a/X/|s<CR>
+  a b a b a\n  c a c ] \nxy	1,2	$ :1s/a/X/|ka|s<CR>
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> :1s/a/X/|s<CR>
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka|norm<Space>k<CR>
+  a b a b a\n  c a c ] \nxy	1,2	$ :g/c/ka<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :g/c/ka|s/c/X/|s<CR>
+  a b a b a\n  c a c ] \nxy	1,2	$ :1,2ka<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :3ka<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :9ka<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> :s/c/X/|s<CR>
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> :s<CR>
+  a b a b a\n  c a c ] \nxy	1,2	$ k :kb<CR> j
+  a b a b a\n  c a c ] \nxy	1,2	k $ :kb<CR> j
+  a b a b a\n  c a c ] \nxy	1,2	k $ j :kb<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :k<lt><CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :k'<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :k`<CR> k
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> $ k
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka|k<Space>b<CR> j
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> yvy P
+  a b a b a\n  c a c ] \nxy	1,2	4$ :ka<CR> yvy P
+  a b a b a\n  c a c ] \nxy	1,2	$ :ka<CR> <C-v> k A<F5>q<Esc>
+  a b a b a\n  c a c ] \nxy	1,2	$ <C-v> k :<C-u>ka<CR> gv A<F5>q<Esc>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$ 2:kb<CR> :%s/^/\r-/e|$s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2@w :%g/\\/s/\W^//g<CR> :%kA<CR> :%ka<CR> qe 2$ :s/<Space>\s//e<CR> 2:kb<CR> :%s/^/\r-/e|$s<CR> mb i"<Esc>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$ 2:kb<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$ :%s/^/\r-/e|$s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	2$ :%s/^/\r-/e<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	:%s/^/\r-/e|$s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/e|$s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/|$s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/<CR> :$s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/-/|$s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/-/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :s/^/\r-/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :s/^/\r-/|$s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/^/\r-/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/^/\r-/<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/^/-\r/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :s/^/-\r/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :s/x/\r/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/x/\r/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :$s/x/\r/<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :3s/x/\r/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :3s/ /\r/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :3s/ /\r/|s|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :3s/ /\r/<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	:3s/ /\r/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/^/\r-/|-s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/$/\r-/|s<CR>
+    \n\n <"cbb  '<' x\na'"b x" bxa	0,2	$ :%s/$/-\r/|s<CR>
