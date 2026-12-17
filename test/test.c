@@ -1557,6 +1557,9 @@ static void test_shade(void) {
   game_init(&g); // with hands and a knife alone there is no shorter way than walking
   feed("<CR>kklll<CR>jjlllllllll");
   CHECK(g.shade.told == 0, "shade: it named keys the hero does not hold (%s)", g.shade.tip);
+  // a lamp the dark is about to put out: f* finds it lit where the stretch began, and one key later it is an o again
+  in_room("ring6", "3kfo;F*f*F*fqfqfqfo");
+  CHECK(g.shade.told == 0 && room_lamps(&g, true) == 1, "shade: it named keys that find a lamp the dark had put out (%s)", g.shade.tip);
   // a light ended by a line that was a word of the game's own: the hero lands, and the line's letters were no walk
   in_room("hut", "/a<CR>gg");
   int told = g.shade.told;

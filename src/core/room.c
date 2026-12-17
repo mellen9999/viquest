@@ -68,6 +68,11 @@ static bool twin_burns(const Game *g) {
   return lit && g->tick - (lit - 1) <= d->dark;
 }
 
+// a lamp burns here that the dark will put out: the room's text is about to change by itself
+bool room_gutters(const Game *g) {
+  return g->w.scr[g->scr].dark && room_lamps(g, true) > 0 && !(room_lamps(g, false) == 0 && twin_burns(g));
+}
+
 int room_locks(const Game *g, bool done) {
   int n = 0;
   for (int i = 1; i <= g->nth; i++) n += g->th[i].kind == KD_LOCK && g->th[i].wound == done;
@@ -1121,7 +1126,7 @@ static void regrow(Game *g) {
 // in a dark room a lit lamp only burns so long, until every lamp burns at once
 static void gutter(Game *g) {
   int dark = g->w.scr[g->scr].dark;
-  if (!dark || (room_lamps(g, false) == 0 && twin_burns(g))) return;
+  if (!room_gutters(g)) return;
   Buf *b = &g->vi.buf;
   for (int r = 0; r < b->n; r++)
     for (int c = 0; c < b->row[r].len; c++) {

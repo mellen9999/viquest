@@ -127,6 +127,7 @@ bool room_cut_how(const Game *g, char *to, int n); // that in words, false when 
 bool room_watched(const Game *g);          // a foe or a friend stands here: a key may be turned away
 bool room_turned(Game *g);                 // the room will not have what this key did: all is as g->before has it, and it is said why
 int room_lamps(const Game *g, bool lit);         // lamps and beacons
+bool room_gutters(const Game *g);                // one of them burns, and the dark will put it out
 bool room_beacons(const Game *g);                // this room has beacons
 int room_locks(const Game *g, bool done);
 int room_lock_at(const Game *g, Pos p);          // the lock around a cell, 0 none

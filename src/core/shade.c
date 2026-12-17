@@ -49,6 +49,7 @@ void shade_begin(Game *g) {
   s->dim = g->vi.vis != 0;
   for (int i = 1; i <= g->nth; i++) // what moves, spits or grows by itself makes every later tick a guess
     if (g->th[i].hp && (g->th[i].kind == KD_WALKER || g->th[i].kind == KD_SPIT || g->th[i].kind == KD_BOSS || g->th[i].kind == KD_GROW)) s->live = true;
+  if (room_gutters(g)) s->live = true; // and so does a lamp about to go out: its letter changes, and a find or a search lands elsewhere
 }
 
 // working room, too big for a small stack. both are filled anew before every use, so nothing of one
