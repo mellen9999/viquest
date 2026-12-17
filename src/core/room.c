@@ -793,8 +793,10 @@ static void climb_out(Game *g) {
   const Buf *b = &g->vi.buf;
   Pos p = g->entry;
   const Cell *x = buf_at(b, p);
-  if (!x || x->kind == KD_VOID || x->kind == KD_RING) {
+  if (!x || x->kind == KD_VOID || x->kind == KD_RING) { // the way in is gone: the first cell that holds, or failing that a bare row
     p = (Pos){0, 0};
+    for (int r = b->n - 1; r >= 0; r--)
+      if (!b->row[r].len) p = (Pos){r, 0};
     for (int r = 0; r < b->n; r++)
       for (int c = 0; c < b->row[r].len; c++)
         if (b->row[r].c[c].kind != KD_VOID && b->row[r].c[c].kind != KD_RING) {

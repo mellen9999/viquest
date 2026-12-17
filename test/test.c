@@ -629,6 +629,10 @@ static void test_void(void) {
   CHECK(g.state == ST_CARD, "void: a light ended by a line that was run left the hero on a chest not taken");
   in_room("hut", "0vlB:map<CR>");
   CHECK(g.state == ST_CARD && g.card == CARD_ITEM, "void: a word of the game's own, typed under a light, hid the card of the chest the light ended on (card %d)", g.card);
+  // fallen with the door cut away and nothing left to stand on but a bare row: the hero climbs out onto that, not into the void
+  in_room("seam", "}}jd}:$d<CR>:1,2d<CR>");
+  const Cell *under = buf_at(&g.vi.buf, g.vi.cur);
+  CHECK(game_said(&g, "you fall into the void") && !(under && under->kind == KD_VOID), "void: a hero who fell with no door left climbed out into the void at %d,%d", g.vi.cur.r, g.vi.cur.c);
 }
 
 // the grid's promises: walls that hold, doors that stay, sigils that open one door for good
@@ -2268,7 +2272,12 @@ static void test_fuzz(int rounds) {
       // with nothing lit and nothing being written or typed, the hero has landed: never left in the void, nor on a chest or
       // a heart, which are taken by landing on them (a sigil may be held fast, and stood on)
       const Cell *on = buf_at(b, p);
-      if (g.vi.mode == MODE_NORMAL && !g.vi.vis && g.steps > 0 && on && (on->kind == KD_VOID || on->kind == KD_CHEST || on->kind == KD_HEART)) {
+      bool ground = false; // a hero who has cut away all but the void has nowhere else to be
+      for (int r = 0; r < b->n && !ground; r++) {
+        ground = !b->row[r].len;
+        for (int c = 0; c < b->row[r].len && !ground; c++) ground = b->row[r].c[c].kind != KD_VOID && b->row[r].c[c].kind != KD_RING;
+      }
+      if (g.vi.mode == MODE_NORMAL && !g.vi.vis && g.steps > 0 && on && ((on->kind == KD_VOID && ground) || on->kind == KD_CHEST || on->kind == KD_HEART)) {
         CHECK(false, "fuzz: round %d key %d in %s the hero rests at %d,%d on a thing of kind %d and has not landed", i, k, g.w.scr[g.scr].name, p.r, p.c, on->kind);
         show();
         return;
