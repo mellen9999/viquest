@@ -3898,7 +3898,10 @@ static int cases(int n) {
 
 int main(int argc, char **argv) {
   if (argc > 1 && !strcmp(argv[1], "play")) return play(argc, argv);
-  if (argc > 2 && !strcmp(argv[1], "cases")) return cases(atoi(argv[2]));
+  if (argc > 2 && !strcmp(argv[1], "cases")) { // cases N [SEED]: with a seed, cases vim has not been asked before
+    if (argc > 3) rng_state = (uint32_t)strtoul(argv[3], NULL, 0) | 1;
+    return cases(atoi(argv[2]));
+  }
   if (argc > 1 && !strcmp(argv[1], "solve")) return solve(argc, argv);
   if (argc > 1 && !strcmp(argv[1], "beam")) return beam(argc, argv);
   if (argc > 1 && !strcmp(argv[1], "run")) return run(argc, argv);

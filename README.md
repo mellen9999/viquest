@@ -113,6 +113,7 @@ make test      # the engine against vim's answers, every room's proof, the whole
 make smoke     # the real binary driven in tmux, the whole game typed in
 make lint      # the rules the compiler does not check
 make golden    # ask vim again
+VIQUEST_SEED=7 make golden   # ask vim cases it was never asked, and hold the engine to them
 make static    # one static binary at ./viquest
 ```
 

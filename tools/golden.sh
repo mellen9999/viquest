@@ -5,6 +5,8 @@
 # uses the command in VIQUEST_NVIM if set (an nvim in a container: tools/oracle.Dockerfile), else nvim here if
 # there is one, else the machine named by VIQUEST_ORACLE over ssh.
 # nothing is written on that machine: the script goes in on stdin, the answers come back on stdout.
+# with VIQUEST_SEED set nothing is remade: vim is asked that seed's random cases, which it was never asked before,
+# the engine is held to its answers, and they are thrown away. a way to look for what the kept cases miss.
 set -eu
 cd "$(dirname "$0")/.."
 if [ -z "${VIQUEST_NVIM:-}" ] && ! command -v nvim >/dev/null 2>&1 && [ -z "${VIQUEST_ORACLE:-}" ]; then
@@ -18,11 +20,21 @@ oracle() {
   fi
 }
 cases=test/golden.cases.tmp
-{ cat test/golden_hand.txt; build/debug/viquest-test cases "${VIQUEST_CASES:-250000}"; } > "$cases"
+seed=${VIQUEST_SEED:-}
+if [ -n "$seed" ]; then build/debug/viquest-test cases "${VIQUEST_CASES:-250000}" "$seed" > "$cases"
+else { cat test/golden_hand.txt; build/debug/viquest-test cases "${VIQUEST_CASES:-250000}"; } > "$cases"
+fi
 { printf 'local cases = [==[\n'; cat "$cases"; printf ']==]\n'; cat tools/golden.lua; } | oracle > test/golden.txt.tmp
 want=$(grep -vc '^#' "$cases")
 rm -f "$cases"
 got=$(wc -l < test/golden.txt.tmp)
 [ "$want" = "$got" ] || { echo "golden: asked $want cases, vim answered $got" >&2; exit 1; }
+if [ -n "$seed" ]; then
+  said=$(build/debug/viquest-test test/golden.txt.tmp | grep -a '^FAIL\|^golden' | cut -c1-400 | head -40)
+  rm -f test/golden.txt.tmp
+  printf '%s\n' "$said"
+  case $said in *FAIL*) exit 1 ;; esac
+  exit 0
+fi
 mv test/golden.txt.tmp test/golden.txt
 echo "golden: $got cases answered by vim"
