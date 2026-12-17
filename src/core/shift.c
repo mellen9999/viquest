@@ -38,7 +38,7 @@ int op_shift(Vi *v, bool left, int amount, int r1, int r2, Pos from, const Blk *
     for (int c = 0; c < l->len; c++)
       if (l->c[c].ch == '\t') return v->gap = true, EV_BELL;
     cut[r] = plan(l, left, total, k);
-    if (l->len - cut[r].out + cut[r].in > BUF_COLS) return v->full = true, EV_BELL;
+    if (l->len - cut[r].out + cut[r].in > BUF_COLS) return v->full = FULL_ROW, EV_BELL;
   }
   v->ucur = v->cur;
   v->uforce = true; // a change to vim even where every row stayed as it was

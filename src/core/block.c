@@ -51,7 +51,7 @@ static void copy(Vi *v, Blk k, bool cut) {
   int o = 0, rows = k.bot - k.top + 1, w = k.ec - k.sc;
   for (int r = k.top; r <= k.bot; r++) {
     Cut c = prep(b, r, k, 'y');
-    if (c.len + c.pad > BUF_COLS) c.pad = BUF_COLS - c.len, v->full = true; // . laid out a block wider than a row can be
+    if (c.len + c.pad > BUF_COLS) c.pad = BUF_COLS - c.len, v->full = FULL_ROW; // . laid out a block wider than a row can be
     text[o] = (uint8_t)(c.len + c.pad);
     memcpy(text + o + 1, &b->row[r].c[c.col], (size_t)c.len * sizeof(Cell));
     for (int i = 0; i < c.pad; i++) memcpy(text + o + 1 + (c.len + i) * (int)sizeof(Cell), &(Cell){' ', 0, 0}, sizeof(Cell));
@@ -111,7 +111,7 @@ static int edge_write(Vi *v, int op, int n, Blk k) {
   if (op == 'A') {
     v->cur.c = c.col + c.len;
     if (c.shrt && !k.max) {
-      if (b->row[k.top].len + c.pad > BUF_COLS) return v->full = true, EV_BELL;
+      if (b->row[k.top].len + c.pad > BUF_COLS) return v->full = FULL_ROW, EV_BELL;
       v->uforce = true;
       undo_save(v, k.top, 1, -1);
       end = v->cur;
@@ -176,7 +176,7 @@ void blk_esc(Vi *v, bool stop) {
     at[r] = op == 'A' ? c.col + c.len : c.col;
     pad[r] = op == 'A' && c.shrt && !k.max ? k.ec - b->row[r].len + 1 : 0;
     if (c.shrt && op != 'A') at[r] = -1;
-    else if (b->row[r].len + n + pad[r] > BUF_COLS) return (void)(v->full = true);
+    else if (b->row[r].len + n + pad[r] > BUF_COLS) return (void)(v->full = FULL_ROW);
     // c, after a backspace pulled the rows up: vim saved the rows as they stood for u, and this one is past them
     else if (op == 'c' && r + v->bins.rows - b->n > k.bot) v->wart = true;
   }
@@ -204,7 +204,7 @@ static int split(Vi *v, Blk k) {
   Buf *b = &v->buf;
   int adds = 0;
   for (int r = k.top; r <= k.bot; r++) adds += prep(b, r, k, 'r').len > 0;
-  if (b->n + adds > BUF_ROWS) return v->full = true, EV_BELL;
+  if (b->n + adds > BUF_ROWS) return v->full = FULL_PAGE, EV_BELL;
   v->uforce = true;
   undo_save(v, k.top, k.bot - k.top + 1, -1);
   for (int r = k.top, bot = k.bot; r <= bot; r++) {
@@ -270,7 +270,7 @@ bool blk_spread(Vi *v, const uint8_t *text, int n, int col, int top, int bot) {
   int len = text[0];
   for (int j = 0; j < len; j++) memcpy(&cells[j], text + 1 + j * (int)sizeof(Cell), sizeof(Cell));
   for (int r = top + 1; r <= bot; r++) // room on every row it reaches, or nothing changes
-    if (b->row[r].len >= col && b->row[r].len + len * n > BUF_COLS) return v->full = true, false;
+    if (b->row[r].len >= col && b->row[r].len + len * n > BUF_COLS) return v->full = FULL_ROW, false;
   for (int r = top + 1; r <= bot; r++)
     if (b->row[r].len >= col) // a row too short to reach the column is passed over
       for (int j = 0; j < n; j++) put_in(b, r, col, cells, len, 0);
@@ -290,13 +290,13 @@ int blk_put(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, Pos *fi
   Pos from = v->cur;
   int r0 = v->cur.r, rows = g->rows, col = v->cur.c, add = r0 + rows > b->n ? r0 + rows - b->n : 0;
   if (!above && col < b->row[r0].len) col++;
-  if (b->n + add > BUF_ROWS) return v->full = true, EV_BELL;
+  if (b->n + add > BUF_ROWS) return v->full = FULL_PAGE, EV_BELL;
   for (int i = 0; i < rows; i++) { // room on every row, or nothing changes
     const uint8_t *t = row_at(text, i);
     int len = r0 + i < b->n ? b->row[r0 + i].len : 0, spaces = g->width + 1 - t[0];
     if (spaces < 0) spaces = 0;
     long size = (long)len + (col > len ? col - len : 0) + (long)n * (t[0] + spaces) - (len <= col ? spaces : 0);
-    if (size > BUF_COLS) return v->full = true, EV_BELL;
+    if (size > BUF_COLS) return v->full = FULL_ROW, EV_BELL;
   }
   undo_save(v, r0, rows + 1 < b->n - r0 ? rows + 1 : b->n - r0, -1);
   if (add) buf_ins_rows(b, b->n, add);

@@ -45,6 +45,9 @@ enum { JUMPS_KEEP = 16, JL_N = 100 }; // the jumps an object keeps note of. the 
 // q and @: the most keys one recording keeps (a register's row), the most a register may have waiting to play,
 // and the most it may play for one key typed: a register that plays itself without failing stops there
 enum { TAPE_MAX = BUF_COLS, AHEAD_MAX = 4096, PLAY_MAX = 1 << 16 };
+// what had no room: a row for more letters, the page for more rows, a reel for more keys, a register for what was
+// added to it, and a play for that many keys at once
+enum { FULL_ROW = 1, FULL_PAGE, FULL_REEL, FULL_REG, FULL_PLAY };
 enum { PACK_ROW = 1 + BUF_COLS * 3, PACK_MAX = BUF_ROWS * PACK_ROW }; // rows packed as: length byte, then the cells
 
 typedef struct { uint16_t off, len; uint8_t rows; bool line, block; uint8_t width; } Reg; // rows 0: empty. line: whole rows. block: a column of text, width + 1 wide
@@ -140,7 +143,7 @@ typedef struct {
   uint64_t used;       // bit per SK_* that had a part in the stroke being made. whoever reads it clears it when a new one begins
   int locked;          // SK_* the last key needed and did not have
   char show[12];       // pending keys, for the status line
-  bool full;           // a command was refused for lack of room in the buffer. whoever reads it clears it
+  uint8_t full;        // a command was refused for lack of room, and what had none: FULL_ROW and the rest. whoever reads it clears it
   bool wart;           // a vim slip met, where this engine does the plain thing on purpose: . repeated a change whose
                        // command failed (vim would run the typed text as commands, this types nothing), or a block's
                        // c was written onto rows that a backspace had pulled up (vim's u then misses the last of them,

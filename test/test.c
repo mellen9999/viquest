@@ -681,6 +681,26 @@ static void test_void(void) {
 }
 
 // the grid's promises: walls that hold, doors that stay, sigils that open one door for good
+// a stroke that does not fit says what is full, in the room's own words: a kid told "the page is full" when one row
+// is, or a reel, stops writing in a room with room
+static void test_full(void) {
+  char keys[1300] = "\"ayy";
+  in_room("pass1", "999ix<Esc>");
+  CHECK(game_said(&g, "this row is full"), "full: a row with no room is not called a row");
+  in_room("pass1", "99o<Esc>");
+  CHECK(game_said(&g, "the page is full"), "full: a page with no room is not called the page");
+  in_room("pass1", "qalhq9999@a");
+  CHECK(game_said(&g, "too many strokes to play"), "full: a play of more keys than can wait is not called that");
+  for (int i = 0; i < 300; i++) strcat(keys, "\"Ayy");
+  in_room("pass1", keys);
+  CHECK(game_said(&g, "that bottle is full"), "full: a bottle with no room is not called a bottle");
+  strcpy(keys, "qa");
+  for (int i = 0; i <= TAPE_MAX / 2; i++) strcat(keys, "lh");
+  strcat(keys, "q");
+  in_room("pass1", keys);
+  CHECK(game_said(&g, "the reel is full"), "full: a reel with no room is not called a reel");
+}
+
 // cracked walls and what rises out of an emptied floor
 static void test_waves(void) {
   in_room("briar3", "");
@@ -1780,20 +1800,55 @@ static void test_search(void) {
   TYPE("gg\"ay70l\"Ay50l");
   CHECK(!v.full && v.regs[REG_A].rows == 1 && v.rpool[v.regs[REG_A].off] == 120, "registers: a row made up to the page's width did not fit");
   TYPE("\"Ayl");
-  CHECK(v.full && v.regs[REG_A].rows == 1 && v.rpool[v.regs[REG_A].off] == 120, "registers: a letter more than a row holds was not refused aloud, or the register lost what it had");
+  CHECK(v.full == FULL_REG && v.regs[REG_A].rows == 1 && v.rpool[v.regs[REG_A].off] == 120, "registers: a letter more than a row holds was not refused aloud, or the register lost what it had");
   v.full = false;
   TYPE("gg\"ayG\"AyG\"AyG\"AyG\"AyG");
   CHECK(!v.full && v.regs[REG_A].rows == 40, "registers: five rooms added up in one register did not fit the pool");
   TYPE("\"AyG");
-  CHECK(v.full && v.regs[REG_A].rows == 40, "registers: a sixth room added to one register was not refused aloud, or the register lost what it had");
+  CHECK(v.full == FULL_REG && v.regs[REG_A].rows == 40, "registers: a sixth room added to one register was not refused aloud, or the register lost what it had");
   load_text(&v, "");
   v.full = false;
   TYPE("\"ayy");
   for (int i = 0; i < 254; i++) TYPE("\"Ayy");
   CHECK(!v.full && v.regs[REG_A].rows == 255, "registers: 255 rows added up in one register did not fit");
   TYPE("\"Ayy");
-  CHECK(v.full && v.regs[REG_A].rows == 255, "registers: a row past the 255 a register counts was not refused aloud, or the register lost what it had");
-  v.full = false;
+  CHECK(v.full == FULL_REG && v.regs[REG_A].rows == 255, "registers: a row past the 255 a register counts was not refused aloud, or the register lost what it had");
+  // a stroke refused for lack of room names what had none, so the game can say which: a row is not the page, and a
+  // reel or a play of keys is neither
+  load_text(&v, "ab");
+  v.full = 0;
+  TYPE("118ix<Esc>");
+  CHECK(!v.full && v.buf.row[0].len == 120, "full: a row made up to its width did not fit");
+  TYPE("ix<Esc>");
+  CHECK(v.full == FULL_ROW && v.buf.row[0].len == 120, "full: a letter more than a row holds was not laid to the row (%d)", v.full);
+  load_text(&v, "ab");
+  v.full = 0;
+  TYPE("23ox<Esc>");
+  CHECK(!v.full && v.buf.n == 24, "full: a page made up to its height did not fit");
+  TYPE("o<Esc>");
+  CHECK(v.full == FULL_PAGE && v.buf.n == 24, "full: a row more than the page holds was not laid to the page (%d)", v.full);
+  v.full = 0;
+  TYPE("ggvjy");
+  CHECK((vi_key(&v, 'p') & EV_BELL) && v.full == FULL_PAGE && v.buf.n == 24, "full: two rows put by the letter into a full page were not laid to the page (%d)", v.full);
+  load_text(&v, "ab\\ncd\\nef");
+  v.full = 0;
+  TYPE("118Ax<Esc>jvjygg$");
+  CHECK((vi_key(&v, 'p') & EV_BELL) && v.full == FULL_ROW && v.buf.n == 3, "full: two rows put by the letter into a row with no room were not laid to the row (%d)", v.full);
+  load_text(&v, "ab");
+  v.full = 0;
+  char reel[2 * TAPE_MAX + 8] = "qa";
+  for (int i = 0; i < TAPE_MAX / 2 - 1; i++) strcat(reel, "lh");
+  strcat(reel, "l"); // one key short of a row: the q that ends it takes the last place while it is kept
+  TYPE(reel);
+  TYPE("q");
+  CHECK(!v.full && v.rpool[v.regs[REG_A].off] == TAPE_MAX - 1, "full: a reel a key short of what a row holds did not fit");
+  TYPE(reel);
+  TYPE("h");
+  CHECK((vi_key(&v, 'q') & EV_BELL) && v.full == FULL_REEL && v.rpool[v.regs[REG_A].off] == TAPE_MAX - 1, "full: a reel of a key too many was not laid to the reel, or the reel before it was lost (%d)", v.full);
+  v.full = 0;
+  TYPE("qblhq9999@");
+  CHECK((vi_key(&v, 'b') & EV_BELL) && v.full == FULL_PLAY && vi_idle(&v), "full: more keys than can wait to be played were not laid to the play (%d)", v.full);
+  v.full = 0;
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never
@@ -4119,6 +4174,7 @@ int main(int argc, char **argv) {
     test_shade();
     test_grid();
     test_waves();
+    test_full();
     test_bosses();
     test_turned();
     test_cut();

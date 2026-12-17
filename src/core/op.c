@@ -191,7 +191,7 @@ int op_run(Vi *v, int op, Range g) {
       }
     } else {
       int tail = lz->len - end;
-      if (a.c + tail > BUF_COLS) return v->full = true, EV_BELL; // the joined row would not fit: refuse, change nothing
+      if (a.c + tail > BUF_COLS) return v->full = FULL_ROW, EV_BELL; // the joined row would not fit: refuse, change nothing
       undo_save(v, a.r, rows, -1);
       memmove(&la->c[a.c], &lz->c[end], (size_t)tail * sizeof(Cell));
       la->len = a.c + tail;
@@ -249,7 +249,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
   int rows = g->rows, split = 0;
 
   if (g->line || how == PUT_ROWS) {
-    if (b->n + rows * n + (how == PUT_SPLIT) > BUF_ROWS) return v->full = true, EV_BELL;
+    if (b->n + rows * n + (how == PUT_SPLIT) > BUF_ROWS) return v->full = FULL_PAGE, EV_BELL;
     if (how == PUT_SPLIT) { // the row breaks at the cursor, or after it, and the rows go in between
       undo_save(v, v->cur.r, 1, -1);
       buf_split(b, v->cur.r, v->cur.c + (!above && v->cur.c < b->row[v->cur.r].len));
@@ -276,7 +276,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
   if (text[0]) first->c = col;
   if (rows == 1) {
     int len = text[0];
-    if (l->len + len * n > BUF_COLS) return v->full = true, EV_BELL;
+    if (l->len + len * n > BUF_COLS) return v->full = FULL_ROW, EV_BELL;
     for (int i = 0; i < n; i++) put_cells(l, col, text);
     if (len) b->bare = false; // nothing put in leaves an empty buffer as empty as it was
     if (len) v->cur.c = col + len * n - 1;
@@ -288,7 +288,7 @@ int op_pour(Vi *v, const Reg *g, const uint8_t *text, bool above, int n, int how
   }
   // text with row ends in it: the row splits around it. several copies run on, each from the end of the one before
   int total = (rows - 1) * n, head = text[0], tail = row_at(text, rows - 1)[0];
-  if (b->n + total > BUF_ROWS || col + head > BUF_COLS || tail + head > BUF_COLS || tail + (l->len - col) > BUF_COLS) return v->full = true, EV_BELL;
+  if (b->n + total > BUF_ROWS || col + head > BUF_COLS || tail + head > BUF_COLS || tail + (l->len - col) > BUF_COLS) return v->full = b->n + total > BUF_ROWS ? FULL_PAGE : FULL_ROW, EV_BELL;
   int r = v->cur.r;
   buf_split(b, r, col);
   buf_ins_rows(b, r + 1, total - 1);
@@ -332,7 +332,7 @@ int op_join(Vi *v, int n, bool spaces) {
     int s = 0, space = 0;
     while (spaces && s < l->len && blank(l->c[s].ch)) s++;
     if (spaces && s < l->len && l->c[s].ch != ')' && out.len != 0 && e1 != '\t' && e1 != ' ') space = 1;
-    if (out.len + space + l->len - s > BUF_COLS) return v->full = true, EV_BELL;
+    if (out.len + space + l->len - s > BUF_COLS) return v->full = FULL_ROW, EV_BELL;
     col = out.len;
     lost[t] = s - space;
     moved_by[t] = out.len - lost[t];
@@ -377,7 +377,7 @@ int op_replace(Vi *v, int ch, int n) {
   Pos from = v->cur;
   if (v->cur.c + n > l->len) return EV_BELL;
   if (ch == K_ENTER) { // the letters go and the row breaks there
-    if (b->n >= BUF_ROWS) return v->full = true, EV_BELL;
+    if (b->n >= BUF_ROWS) return v->full = FULL_PAGE, EV_BELL;
     v->uforce = true;
     undo_save(v, v->cur.r, 1, -1);
     buf_del(b, v->cur.r, v->cur.c, n);

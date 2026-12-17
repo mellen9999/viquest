@@ -111,7 +111,7 @@ static bool addsub(Vi *v, int r, int col, int length, bool vis, bool line, bool 
   memcpy(out + o, num, (size_t)k);
   o += k;
   if (linelen - todel + o > BUF_COLS) {
-    v->full = true;
+    v->full = FULL_ROW;
     *ev |= EV_BELL;
     return false;
   }

@@ -446,7 +446,7 @@ static int move(Vi *v, int l1, int l2, int dest) {
 static int copy(Vi *v, int l1, int l2, int dest) {
   Buf *b = &v->buf;
   int num = l2 - l1 + 1;
-  if (b->n + num > BUF_ROWS) return v->full = true, EV_BELL;
+  if (b->n + num > BUF_ROWS) return v->full = FULL_PAGE, EV_BELL;
   mark_span(v, (Pos){dest, 0}, (Pos){dest + num - 1, 0});
   undo_open(v);
   undo_save(v, dest, 0, num);
@@ -733,7 +733,7 @@ static int sub(Vi *v, Cmd *c, char **next) {
   }
   if (!find_read(v->spat)) return gap(v);
   if (typed[0] == '\\' && typed[1] == '=') return gap(v); // an expression
-  if (!tilde(v, typed, text)) return v->full = true, EV_BELL;
+  if (!tilde(v, typed, text)) return v->full = FULL_ROW, EV_BELL;
 
   int dummy, chk = writes(text, &(Line){0}, &(Groups){{0}, {0}}, (int[OUT_MAX]){0}, &dummy);
   if (!chk) return gap(v);
@@ -759,16 +759,16 @@ static int sub(Vi *v, Cmd *c, char **next) {
     int rows = 1, width = 0, copied = 0;
     for (int i = 0; i < ns; i++) {
       int n;
-      if (writes(text, &orig, &at[i], out, &n) < 0) return v->full = true, ev | EV_BELL;
+      if (writes(text, &orig, &at[i], out, &n) < 0) return v->full = FULL_ROW, ev | EV_BELL;
       width += at[i].m[0] - copied;
       for (int k = 0; k < n; k++) {
         if (out[k] >= 0) width++;
-        else if (width > BUF_COLS) return v->full = true, ev | EV_BELL;
+        else if (width > BUF_COLS) return v->full = FULL_ROW, ev | EV_BELL;
         else rows++, width = 0;
       }
       copied = at[i].e[0];
     }
-    if (width + len - copied > BUF_COLS || b->n + rows - 1 > BUF_ROWS) return v->full = true, ev | EV_BELL;
+    if (width + len - copied > BUF_COLS || b->n + rows - 1 > BUF_ROWS) return v->full = b->n + rows - 1 > BUF_ROWS ? FULL_PAGE : FULL_ROW, ev | EV_BELL;
     Line now = {.hit = orig.hit};
     copied = 0;
     for (int i = 0; i < ns; i++) {

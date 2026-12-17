@@ -83,7 +83,7 @@ void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, 
   if (v->reg == REG_HOLE || v->reg == REG_COLON || v->reg == REG_SLASH || v->reg == REG_DOT) return; // the last three are read only: see run
   int named = v->reg == REG_QUOTE ? 0 : v->reg; // "" typed out writes to register 0
   if (named != REG_NONE) {
-    if (!(v->reg_up ? append(v, named, data, len, rows, kind) : store(v, named, data, len, rows, kind))) v->full = true; // vim's registers have no end
+    if (!(v->reg_up ? append(v, named, data, len, rows, kind) : store(v, named, data, len, rows, kind))) v->full = FULL_REG; // vim's registers have no end
     v->reg_last = named;
   }
   if (!cut) {

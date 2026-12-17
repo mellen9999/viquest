@@ -63,7 +63,7 @@ static int reindent(Vi *v, bool less, int lastc) {
   int ind = 0;
   while (ind < l->len && l->c[ind].ch == ' ') ind++;
   int want = none ? 0 : !less ? (ind / SHIFT_W + 1) * SHIFT_W : ind % SHIFT_W ? ind / SHIFT_W * SHIFT_W : ind > SHIFT_W ? ind - SHIFT_W : 0;
-  if (l->len - ind + want > BUF_COLS) return v->full = true, EV_BELL;
+  if (l->len - ind + want > BUF_COLS) return v->full = FULL_ROW, EV_BELL;
   save(v);
   buf_del(b, p->r, 0, ind);
   for (int i = 0; i < want; i++) buf_ins(b, p->r, 0, (Cell){' ', 0, 0});
@@ -101,7 +101,7 @@ static int type(Vi *v, int k) {
       ins_over(v, (uint8_t)l->c[p->c].ch);
       l->c[p->c].ch = (char)k;
     } else {
-      if (!buf_ins(b, p->r, p->c, (Cell){(char)k, 0, 0})) return v->full = true, EV_BELL;
+      if (!buf_ins(b, p->r, p->c, (Cell){(char)k, 0, 0})) return v->full = FULL_ROW, EV_BELL;
       if (over) ins_over(v, 0);
     }
     p->c++;
@@ -110,7 +110,7 @@ static int type(Vi *v, int k) {
     for (int c = 0; c < p->c; c++)
       if (l->c[c].ch == '\t') return v->gap = true, EV_BELL;
     int n = 8 - p->c % 8;
-    if (l->len + n - (over && p->c < l->len) > BUF_COLS) return v->full = true, EV_BELL;
+    if (l->len + n - (over && p->c < l->len) > BUF_COLS) return v->full = FULL_ROW, EV_BELL;
     save(v);
     if (over && p->c < l->len) ins_over(v, (uint8_t)l->c[p->c].ch), l->c[p->c++].ch = ' ', n--;
     for (; n > 0; n--) {
@@ -119,7 +119,7 @@ static int type(Vi *v, int k) {
     }
   } else if (k == K_ENTER) {
     save(v);
-    if (!buf_split(b, p->r, p->c)) return v->full = true, EV_BELL;
+    if (!buf_split(b, p->r, p->c)) return v->full = FULL_PAGE, EV_BELL;
     if (over) push(v, 0), push(v, 0); // R writes over no letter with an enter (ins_eol, open_line)
     mark_rows(v, p->r + 1, INT16_MAX, 1, 0); // the marks on the row stay on it, even those past the break
     undo_forget_line(v); // a row came: U has none to put back (open_line)
@@ -155,7 +155,7 @@ static int type(Vi *v, int k) {
         v->uforce = true;
         return EV_CHANGED | EV_MOVED;
       }
-      if (!buf_join(b, p->r - 1)) return v->full = true, EV_BELL;
+      if (!buf_join(b, p->r - 1)) return v->full = FULL_ROW, EV_BELL;
       mark_cols(v, p->r, -1, len, 0);
       mark_rows(v, p->r, p->r, MARK_GONE, -1);
       *p = (Pos){p->r - 1, len};
@@ -227,7 +227,7 @@ int ins_begin(Vi *v, int cmd, int n) {
     break;
   case 'o': case 'O':
     undo_save(v, v->cur.r + (cmd == 'o'), 0, -1);
-    if (!buf_ins_rows(b, v->cur.r + (cmd == 'o'), 1)) return v->full = true, vi_finish(v, EV_BELL);
+    if (!buf_ins_rows(b, v->cur.r + (cmd == 'o'), 1)) return v->full = FULL_PAGE, vi_finish(v, EV_BELL);
     mark_rows(v, v->cur.r + (cmd == 'o'), INT16_MAX, 1, 0);
     undo_forget_line(v);
     v->cur = (Pos){v->cur.r + (cmd == 'o'), 0};
@@ -277,7 +277,7 @@ static int ins_paste(Vi *v, int k) {
   // register named by a letter or a digit nvim writes as it is, and one of many rows it pours as P does
   bool named = k != '"';
   if (i == REG_SMALL || (named && i >= 0 && v->regs[i].rows > 1)) return v->gap = true, EV_BELL;
-  if (len < 0 || len > AHEAD_MAX - v->ahead_n) return v->full = true, EV_BELL;
+  if (len < 0 || len > AHEAD_MAX - v->ahead_n) return v->full = FULL_PLAY, EV_BELL;
   for (int j = 0; j < len; j++)
     if (!(keys[j] >= 32 && keys[j] <= 126) && keys[j] != K_NL && (keys[j] != K_BS || as_is || named)) return v->gap = true, EV_BELL;
   for (int j = len - 1; j >= 0; j--) v->ahead[v->ahead_n++] = (uint8_t)keys[j]; // they come next, before anything else waiting
@@ -323,7 +323,7 @@ int ins_key(Vi *v, int k) {
     if (v->ins_cmd == 'o' || v->ins_cmd == 'O') { // vim types an enter at the end of the row, then the text again
       save(v);
       if (!buf_ins_rows(&v->buf, v->cur.r + 1, 1)) {
-        v->full = true;
+        v->full = FULL_PAGE;
         break;
       }
       mark_rows(v, v->cur.r + 1, INT16_MAX, 1, 0);
@@ -366,7 +366,7 @@ int ins_again(Vi *v, int cmd, int count, bool no_esc, int tail) {
   int n = v->li_n, last = 0;
   if (n && (v->li[n - 1] == '0' || v->li[n - 1] == '^') && (no_esc || (v->li[0] == K_CTRL_D && count > 1))) last = v->li[--n];
   long len = (cmd != 0) + (long)count * (n + (last == '0' ? 4 : last ? 2 : 0)) + !no_esc + (tail != 0);
-  if (len > AHEAD_MAX - v->ahead_n) return v->full = true, EV_BELL;
+  if (len > AHEAD_MAX - v->ahead_n) return v->full = FULL_PLAY, EV_BELL;
   uint8_t *a = v->ahead; // read from the top down: the first key goes on last
   if (tail) a[v->ahead_n++] = (uint8_t)tail;
   if (!no_esc) a[v->ahead_n++] = K_ESC;

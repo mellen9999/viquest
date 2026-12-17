@@ -206,7 +206,14 @@ static void play_key(Game *g, int k) {
     else if (k >= 'A' && k <= 'Z') game_say(g, "%c is chalked here, and it lasts: `%c flies back from any room.", k, k);
     else game_say(g, "this spot is where `` leads back to now.");
   }
-  if (g->vi.full) game_say(g, "the page is full. nothing more fits here.");
+  static const char *const full[] = {
+    [FULL_ROW] = "this row is full. nothing more fits on it.",
+    [FULL_PAGE] = "the page is full. nothing more fits here.",
+    [FULL_REEL] = "the reel is full. it keeps no more strokes.",
+    [FULL_REG] = "that bottle is full. it keeps what it had.",
+    [FULL_PLAY] = "that is too many strokes to play at once.",
+  };
+  if (g->vi.full) game_say(g, "%s", full[g->vi.full]); // what had no room is named: a full row is not a full page
   bool gap = g->vi.gap; // vim's, and left out for good or for now: the line makes no promise
   if (gap) game_say(g, "that stroke is vim's, and this land has not learned it.");
   switch (g->vi.miss) {

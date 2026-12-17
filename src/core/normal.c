@@ -112,7 +112,7 @@ static int tape_stop(Vi *v) {
   int i = v->taping;
   v->taping = -1;
   int n = v->tape_n - !v->norm_depth; // less the q that stopped it, when that was typed: one in :normal is not kept
-  if (v->tape_full || !reg_tape(v, i, v->tape_up, v->tape, n < 0 ? 0 : n)) return v->full = true, vi_finish(v, EV_BELL);
+  if (v->tape_full || !reg_tape(v, i, v->tape_up, v->tape, n < 0 ? 0 : n)) return v->full = FULL_REEL, vi_finish(v, EV_BELL);
   return vi_finish(v, EV_REEL);
 }
 
@@ -142,7 +142,7 @@ static int play_line(Vi *v, int n) {
     keys[len++] = (unsigned char)*s;
   }
   keys[len++] = K_NL;
-  if ((long)len * n > AHEAD_MAX - v->ahead_n) return v->full = true, vi_finish(v, EV_BELL);
+  if ((long)len * n > AHEAD_MAX - v->ahead_n) return v->full = FULL_PLAY, vi_finish(v, EV_BELL);
   while (n-- > 0)
     for (int j = len - 1; j >= 0; j--) v->ahead[v->ahead_n++] = (uint8_t)keys[j];
   return vi_finish(v, 0);
@@ -152,7 +152,7 @@ static int play_line(Vi *v, int n) {
 static int play_dot(Vi *v, int n) {
   v->played = '.';
   if (v->li_has <= 0) return v->gap |= v->li_has < 0, vi_finish(v, EV_BELL); // none yet (E29), or too long to keep
-  if ((long)v->li_n * n > AHEAD_MAX - v->ahead_n) return v->full = true, vi_finish(v, EV_BELL);
+  if ((long)v->li_n * n > AHEAD_MAX - v->ahead_n) return v->full = FULL_PLAY, vi_finish(v, EV_BELL);
   while (n-- > 0)
     for (int j = v->li_n - 1; j >= 0; j--) v->ahead[v->ahead_n++] = v->li[j];
   return vi_finish(v, 0);
@@ -174,7 +174,7 @@ static int play(Vi *v, int k) {
   int keys[AHEAD_MAX];
   int len = reg_keys(v, i, keys, AHEAD_MAX);
   if (len == -1) return vi_finish(v, EV_BELL);
-  if (len < 0 || (long)len * n > AHEAD_MAX - v->ahead_n) return v->full = true, vi_finish(v, EV_BELL);
+  if (len < 0 || (long)len * n > AHEAD_MAX - v->ahead_n) return v->full = FULL_PLAY, vi_finish(v, EV_BELL);
   while (n-- > 0)
     for (int j = len - 1; j >= 0; j--) v->ahead[v->ahead_n++] = (uint8_t)keys[j];
   return vi_finish(v, 0);
@@ -1059,7 +1059,7 @@ static bool failed(int ev, int k, bool writing) {
 // half typed, it gets an esc, or ^C on a line, as vim's typeahead gives then. a selection stays open
 int vi_norm(Vi *v, const char *keys) {
   int base = v->ahead_n, len = (int)strlen(keys), ev = 0;
-  if (len > AHEAD_MAX - base) return v->full = true, EV_BELL;
+  if (len > AHEAD_MAX - base) return v->full = FULL_PLAY, EV_BELL;
   for (int j = len - 1; j >= 0; j--) v->ahead[v->ahead_n++] = (uint8_t)keys[j];
   for (int n = 0; v->ahead_n > base; n++) {
     if (n == PLAY_MAX) { // it plays itself and never fails
