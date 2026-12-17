@@ -4738,8 +4738,6 @@ abc\nx	0,1	:s/^/!/g<CR>	!abc\nx	0,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/X/<CR> u	  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/X/<CR> 2G:s/z/\r/<CR> u	  abX def\nxyz abc\n  abc abc\nend\nab_c (x)	1,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/\(a\)/X/<CR>	  Xbc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
-  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/\n/<CR>	   bc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
-  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/\t/<CR>	  	bc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,3
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/x\\y/<CR>	  x\ybc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/x\/y/<CR>	  x/ybc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/a/x\&y&/<CR>	  x&yabc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
@@ -4941,8 +4939,7 @@ abc\nx	0,1	:s/^/!/g<CR>	!abc\nx	0,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:g/a/<C-v>|<CR>	  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	4,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:norm<Space>i<C-v><CR>z<CR>	  abc\nz def\nxyz abc\n  abc abc\nend\nab_c (x)	1,0
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/<C-v><CR>/<CR>	  ab\n def\nxyz abc\n  abc abc\nend\nab_c (x)	1,1
-  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/\<C-v><CR>/<CR>	  ab
- def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
+  abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/c/\<C-v><CR>/<CR>	  ab def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/X<CR>	  X def\nxyz abc\n  abc abc\nend\nab_c (x)	0,2
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc<CR>	   def\nxyz abc\n  abc abc\nend\nab_c (x)	0,3
   abc def\nxyz abc\n  abc abc\nend\nab_c (x)	0,5	:s/abc/<CR>	   def\nxyz abc\n  abc abc\nend\nab_c (x)	0,3
@@ -145587,7 +145584,6 @@ a\n      \na b<'b('bb\n ))a 	1,4	4gJ @a R<F5>)<BS><CR><Esc> n .	a\n      a b<'b(
 )y("c(a( ) [\n(x)() \n       \n")( \n 	4,0	:0<CR> :-1y<Space>2<CR> 2:3pu!<CR> @q 1& @@ gp	)y("c(a( ) [\n)y("c(a( ) [\n(x)() \n(x)() \n       \n")( \n 	3,0
   c(cc-\n-\n   	1,0	2W 1:s///e<Space>1<CR> gJ 1g& qq :.,+1ka<CR> :g!/\s\+/j<CR> 2@b v l U :.,$v/$/s/<lt>a>_/\//<CR>	  c(cc-\n-	1,0
 \n<\n])( > )((y(] \n(y <y()a)] {{	2,12	:y<Space>b<CR> y1| @: 1& :?<lt>a>?co0<CR> :4,5sI<CR> :$&&<CR>	\n<\n])( > )((y(] \n(y <y()a)] {{	2,0
-   ' b\n\nxc'  >' "cb \n(  b"  a'	0,2	2R<F5><BS><Space><BS>))<BS>(<Esc> @a 1gU3?.?<CR> 1guu :?\s\+)?s//-/<Space>2<CR> g~10| 1:norm<Space>vj<CR> c<C-v>0|<F5>y<Esc> 2@@ :$norm<Space>~n<CR>	 |yxc'  >' "cb \n(  b"  a'	1,1
 	0,0	@: g& g~<C-v>3aw :-1g/\>/j<CR>		0,0
 c1\n	1,0	qW :/\[/g/[x]/d<CR> 2i<Space>x<BS>"<Esc> 1R<Esc>	c1\n " "	1,2
 \n      \n\n\n	0,0	1gi<F5>a<Esc> @@ @: mb 1@b @: d<Space> :.,+0s/\l)/&\r\L/gg<Esc> T)	\n      \n\n\n	0,0

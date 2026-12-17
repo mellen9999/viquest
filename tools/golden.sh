@@ -27,8 +27,13 @@ fi
 { printf 'local cases = [==[\n'; cat "$cases"; printf ']==]\n'; cat tools/golden.lua; } | oracle > test/golden.txt.tmp
 want=$(grep -vc '^#' "$cases")
 rm -f "$cases"
+# vim's last line says it reached the last case, and how many answers it could not write down
+left=$(tail -n 1 test/golden.txt.tmp | sed -n 's/^# left out \([0-9][0-9]*\)$/\1/p')
+[ -n "$left" ] || { echo "golden: vim stopped before the last case" >&2; exit 1; }
+sed '$d' test/golden.txt.tmp > test/golden.txt.tmp2
+mv test/golden.txt.tmp2 test/golden.txt.tmp
 got=$(wc -l < test/golden.txt.tmp)
-[ "$want" = "$got" ] || { echo "golden: asked $want cases, vim answered $got" >&2; exit 1; }
+[ "$want" = "$((got + left))" ] || { echo "golden: asked $want cases, vim answered $got and left out $left" >&2; exit 1; }
 if [ -n "$seed" ]; then
   said=$(build/debug/viquest-test test/golden.txt.tmp | grep -a '^FAIL\|^golden' | cut -c1-400 | head -40)
   rm -f test/golden.txt.tmp

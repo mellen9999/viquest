@@ -15,6 +15,7 @@ local feed = function(keys)
   vim.cmd('silent! execute "normal ' .. keys:gsub('[\\"<]', '\\%0') .. '"')
   vim.o.undolevels = 1000
 end
+local left = 0 -- answers that could not be written down
 for line in cases:gmatch('[^\n]+') do
   local text, r, c, keys = line:match('^(.-)\t(%d+),(%d+)\t(.+)$')
   if text and line:sub(1, 1) ~= '#' then
@@ -67,14 +68,18 @@ for line in cases:gmatch('[^\n]+') do
     end
     local cur = vim.api.nvim_win_get_cursor(0)
     local out = table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), '\\n')
-    io.write(line, '\t', out, '\t', cur[1] - 1, ',', cur[2])
     -- a selection left open is part of the answer: its kind and where it began. then it is closed, for the next case
-    local mode = vim.fn.mode()
+    local mode, lit = vim.fn.mode(), ''
     if mode == 'v' or mode == 'V' or mode == '\22' then
       local at = vim.fn.getpos('v')
-      io.write(',', mode == '\22' and 'b' or mode, ',', at[2] - 1, ',', at[3] - 1)
+      lit = ',' .. (mode == '\22' and 'b' or mode) .. ',' .. at[2] - 1 .. ',' .. at[3] - 1
       vim.cmd('silent! execute "normal! \\<Esc>"')
     end
-    io.write('\n')
+    -- a row that holds a tab, a line feed or a nul cannot be written down here: a line of this file is one case, with
+    -- tabs between its parts, and its reader stops at a nul
+    if out:find('[%z\t\n]') then left = left + 1
+    else io.write(line, '\t', out, '\t', cur[1] - 1, ',', cur[2], lit, '\n') end
   end
 end
+-- the last line: every case was reached, and this many answers were left out. tools/golden.sh takes it off again
+io.write('# left out ', left, '\n')

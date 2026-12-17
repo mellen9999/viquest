@@ -101,11 +101,13 @@ static void test_golden(const char *path) {
       *tab = 0;
       p = tab + 1;
     }
-    if (k != 4) continue;
-    int r, c, er, ec, ar = 0, ac = 0, got_n;
+    int r, c, er, ec, ar = 0, ac = 0, got_n = 0;
     char mode = 0; // a selection left open: its kind and where it began
-    if (sscanf(fld[1], "%d,%d", &r, &c) != 2 || (got_n = sscanf(fld[4], "%d,%d,%c,%d,%d", &er, &ec, &mode, &ar, &ac)) < 2) continue;
-    if (got_n != 2 && got_n != 5) continue;
+    bool whole = k == 4 && sscanf(fld[1], "%d,%d", &r, &c) == 2 && ((got_n = sscanf(fld[4], "%d,%d,%c,%d,%d", &er, &ec, &mode, &ar, &ac)) == 2 || got_n == 5);
+    if (!whole) { // a file cut short or written over is no answer key
+      CHECK(!*line, "golden: a line that is no case: %.60s", line);
+      continue;
+    }
     bool odd = false;
     load_text(&v, fld[0]);
     v.cur = (Pos){r, c};
