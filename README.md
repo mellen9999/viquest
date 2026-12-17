@@ -116,4 +116,6 @@ make golden    # ask vim again
 make static    # one static binary at ./viquest
 ```
 
+`CC`, `CFLAGS` and `LDFLAGS` are taken as given. with none, a build is hardened where the compiler knows how: checked copies, a guarded stack, full relro.
+
 `src/core` is the whole game with no io: keys in, a 60x20 grid of glyphs out. `src/tty` is the terminal. `data/*.scr` are the rooms: a map and, under it, a tag layer saying what each cell is. the head of `data/10-start.scr` explains every line a room can have, and every script in `tools/` says at its head what it does. to try a room by hand there is `build/debug/viquest-test play`, `solve`, `beam` and `run`: run one bare and it says what it wants.

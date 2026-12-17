@@ -22,7 +22,12 @@ WARN := -Wall -Wextra -Wshadow -Wvla -Wstrict-prototypes
 # asked once, and only by a target that builds for the tests
 SAN = $(eval SAN := $(shell mkdir -p build && echo 'int main(void) { return 0; }' | $(CC) -fsanitize=address,undefined -x c -o build/san - 2>/dev/null && echo -fsanitize=address,undefined))$(SAN)
 DEBUG = -O1 -g -Werror $(SAN) -fno-omit-frame-pointer
-CFLAGS ?= -O2
+# with no flags given, a build is hardened as a distro's own flags would harden it, where the compiler and the
+# linker know how: checked copies, a guarded stack, nothing left writable that the loader can seal. asked once
+HARD_C := -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -fstack-clash-protection
+HARD_LD := -Wl,-z,relro,-z,now
+HARD = $(eval HARD := $(shell mkdir -p build && echo 'int main(void) { return 0; }' | $(CC) -O2 -Werror $(HARD_C) -x c -o build/hard - $(HARD_LD) 2>/dev/null && echo yes))$(HARD)
+CFLAGS ?= -O2 $(if $(HARD),$(HARD_C))
 
 all: build/debug/viquest build/debug/viquest-test build/debug/viquest-pty
 
@@ -52,7 +57,7 @@ build/debug/viquest-pty: test/pty.c src/tty/tier.c src/tty/tier.h $(STAMP)
 
 build/release/viquest: $(CORE) $(TTY) $(GEN) $(HDR) $(STAMP)
 	@mkdir -p $(@D)
-	$(CC) $(NEED) $(WARN) $(CFLAGS) -o $@ $(CORE) $(TTY) $(GEN) $(LDFLAGS)
+	$(CC) $(NEED) $(WARN) $(CFLAGS) -o $@ $(CORE) $(TTY) $(GEN) $(if $(LDFLAGS),$(LDFLAGS),$(if $(HARD),$(HARD_LD)))
 
 release: build/release/viquest
 
