@@ -161,18 +161,21 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[i], "--selfcheck")) return selfcheck();
     if (!strcmp(argv[i], "--ascii")) ascii = true;
     else {
-      puts("viquest: a dungeon made of text. you move and fight with vi keys.\n\n"
-           "  viquest              play\n"
-           "  viquest --ascii      draw with plain ascii (also: VIQUEST_ASCII=1)\n"
-           "  viquest --selfcheck  prove this binary works, no terminal needed\n"
-           "  viquest --version\n\n"
-           "NO_COLOR=1 turns colour off. needs a terminal of 60x20 or more.\n"
-           "with no colour (NO_COLOR, or old glass: a vt100 to a vt520, a wyse 520):\n"
-           "a foe is in reverse, what is open, lit or yours to take is underlined,\n"
-           "and you are its cursor.\n"
-           "the game saves itself to $XDG_STATE_HOME/viquest/save,\n"
-           "or ~/.local/state/viquest/save."); // no line past 79: old glass is 80 wide, and many a one does not wrap
-      return strcmp(argv[i], "--help") && strcmp(argv[i], "-h") ? 2 : 0; // asked for: 0. a word it does not know: 2
+      bool asked = !strcmp(argv[i], "--help") || !strcmp(argv[i], "-h"); // asked for: 0. a word it does not know: 2
+      if (!asked) fprintf(stderr, "viquest: no such option: %.40s\n\n", argv[i]);
+      fputs("viquest: a dungeon made of text. you move and fight with vi keys.\n\n"
+            "  viquest              play\n"
+            "  viquest --ascii      draw with plain ascii (also: VIQUEST_ASCII=1)\n"
+            "  viquest --selfcheck  prove this binary works, no terminal needed\n"
+            "  viquest --version\n\n"
+            "NO_COLOR=1 turns colour off. needs a terminal of 60x20 or more.\n"
+            "with no colour (NO_COLOR, or old glass: a vt100 to a vt520, a wyse 520):\n"
+            "a foe is in reverse, what is open, lit or yours to take is underlined,\n"
+            "and you are its cursor.\n"
+            "the game saves itself to $XDG_STATE_HOME/viquest/save,\n"
+            "or ~/.local/state/viquest/save.\n", // no line past 79: old glass is 80 wide, and many a one does not wrap
+            asked ? stdout : stderr);
+      return asked ? 0 : 2;
     }
   }
   if (!isatty(STDIN_FILENO) || !isatty(STDOUT_FILENO)) {

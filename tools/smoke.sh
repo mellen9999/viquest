@@ -198,6 +198,12 @@ n=$((n + 1))
 rc=0
 "$BIN" --nonsense >/dev/null 2>&1 || rc=$?
 [ "$rc" = 2 ] || { echo "smoke FAIL: a flag it does not know should exit 2, got $rc" >&2; exit 1; }
+n=$((n + 1)) # a slip of the hand is named, where errors go, and the help comes after it: a script that reads the output gets none
+"$BIN" --nonsense 2>&1 >/dev/null | head -n 1 | grep -q -- '--nonsense' || { echo "smoke FAIL: a flag it does not know is not named first" >&2; exit 1; }
+n=$((n + 1))
+[ -z "$("$BIN" --nonsense 2>/dev/null)" ] || { echo "smoke FAIL: a flag it does not know prints to the output" >&2; exit 1; }
+n=$((n + 1))
+if "$BIN" --nonsense 2>&1 | grep -q '.\{80\}'; then echo "smoke FAIL: a flag it does not know prints a line too wide for a screen of 80" >&2; exit 1; fi
 n=$((n + 1))
 "$BIN" --selfcheck | grep -q 'selfcheck: ok' || { echo "smoke FAIL: --selfcheck" >&2; exit 1; }
 
