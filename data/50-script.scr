@@ -50,7 +50,7 @@ tag
 door 2 slay
 chest quill
 lock now open
-proof 4 2 9 w<CR>G2wio<Esc>$
+proof 4 2 10 w<CR><CR>G2wio<Esc>$
 
 screen page3
 title the margin

@@ -70,7 +70,7 @@ replay G<CR>
 # under the land: the scriptorium
 replay $
 replay Gwdw$
-replay w<CR>G2wio<Esc>$
+replay w<CR><CR>G2wio<Esc>$
 replay 2jean<Esc>3jA<Space>open<Esc>jIit<Space><Esc>G
 # the torn leaf is where the ways part: west for the sigil, east for the chart, then on south
 replay 4j0

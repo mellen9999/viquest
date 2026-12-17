@@ -258,6 +258,14 @@ void game_key(Game *g, int k) {
         break;
       }
     }
+    if (g->card == CARD_ITEM) { // and so has the card of an item that brings more rows of keys than one page holds
+      int rows = 0;
+      for (int i = 0; i < SK_N; i++) rows += key_item[i] == g->card_arg;
+      if (g->card_at + ITEM_ROWS < rows) {
+        g->card_at += ITEM_ROWS;
+        break;
+      }
+    }
     g->state = ST_PLAY;
     if (g->card == CARD_DEAD) { // back to the door of this place, three hearts
       g->hearts = START_HEARTS;

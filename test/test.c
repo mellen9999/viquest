@@ -1291,6 +1291,35 @@ static void test_cards(void) {
       CHECK(s.px[r][4].ch == ' ' && s.px[r][SCR_W - 5].ch == ' ', "card: the %s's card has text against its edge in row %d", item_name[it], r);
     }
     CHECK(rows >= 3, "card: the %s's card was not found on the screen", item_name[it]);
+    // every row of keys the item brings is told, on this page or the next: none is dropped without a word
+    int told = 0, has = 0, pages = 0;
+    for (; g.state == ST_CARD && pages < 8; pages++) {
+      game_draw(&g, &s);
+      int more = 0;
+      for (int i = 0; i < SK_N; i++)
+        if (key_item[i] == it && key_help[i][0] && card_says(&s, key_help[i])) told++, more++;
+      CHECK(card_says(&s, "you found the") && (more || !pages), "card: page %d of the %s's card says nothing new", pages + 1, item_name[it]);
+      game_key(&g, K_ENTER);
+      CHECK(card_says(&s, "enter more") == (g.state == ST_CARD), "card: page %d of the %s's card promises more and has none, or has more and does not say", pages + 1, item_name[it]);
+    }
+    for (int i = 0; i < SK_N; i++) has += key_item[i] == it && key_help[i][0];
+    CHECK(g.state == ST_PLAY && told == has, "card: the %s's card told %d of its %d rows of keys", item_name[it], told, has);
+  }
+  // in its own room, no page of a chest's card ends on the rule under the room: an edge drawn over an edge
+  game_init(&g);
+  int rooms = g.w.n;
+  for (int i = 0; i < rooms; i++) {
+    if (g.w.scr[i].chest < 0) continue;
+    in_room(g.w.scr[i].name, "");
+    g.state = ST_CARD, g.card = CARD_ITEM, g.card_arg = g.w.scr[i].chest, g.card_at = 0;
+    for (int page = 1; g.state == ST_CARD && page < 8; page++) {
+      game_draw(&g, &s);
+      int foot = -1;
+      for (int r = 0; r < SCR_H; r++)
+        if (s.px[r][3].ch == G_BL) foot = r;
+      CHECK(foot > 0 && s.px[foot][0].ch == G_V, "card: page %d of the %s's card in %s ends on a rule (row %d)", page, item_name[g.card_arg], g.w.scr[i].name, foot);
+      game_key(&g, K_ENTER);
+    }
   }
 }
 

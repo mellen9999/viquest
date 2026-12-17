@@ -5,7 +5,7 @@
 #include <string.h>
 
 enum { MAP_R = 3, MAP_C = 1, MAP_W = RM_COLS, LAST = SCR_H - 1 };
-enum { MINI_W = 17, MINI_C = SCR_W - 1 - MINI_W, CARD_LINES = 9 };
+enum { MINI_W = 17, MINI_C = SCR_W - 1 - MINI_W, CARD_LINES = 1 + 2 * ITEM_ROWS };
 
 // how this screen shares the picture: the room on top, then the log, and beside the log the map
 // when the room leaves it the rows. an arena is 7 rows; a tall page takes the pane whole
@@ -373,8 +373,10 @@ static void box(Screen *s, int top, int h) {
 }
 
 // a box of text. the first line is the headline
-static void card(Screen *s, const char lines[][52], int n, const char *go) {
+// rule: the row of the rule under the room, -1 none. a card that would end on it is a row taller: no edge over an edge
+static void card(Screen *s, const char lines[][52], int n, const char *go, int rule) {
   int top = MAP_R, h = n + 4;
+  if (top + h - 1 == rule) h++;
   box(s, top, h);
   for (int i = 0; i < n; i++) text(s, top + 1 + i, 5, lines[i], i ? C_WHITE : C_YELLOW, i ? 0 : A_BOLD);
   text(s, top + h - 2, SCR_W - 5 - (int)strlen(go), go, C_GREEN, A_BOLD);
@@ -420,18 +422,22 @@ static void mapcard(const Game *g, Screen *s) {
   text(s, LAST - 1, SCR_W - 8, "enter", C_GREEN, A_BOLD);
 }
 
-static void cards(const Game *g, Screen *s) {
+static void cards(const Game *g, Screen *s, int rule) {
   char l[CARD_LINES][52] = {{0}};
   int n = 0;
   const char *go = "enter";
   switch (g->card) {
   case CARD_ITEM:
     snprintf(l[n++], 52, "you found the %s. %s.", item_name[g->card_arg], item_blurb[g->card_arg]);
-    for (int i = 0; i < SK_N && n + 2 <= CARD_LINES; i++)
-      if (key_item[i] == g->card_arg) {
-        snprintf(l[n++], 52, "%s", key_keys[i]);
-        snprintf(l[n++], 52, "  %.48s", key_help[i]);
+    for (int i = 0, skip = g->card_at; i < SK_N; i++) {
+      if (key_item[i] != g->card_arg || skip-- > 0) continue;
+      if (n + 2 > CARD_LINES) { // more rows than a page holds: enter turns to the next
+        go = "enter more";
+        break;
       }
+      snprintf(l[n++], 52, "%s", key_keys[i]);
+      snprintf(l[n++], 52, "  %.48s", key_help[i]);
+    }
     break;
   case CARD_HEART:
     snprintf(l[n++], 52, "a heart.");
@@ -453,7 +459,7 @@ static void cards(const Game *g, Screen *s) {
     snprintf(l[n++], 52, "deaths %d   hearts %d", g->deaths, g->max_hearts);
     break;
   }
-  card(s, l, n, go);
+  card(s, l, n, go, rule);
 }
 
 static void title(const Game *g, Screen *s) {
@@ -483,7 +489,7 @@ void game_draw(const Game *g, Screen *s) {
   frame(s);
   if (!playing) {
     title(g, s);
-    if (g->state == ST_CARD) cards(g, s);
+    if (g->state == ST_CARD) cards(g, s, -1);
     return;
   }
   if (g->state == ST_CARD && (g->card == CARD_KEYS || g->card == CARD_MAP)) { // these take the whole picture
@@ -497,5 +503,5 @@ void game_draw(const Game *g, Screen *s) {
   if (l.mini) minimap(g, s, l.rule_lo + 1, MINI_C + 2, LAST - 1 - l.rule_lo, MINI_W - 2);
   logpane(g, s, l);
   hud(g, s);
-  if (g->state == ST_CARD) cards(g, s);
+  if (g->state == ST_CARD) cards(g, s, l.rule_lo);
 }

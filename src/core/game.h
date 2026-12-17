@@ -9,7 +9,7 @@
 enum { MAX_THING = 64, START_HEARTS = 3, FLOW_GAP = 6, FLOW_HEAL = 3, SPIT_AT = 3, SAVE_MAX = 8192 };
 enum { ST_TITLE, ST_PLAY, ST_CARD, ST_QUIT };
 enum { CARD_ITEM, CARD_HEART, CARD_DEAD, CARD_END, CARD_KEYS, CARD_NEW, CARD_MAP };
-enum { CODEX_ROWS = SCR_H - 6 }; // keys on one page of the codex
+enum { CODEX_ROWS = SCR_H - 6, ITEM_ROWS = 4 }; // keys on one page of the codex, and rows of keys on one page of an item's card
 enum { MSG_N = 8, MSG_PLAIN = 0, MSG_SHADE };
 
 typedef struct {
@@ -58,7 +58,7 @@ typedef struct {
 
 typedef struct {
   World w;
-  int state, card, card_arg;
+  int state, card, card_arg, card_at; // card_at: how many of an item's rows of keys the pages before this one told
   Vi vi;
   const Vi *before;    // vi as it was before this key, while the room may still turn the key away. NULL: it will not
   Thing th[MAX_THING]; // things on this screen, by cell id. 0 is unused

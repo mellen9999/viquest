@@ -970,6 +970,7 @@ static bool land(Game *g) {
     g->state = ST_CARD;
     g->card = CARD_ITEM;
     g->card_arg = d->chest;
+    g->card_at = 0;
     return true;
   case KD_HEART:
     g->heart_taken[g->scr] = true;
