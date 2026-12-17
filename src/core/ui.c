@@ -464,9 +464,10 @@ static void title(const Game *g, Screen *s) {
     " \\ V /| | (_| | |_| |  __/\\__ \\ |_ ",
     "  \\_/ |_|\\__, |\\__,_|\\___||___/\\__|",
     "            |_|                    "};
-  for (int i = 0; i < 6; i++) text(s, 4 + i, 12, logo[i], C_GREEN, A_BOLD);
   text(s, 12, 12, "a land made of text. you are the cursor.", C_WHITE, 0);
   text(s, 13, 12, "every key you press, the world moves once.", C_WHITE, 0);
+  if (g->state == ST_CARD) return; // a card asks its own question over this: the only keys on the screen are its own
+  for (int i = 0; i < 6; i++) text(s, 4 + i, 12, logo[i], C_GREEN, A_BOLD);
   int c = text(s, 16, 12, "enter", C_GREEN, A_BOLD);
   c = text(s, 16, c + 1, g->resumed ? "go on" : "start", C_WHITE, 0) + 3;
   if (g->resumed) {

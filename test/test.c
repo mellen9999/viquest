@@ -248,7 +248,8 @@ static void test_world(void) {
     CHECK(strstr(key_help[i], "ctrl"), "the first key written with ^ does not say that ^ is ctrl: %s", key_help[i]);
     break;
   }
-  for (int i = 0; i < IT_N; i++) CHECK(strlen(item_name[i]) + strlen(item_blurb[i]) <= 34, "item card headline too long: %s", item_name[i]);
+  // "you found the NAME. BLURB." in a card fifty wide, a space clear of each edge
+  for (int i = 0; i < IT_N; i++) CHECK(strlen(item_name[i]) + strlen(item_blurb[i]) <= 33, "item card headline too long: %s", item_name[i]);
   for (int z = 0; z < g.w.nzone; z++) { // a sigil for every sigil door, so no door can be left shut for want of one
     int sigils = 0, doors = 0;
     for (int i = 0; i < g.w.n; i++) {
@@ -1233,6 +1234,34 @@ static bool card_says(const Screen *s, const char *t) {
     if (strstr(row, t)) return true;
   }
   return false;
+}
+
+// a card that asks is the only thing on the screen naming a key, and no line of any card touches its edge
+static void test_cards(void) {
+  static Screen s;
+  game_init(&g);
+  g.resumed = true; // a saved hero waits
+  game_draw(&g, &s);
+  CHECK(card_says(&s, "go on") && card_says(&s, "new game"), "title: a saved hero is not offered to go on, or to start over");
+  game_key(&g, 'n');
+  game_draw(&g, &s);
+  CHECK(card_says(&s, "start over?") && card_says(&s, "y yes   enter no"), "title: n did not ask before throwing the hero away");
+  CHECK(!card_says(&s, "go on") && !card_says(&s, "quit") && !card_says(&s, "|_|"), "title: under the card that asks, the title still names its own keys, or its name pokes out from under it");
+  game_key(&g, K_ENTER);
+  game_draw(&g, &s);
+  CHECK(g.state == ST_TITLE && g.resumed && card_says(&s, "go on") && card_says(&s, "|_|"), "title: enter on the card did not go back to the title as it was");
+  for (int it = 0; it < IT_N; it++) {
+    in_room("hut", "");
+    g.state = ST_CARD, g.card = CARD_ITEM, g.card_arg = it;
+    game_draw(&g, &s);
+    int rows = 0;
+    for (int r = 0; r < SCR_H; r++) {
+      if (s.px[r][3].ch != G_V || s.px[r][SCR_W - 4].ch != G_V) continue; // a row of the card, between its edges
+      rows++;
+      CHECK(s.px[r][4].ch == ' ' && s.px[r][SCR_W - 5].ch == ' ', "card: the %s's card has text against its edge in row %d", item_name[it], r);
+    }
+    CHECK(rows >= 3, "card: the %s's card was not found on the screen", item_name[it]);
+  }
 }
 
 static void test_grid(void) {
@@ -3712,6 +3741,7 @@ int main(int argc, char **argv) {
     test_replay();
     test_save();
     test_save_old();
+    test_cards();
     test_fuzz(400000);
     test_save_fuzz(400);
   }
