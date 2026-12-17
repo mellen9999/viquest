@@ -501,6 +501,30 @@ static void test_save(void) {
   }
   game_init(&h);
   CHECK(game_save(&h, b, sizeof b) == 0, "save: a game not yet started was saved");
+  // the fullest save this world can write fits the file, and loads: every room seen and emptied, every door open,
+  // every zone's sigils and chart, every item, every mark in the room with the longest name, the longest numbers.
+  // one too long is not written at all, and the game would go on without a save and without a word
+  int wide = 0;
+  for (int i = 1; i < h.w.n; i++)
+    if (strlen(h.w.scr[i].name) > strlen(h.w.scr[wide].name)) wide = i;
+  h.scr = h.resp_scr = wide;
+  for (int k = 1; k <= MAX_DOOR; k++)
+    if (h.w.scr[wide].door[k].used) h.resp_door = k;
+  h.max_hearts = h.hearts = 40;
+  h.deaths = 2147483647;
+  h.items = (1u << IT_N) - 1;
+  h.ended = true;
+  for (int i = 0; i < h.w.n; i++) h.seen[i] = h.opened[i] = h.chest_taken[i] = h.heart_taken[i] = h.picked[i] = true, h.unlocked[i] = 0x7e;
+  for (int i = 0; i < h.w.nzone; i++) h.sigils[i] = 9, h.chart[i] = true;
+  for (int i = 0; i < 26; i++) h.warp[i] = (Warp){(int16_t)wide, BUF_ROWS - 1, 30000};
+  n = game_save(&h, a, sizeof a);
+  CHECK(n > 0, "save: the fullest save this world can write does not fit in %d bytes", SAVE_MAX);
+  static Game full;
+  game_init(&full);
+  CHECK(n > 0 && game_load(&full, a), "save: the fullest save does not load");
+  full.state = ST_PLAY;
+  room_enter(&full, full.resp_scr, full.resp_door);
+  CHECK(game_save(&full, b, sizeof b) == n && !strcmp(a, b), "save: the fullest save changes on waking");
 }
 
 // a save from before the grid still loads: its rooms count as seen, and the boots it holds bring the tally
