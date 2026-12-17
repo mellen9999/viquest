@@ -32287,3 +32287,50 @@ abc\nde\nfgh\n\nij	2,0	y0 gg d`]
 \n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,3g/^/norm<Space>u<CR>
 \n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,3norm<Space>u<CR>
 \n\nc[1\na{-.)  ,x1	1,0	G x gg x j u j u
+# yy and y_ go first to the column j and k aim for, on their own row too: a $ or g_ whose count found no rows left that column at the row's end, and yvy or y^Vy after it copies to there (nv_lineop, cursor_down)
+  b1.{a , ]	0,2	4D yvy p
+  b1.{a , ]	0,2	4D yvy P
+  b1.{a , ]	0,2	4$ yvy p
+  b1.{a , ]	0,2	4$ yvy P
+  b1.{a , ]	0,2	4D y<C-v>y p
+  b1.{a , ]	0,2	4$ y<C-v>y P
+  b1.{a , ]	0,2	4D yv_ p
+  b1.{a , ]	0,2	4$ yv_ P
+  b1.{a , ]	0,2	4D yvy h p
+  b1.{a , ]	0,2	3g_ yvy p
+  b1.{a , ]	0,2	3g_ yvy P
+  b1.{a , ]	0,2	4D 1yv1y p
+  b1.{a , ]	0,2	2$ yvy p
+  b1.{a , ]	0,2	4D yVy p
+  b1.{a , ]	0,2	4D 2yvy p
+  b1.{a , ]	0,2	4D "ayvy "ap
+  b1.{a , ]	0,2	4D yvy $ p
+  b1.{a , ]	0,2	4D l yvy p
+  b1.{a , ]	0,2	4D 0 yvy p
+  b1.{a , ]	0,2	4D yvy yvy p
+  b1.{a , ]	0,2	4$ yvy u p
+  b1.{a , ]	0,2	4D v y p
+  b1.{a , ]	0,2	4D Y p
+  b1.{a , ]	0,2	4D yy P
+  b1.{a , ]	0,2	4D dvd
+  b1.{a , ]	0,2	4$ cvc<F5>x<Esc>
+  b1.{a , ]	0,2	4$ yv$ p
+  b1.{a , ]	0,2	4D yvy .
+  b1.{a , ]	0,2	4D yv3_ p
+  b1.{a , ]	0,2	4$ d<C-v>d
+ab cd ef\nxy z	1,1	3$ yvy P
+ab cd ef\nxy z	1,1	3D yvy p
+ab cd ef\nxy z	1,1	3D k
+ab cd ef\nxy z	1,1	3D k yvy p
+ab cd ef\nxy z	1,1	3$ k yvy P
+ab cd ef\nxy z	1,1	2D yvy p
+ab cd ef\nxy z	1,1	3g_ yvy p
+ab cd ef\nxy z	1,1	3g_ k x
+ab cd ef\nxy z	1,1	3D yvk p
+ab cd ef\nxy z	1,1	3D y<C-v>k P
+ab cd ef\nxy z	1,1	3$ 2yvy p
+ab cd ef\nxy z	1,1	k 3$ yvy p
+ab cd ef\nxy z	1,1	k 2$
+ab cd ef\nxy z	1,1	k 3$ j yvy P
+ ) \n]]  b\n  b1.{a , ]	0,2	dVe 4D 1yv1y p
+ ) \n]]  b\n  b1.{a , ]	0,2	c<C-v>%<F5><BS><BS>,"<Esc> c2*<F5>ax<Space>(<Esc> dVe 4D 1yv1y v 2f<Space> p

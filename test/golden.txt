@@ -32224,6 +32224,52 @@ abc\nde\nfgh\n\nij	2,0	y0 gg d`]	e\nfgh\n\nij	0,0
 \n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	3,0
 \n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,3norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	3,0
 \n\nc[1\na{-.)  ,x1	1,0	G x gg x j u j u	\n\nc[1\na{-.)  ,x1	3,0
+  b1.{a , ]	0,2	4D yvy p	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	4D yvy P	  b1.{a , b1.{a , ]	0,9
+  b1.{a , ]	0,2	4$ yvy p	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	4$ yvy P	  b1.{a , b1.{a , ]	0,9
+  b1.{a , ]	0,2	4D y<C-v>y p	  bb1.{a , ]1.{a , ]	0,3
+  b1.{a , ]	0,2	4$ y<C-v>y P	  b1.{a , ]b1.{a , ]	0,2
+  b1.{a , ]	0,2	4D yv_ p	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	4$ yv_ P	  b1.{a , b1.{a , ]	0,9
+  b1.{a , ]	0,2	4D yvy h p	  b1.{a , b1.{a , ]	0,9
+  b1.{a , ]	0,2	3g_ yvy p	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	3g_ yvy P	  b1.{a , b1.{a , ]	0,9
+  b1.{a , ]	0,2	4D 1yv1y p	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	2$ yvy p	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	4D yVy p	  b1.{a , ]\n  b1.{a , ]	1,2
+  b1.{a , ]	0,2	4D 2yvy p	  b1.{a , ]	0,2
+  b1.{a , ]	0,2	4D "ayvy "ap	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	4D yvy $ p	  b1.{a , ]b1.{a , 	0,18
+  b1.{a , ]	0,2	4D l yvy p	  b1.{a , ]	0,3
+  b1.{a , ]	0,2	4D 0 yvy p	  b1.{a , ]	0,0
+  b1.{a , ]	0,2	4D yvy yvy p	  b1.{a , ]	0,2
+  b1.{a , ]	0,2	4$ yvy u p	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	4D v y p	  bb1.{a , ]	0,3
+  b1.{a , ]	0,2	4D Y p	  b1.{a , ]\n  b1.{a , ]	1,2
+  b1.{a , ]	0,2	4D yy P	  b1.{a , ]\n  b1.{a , ]	0,2
+  b1.{a , ]	0,2	4D dvd	  b1.{a , ]	0,2
+  b1.{a , ]	0,2	4$ cvc<F5>x<Esc>	  xb1.{a , ]	0,2
+  b1.{a , ]	0,2	4$ yv$ p	  bb1.{a , 1.{a , ]	0,10
+  b1.{a , ]	0,2	4D yvy .	  1.{a , ]	0,2
+  b1.{a , ]	0,2	4D yv3_ p	  b1.{a , ]	0,2
+  b1.{a , ]	0,2	4$ d<C-v>d	  	0,1
+ab cd ef\nxy z	1,1	3$ yvy P	ab cd ef\nxy y z	1,2
+ab cd ef\nxy z	1,1	3D yvy p	ab cd ef\nxyy  z	1,3
+ab cd ef\nxy z	1,1	3D k	ab cd ef\nxy z	0,7
+ab cd ef\nxy z	1,1	3D k yvy p	ab cd ef\nxy z	0,7
+ab cd ef\nxy z	1,1	3$ k yvy P	ab cd ef\nxy z	0,7
+ab cd ef\nxy z	1,1	2D yvy p	ab cd ef\nxyy  z	1,3
+ab cd ef\nxy z	1,1	3g_ yvy p	ab cd ef\nxyy  z	1,3
+ab cd ef\nxy z	1,1	3g_ k x	ab cd e\nxy z	0,6
+ab cd ef\nxy z	1,1	3D yvk p	ab cd eff\nx\nxy z	0,8
+ab cd ef\nxy z	1,1	3D y<C-v>k P	ab cd efb cd ef\nxy z    y z	0,1
+ab cd ef\nxy z	1,1	3$ 2yvy p	ab cd ef\nxy z	1,1
+ab cd ef\nxy z	1,1	k 3$ yvy p	ab cd ef\nxy z	1,3
+ab cd ef\nxy z	1,1	k 2$	ab cd ef\nxy z	1,3
+ab cd ef\nxy z	1,1	k 3$ j yvy P	ab cd ef\nxy z	1,3
+ ) \n]]  b\n  b1.{a , ]	0,2	dVe 4D 1yv1y p	  bb1.{a , 1.{a , ]	0,10
+ ) \n]]  b\n  b1.{a , ]	0,2	c<C-v>%<F5><BS><BS>,"<Esc> c2*<F5>ax<Space>(<Esc> dVe 4D 1yv1y v 2f<Space> p	  b1.{a , ]	0,9
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

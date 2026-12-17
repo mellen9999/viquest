@@ -702,7 +702,7 @@ static int run(Vi *v, int k, int cmd) {
     Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0, false, {{{0}}, 0}, false};
     if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
     if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
-    else if (n > 1) m.to.c = v->want < row_len(v, m.to.r) ? v->want : row_len(v, m.to.r) > 0 ? row_len(v, m.to.r) - 1 : 0; // y keeps the column it aims for: dv d^V read it
+    else m.to.c = v->want < row_len(v, m.to.r) ? v->want : row_len(v, m.to.r) > 0 ? row_len(v, m.to.r) - 1 : 0; // y goes to the column j and k aim for, on its own row too (cursor_down): yv y^V read it
     return operate(v, op, m);
   }
 
