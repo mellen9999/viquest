@@ -192,7 +192,8 @@ static void play_key(Game *g, int k) {
   // now, whatever the key was. a light ends at the : typed under it, and that line may be dropped, or be a word of
   // the game's own
   bool loose = g->vi.mode != MODE_INSERT && g->vi.mode != MODE_SEARCH && !g->vi.vis && (g->vi.cur.r != g->feet.r || g->vi.cur.c != g->feet.c);
-  if ((ev & EV_HOST) && !(ev & (EV_CHANGED | EV_MOVED)) && !loose) {
+  bool word = (ev & EV_HOST) && !(ev & (EV_CHANGED | EV_MOVED)); // the line was a word of the game's own, and no more
+  if (word && !loose) {
     run_cmd(g, host);
     return; // no stroke of the world
   }
@@ -243,7 +244,9 @@ static void play_key(Game *g, int k) {
   else if (ev & EV_NOKEY && k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
   // the world waits while a line is typed after / ? or :, and for one dropped. enter is the stroke
   bool typing = g->vi.mode == MODE_SEARCH || (lined && k != K_ENTER && k != K_NL);
-  if (!(ev & (EV_LOCKED | EV_NOKEY)) || (ev & (EV_REEL | EV_CHANGED)) || loose) { // a reel that met a key not yet held stops there, and what it did stands. so does a change a key made before it (^V42 and a key that is none)
+  bool due = !(ev & (EV_LOCKED | EV_NOKEY)) || (ev & (EV_REEL | EV_CHANGED)); // a reel that met a key not yet held stops there, and what it did stands. so does a change a key made before it (^V42 and a key that is none)
+  if (loose && (!due || word || (typing && !(ev & EV_CHANGED)))) g->shade.dim = true; // a landing only the light's end brought: the keys before it were a line, and no walk for the shade to better
+  if (due || loose) {
     shade_typed(g, ev); // the shade counts every key, a line's letters too
     if (!typing || (ev & EV_CHANGED) || loose) room_tick(g); // every key that vi took is one tick of the world, and a reel that changed the text and left a line open is one too
     shade_settle(g);

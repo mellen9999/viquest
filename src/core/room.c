@@ -787,23 +787,27 @@ static void leave_by(Game *g, int door) {
   room_enter(g, o->to_scr, o->to_door);
 }
 
-// after a fall: back where the hero came in. if cutting has moved the ground since, the nearest
-// solid cell in reading order, so the hero is never left standing on nothing
+// no place to be set back on: the void and a ring drop the hero, and a chest, a heart or a sigil is taken by landing on it
+static bool no_rest(const Cell *x) { return x->kind == KD_VOID || x->kind == KD_RING || x->kind == KD_HEART || x->kind == KD_PICK || x->kind == KD_CHEST; }
+
+// after a fall, or turned back with no step to go back to: where the hero came in. when that is gone, or was a
+// flight that set them on the very thing that sends them back, the first plain cell in reading order, failing
+// that a bare row, failing that any cell that will hold them: the hero is never left standing on nothing
 static void climb_out(Game *g) {
   const Buf *b = &g->vi.buf;
   Pos p = g->entry;
   const Cell *x = buf_at(b, p);
-  if (!x || x->kind == KD_VOID || x->kind == KD_RING) { // the way in is gone: the first cell that holds, or failing that a bare row
+  if (!x || no_rest(x)) {
     p = (Pos){0, 0};
-    for (int r = b->n - 1; r >= 0; r--)
-      if (!b->row[r].len) p = (Pos){r, 0};
-    for (int r = 0; r < b->n; r++)
-      for (int c = 0; c < b->row[r].len; c++)
-        if (b->row[r].c[c].kind != KD_VOID && b->row[r].c[c].kind != KD_RING) {
-          p = (Pos){r, c};
-          r = b->n;
-          break;
-        }
+    int best = 0; // 3: plain ground. 2: a bare row. 1: a cell that holds
+    for (int r = 0; r < b->n && best < 3; r++) {
+      if (!b->row[r].len && best < 2) p = (Pos){r, 0}, best = 2;
+      for (int c = 0; c < b->row[r].len && best < 3; c++) {
+        const Cell *y = &b->row[r].c[c];
+        int how = y->kind == KD_NONE || y->kind == KD_SCENE ? 3 : !no_rest(y);
+        if (how > best) p = (Pos){r, c}, best = how;
+      }
+    }
   }
   g->vi.cur = p;
   g->vi.want = p.c;

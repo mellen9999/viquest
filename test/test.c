@@ -633,6 +633,10 @@ static void test_void(void) {
   in_room("seam", "}}jd}:$d<CR>:1,2d<CR>");
   const Cell *under = buf_at(&g.vi.buf, g.vi.cur);
   CHECK(game_said(&g, "you fall into the void") && !(under && under->kind == KD_VOID), "void: a hero who fell with no door left climbed out into the void at %d,%d", g.vi.cur.r, g.vi.cur.c);
+  // flown by a mark onto a heart that answers only to the ladder: turned back, and where they landed is no place to be set back to
+  in_room("shelves", "h6j07lmA3k$'A");
+  under = buf_at(&g.vi.buf, g.vi.cur);
+  CHECK(game_said(&g, "it stays where it is") && !g.heart_taken[g.scr] && !(under && under->kind == KD_HEART), "void: a hero turned back from a heart they flew to was set down on it, at %d,%d", g.vi.cur.r, g.vi.cur.c);
 }
 
 // the grid's promises: walls that hold, doors that stay, sigils that open one door for good
@@ -1534,6 +1538,11 @@ static void test_shade(void) {
   game_init(&g); // with hands and a knife alone there is no shorter way than walking
   feed("<CR>kklll<CR>jjlllllllll");
   CHECK(g.shade.told == 0, "shade: it named keys the hero does not hold (%s)", g.shade.tip);
+  // a light ended by a line that was a word of the game's own: the hero lands, and the line's letters were no walk
+  in_room("hut", "/a<CR>gg");
+  int told = g.shade.told;
+  feed("gn:e!<CR>");
+  CHECK(g.shade.told == told && game_said(&g, "winds back"), "shade: it reckoned the letters of :e! as a walk");
 }
 
 // search where vim's answers do not reach: why a search fails, the cap on the line, the worst pattern
@@ -2275,9 +2284,12 @@ static void test_fuzz(int rounds) {
       bool ground = false; // a hero who has cut away all but the void has nowhere else to be
       for (int r = 0; r < b->n && !ground; r++) {
         ground = !b->row[r].len;
-        for (int c = 0; c < b->row[r].len && !ground; c++) ground = b->row[r].c[c].kind != KD_VOID && b->row[r].c[c].kind != KD_RING;
+        for (int c = 0; c < b->row[r].len && !ground; c++) {
+          int kind = b->row[r].c[c].kind;
+          ground = kind != KD_VOID && kind != KD_RING && kind != KD_HEART && kind != KD_PICK && kind != KD_CHEST;
+        }
       }
-      if (g.vi.mode == MODE_NORMAL && !g.vi.vis && g.steps > 0 && on && ((on->kind == KD_VOID && ground) || on->kind == KD_CHEST || on->kind == KD_HEART)) {
+      if (g.vi.mode == MODE_NORMAL && !g.vi.vis && g.steps > 0 && on && ground && (on->kind == KD_VOID || on->kind == KD_CHEST || on->kind == KD_HEART)) {
         CHECK(false, "fuzz: round %d key %d in %s the hero rests at %d,%d on a thing of kind %d and has not landed", i, k, g.w.scr[g.scr].name, p.r, p.c, on->kind);
         show();
         return;
