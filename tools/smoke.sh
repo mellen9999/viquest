@@ -94,7 +94,9 @@ if $S capture-pane -p -e -t s | grep -q "$E\[[0-9;]*3[1-6]m"; then fail "a vt320
 n=$((n + 1))
 [ "$(cursor '#{cursor_flag}')" = 1 ] || fail "vt320: the cursor is off, and there it is the hero"
 n=$((n + 1))
-at=$($S capture-pane -p -t s | awk '{ i = index($0, "@"); if (i) { print i - 1 "," NR - 1; exit } }')
+# the hero's column, in cells: the frame's glyphs are several bytes each, and an awk that is not gawk counts bytes.
+# with every byte that only carries one on dropped, each cell is one byte to any awk
+at=$($S capture-pane -p -t s | LC_ALL=C tr -d '\200-\277' | LC_ALL=C awk '{ i = index($0, "@"); if (i) { print i - 1 "," NR - 1; exit } }')
 [ "$(cursor '#{cursor_x},#{cursor_y}')" = "$at" ] || fail "vt320: the cursor is at $(cursor '#{cursor_x},#{cursor_y}'), the hero at $at"
 keys "kklll"
 enter
