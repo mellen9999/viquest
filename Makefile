@@ -19,8 +19,9 @@ STAMP := build/stamp
 NEED := -std=c11 -D_DEFAULT_SOURCE -Isrc/core -DVIQUEST_VERSION='"$(VERSION)"' -DVIQUEST_COMMIT='"$(COMMIT)"'
 WARN := -Wall -Wextra -Wshadow -Wvla -Wstrict-prototypes
 # the sanitizers, where the compiler can link them. a libc that ships none (musl) runs the same tests without.
-# asked once, and only by a target that builds for the tests
-SAN = $(eval SAN := $(shell mkdir -p build && echo 'int main(void) { return 0; }' | $(CC) -fsanitize=address,undefined -x c -o build/san - 2>/dev/null && echo -fsanitize=address,undefined))$(SAN)
+# asked once, and only by a target that builds for the tests. no-recover: what is undefined ends the run there,
+# or it would be one line among the tests' own and the run would still end well
+SAN = $(eval SAN := $(shell mkdir -p build && echo 'int main(void) { return 0; }' | $(CC) -fsanitize=address,undefined -fno-sanitize-recover=all -x c -o build/san - 2>/dev/null && echo -fsanitize=address,undefined -fno-sanitize-recover=all))$(SAN)
 DEBUG = -O1 -g -Werror $(SAN) -fno-omit-frame-pointer
 # with no flags given, a build is hardened as a distro's own flags would harden it, where the compiler and the
 # linker know how: checked copies, a guarded stack, nothing left writable that the loader can seal. asked once
