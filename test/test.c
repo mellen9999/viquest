@@ -2516,7 +2516,9 @@ static void test_fuzz(int rounds) {
     "vo", "v/a\rd", "v`Ad", "ciwab\x1b", "cwx\x1b", "dap", "dip", "di\"", "da[", "yi{", "ci(x\x1b", "/a\r", "?e\r", "/\r", "d/a\r", "dn", "gn", "dgn",
     "cgnx\x1b", "3w", "5j", "2dd", "d2w", "10l", "dG", "dgg", "d}", "d{", "d%", "y$", "d0", "d^", "ixyz\x1b", "ohello\x1b", "Ox\x1b", "A!\x1b", "I#\x1b",
     "Rabc\x1b", "r ", "rx", "g~w", "gUiw", "guu", ">>", "<<", "3J", "gJ", "U", "3.", "5\x01", "fa;", "tb,", "dfa", "ct x\x1b", "[(", "])", "[[", "]]",
-    "i\x12" "a\x1b", "i\x16" "065\x1b", "\x0f", "\x09", "gi", "g;", "2k$", "3k^", "G$", "gg0"};
+    "i\x12" "a\x1b", "i\x16" "065\x1b", "\x0f", "\x09", "gi", "g;", "2k$", "3k^", "G$", "gg0",
+    // a row changed, then time for what lives in it to walk out of it, then the row or the change taken back
+    "xjjjjU", "xkkkkU", "r jjjlllU", "xjjjju", "xkkkllu", "xjjjUU", "xkkkUu", "ix\x1bjjjjU", "xjjj\x12"};
   static Screen s;
   static Game begun;
   static Buf held;
@@ -2609,6 +2611,13 @@ static void test_fuzz(int rounds) {
         return;
       }
     }
+    // letters are lives, and nothing has more of them than it began with, whatever was typed: u and U bring back what
+    // was there, a bottle pours plain text, and no stroke copies a thing into being
+    for (int t = 1; g.state == ST_PLAY && g.scr >= 0 && t <= g.nth; t++)
+      if (g.th[t].hp > g.th[t].hp0) {
+        CHECK(false, "fuzz: round %d key %d in %s: thing %d (%s, kind %d) has %d letters and began with %d", i, k, g.w.scr[g.scr].name, t, g.th[t].name, g.th[t].kind, g.th[t].hp, g.th[t].hp0);
+        return;
+      }
     if (i % 64 == 0) {
       game_draw(&g, &s);
       check_screen(&s);
