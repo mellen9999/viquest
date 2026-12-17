@@ -546,6 +546,21 @@ int main(int argc, char **argv) {
     CHECK(strstr(kept, "item boots") && strstr(kept, "at field"), "bad disk: the save does not hold what was done while the disk was bad: %s", kept);
     if (f) fclose(f);
     unlink(save);
+    // and a disk still bad at the door: said once more, after the picture is gone, where it stays to be read
+    start("xterm", "C", 2, 0);
+    CHECK(shows("enter", 0, SOON), "bad disk at the door: no title");
+    type("\r");
+    CHECK(shows("the hut", 0, SOON), "bad disk at the door: enter did not start");
+    for (long end = now_ms() + SOON; now_ms() < end && access(save, F_OK);) pump(20);
+    chmod(dir, 0500);
+    type("kklll");
+    type("\r");
+    type(":q\r");
+    CHECK(gone() == 0, "bad disk at the door: :q did not leave");
+    long wipe = find("\x1b[?1049l", 8, 0), word = find("could not be written", 20, 0);
+    CHECK(wipe >= 0 && word > wipe, "bad disk at the door: leaving with a save that never held went unsaid, or was said on the screen that is wiped");
+    chmod(dir, 0700);
+    unlink(save);
   }
 
   // the light where there is no colour. it is reverse, and so is a foe: a foe in the light keeps its reverse

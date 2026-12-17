@@ -228,5 +228,7 @@ int main(int argc, char **argv) {
   }
   save_sync();
   term_restore();
+  // on the shell's own screen, where it stays: the game's log went with the picture
+  if (save_bad) fprintf(stderr, "viquest: the save could not be written to %s\nwhat was done since the last save that held is lost.\n", save_dir);
   return 0;
 }
