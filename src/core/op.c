@@ -128,7 +128,11 @@ int op_run(Vi *v, int op, Range g) {
   int end = z.c + incl; // the first cell of the last row that stays
   if (end > b->row[z.r].len) end = b->row[z.r].len;
   if (rows == 1 && end < a.c) end = a.c;
-  v->ucur = a;
+  // j and k aim past a short row's end, but vim's cursor stood on its last letter when the cut began: undo and '[ go
+  // by that. a selection may stand one past it, and after <BS> it stood past the end on purpose
+  int alast = b->row[a.r].len - !g.vis;
+  Pos stood = {a.r, a.c <= alast || g.keep ? a.c : alast > 0 ? alast : 0};
+  v->ucur = stood;
   if (op == 'd' && !line && !empty && rows == 1 && b->row[a.r].len == 0) { // D on an empty row: nothing at all happens
     rest(v);
     return 0;
@@ -143,11 +147,7 @@ int op_run(Vi *v, int op, Range g) {
     int took = rows - (whole && !line);
     int len = pack_range(b, a, took, end, whole, text);
     reg_set(v, op != 'y', line || rows > 1 || g.one, text, len, took, whole, -1);
-    if (op != 'y') { // a cut marks where it began. j and k aim past a short row's end, but vim's cursor stood on it (a selection may stand one past it)
-      int last = b->row[a.r].len - !g.vis;
-      Pos at = {a.r, a.c <= last || g.keep ? a.c : last > 0 ? last : 0}; // after <BS> it stood past the end on purpose
-      mark_span(v, at, at);
-    }
+    if (op != 'y') mark_span(v, stood, stood); // a cut marks where it began
   }
   if (op == 'y') { // a copy marks what it took: rows whole, else up to the last letter. into the black hole it marks nothing
     Pos till = incl ? z : mark_decl(b, z); // stepped back over a row's end: onto its last letter, not past it

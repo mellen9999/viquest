@@ -33121,3 +33121,199 @@ ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :3<CR> @: k @:
   _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l :1,3norm<Space>jxuu<CR>
   _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l x :1,3norm<Space>juu<CR>
   _ b1\n1 \n             \nb{x_)]  }\n  	0,1	3l x :1,3norm<Space>ju<C-v><C-r><C-v><C-r><CR>
+# a cut of rows that k reached is saved for undo with vim's cursor where it stopped in the top row: on its last letter when the column j and k aim for lies past its end. ^R comes back to that column, in whatever row is there then (do_pending_operator, u_undoredo)
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk :/a*/sort<Space>ol<CR>
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk :/a*/sort<Space>ol<CR> u
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk :/a*/sort<Space>ol<CR> u <C-r>
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk u
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk u <C-r>
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk :2sort<CR> u <C-r>
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk :/a*/<CR> u <C-r>
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk :/a*/sort<CR> u <C-r>
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk :sort<Space>ol<CR> u <C-r>
+   2\n            \nb  x3 0\n   x1a1af 	1,10	dk :/a*/sort<Space>ol<CR> x
+ab\nlonger row here\nand another one\nxy z	1,10	dk u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk u
+ab\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> u
+ab\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> j
+ab\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> k
+ab\nlonger row here\nand another one\nxy z	1,10	dk u j
+ab\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	d2k u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk . u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk . u u <C-r> <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	gUk u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	g~k u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	gUk
+ab\nlonger row here\nand another one\nxy z	1,10	gUk u
+ab\nlonger row here\nand another one\nxy z	1,10	g?k u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	guk u <C-r> j
+ab\nlonger row here\nand another one\nxy z	1,10	>k u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	<k u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	ck<F5>X<Esc> u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	ck<F5>X<Esc> u
+ab\nlonger row here\nand another one\nxy z	1,10	c2k<F5>X<Esc> u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk U
+ab\nlonger row here\nand another one\nxy z	1,10	dk u U
+ab\nlonger row here\nand another one\nxy z	1,10	dgg u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	d- u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk p u u <C-r> <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk P u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	yk P u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> `[
+ab\nlonger row here\nand another one\nxy z	1,10	dk u `[
+ab\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> ``
+ab\nlonger row here\nand another one\nxy z	1,10	dk :norm<Space>u<CR> <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dkk u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk u 2<C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk x u u <C-r> <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dk x u u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	Vkd u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	vkd u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	<C-v>kd u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	VkU u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dj u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dG u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	gUgg u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	d{ u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	dH u <C-r>
+ab\nlonger row here\nand another one\nxy z	1,10	gUH u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk u
+\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> u
+\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> j
+\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> k
+\nlonger row here\nand another one\nxy z	1,10	dk u j
+\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	d2k u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk . u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk . u u <C-r> <C-r>
+\nlonger row here\nand another one\nxy z	1,10	gUk u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	g~k u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	gUk
+\nlonger row here\nand another one\nxy z	1,10	gUk u
+\nlonger row here\nand another one\nxy z	1,10	g?k u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	guk u <C-r> j
+\nlonger row here\nand another one\nxy z	1,10	>k u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	<k u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	ck<F5>X<Esc> u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	ck<F5>X<Esc> u
+\nlonger row here\nand another one\nxy z	1,10	c2k<F5>X<Esc> u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk U
+\nlonger row here\nand another one\nxy z	1,10	dk u U
+\nlonger row here\nand another one\nxy z	1,10	dgg u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	d- u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk p u u <C-r> <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk P u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	yk P u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> `[
+\nlonger row here\nand another one\nxy z	1,10	dk u `[
+\nlonger row here\nand another one\nxy z	1,10	dk u <C-r> ``
+\nlonger row here\nand another one\nxy z	1,10	dk :norm<Space>u<CR> <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dkk u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk u 2<C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk x u u <C-r> <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dk x u u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	Vkd u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	vkd u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	<C-v>kd u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	VkU u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dj u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dG u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	gUgg u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	d{ u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	dH u <C-r>
+\nlonger row here\nand another one\nxy z	1,10	gUH u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk u
+  a\nlonger row here\nand another one\nxy z	2,12	dk u <C-r> u
+  a\nlonger row here\nand another one\nxy z	2,12	dk u <C-r> j
+  a\nlonger row here\nand another one\nxy z	2,12	dk u <C-r> k
+  a\nlonger row here\nand another one\nxy z	2,12	dk u j
+  a\nlonger row here\nand another one\nxy z	2,12	dk u <C-r> u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	d2k u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk . u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk . u u <C-r> <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	gUk u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	g~k u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	gUk
+  a\nlonger row here\nand another one\nxy z	2,12	gUk u
+  a\nlonger row here\nand another one\nxy z	2,12	g?k u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	guk u <C-r> j
+  a\nlonger row here\nand another one\nxy z	2,12	>k u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	<k u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	ck<F5>X<Esc> u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	ck<F5>X<Esc> u
+  a\nlonger row here\nand another one\nxy z	2,12	c2k<F5>X<Esc> u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk U
+  a\nlonger row here\nand another one\nxy z	2,12	dk u U
+  a\nlonger row here\nand another one\nxy z	2,12	dgg u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	d- u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk p u u <C-r> <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk P u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	yk P u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk u <C-r> `[
+  a\nlonger row here\nand another one\nxy z	2,12	dk u `[
+  a\nlonger row here\nand another one\nxy z	2,12	dk u <C-r> ``
+  a\nlonger row here\nand another one\nxy z	2,12	dk :norm<Space>u<CR> <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dkk u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk u 2<C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk x u u <C-r> <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dk x u u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	Vkd u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	vkd u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	<C-v>kd u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	VkU u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dj u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dG u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	gUgg u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	d{ u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	dH u <C-r>
+  a\nlonger row here\nand another one\nxy z	2,12	gUH u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk u
+ab\n\nand another one\nxy z w v u t s	2,9	dk u <C-r> u
+ab\n\nand another one\nxy z w v u t s	2,9	dk u <C-r> j
+ab\n\nand another one\nxy z w v u t s	2,9	dk u <C-r> k
+ab\n\nand another one\nxy z w v u t s	2,9	dk u j
+ab\n\nand another one\nxy z w v u t s	2,9	dk u <C-r> u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	d2k u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk . u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk . u u <C-r> <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	gUk u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	g~k u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	gUk
+ab\n\nand another one\nxy z w v u t s	2,9	gUk u
+ab\n\nand another one\nxy z w v u t s	2,9	g?k u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	guk u <C-r> j
+ab\n\nand another one\nxy z w v u t s	2,9	>k u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	<k u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	ck<F5>X<Esc> u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	ck<F5>X<Esc> u
+ab\n\nand another one\nxy z w v u t s	2,9	c2k<F5>X<Esc> u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk U
+ab\n\nand another one\nxy z w v u t s	2,9	dk u U
+ab\n\nand another one\nxy z w v u t s	2,9	dgg u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	d- u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk p u u <C-r> <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk P u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	yk P u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk u <C-r> `[
+ab\n\nand another one\nxy z w v u t s	2,9	dk u `[
+ab\n\nand another one\nxy z w v u t s	2,9	dk u <C-r> ``
+ab\n\nand another one\nxy z w v u t s	2,9	dk :norm<Space>u<CR> <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dkk u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk u 2<C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk x u u <C-r> <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dk x u u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	Vkd u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	vkd u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	<C-v>kd u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	VkU u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dj u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dG u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	gUgg u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	d{ u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	dH u <C-r>
+ab\n\nand another one\nxy z w v u t s	2,9	gUH u <C-r>
