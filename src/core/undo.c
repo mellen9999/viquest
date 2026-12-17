@@ -180,6 +180,15 @@ bool undo_step(Vi *v, bool redo) {
     memcpy(l->c, s, (size_t)l->len * sizeof(Cell));
     s += (size_t)l->len * sizeof(Cell);
   }
+  // a row put back is a new row, and a :g that had marked it will not run on it: but vim puts back only the rows
+  // it saved (u_undoredo). where no row came or went, those are told apart from the rest of what is swapped here
+  bool even = e->nold == e->nnew;
+  for (int k = 0; k < e->nsaved; k++) even &= e->saved[k].nold == e->saved[k].nnew;
+  if (even) {
+    for (int i = 0; i < e->nold; i++) b->row[e->top + i].hit = before.row[e->top + i].hit;
+    for (int k = 0; k < e->nsaved; k++)
+      for (int r = e->saved[k].top; r < e->saved[k].top + e->saved[k].nold && r < b->n; r++) b->row[r].hit = false;
+  }
   // u and ^R are jumps: '' leads back to where the cursor stood. then the marks move as vim's own saves
   // say (u_undoredo), and a-z go back to where they stood before the change, those that stood anywhere.
   // the record keeps where they stand now, for the way back

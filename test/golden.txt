@@ -32172,6 +32172,58 @@ abc\nde\nfgh\n\nij	2,0	y0 gg d`]	e\nfgh\n\nij	0,0
   ab\n  cd\n  ef\n  gh\n  ij	0,3	:2><CR> j	  ab\n    cd\n  ef\n  gh\n  ij	2,3
   ab\n  cd\n  ef\n  gh\n  ij	0,3	:2>|5y<CR> j	  ab\n    cd\n  ef\n  gh\n  ij	2,3
   ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/c/>|5y<CR> j	  ab\n    cd\n  ef\n  gh\n  ij	2,3
+\n\nc[1\na{-.)  ,x1	1,0	. G u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	:pu!<Space>0<CR> G u gg u	\n\nc[1\na{-.)  ,x1	0,0
+\n\nc[1\na{-.)  ,x1	1,0	:pu!<Space>0<CR> :pu!<Space>0<CR> G u gg u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	x G u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	x :pu!<Space>0<CR> G u gg u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :v/\<lt>a/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :v/\<lt>a/norm<Space>u&<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg u G u	\n\nc[1\na{-.)  ,x1	3,0
+\n\nc[1\na{-.)  ,x1	1,0	j . k :pu!<Space>0<CR> G u gg u	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	. "0p G u gg u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	x "0p G u gg u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	dd u :pu!<Space>0<CR> G u gg u	\n\nc[1\na{-.)  ,x1	0,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg <C-r>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	:pu!<Space>0<CR> G u gg <C-r>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg <C-r> G u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	J u :pu!<Space>0<CR> G u gg u G <C-r>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	~ G u gg u	\n\nc[1\na{-.)  ,x1	0,0
+\n\nc[1\na{-.)  ,x1	1,0	. ~ G u gg u	\n\nc[1\na{-.)  ,x1	0,0
+\n\nc[1\na{-.)  ,x1	1,0	dl G u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	~ G u	\n\nc[1\na{-.)  ,x1	3,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,2g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,4g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	3,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1g/^/norm<Space>u<CR> G u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,2g/^/norm<Space>u<CR> G u	\n\nc[1\na{-.)  ,x1	3,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1g/^/norm<Space>u<CR> G u gg u	\n\nc[1\na{-.)  ,x1	0,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1norm<Space>u<CR> :2norm<Space>u<CR> :3norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1norm<Space>u<CR> :3norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3norm<Space>u<CR> :4norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3norm<Space>u<CR> :4norm<Space>u<CR> gg u	\n\nc[1\na{-.)  ,x1	0,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,3norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3,4norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3,4g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3,4g/^/u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,3g/^/u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg u	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	x :1,3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	x x :1,3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	1,0
+\n\nc[1\na{-.)  ,x1	1,0	x j x :1,4g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	3,0
+\n\nc[1\na{-.)  ,x1	1,0	x :pu!<Space>0<CR> :1,3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	:pu!<Space>0<CR> :pu!<Space>0<CR> :1,3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	2,0
+\n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,4g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	3,0
+\n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,3g/^/norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	3,0
+\n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,3norm<Space>u<CR>	\n\nc[1\na{-.)  ,x1	3,0
+\n\nc[1\na{-.)  ,x1	1,0	G x gg x j u j u	\n\nc[1\na{-.)  ,x1	3,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

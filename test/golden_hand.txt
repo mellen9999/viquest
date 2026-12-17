@@ -32234,3 +32234,56 @@ abc\nde\nfgh\n\nij	2,0	y0 gg d`]
   ab\n  cd\n  ef\n  gh\n  ij	0,3	:2><CR> j
   ab\n  cd\n  ef\n  gh\n  ij	0,3	:2>|5y<CR> j
   ab\n  cd\n  ef\n  gh\n  ij	0,3	:g/c/>|5y<CR> j
+# u puts back the rows vim saved, and a row put back is a new row that a :g running will not visit: a put of nothing saved none, and the row it stood on is still visited (u_undoredo, ml_setmarked)
+\n\nc[1\na{-.)  ,x1	1,0	. G u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	:pu!<Space>0<CR> G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	:pu!<Space>0<CR> :pu!<Space>0<CR> G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	x G u
+\n\nc[1\na{-.)  ,x1	1,0	x :pu!<Space>0<CR> G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,3g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :v/\<lt>a/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :v/\<lt>a/norm<Space>u&<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg u G u
+\n\nc[1\na{-.)  ,x1	1,0	j . k :pu!<Space>0<CR> G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	. "0p G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	x "0p G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	dd u :pu!<Space>0<CR> G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg <C-r>
+\n\nc[1\na{-.)  ,x1	1,0	:pu!<Space>0<CR> G u gg <C-r>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg <C-r> G u
+\n\nc[1\na{-.)  ,x1	1,0	J u :pu!<Space>0<CR> G u gg u G <C-r>
+\n\nc[1\na{-.)  ,x1	1,0	~ G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	. ~ G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	dl G u
+\n\nc[1\na{-.)  ,x1	1,0	~ G u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,2g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,3g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,4g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1g/^/norm<Space>u<CR> G u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,2g/^/norm<Space>u<CR> G u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1g/^/norm<Space>u<CR> G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1norm<Space>u<CR> :2norm<Space>u<CR> :3norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1norm<Space>u<CR> :3norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3norm<Space>u<CR> :4norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3norm<Space>u<CR> :4norm<Space>u<CR> gg u
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,3norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3,4norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3,4g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :3,4g/^/u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> :1,3g/^/u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	. :pu!<Space>0<CR> G u gg u
+\n\nc[1\na{-.)  ,x1	1,0	x :1,3g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	x x :1,3g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	x j x :1,4g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	x :pu!<Space>0<CR> :1,3g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	:pu!<Space>0<CR> :pu!<Space>0<CR> :1,3g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,4g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,3g/^/norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	G x gg x :2,3norm<Space>u<CR>
+\n\nc[1\na{-.)  ,x1	1,0	G x gg x j u j u
