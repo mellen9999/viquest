@@ -318,6 +318,7 @@ int ins_key(Vi *v, int k) {
   }
   // a count: the typed text goes in that many times in all
   int end = v->rec.n;
+  if (v->ins_n > 1 && !v->rec.ok) v->gap = true; // more keys than are kept: the other times cannot be typed
   for (int i = 1; i < v->ins_n && v->rec.ok; i++) {
     if (v->ins_cmd == 'o' || v->ins_cmd == 'O') { // vim types an enter at the end of the row, then the text again
       save(v);

@@ -178,6 +178,7 @@ typedef struct {
   int uwas_mode, uwas_want;
 
   Rec rec, dot;        // the command being typed, and the last change, for .
+  bool dot_lost;       // the last change had more keys than rec holds: . cannot do it again as vim's would
   int ins_cmd, ins_n;  // insert mode: the key that began it, and how many times its text goes in
   Lit ins_lit;         // ^V was typed while writing: the keys after it make one letter
   int ins_reg;         // ^R was typed while writing: the next key names a register. 2: ^R^R, its text as it is

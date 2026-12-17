@@ -1628,6 +1628,23 @@ static void test_search(void) {
   CHECK(v.cur.r == 1 && v.cur.c == 0, "brackets: ]] landed at %d,%d", v.cur.r, v.cur.c);
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
+  // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never
+  // passed off as vim's answer. typed once it is whole, and a change that fits after it is repeated as ever
+  char longer[400] = "2A";
+  for (int i = 0; i < 65; i++) strcat(longer, "x<BS>");
+  strcat(longer, "y<Esc>");
+  load_text(&v, "ab");
+  v.gap = false;
+  TYPE(longer);
+  CHECK(v.gap, "long writing: a count on a writing too long to keep was not set aside");
+  v.gap = false;
+  TYPE(longer + 1);
+  CHECK(!v.gap && v.buf.row[0].len == 4, "long writing: one too long to keep, typed once, was set aside or lost");
+  TYPE(".");
+  CHECK(v.gap, "long writing: . after a change too long to keep was not set aside");
+  v.gap = false;
+  TYPE("x.");
+  CHECK(!v.gap && v.buf.row[0].len == 2, "long writing: . after a change that fits was set aside");
   vi_key(&v, 'Z');
   CHECK(vi_key(&v, 'Q') == EV_HOST && !strcmp(v.line, "q!") && vi_idle(&v), "ZZ: ZQ is not :q! for the host");
 

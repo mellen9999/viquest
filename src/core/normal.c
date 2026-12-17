@@ -187,6 +187,7 @@ void vi_rec(Vi *v, int k) {
 void vi_commit(Vi *v) {
   if (v->rec.ok) v->dot = v->rec;
   else v->dot.n = 0;
+  v->dot_lost = !v->rec.ok;
 }
 
 static int pending(Vi *v, int k) {
@@ -543,7 +544,7 @@ static int step(Vi *v, int k);
 
 // . : the last change again. a count given here replaces the one it had, for good if the command runs
 static int again(Vi *v, int n, bool counted) {
-  if (!v->dot.n) return vi_finish(v, EV_BELL);
+  if (!v->dot.n) return v->gap |= v->dot_lost, vi_finish(v, EV_BELL);
   Rec was = v->dot, d = was;
   if (counted && !d.vis) d.count = n; // over a selection, vim keeps the count it was first given
   if (d.reg >= 1 && d.reg < 9) d.reg++; // "1p then . walks back through the cuts
