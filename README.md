@@ -100,7 +100,7 @@ each dungeon holds one, and five more lie in the land above. a gap you cannot cr
 | reel | play strokes again | `qa` `@a` `@@` |
 | crown | command whole rows | `:s/a/b/` `:g/a/d` `:norm` `:m` `:t` `:sort` `&` |
 
-the tower at the end wants keys from more than one item on every floor.
+the tower at the end mixes them: between its door and the sky, every floor wants keys from more than one item.
 
 ## terminals
 
