@@ -171,12 +171,22 @@ static void add_letter(Game *g, Cell *x, bool joins, int *run, int r) {
   x->id = (uint8_t)*run;
 }
 
-// a thing of one letter is called by what it is
+// a thing laid as one word three times or more running is called by the word: the shadow is gloom, however far it
+// lies. a name is also what a beast spells as it grows back, so this is what keeps a long one spelled right. and a
+// thing of one letter is called by what it is
 static void name_things(Game *g, int from) {
   static const char *const alias[][2] = {{"r", "rat"}, {"s", "spitter"}, {"o", "lamp"}, {"Y", "beacon"}};
-  for (int i = from; i <= g->nth; i++)
+  for (int i = from; i <= g->nth; i++) {
+    char *n = g->th[i].name;
+    int len = (int)strlen(n);
+    for (int p = 1; p * 3 <= len; p++) {
+      int k = p;
+      while (k < len && n[k] == n[k - p]) k++;
+      if (k == len) n[len = p] = 0;
+    }
     for (unsigned k = 0; k < sizeof alias / sizeof *alias; k++)
-      if (!strcmp(g->th[i].name, alias[k][0])) strcpy(g->th[i].name, alias[k][1]);
+      if (!strcmp(n, alias[k][0])) strcpy(n, alias[k][1]);
+  }
 }
 
 // the hero stands here, newly come: '' leads back to this spot, no small mark is chalked yet, and the

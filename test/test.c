@@ -1256,7 +1256,7 @@ static void test_back(void) {
   in_room("court1", "w<CR>3kix<Esc>JU");
   CHECK(room_foes(&g) == 4 && g.hearts == g.max_hearts && cells_of(KD_FRIEND) == 9, "back: U took the court's row, cats and all (%d rats, %d hearts)", room_foes(&g), g.hearts);
   in_room("pass9", "ggix<Esc>JU");
-  CHECK(cells_of(KD_FRIEND) == 29 && g.hearts == g.max_hearts - 1 && game_said(&g, "turned away"), "back: U cut a pilgrim (%d letters, %d hearts)", cells_of(KD_FRIEND), g.hearts);
+  CHECK(cells_of(KD_FRIEND) == 24 && g.hearts == g.max_hearts - 1 && game_said(&g, "the old pilgrim is no foe of yours"), "back: U cut a pilgrim (%d letters, %d hearts)", cells_of(KD_FRIEND), g.hearts);
   in_room("court1", "w<CR>qaudwq2k0wix<Esc>@a");
   CHECK(room_foes(&g) == 4 && game_said(&g, "slides off"), "back: a reel that takes back and then cuts took a rat the crown's room keeps (%d rats)", room_foes(&g));
   in_room("mill1", "w<CR>3kix<Esc>:u|d<CR>");
@@ -1932,6 +1932,13 @@ static void test_gloam(void) {
   in_room("gloam1", "3Gx");
   feed("K");
   CHECK(game_said(&g, "v lights from where you stand"), "gloam: K on a foe in the dark does not say how to light it");
+  // a beast laid as one word over and over is called by the word, and grows back spelling it
+  in_room("gloam2", "4kx");
+  CHECK(game_said(&g, "finds no gloom in the dark"), "gloam: the shadow is not called gloom");
+  in_room("gloam7", "3kvd");
+  char coil[BUF_COLS + 1] = "";
+  for (int c = 0; c < g.vi.buf.row[2].len; c++) coil[c] = (char)g.vi.buf.row[2].c[c].ch, coil[c + 1] = 0;
+  CHECK(game_said(&g, "the dusk is cut to 23") && !strcmp(coil, "  duskduskduskduskduskdusk"), "gloam: the long coil cut by a letter did not grow back as it was: %s", coil);
 }
 
 // names a colour, as a whole word

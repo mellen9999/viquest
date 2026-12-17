@@ -226,10 +226,10 @@ map
 |   v
 tag
 |                                   2
-|   PPPPPPPPPPPPPP
+|      PPPPPPPPPPP
 |   BBBB bbbb BBBB bbbb BBBB bbbb
 |   BBBB bbbb BBBB bbbb BBBB
-|   bbbb BBBB   PPPPPPPPPPPPPPP
+|   bbbb BBBB     PPPPPPPPPPPPP
 |
 |   3
 door 2 slay
