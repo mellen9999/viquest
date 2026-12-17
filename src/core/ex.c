@@ -919,6 +919,7 @@ static int one(Vi *v, char *p, char **next, int *id) {
     if (*p == '|') {
       *next = p + 1;
       if (c.l1 < 0 || c.l2 < 0 || c.l1 > c.l2 || c.l2 > b->n) return fail(v, EXE_RANGE);
+      if (b->bare) return fail(v, EXE_EMPTY); // as :p: nothing to show, so no jump and nothing after the |
       mark_jump(v);
       begin(v, c.l2 < 1 ? 1 : c.l2);
       return 0;

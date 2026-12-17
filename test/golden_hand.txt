@@ -34481,3 +34481,353 @@ bbbbbbbbbbbb\nbb\nbbbbbbbb\n\nbbb\nbbbbbbbbbb	0,9	rB :2,4norm!<Space>jl.<CR> j
 bbbbbbbbbbbb\nbb\nbbbbbbbb\n\nbbb\nbbbbbbbbbb	0,9	~ :%norm!<Space>.j<CR>
 bbbbbbbbbbbb\nbb\nbbbbbbbb\n\nbbb\nbbbbbbbbbb	0,9	ylp :%norm!<Space>j:norm!<Space>.<C-v><CR><CR>
 bbbbbbbbbbbb\nbb\nbbbbbbbb\n\nbbb\nbbbbbbbbbb	0,9	vrb :2,4norm!<Space>j..<CR> j
+# a range shown by a | after it is :p by another name: in a text with no rows left it shows nothing, jumps nowhere and ends the line, so '' leads where it led before (ex_range_without_command, ex_print)
+"bx	0,2	:d<Space>A<Space>2<BS><CR> :.,$|<CR> R<F5>(x<CR><CR>y<BS><Space><Esc> ''
+"bx	0,2	dd :|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dd :.,$|<CR> ox<Esc> ''
+"bx	0,2	dd :%|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dd :.|<CR> ox<Esc> ''
+"bx	0,2	dd :|p<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dd :||<CR> ox<Esc> ''
+"bx	0,2	dd :|s/^/Q/<CR>
+"bx	0,2	dd :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dd :|norm!<Space>ix<CR>
+"bx	0,2	dd :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dd :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dd :0|<CR> ox<Esc> ''
+"bx	0,2	:d<CR> :|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:d<CR> :.,$|<CR> ox<Esc> ''
+"bx	0,2	:d<CR> :%|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:d<CR> :.|<CR> ox<Esc> ''
+"bx	0,2	:d<CR> :|p<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:d<CR> :||<CR> ox<Esc> ''
+"bx	0,2	:d<CR> :|s/^/Q/<CR>
+"bx	0,2	:d<CR> :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:d<CR> :|norm!<Space>ix<CR>
+"bx	0,2	:d<CR> :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:d<CR> :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:d<CR> :0|<CR> ox<Esc> ''
+"bx	0,2	:%d<CR> :|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:%d<CR> :.,$|<CR> ox<Esc> ''
+"bx	0,2	:%d<CR> :%|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:%d<CR> :.|<CR> ox<Esc> ''
+"bx	0,2	:%d<CR> :|p<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:%d<CR> :||<CR> ox<Esc> ''
+"bx	0,2	:%d<CR> :|s/^/Q/<CR>
+"bx	0,2	:%d<CR> :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:%d<CR> :|norm!<Space>ix<CR>
+"bx	0,2	:%d<CR> :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:%d<CR> :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:%d<CR> :0|<CR> ox<Esc> ''
+"bx	0,2	dG :|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dG :.,$|<CR> ox<Esc> ''
+"bx	0,2	dG :%|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dG :.|<CR> ox<Esc> ''
+"bx	0,2	dG :|p<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dG :||<CR> ox<Esc> ''
+"bx	0,2	dG :|s/^/Q/<CR>
+"bx	0,2	dG :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dG :|norm!<Space>ix<CR>
+"bx	0,2	dG :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dG :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dG :0|<CR> ox<Esc> ''
+"bx	0,2	ggdG :|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	ggdG :.,$|<CR> ox<Esc> ''
+"bx	0,2	ggdG :%|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	ggdG :.|<CR> ox<Esc> ''
+"bx	0,2	ggdG :|p<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	ggdG :||<CR> ox<Esc> ''
+"bx	0,2	ggdG :|s/^/Q/<CR>
+"bx	0,2	ggdG :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	ggdG :|norm!<Space>ix<CR>
+"bx	0,2	ggdG :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	ggdG :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	ggdG :0|<CR> ox<Esc> ''
+"bx	0,2	:g/./d<CR> :|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:g/./d<CR> :.,$|<CR> ox<Esc> ''
+"bx	0,2	:g/./d<CR> :%|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:g/./d<CR> :.|<CR> ox<Esc> ''
+"bx	0,2	:g/./d<CR> :|p<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:g/./d<CR> :||<CR> ox<Esc> ''
+"bx	0,2	:g/./d<CR> :|s/^/Q/<CR>
+"bx	0,2	:g/./d<CR> :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:g/./d<CR> :|norm!<Space>ix<CR>
+"bx	0,2	:g/./d<CR> :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:g/./d<CR> :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:g/./d<CR> :0|<CR> ox<Esc> ''
+"bx	0,2	VGd :|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	VGd :.,$|<CR> ox<Esc> ''
+"bx	0,2	VGd :%|<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	VGd :.|<CR> ox<Esc> ''
+"bx	0,2	VGd :|p<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	VGd :||<CR> ox<Esc> ''
+"bx	0,2	VGd :|s/^/Q/<CR>
+"bx	0,2	VGd :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	VGd :|norm!<Space>ix<CR>
+"bx	0,2	VGd :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	VGd :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	VGd :0|<CR> ox<Esc> ''
+"bx	0,2	:%d<CR> ix<Esc> u :|s/^/Q/<CR>
+"bx	0,2	:%d<CR> ix<Esc> u :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	:%d<CR> ix<Esc> u :|norm!<Space>ix<CR>
+"bx	0,2	:%d<CR> ix<Esc> u :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :|<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :.,$|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :%|<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :.|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :|p<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :||<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :|s/^/Q/<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :|norm!<Space>ix<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> :0|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :|<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :.,$|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :%|<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :.|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :|p<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :||<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :|s/^/Q/<CR>
+ab cd\n  ef\ngh	1,3	ggdG :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :|norm!<Space>ix<CR>
+ab cd\n  ef\ngh	1,3	ggdG :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	ggdG :0|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :|<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :.,$|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :%|<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :.|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :|p<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :||<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :|s/^/Q/<CR>
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :|norm!<Space>ix<CR>
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :0|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> ix<Esc> u :|s/^/Q/<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> ix<Esc> u :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+ab cd\n  ef\ngh	1,3	:%d<CR> ix<Esc> u :|norm!<Space>ix<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> ix<Esc> u :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dd :|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dd :.,$|<CR> ox<Esc> ''
+one	0,1	dd :%|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dd :.|<CR> ox<Esc> ''
+one	0,1	dd :|p<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dd :||<CR> ox<Esc> ''
+one	0,1	dd :|s/^/Q/<CR>
+one	0,1	dd :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dd :|norm!<Space>ix<CR>
+one	0,1	dd :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dd :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dd :0|<CR> ox<Esc> ''
+one	0,1	:d<CR> :|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:d<CR> :.,$|<CR> ox<Esc> ''
+one	0,1	:d<CR> :%|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:d<CR> :.|<CR> ox<Esc> ''
+one	0,1	:d<CR> :|p<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:d<CR> :||<CR> ox<Esc> ''
+one	0,1	:d<CR> :|s/^/Q/<CR>
+one	0,1	:d<CR> :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:d<CR> :|norm!<Space>ix<CR>
+one	0,1	:d<CR> :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:d<CR> :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:d<CR> :0|<CR> ox<Esc> ''
+one	0,1	:%d<CR> :|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:%d<CR> :.,$|<CR> ox<Esc> ''
+one	0,1	:%d<CR> :%|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:%d<CR> :.|<CR> ox<Esc> ''
+one	0,1	:%d<CR> :|p<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:%d<CR> :||<CR> ox<Esc> ''
+one	0,1	:%d<CR> :|s/^/Q/<CR>
+one	0,1	:%d<CR> :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:%d<CR> :|norm!<Space>ix<CR>
+one	0,1	:%d<CR> :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:%d<CR> :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:%d<CR> :0|<CR> ox<Esc> ''
+one	0,1	dG :|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dG :.,$|<CR> ox<Esc> ''
+one	0,1	dG :%|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dG :.|<CR> ox<Esc> ''
+one	0,1	dG :|p<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dG :||<CR> ox<Esc> ''
+one	0,1	dG :|s/^/Q/<CR>
+one	0,1	dG :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dG :|norm!<Space>ix<CR>
+one	0,1	dG :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dG :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	dG :0|<CR> ox<Esc> ''
+one	0,1	ggdG :|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	ggdG :.,$|<CR> ox<Esc> ''
+one	0,1	ggdG :%|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	ggdG :.|<CR> ox<Esc> ''
+one	0,1	ggdG :|p<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	ggdG :||<CR> ox<Esc> ''
+one	0,1	ggdG :|s/^/Q/<CR>
+one	0,1	ggdG :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	ggdG :|norm!<Space>ix<CR>
+one	0,1	ggdG :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	ggdG :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	ggdG :0|<CR> ox<Esc> ''
+one	0,1	:g/./d<CR> :|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:g/./d<CR> :.,$|<CR> ox<Esc> ''
+one	0,1	:g/./d<CR> :%|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:g/./d<CR> :.|<CR> ox<Esc> ''
+one	0,1	:g/./d<CR> :|p<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:g/./d<CR> :||<CR> ox<Esc> ''
+one	0,1	:g/./d<CR> :|s/^/Q/<CR>
+one	0,1	:g/./d<CR> :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:g/./d<CR> :|norm!<Space>ix<CR>
+one	0,1	:g/./d<CR> :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:g/./d<CR> :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:g/./d<CR> :0|<CR> ox<Esc> ''
+one	0,1	VGd :|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	VGd :.,$|<CR> ox<Esc> ''
+one	0,1	VGd :%|<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	VGd :.|<CR> ox<Esc> ''
+one	0,1	VGd :|p<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	VGd :||<CR> ox<Esc> ''
+one	0,1	VGd :|s/^/Q/<CR>
+one	0,1	VGd :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	VGd :|norm!<Space>ix<CR>
+one	0,1	VGd :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	VGd :|pu<Space>a<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	VGd :0|<CR> ox<Esc> ''
+one	0,1	:%d<CR> ix<Esc> u :|s/^/Q/<CR>
+one	0,1	:%d<CR> ix<Esc> u :|s/^/Q/<CR> i(x<CR><CR>y<Esc> ''
+one	0,1	:%d<CR> ix<Esc> u :|norm!<Space>ix<CR>
+one	0,1	:%d<CR> ix<Esc> u :|norm!<Space>ix<CR> i(x<CR><CR>y<Esc> ''
+"bx	0,2	dd :|<CR>
+"bx	0,2	dd :.,+1|<CR> ox<Esc> ''
+"bx	0,2	dd :g/^/p<CR>
+"bx	0,2	:d<CR> :0|<CR> ``
+"bx	0,2	:d<CR> :%p|d<CR> ox<Esc> ''
+"bx	0,2	:%d<CR> :||<CR> ``
+"bx	0,2	:%d<CR> :=<CR> ox<Esc> ''
+"bx	0,2	dG :.|<CR> ``
+"bx	0,2	dG :nu<CR> ox<Esc> ''
+"bx	0,2	ggdG :%|<CR>
+"bx	0,2	ggdG :$<CR> ox<Esc> ''
+"bx	0,2	:g/./d<CR> :|<CR>
+"bx	0,2	:g/./d<CR> :.,+1|<CR> ox<Esc> ''
+"bx	0,2	:g/./d<CR> :g/^/p<CR>
+"bx	0,2	VGd :0|<CR> ``
+"bx	0,2	VGd :%p|d<CR> ox<Esc> ''
+"bx	0,2	ddu :$|<CR>
+"bx	0,2	ddu :1<CR>
+"bx	0,2	ddu :g/^/p<CR>
+"bx	0,2	:d<CR> u :||<CR>
+"bx	0,2	:d<CR> u :#<CR>
+"bx	0,2	dd ix<Esc> x :|<CR>
+"bx	0,2	dd ix<Esc> x :|s/^/Q/<CR>
+"bx	0,2	dd ix<Esc> x :l<CR>
+"bx	0,2	cc<Esc> :1|<CR>
+"bx	0,2	cc<Esc> :|pu<Space>a<CR>
+"bx	0,2	cc<Esc> :1,$p<CR>
+"bx	0,2	S<Esc> :p<CR>
+"bx	0,2	S<Esc> :2|<CR>
+"bx	0,2	S<Esc> :|k<Space>a<CR>
+"bx	0,2	0D :$|<CR>
+"bx	0,2	0D :1<CR>
+"bx	0,2	0D :g/^/p<CR>
+"bx	0,2	:%d<CR> ix<Esc> u :||<CR>
+"bx	0,2	:%d<CR> ix<Esc> u :l<CR>
+"bx	0,2	ma :|<CR> "ap ''
+"bx	0,2	ma :p<CR> ''
+"bx	0,2	ma :|p<CR> ox<Esc> ''
+"bx	0,2	ma :|s/^/Q/<CR> "ap ''
+"bx	0,2	ma :2|<CR> ''
+"bx	0,2	ma :$<CR> ox<Esc> ''
+"bx	0,2	ma :l<CR> "ap ''
+"bx	0,2	ma :|k<Space>a<CR> ''
+"bx	0,2	ma :v/x/|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	dd :||<CR>
+ab cd\n  ef\ngh	1,3	dd :#<CR>
+ab cd\n  ef\ngh	1,3	:d<CR> :|<CR>
+ab cd\n  ef\ngh	1,3	:d<CR> :|s/^/Q/<CR>
+ab cd\n  ef\ngh	1,3	:d<CR> :l<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> :%|<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> :$<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	dG :|<CR>
+ab cd\n  ef\ngh	1,3	dG :|s/^/Q/<CR>
+ab cd\n  ef\ngh	1,3	dG :l<CR>
+ab cd\n  ef\ngh	1,3	ggdG :%|<CR>
+ab cd\n  ef\ngh	1,3	ggdG :$<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :|<CR>
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :.,+1|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	:g/./d<CR> :g/^/p<CR>
+ab cd\n  ef\ngh	1,3	VGd :||<CR>
+ab cd\n  ef\ngh	1,3	VGd :#<CR>
+ab cd\n  ef\ngh	1,3	ddu :|<CR>
+ab cd\n  ef\ngh	1,3	ddu :|s/^/Q/<CR>
+ab cd\n  ef\ngh	1,3	ddu :l<CR>
+ab cd\n  ef\ngh	1,3	:d<CR> u :1|<CR>
+ab cd\n  ef\ngh	1,3	:d<CR> u :|pu<Space>a<CR>
+ab cd\n  ef\ngh	1,3	:d<CR> u :1,$p<CR>
+ab cd\n  ef\ngh	1,3	dd ix<Esc> x :p<CR>
+ab cd\n  ef\ngh	1,3	dd ix<Esc> x :2|<CR>
+ab cd\n  ef\ngh	1,3	dd ix<Esc> x :|k<Space>a<CR>
+ab cd\n  ef\ngh	1,3	cc<Esc> :$|<CR>
+ab cd\n  ef\ngh	1,3	cc<Esc> :1<CR>
+ab cd\n  ef\ngh	1,3	cc<Esc> :g/^/p<CR>
+ab cd\n  ef\ngh	1,3	S<Esc> :||<CR>
+ab cd\n  ef\ngh	1,3	S<Esc> :#<CR>
+ab cd\n  ef\ngh	1,3	0D :|<CR>
+ab cd\n  ef\ngh	1,3	0D :|s/^/Q/<CR>
+ab cd\n  ef\ngh	1,3	0D :l<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> ix<Esc> u :1|<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> ix<Esc> u :2|<CR>
+ab cd\n  ef\ngh	1,3	:%d<CR> ix<Esc> u :|k<Space>a<CR>
+ab cd\n  ef\ngh	1,3	ma :1|<CR> ''
+ab cd\n  ef\ngh	1,3	ma :.|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	ma :||<CR> "ap ''
+ab cd\n  ef\ngh	1,3	ma :|pu<Space>a<CR> ''
+ab cd\n  ef\ngh	1,3	ma :.,+1|<CR> ox<Esc> ''
+ab cd\n  ef\ngh	1,3	ma :#<CR> "ap ''
+ab cd\n  ef\ngh	1,3	ma :1,$p<CR> ''
+ab cd\n  ef\ngh	1,3	ma :g/^/|<CR> ox<Esc> ''
+one	0,1	dd :%|<CR>
+one	0,1	dd :$<CR> ox<Esc> ''
+one	0,1	:d<CR> :|<CR>
+one	0,1	:d<CR> :.,+1|<CR> ox<Esc> ''
+one	0,1	:d<CR> :g/^/p<CR>
+one	0,1	:%d<CR> :0|<CR> ``
+one	0,1	:%d<CR> :%p|d<CR> ox<Esc> ''
+one	0,1	dG :||<CR> ``
+one	0,1	dG :=<CR> ox<Esc> ''
+one	0,1	ggdG :.|<CR> ``
+one	0,1	ggdG :nu<CR> ox<Esc> ''
+one	0,1	:g/./d<CR> :%|<CR>
+one	0,1	:g/./d<CR> :$<CR> ox<Esc> ''
+one	0,1	VGd :|<CR>
+one	0,1	VGd :.,+1|<CR> ox<Esc> ''
+one	0,1	VGd :g/^/p<CR>
+one	0,1	ddu :||<CR>
+one	0,1	ddu :#<CR>
+one	0,1	:d<CR> u :|<CR>
+one	0,1	:d<CR> u :|s/^/Q/<CR>
+one	0,1	:d<CR> u :l<CR>
+one	0,1	dd ix<Esc> x :1|<CR>
+one	0,1	dd ix<Esc> x :|pu<Space>a<CR>
+one	0,1	dd ix<Esc> x :1,$p<CR>
+one	0,1	cc<Esc> :p<CR>
+one	0,1	cc<Esc> :2|<CR>
+one	0,1	cc<Esc> :|k<Space>a<CR>
+one	0,1	S<Esc> :$|<CR>
+one	0,1	S<Esc> :1<CR>
+one	0,1	S<Esc> :g/^/p<CR>
+one	0,1	0D :||<CR>
+one	0,1	0D :#<CR>
+one	0,1	:%d<CR> ix<Esc> u :|<CR>
+one	0,1	:%d<CR> ix<Esc> u :|pu<Space>a<CR>
+one	0,1	:%d<CR> ix<Esc> u :1,$p<CR>
+one	0,1	ma :.,$|<CR> ox<Esc> ''
+one	0,1	ma :p<CR> "ap ''
+one	0,1	ma :||<CR> ''
+one	0,1	ma :|norm!<Space>ix<CR> ox<Esc> ''
+one	0,1	ma :2|<CR> "ap ''
+one	0,1	ma :#<CR> ''
+one	0,1	ma :=<CR> ox<Esc> ''
+one	0,1	ma :|k<Space>a<CR> "ap ''
