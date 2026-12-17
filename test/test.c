@@ -759,6 +759,27 @@ static void test_twice(void) {
   in_room("field", "lkkxjjjjllllllllU");
   CHECK(cells_of(KD_WALKER) == 2 && room_foes(&g) == 2, "twice: U put a rat back in the row it had walked out of (%d rats)", cells_of(KD_WALKER));
   for (int i = 1; i <= g.nth; i++) CHECK(g.th[i].kind != KD_WALKER || g.th[i].hp == 1, "twice: a rat of one letter has %d after U", g.th[i].hp);
+  // a count takes back more than one change: every row put back is looked through, not the last ones alone
+  in_room("field", "ljjjxkkkkkxjjjjllllllll2u");
+  CHECK(cells_of(KD_WALKER) == 2 && room_foes(&g) == 2, "twice: 2u put a rat back where it had been (%d rats)", cells_of(KD_WALKER));
+  feed("\x12");
+  CHECK(cells_of(KD_WALKER) == room_foes(&g), "twice: ^R after 2u left %d rats, and %d counted", cells_of(KD_WALKER), room_foes(&g));
+  // U knows its row by number. rows joined above carry the rat king up, and U writes the old row under it
+  in_room("stair6", "kkk$xkkJ");
+  CHECK(cells_of(KD_BOSS) == 7, "twice: the rat king has not seven letters before U (%d)", cells_of(KD_BOSS));
+  feed("U");
+  CHECK(cells_of(KD_BOSS) == 7, "twice: U stood a second rat king under the first (%d letters)", cells_of(KD_BOSS));
+  for (int i = 1; i <= g.nth; i++) CHECK(g.th[i].hp <= g.th[i].hp0, "twice: thing %d has %d letters of %d after U", i, g.th[i].hp, g.th[i].hp0);
+  // a lock the same way: whole, and with a post cut
+  in_room("glass1", "jjjj0xkkJU");
+  CHECK(cells_of(KD_LOCK) == 2, "twice: U stood a second lock under the first (%d posts)", cells_of(KD_LOCK));
+  in_room("glass1", "jjjj$xkkJU");
+  CHECK(cells_of(KD_LOCK) == 1, "twice: U gave a lock short of a post two more (%d posts)", cells_of(KD_LOCK));
+  // but a post cut from a lock that spans rows is its own, and U gives it back
+  in_room("glass5", "jjf{x");
+  CHECK(cells_of(KD_LOCK) == 1, "twice: x did not cut the post (%d)", cells_of(KD_LOCK));
+  feed("U");
+  CHECK(cells_of(KD_LOCK) == 2, "twice: U did not give back a post cut from a lock of many rows (%d)", cells_of(KD_LOCK));
 }
 
 // cracked walls and what rises out of an emptied floor

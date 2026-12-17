@@ -65,6 +65,7 @@ int undo_line(Vi *v) {
   Line was = *l;
   memcpy(l->c, v->uline.c, (size_t)v->uline.len * sizeof(Cell));
   l->len = v->uline.len;
+  l->back = BACK_ROW;
   v->buf.bare = false; // a row written back, even an empty one over an emptied text: it is a real row now (ml_replace)
   memcpy(v->uline.c, was.c, (size_t)was.len * sizeof(Cell));
   v->uline.len = was.len;
@@ -180,6 +181,7 @@ bool undo_step(Vi *v, bool redo) {
   for (int i = 0; i < e->nold; i++) {
     Line *l = &b->row[e->top + i];
     l->hit = false;
+    l->back = BACK_TIME;
     l->len = *s++;
     memcpy(l->c, s, (size_t)l->len * sizeof(Cell));
     s += (size_t)l->len * sizeof(Cell);
@@ -242,8 +244,6 @@ bool undo_step(Vi *v, bool redo) {
   }
   int back = e->nold; // rows put back
   v->rewound = true;
-  v->back_top = e->top;
-  v->back_rows = back;
   b->bare = e->bare_old;
 
   // and the record keeps what was taken out

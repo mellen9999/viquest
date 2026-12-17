@@ -156,9 +156,8 @@ typedef struct {
                        // by a column it measured on the way and never let go of). whoever reads it clears it
 
   bool gap;            // a command vim has and this engine leaves out on purpose was asked for. whoever reads it clears it
-  bool rewound;        // u or ^R just put rows back, back_rows of them from row back_top. whoever reads it clears it
+  bool rewound;        // u or ^R just put rows back, and each says so itself (Line.back). whoever reads it clears it
   bool unrow;          // U just traded a row for the one it kept: a taking back too. whoever reads it clears it
-  int back_top, back_rows;
 
   int reg;             // the register named for this command, REG_NONE when none was
   bool reg_up;         // named in capitals: add to it

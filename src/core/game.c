@@ -87,7 +87,6 @@ static bool same_text(const Buf *a, const Buf *b) {
 // what a key took back. it is a taking back only when the text it left is the very one that u or ^R, some number
 // of times, or U would have left alone: however it was typed, by hand, in a line or from a reel. a key that
 // takes back and then does more is a stroke like any other
-enum { BACK_NONE, BACK_TIME, BACK_ROW };
 static int took_back(const Vi *was, const Vi *now) {
   static Vi t;
   if (now->unrow) {

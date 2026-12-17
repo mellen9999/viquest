@@ -694,7 +694,7 @@ static void mend(Game *g) {
 // recount every thing's letters. letters are hit points, so the text is always the truth: what u brings
 // back lives again. also notice a door cut out of the world, and keep what vi cannot know in step with it
 static void census(Game *g) {
-  int cnt[MAX_THING] = {0}, was[MAX_THING] = {0};
+  int cnt[MAX_THING] = {0}, put[MAX_THING] = {0}, kept[MAX_THING] = {0}, out[MAX_THING], was[MAX_THING] = {0};
   bool door[MAX_DOOR + 1] = {false};
   Buf *b = &g->vi.buf;
   const ScrDef *d = &g->w.scr[g->scr];
@@ -709,19 +709,32 @@ static void census(Game *g) {
       if (x->kind == KD_RING) x->ch = g->th[x->id].wound ? '*' : 'o';
       if (x->kind == KD_BEACON) x->ch = g->th[x->id].wound ? '*' : 'Y';
       if (d->arena && wall_door(x)) x->ch = door_face(g, x->id); // u may put an old row back. the wall is as it is now
-      if (is_thing(x->kind)) cnt[x->id]++;
+      if (is_thing(x->kind)) cnt[x->id]++, put[x->id] += b->row[r].back != BACK_NONE;
       if (x->kind == KD_DOOR && x->id <= MAX_DOOR) door[x->id] = true;
     }
-  // u and ^R put old rows back, and U one. a walker that has moved since may stand in them a second time.
-  // the living keep their place: the copies in the rows put back go
-  int top = g->rewound ? g->vi.back_top : g->vi.uline_r, rows = g->rewound ? g->vi.back_rows : 1;
-  for (int r = top; (g->rewound || g->unrow) && r >= 0 && r < top + rows && r < b->n; r++)
-    for (int c = 0; c < b->row[r].len; c++) {
-      Cell *x = &b->row[r].c[c];
-      if (x->kind != KD_WALKER || !g->th[x->id].hp || cnt[x->id] <= g->th[x->id].hp) continue;
-      cnt[x->id]--;
+  // u, ^R and U put old rows back, and a thing that has moved since stands in them a second time: a walker on its
+  // own feet, and under U anything at all, since U knows its row by number and rows come and go above it. the living
+  // keep their place: where a thing stood whole outside the rows put back, its letters in them are copies and go.
+  // a lock may span rows, so a post U gives back is its own while the lock is short of one. and whatever comes
+  // back, nothing has more letters than it began with
+  for (int i = 1; i <= g->nth; i++) out[i] = cnt[i] - put[i];
+  for (int r = 0; r < BUF_ROWS; r++) {
+    Line *l = &b->row[r];
+    for (int c = 0; l->back && r < b->n && c < l->len; c++) {
+      Cell *x = &l->c[c];
+      if (!is_thing(x->kind)) continue;
+      const Thing *t = &g->th[x->id];
+      int i = x->id, most = t->hp0 - out[i];
+      bool copies = t->hp && out[i] >= t->hp && (put[i] > most || (l->back == BACK_ROW && x->kind != KD_LOCK));
+      if (!copies && kept[i] < most) {
+        kept[i]++;
+        continue;
+      }
+      cnt[i]--;
       *x = (Cell){' ', KD_NONE, 0};
     }
+    l->back = BACK_NONE;
+  }
   for (int i = 1; i <= g->nth; i++) {
     was[i] = g->th[i].hp;
     g->th[i].hp = (uint8_t)(cnt[i] > 250 ? 250 : cnt[i]);
