@@ -91,6 +91,7 @@ typedef struct {
   uint64_t hand_was;        // what the foes and locks came to before it: back at that (u), the hand is free
   uint64_t hand_set;        // where foes give only to the reel: the foes of the one row the hand cuts, as its strokes are taken down
   bool taped;               // a reel was taking this key down
+  uint64_t came;            // the keys of the stroke that last moved the hero: how they came to stand where they do
   bool picked[MAX_SCR], seen[MAX_SCR]; // the pick here was taken; the hero has been here
   uint8_t unlocked[MAX_SCR];           // bit per door a sigil has opened, or a blade has cut out of a cracked wall
   uint8_t sigils[MAX_ZONE];            // sigils in hand, per zone: one opens one door there

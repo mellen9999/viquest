@@ -71,6 +71,8 @@ typedef struct {
   bool end;                   // the heart here ends the game as far as it is written
   int far;                    // bit per door that must not be reachable on foot from door 1: the void gates it
   bool far_heart, far_pick;   // same, for the heart and for the pick
+  int over;                   // IT_* + 1: the void here is crossed only by a key of that item
+  int by_door[MAX_DOOR + 1], by_heart, by_pick; // IT_* + 1: it answers only to a hero who came by a move of that item. 0: any
   bool ragged;                // rows keep their own lengths (an empty row is a real empty row)
   int dark;                   // a lit lamp or beacon here goes out after this many ticks, 0 never
   bool night;                 // no light here but the hero's own: a foe is cut only by a stroke made over a selection

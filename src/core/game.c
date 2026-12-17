@@ -154,6 +154,7 @@ static void play_key(Game *g, int k) {
     memcpy(g->was[r], b->row[r].c, (size_t)g->was_len[r] * sizeof(Cell));
   }
   int ev = stroke(g, k);
+  if (g->vi.cur.r != was.r || g->vi.cur.c != was.c) g->came = g->vi.used;
   g->knock = out && g->vi.cur.r == was.r && g->vi.cur.c == was.c && !(ev & EV_CHANGED);
   char host[sizeof g->vi.line] = ""; // the game's own word, at the end of a line
   if (ev & EV_HOST) memcpy(host, g->vi.line, sizeof host);

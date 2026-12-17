@@ -204,6 +204,7 @@ void room_enter(Game *g, int scr, int door) {
   }
   if (g->scr != scr) g->found_open = g->opened[scr], g->found_twin = d->pair >= 0 && g->opened[d->pair]; // not for :e!, nor for a death here
   g->hand = g->hand_live = g->hand_new = false;
+  g->came = 0;
   g->scr = scr;
   g->seen[scr] = true;
   g->entry_door = door;
@@ -792,8 +793,50 @@ static void climb_out(Game *g) {
 static void fall(Game *g, const char *why) {
   hurt(g, why, "");
   climb_out(g);
+  g->came = 0;
   g->vi.vis = 0; // and the light goes out
   g->shade.over = true;
+}
+
+// not let in: back to the step the hero came from, when it is still there under the same thing
+static bool step_back(Game *g) {
+  const Buf *b = &g->vi.buf;
+  const Cell *was = buf_at(b, g->feet);
+  bool empty = !was && g->feet.r >= 0 && g->feet.r < b->n && !b->row[g->feet.r].len && !g->ground.kind; // a row of nothing is ground too
+  if (!empty && !(was && was->kind == g->ground.kind && was->id == g->ground.id)) return false;
+  g->vi.cur = g->feet, g->vi.want = g->feet.c;
+  return true;
+}
+
+// and told the keys of the item that would have carried them. no step left to go back to: the way they came in
+static void turn_back(Game *g, const char *why, int item) {
+  int sk = 0;
+  while (sk < SK_N - 1 && key_item[sk] != item) sk++;
+  game_say(g, "%s the %s: %s.", why, item_name[item], key_keys[sk]);
+  g->shade.dim = true; // the shade has nothing to add
+  if (!step_back(g)) climb_out(g);
+}
+
+// a hero could walk from one place to the other: no void lies between them, and no ring
+static bool joined(const Game *g, Pos a, Pos b) {
+  const Buf *buf = &g->vi.buf;
+  bool seen[RM_ROWS][RM_COLS] = {{false}};
+  Pos q[RM_ROWS * RM_COLS];
+  int head = 0, tail = 0;
+  if (a.r < 0 || a.r >= RM_ROWS || a.c < 0 || a.c >= RM_COLS) return true; // they stood nowhere in this room: nothing to weigh
+  seen[a.r][a.c] = true, q[tail++] = a;
+  while (head < tail) {
+    Pos p = q[head++];
+    if (same(p, b)) return true;
+    for (int k = 0; k < 4; k++) {
+      Pos n = {p.r + (k == 0) - (k == 1), p.c + (k == 2) - (k == 3)};
+      if (n.r < 0 || n.r >= buf->n || n.r >= RM_ROWS || n.c < 0 || n.c >= RM_COLS || seen[n.r][n.c]) continue;
+      const Cell *x = buf_at(buf, n);
+      if (x && (x->kind == KD_VOID || x->kind == KD_RING)) continue;
+      seen[n.r][n.c] = true, q[tail++] = n;
+    }
+  }
+  return false;
 }
 
 // the hero stands on something new, by moving or because the row slid under them.
@@ -807,8 +850,21 @@ static bool land(Game *g) {
   bool call = x->kind == KD_DOOR && d->door[x->id].call;
   bool ground = x->kind == KD_NONE || x->kind == KD_SCENE || x->kind == KD_LOCK || x->kind == KD_VOID;
   bool onto = x->kind != g->ground.kind || x->id != g->ground.id; // not one more letter of the same thing
+  // it answers only to a hero carried here by a move of one item: a key of it had a part in the stroke that came.
+  // one who walks out by the door they stand in came through it, and goes back the same
+  int by = x->kind == KD_DOOR ? d->by_door[x->id] : x->kind == KD_HEART ? d->by_heart : x->kind == KD_PICK ? d->by_pick : 0;
+  bool came = !by || g->knock || (g->came & item_keys(1u << (by - 1)));
   if (x->kind == KD_BEACON && marked) g->shade.over = true; // flown to: the shade knows no shorter way than a mark
-  else if (!ground && onto && (!hook || hooked) && (!call || called)) shade_landed(g, hook ? 'f' : call ? '/' : 0);
+  else if (!ground && onto && came && (!hook || hooked) && (!call || called)) shade_landed(g, hook ? 'f' : call ? '/' : 0);
+  if (!came) { // not let in, and turned back as a call door turns one back
+    turn_back(g, x->kind == KD_DOOR ? "the way does not open. it answers only to a hero who came by" : "it stays where it is. it answers only to a hero who came by", by - 1);
+    return false;
+  }
+  // the void here is crossed by one item only: set down on ground they could not have walked to, by any other stroke
+  if (d->over && x->kind != KD_VOID && x->kind != KD_RING && !(g->came & item_keys(1u << (d->over - 1))) && !joined(g, g->feet, g->vi.cur)) {
+    turn_back(g, "the void will not be crossed that way. here it is crossed only by", d->over - 1);
+    return false;
+  }
   switch (x->kind) {
   case KD_VOID:
     fall(g, "you fall into the void.%s");
@@ -853,10 +909,9 @@ static bool land(Game *g) {
       fall(g, "this door hangs over the void. only f and its letter can reach it.%s");
       return false;
     }
-    if (call && !called) { // not let in. and turned back, when the step the hero came from is still there under the same thing
-      const Cell *was = buf_at(&g->vi.buf, g->feet);
+    if (call && !called) {
       game_say(g, "the door does not stir. it answers only to its name: / and the name, then enter.");
-      if (was && was->kind == g->ground.kind && was->id == g->ground.id) g->vi.cur = g->feet, g->vi.want = g->feet.c;
+      step_back(g);
       return false;
     }
     if (d->door[x->id].sigil && !(g->unlocked[g->scr] >> x->id & 1)) {

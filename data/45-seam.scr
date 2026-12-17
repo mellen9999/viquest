@@ -59,6 +59,7 @@ tag
 |
 |2
 chest stride
+by stride 2
 far 2
 proof 4 2 4 w<CR>5}
 
@@ -85,6 +86,7 @@ tag
 |VVVVVVVVVVSSVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVS3VVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 chest twin
+over twin
 far 3
 proof 4 3 8 w<CR>%l%l%l
 

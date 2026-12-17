@@ -144,6 +144,13 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
   if (d->fill && !(kit >> (d->fill == CUT_BLOCK ? IT_LANTERN : d->fill - CUT_ITEM) & 1)) return fail(w, d, "fill asks for an item the kit does not hold");
   if (d->fill && !d->nlock) return fail(w, d, "fill, and no lock to fill");
   if (d->once && !(kit >> IT_ECHO & 1)) return fail(w, d, "once, and the kit holds no echo to do the rest");
+  if (d->over && !(kit >> (d->over - 1) & 1)) return fail(w, d, "over asks for an item the kit does not hold");
+  if (d->over && !d->arena) return fail(w, d, "over wants an arena: its void holds still");
+  for (int k = 1; k <= MAX_DOOR + 2; k++) { // each door, then the heart, then the pick
+    int by = k <= MAX_DOOR ? d->by_door[k] : k == MAX_DOOR + 1 ? d->by_heart : d->by_pick;
+    if (by && k <= MAX_DOOR && !d->door[k].used) return fail(w, d, "by names a door the room does not have");
+    if (by && !(kit >> (by - 1) & 1)) return fail(w, d, "by asks for an item the kit does not hold");
+  }
   if ((picks > 0) != (d->pick != PK_NONE)) return fail(w, d, "a pick line and K tags go together");
   return true;
 }
@@ -285,6 +292,21 @@ bool world_parse(World *w, const char *src) {
         kit |= 1u << it;
       }
       d->kit = kit;
+    }
+    else if (!strcmp(key, "over")) { // over ITEM: the void here is crossed only by a move of the item
+      word(s, arg, sizeof arg);
+      d->over = item_find(arg) + 1;
+      if (!d->over) return fail(w, d, "over wants an item");
+    }
+    else if (!strcmp(key, "by")) { // by ITEM N | heart | pick: that door, the heart or the pick answers only to a move of the item
+      s = word(s, arg, sizeof arg);
+      int it = item_find(arg);
+      if (it < 0) return fail(w, d, "by wants an item");
+      word(s, arg, sizeof arg);
+      if (!strcmp(arg, "heart")) d->by_heart = it + 1;
+      else if (!strcmp(arg, "pick")) d->by_pick = it + 1;
+      else if (arg[0] >= '1' && arg[0] <= '0' + MAX_DOOR) d->by_door[arg[0] - '0'] = it + 1;
+      else return fail(w, d, "by wants a door number, heart or pick after the item");
     }
     else if (!strcmp(key, "far")) {
       word(s, arg, sizeof arg);

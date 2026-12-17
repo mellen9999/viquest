@@ -816,6 +816,91 @@ static void on_boss(void) {
       }
 }
 
+// the items that only carry the hero are asked for where they are found: a stair, a heart, a door that answers
+// only to one the item's own move set down on it, or a void that only the item crosses. a count of older steps
+// that ends in the same place is turned back
+static void test_by(void) {
+  in_room("stairhead", "12l");
+  CHECK(g.scr == world_find(&g.w, "stairhead") && game_said(&g, "came by the boots"), "stairhead: twelve steps onto the stair were let down it");
+  feed("w");
+  CHECK(g.scr == world_find(&g.w, "stair1"), "stairhead: w onto the stair did not go down it");
+  in_room("nook", "j28hjj56l");
+  CHECK(g.state == ST_PLAY && !g.heart_taken[g.scr] && game_said(&g, "came by the rail"), "nook: the heart came to a counted l");
+  feed("$");
+  CHECK(g.heart_taken[g.scr], "nook: $ did not take the heart");
+  in_room("shelves", "4GxG<CR>w");
+  CHECK(g.scr == world_find(&g.w, "shelves") && game_said(&g, "came by the ladder"), "shelves: the door below opened to a hero who walked to it");
+  feed("G");
+  CHECK(g.scr == world_find(&g.w, "briar1"), "shelves: G onto the door did not go through it");
+  // a count carries any move over the void, as the tally taught: but not onto what the room keeps for its own item
+  static const struct { const char *room, *keys, *said; } not[] = {
+    {"hall", "w<CR>99l", "came by the rail"},       // a counted step runs to the row's end as $ does
+    {"shelves", "4Gx3jh", "came by the ladder"},    // the heart, three rows down and a step
+    {"cairns", "w<CR>L", "came by the stride"},     // the ladder knows the last row too
+    {"cairns", "w<CR>11j", "came by the stride"},
+    {"ring8", "3k2w", "came by the hook"},          // two dashes land on the chart where the hook would
+    {"stones", "8e", "crossed only by the twin"},   // and the stones: a counted dash to the far door
+    {"stones", "7e", "crossed only by the twin"},   // or to the last stone
+  };
+  for (size_t i = 0; i < sizeof not / sizeof *not; i++) {
+    in_room(not[i].room, not[i].keys);
+    int at = world_find(&g.w, not[i].room);
+    CHECK(g.scr == at && g.state == ST_PLAY && !g.heart_taken[at] && !g.picked[at] && game_said(&g, not[i].said) && g.hearts == START_HEARTS, "%s: %s was let through (%d hearts)", not[i].room, not[i].keys, g.hearts);
+  }
+  for (int k = 0; k < 2; k++) { // come in by a door that asks, the hero goes back out by it: no one is shut in
+    const char *room = k ? "shelves" : "hall";
+    int n = k ? 3 : 2, at = world_find(&g.w, room);
+    in_room(room, "");
+    g.opened[at] = true; // its rat long dead
+    room_enter(&g, at, n);
+    feed(k ? "j" : "l");
+    CHECK(g.scr == g.w.scr[at].door[n].to_scr, "%s: the door a hero came in by did not let them back out", room);
+  }
+  in_room("cairns", "w<CR>jL");
+  CHECK(g.vi.cur.r == 1 && game_said(&g, "came by the stride"), "cairns: turned back from the door, the hero was not set down on the bare row they left (row %d)", g.vi.cur.r);
+  in_room("stones", "w<CR>%l%l7e");
+  CHECK(g.hearts == START_HEARTS - 1 && game_said(&g, "you fall into the void"), "stones: a dash off the last stone into the void did not fall");
+  in_room("stones", "w<CR>%l%lh%");
+  CHECK(g.vi.cur.r == 1 && g.hearts == START_HEARTS && !game_said(&g, "crossed only by"), "stones: the twin's leap back was turned away");
+  // and no keys a hero without the twin can type cross them
+  in_room("stones", "");
+  int scr = g.scr, far = g.w.scr[scr].door[3].to_scr;
+  uint32_t held = kit_of(&g.w.scr[scr]) & ~(1u << IT_TWIN);
+  static const char keys[] = "hjklwbe0$^Ggg{}()fty;,123459|x\r\x1b";
+  bool through = false;
+  for (int k = 0; k < 8000 && !through; k++) {
+    if (g.state != ST_PLAY || g.scr != scr) in_room("stones", "");
+    g.items = held, g.vi.keys = item_keys(held), g.hearts = g.max_hearts = 40;
+    game_key(&g, keys[rng() % (sizeof keys - 1)]);
+    through = g.scr == far;
+  }
+  CHECK(!through, "stones: crossed by a hero who does not hold the twin");
+  // and so every item past the hands, the knife and the quill is asked for by some room: by a line that names it,
+  // or by what the room is (a hook door, a call door, a beacon, the dark, a void one item crosses). the tally by
+  // the rat king, who falls to no hero without it (test_new_item)
+  uint32_t asked = 1u << IT_HANDS | 1u << IT_KNIFE | 1u << IT_QUILL | 1u << IT_TALLY;
+  for (int i = 0; i < g.w.n; i++) {
+    const ScrDef *d = &g.w.scr[i];
+    int how[2 + 8] = {d->cut, d->fill}, n = 2;
+    for (int k = 0; k < d->nwave && n < 10; k++) how[n++] = g.w.wave[d->wave + k].cut;
+    for (int k = 0; k < n; k++)
+      if (how[k]) asked |= 1u << (how[k] == CUT_BLOCK ? IT_LANTERN : how[k] - CUT_ITEM);
+    if (d->once) asked |= 1u << IT_ECHO;
+    if (d->night) asked |= 1u << IT_LANTERN;
+    if (d->over) asked |= 1u << (d->over - 1);
+    if (d->by_heart) asked |= 1u << (d->by_heart - 1);
+    if (d->by_pick) asked |= 1u << (d->by_pick - 1);
+    for (int k = 1; k <= MAX_DOOR; k++) {
+      if (d->by_door[k]) asked |= 1u << (d->by_door[k] - 1);
+      if (d->door[k].hook) asked |= 1u << IT_HOOK;
+      if (d->door[k].call) asked |= 1u << IT_STONE;
+    }
+    for (int r = 0; r < d->rows; r++)
+      if (strchr(d->tag[r], 'Y')) asked |= 1u << IT_CHALK;
+  }
+  for (int it = 0; it < IT_N; it++) CHECK(asked >> it & 1, "no room asks for the %s", item_name[it]);
+}
+
 // a cracked wall comes down to a stroke of the blade, and to no other, whatever the hand holds
 static void test_crack(void) {
   in_room("briar3", "$x");
@@ -1259,12 +1344,14 @@ static bool tip_true(const Game *begun) {
 
 // what it says, and when it holds its tongue
 static void test_shade(void) {
-  in_room("stairhead", "llllllllllll");
-  CHECK(game_said(&g, "shade: w walks that in 1 key, not 12."), "shade: twelve steps to the stair went unremarked");
-  in_room("stairhead", "w");
+  in_room("hall", "lll");
+  CHECK(game_said(&g, "shade: w walks that in 1 key, not 3."), "shade: three steps to a thing a dash away went unremarked");
+  in_room("hall", "w");
   CHECK(g.shade.told == 0, "shade: it spoke of a walk that could not be shorter");
-  in_room("stairhead", "lw");
+  in_room("hall", "lw");
   CHECK(g.shade.told == 0, "shade: it spoke up over a single key");
+  in_room("stairhead", "llllllllllll");
+  CHECK(g.shade.told == 0 && game_said(&g, "came by the boots"), "shade: it spoke of steps the stair turned back");
   in_room("hut", "w");
   feed("xlhxx");
   CHECK(game_said(&g, "shade: 3x kills that in 2 keys, not 5."), "shade: a kill made the long way went unremarked");
@@ -3584,6 +3671,7 @@ int main(int argc, char **argv) {
     test_cut();
     test_new_item();
     test_crack();
+    test_by();
     test_practice();
     test_rewind();
     test_void();

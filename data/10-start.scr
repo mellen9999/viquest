@@ -42,6 +42,10 @@
 # once                     the hand does one piece of work here, a row at most: the first stroke, or writing,
 #                          that cuts a foe or changes what a lock holds. every other is the echo's dot. the
 #                          work taken back (u) frees the hand
+# by ITEM N | heart | pick  door N, the heart or the pick answers only to a hero set down on it by a key of that
+#                          item. any other is turned back to where they stood, at no cost, and told the keys
+# over ITEM                the void here is crossed only by a key of that item: a hero set down by any other
+#                          stroke on ground they could not have walked to is turned back the same way. arenas only
 # then TEXT                an arena's next wave: the map and tag that follow are laid over the room, and TEXT
 #                          said, once nothing is left there to kill or to take. foes, friends, scenery, void.
 #                          a slay door stays sealed until the last wave is beaten. that is a boss in parts,
@@ -128,6 +132,7 @@ tag
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 |VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 door 5 stair1 5
+by boots 5
 far heart
 far 2
 proof 4 5 1 w
