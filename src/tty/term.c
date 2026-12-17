@@ -214,9 +214,10 @@ int term_key(void) {
     }
     if (lead == '[') {
       int d = byte(40);
+      bool said = d >= '<' && d <= '?'; // one of < = > ? first: the terminal on its own kind or its modes. no key is sent so
       if (d == '[') d = '~', byte(40); // the linux console's f1 to f5: a second [ and one letter, and the letter is no key
       while (d >= 0 && (d < 0x40 || d > 0x7e)) d = byte(40);
-      if (d == 'R') continue; // a cursor report that came late: an answer, not a key
+      if (d == 'R' || said) continue; // that, or a cursor report that came late: an answer, not a key
       return d > 0 && strchr("ABCDabcd", d) ? K_ARROW : K_OTHER; // an arrow, whatever was held with it: the game has a word for those
     }
     if (c == '\r' || c == '\n') return K_ENTER;

@@ -387,6 +387,8 @@ int main(int argc, char **argv) {
   size_t mark = out_n;
   type("\x1b[12;40R"); // a cursor report that comes late is an answer, not an arrow
   CHECK(!shows("arrows", mark, 300), "8-bit keys: a late cursor report was taken for an arrow key");
+  type("\x1b[?62;1;2c" "\x1b[>1;10;0c"); // nor is what a terminal says of its own kind, though it ends in the c of rxvt's ctrl and arrow
+  CHECK(!shows("arrows", mark, 300) && find("key is dead", 11, mark) < 0, "8-bit keys: a terminal's word on its own kind was taken for a key");
   type("\x9b" "A"); // the up arrow, as one csi byte and a letter
   CHECK(shows("arrows", mark, SOON), "8-bit keys: csi A was not taken for an arrow");
   CHECK(find("INSERT", 6, mark) < 0, "8-bit keys: the A of an arrow was typed as a key");
