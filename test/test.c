@@ -1,7 +1,8 @@
 // tests for the core. no framework: every CHECK that fails prints a line and the run exits 1.
 //   viquest-test test/golden.txt        run everything
 //   viquest-test play [+]SCREEN KEYS [trace|picture]   show a screen after typing KEYS (for writing proofs). +: hold every item
-//   viquest-test cases N                print N random engine cases for tools/golden.sh
+//   viquest-test cases N [SEED]         print N random engine cases for tools/golden.sh
+//   viquest-test golden FILE            hold the engine to vim's answers in FILE and nothing else, however few
 //   viquest-test solve SCREEN [KEYS] [DEPTH]          the shortest unhurt way through, by full search
 //   viquest-test beam SCREEN KEYS [DEPTH] [WIDTH]     an unhurt way through a room too alive for that
 //   viquest-test run KEYS|N [trace|picture]           play from the title: KEYS, or the first N keys of the embedded replay
@@ -83,7 +84,7 @@ static void dump_text(const Vi *v, char *out, size_t n) {
 }
 
 // real vim's answers, made by tools/golden.sh: before \t r,c \t keys \t after \t r,c
-static void test_golden(const char *path) {
+static void test_golden(const char *path, bool few) {
   FILE *f = fopen(path, "r");
   CHECK(f != NULL, "cannot open %s (run: make golden)", path);
   if (!f) return;
@@ -145,8 +146,8 @@ static void test_golden(const char *path) {
     n++;
   }
   fclose(f);
-  CHECK(n >= 100, "golden: only %d cases in %s", n, path);
-  CHECK(full * 50 <= n, "golden: %d cases were set aside", full);
+  CHECK(few || n >= 100, "golden: only %d cases in %s", n, path);
+  CHECK(n < 100 || full * 50 <= n, "golden: %d cases were set aside", full);
   printf("golden: %d cases, %d more set aside\n", n, full);
 }
 
@@ -3940,9 +3941,13 @@ int main(int argc, char **argv) {
     if (!fails) test_save_fuzz(atoi(argv[2]) / 400);
     return fails ? 1 : 0;
   }
+  if (argc > 2 && !strcmp(argv[1], "golden")) {
+    test_golden(argv[2], true);
+    return fails ? 1 : 0;
+  }
   test_world();
   if (!fails) {
-    test_golden(argc > 1 ? argv[1] : "test/golden.txt");
+    test_golden(argc > 1 ? argv[1] : "test/golden.txt", false);
     test_proofs();
     test_gates();
     test_rules();

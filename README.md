@@ -114,6 +114,8 @@ make smoke     # the real binary driven in tmux, the whole game typed in
 make lint      # the rules the compiler does not check
 make golden    # ask vim again
 VIQUEST_SEED=7 make golden   # ask vim cases it was never asked, and hold the engine to them
+VIQUEST_ASK=cases.txt make golden   # ask vim the cases in a file: its answers, and where the engine's differ
+tools/shrink.sh 'CASE'       # a case the two answer differently, made as short as it will go
 make static    # one static binary at ./viquest
 ```
 
