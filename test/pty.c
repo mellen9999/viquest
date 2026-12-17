@@ -683,17 +683,30 @@ int main(int argc, char **argv) {
   CHECK(gone() == 0 && left_clean(), "blind: q on a screen too small did not leave cleanly");
 
   // killed from outside, by any of the signals that ask: the terminal is handed back as it was found
-  static const int asks[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT};
+  static const int asks[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT, SIGPIPE, SIGALRM, SIGUSR1, SIGUSR2, SIGXCPU, SIGXFSZ, SIGVTALRM, SIGPROF};
   for (unsigned i = 0; i < sizeof asks / sizeof *asks; i++) {
+    void (*mine)(int) = signal(asks[i], SIG_DFL); // whatever ran the tests may take no notice of one (git, of a broken pipe): the game is started as a shell starts it
     start("xterm", "C", 2, 0);
+    signal(asks[i], mine);
     CHECK(shows("enter", 0, SOON), "signal %d: no title", asks[i]);
     kill(pid, asks[i]);
     CHECK(gone() == 0 && left_clean(), "signal %d: the game did not put the terminal back and go", asks[i]);
   }
+  // but one that whoever started the game said to take no notice of is still not noticed: nohup's hangup, say
+  signal(SIGUSR1, SIG_IGN);
+  start("xterm", "C", 2, 0);
+  signal(SIGUSR1, SIG_DFL);
+  CHECK(shows("enter", 0, SOON), "signal: no title");
+  kill(pid, SIGUSR1);
+  type("\r");
+  CHECK(shows("the hut", 0, SOON), "signal: one it was started not to notice ended the game");
+  type(":q\r");
+  CHECK(gone() == 0 && left_clean(), "signal: after one it was started not to notice, :q did not leave cleanly");
 
   // stopped from outside and set going again, by a stop no program can see coming. the screen may have been written
   // on meanwhile and the line set back: both are taken again, and the picture is drawn whole
   struct termios line;
+  signal(SIGTSTP, SIG_DFL); // as a shell with job control starts it, whatever started the tests
   start("xterm", "C", 2, 0);
   CHECK(shows("enter", 0, SOON), "stop: no title");
   kill(pid, SIGSTOP);

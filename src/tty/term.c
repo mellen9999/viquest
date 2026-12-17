@@ -158,8 +158,11 @@ bool term_init(void) {
   sigaction(SIGCONT, &sa, NULL);
   sigaddset(&sa.sa_mask, SIGTSTP); // not stopped half way out: set going again, it would take the terminal and then go
   sa.sa_handler = on_gone;
-  static const int gone[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT}; // no key sends the last two here, but a kill can
-  for (unsigned i = 0; i < sizeof gone / sizeof *gone; i++) sigaction(gone[i], &sa, NULL);
+  // every signal that ends a program left to itself. no key sends one here, but a kill can, or a limit on the
+  // machine's time, and the terminal is not left taken for any of them
+  static const int gone[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT, SIGPIPE, SIGALRM, SIGUSR1, SIGUSR2, SIGXCPU, SIGXFSZ, SIGVTALRM, SIGPROF};
+  for (unsigned i = 0; i < sizeof gone / sizeof *gone; i++) // one that is someone's already, a profiler's or nohup's, stays theirs
+    if (!sigaction(gone[i], NULL, &was) && was.sa_handler == SIG_DFL) sigaction(gone[i], &sa, NULL);
   sa.sa_handler = on_fatal;
   static const int fatal[] = {SIGSEGV, SIGABRT, SIGBUS, SIGFPE, SIGILL};
   for (unsigned i = 0; i < sizeof fatal / sizeof *fatal; i++) sigaction(fatal[i], &sa, NULL);
