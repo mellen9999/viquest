@@ -32887,3 +32887,64 @@ Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >{ `[ x
 Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >gg `[ x
 Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >1G `[ x
 Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >H `[ x
+# U on a text that was emptied writes its one row back, and a row written is a real row again: dd, cc and a V cut take it as a row into the registers, where on an emptied text they do nothing (u_undoline, ml_replace)
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U cc<F5>n<Esc> p
+ab cd\n  ef gh\ni\n	0,3	dG >> U S<F5>n<Esc> p
+ab cd\n  ef gh\ni\n	0,3	dG >> U x p
+ab cd\n  ef gh\ni\n	0,3	dG >> U D p
+ab cd\n  ef gh\ni\n	0,3	dG >> U :d<CR> p
+ab cd\n  ef gh\ni\n	0,3	dG >> U V d p
+ab cd\n  ef gh\ni\n	0,3	dG >> U v d p
+ab cd\n  ef gh\ni\n	0,3	dG >> U <C-v> d p
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd "1p
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd "2p
+ab cd\n  ef gh\ni\n	0,3	dG >> U u dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U u <C-r> dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U U dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U U U dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U J p
+ab cd\n  ef gh\ni\n	0,3	dG >> U ~ p
+ab cd\n  ef gh\ni\n	0,3	dG >> U yy dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd u dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd u u dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd . p
+ab cd\n  ef gh\ni\n	0,3	dG >> U :g/^/d<CR> p
+ab cd\n  ef gh\ni\n	0,3	dG >> U :s/^/q/<CR> u dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U i<F5>x<Esc> u dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U i<F5>x<Esc> u u dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U p dd
+ab cd\n  ef gh\ni\n	0,3	dG >> U P
+ab cd\n  ef gh\ni\n	0,3	dG >> U gp
+ab cd\n  ef gh\ni\n	0,3	dG >> U v p
+ab cd\n  ef gh\ni\n	0,3	dG >> U V p
+ab cd\n  ef gh\ni\n	0,3	dG <lt><lt> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG g~~ U dd p
+ab cd\n  ef gh\ni\n	0,3	dG gUU U dd p
+ab cd\n  ef gh\ni\n	0,3	dG guu U dd p
+ab cd\n  ef gh\ni\n	0,3	dG g?? U dd p
+ab cd\n  ef gh\ni\n	0,3	dG g~w U dd p
+ab cd\n  ef gh\ni\n	0,3	dG g~$ U dd p
+ab cd\n  ef gh\ni\n	0,3	dG <C-a> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG <C-x> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG i<F5>x<BS><Esc> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG A<F5>xy<BS><BS><Esc> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG ~ U dd p
+ab cd\n  ef gh\ni\n	0,3	dG x U dd p
+ab cd\n  ef gh\ni\n	0,3	dG J U dd p
+ab cd\n  ef gh\ni\n	0,3	dG U dd p
+ab cd\n  ef gh\ni\n	0,3	dG cc<F5><Esc> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG :s/^//<CR> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG :><CR> U dd p
+ab cd\n  ef gh\ni\n	0,3	dgg >> U dd p
+ab cd\n  ef gh\ni\n	0,3	:%d<CR> >> U dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> j U dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U qadd q p
+ab cd\n  ef gh\ni\n	0,3	dG >> :norm<Space>U<CR> dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> :g/^/norm<Space>U<CR> dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd p u u u u
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd p u u u u <C-r> <C-r> dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> U u U dd p
+ab cd\n  ef gh\ni\n	0,3	dG >> u U dd p
+ bA_ bab a  \n    bba bbabb\nb\n	0,8	1d6G g~w $ U G U U S<F5>n<Esc> 2yyp

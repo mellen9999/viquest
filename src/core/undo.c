@@ -65,6 +65,7 @@ int undo_line(Vi *v) {
   Line was = *l;
   memcpy(l->c, v->uline.c, (size_t)v->uline.len * sizeof(Cell));
   l->len = v->uline.len;
+  v->buf.bare = false; // a row written back, even an empty one over an emptied text: it is a real row now (ml_replace)
   memcpy(v->uline.c, was.c, (size_t)was.len * sizeof(Cell));
   v->uline.len = was.len;
   int c = v->uline_col;

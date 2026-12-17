@@ -32814,6 +32814,66 @@ Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >{ `[ x	Aa aA\nabb\n A\n\n        xy z
 Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >gg `[ x	 Aa aA\n  abb\n   A\n\n        xy z\nq	0,0
 Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >1G `[ x	 Aa aA\n  abb\n   A\n\n        xy z\nq	0,0
 Aa aA\nabb\n A\n\n      xy z\nq	1,2	G k $ >H `[ x	 Aa aA\n  abb\n   A\n\n        xy z\nq	0,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U cc<F5>n<Esc> p	n\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U S<F5>n<Esc> p	n\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U x p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U D p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U :d<CR> p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U V d p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U v d p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U <C-v> d p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd "1p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd "2p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U u dd p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U u <C-r> dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U U U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U J p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U ~ p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U yy dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd u dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd u u dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd . p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U :g/^/d<CR> p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U :s/^/q/<CR> u dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U i<F5>x<Esc> u dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U i<F5>x<Esc> u u dd p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U p dd	\n  ef gh\ni\n	1,2
+ab cd\n  ef gh\ni\n	0,3	dG >> U P	ab cd\n  ef gh\ni\n\n	0,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U gp	\nab cd\n  ef gh\ni\n	4,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U v p	\nab cd\n  ef gh\ni\n\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U V p	ab cd\n  ef gh\ni\n	0,0
+ab cd\n  ef gh\ni\n	0,3	dG <lt><lt> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG g~~ U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG gUU U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG guu U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG g?? U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG g~w U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG g~$ U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG <C-a> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG <C-x> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG i<F5>x<BS><Esc> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG A<F5>xy<BS><BS><Esc> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG ~ U dd p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG x U dd p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG J U dd p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG U dd p	\nab cd\n  ef gh\ni\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG cc<F5><Esc> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG :s/^//<CR> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG :><CR> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dgg >> U dd p	i\n  ef gh\n	1,2
+ab cd\n  ef gh\ni\n	0,3	:%d<CR> >> U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> j U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U qadd q p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> :norm<Space>U<CR> dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> :g/^/norm<Space>U<CR> dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd p u u u u		0,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U dd p u u u u <C-r> <C-r> dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> U u U dd p	\n	1,0
+ab cd\n  ef gh\ni\n	0,3	dG >> u U dd p	\n	1,0
+ bA_ bab a  \n    bba bbabb\nb\n	0,8	1d6G g~w $ U G U U S<F5>n<Esc> 2yyp	n\n	1,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2
