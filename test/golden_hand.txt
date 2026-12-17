@@ -33503,3 +33503,95 @@ ab\n         \n      \ncd	0,1	k 5| x :norm<Space>:<lt><lt><C-v><CR><CR> ''
          \n         \n    x	2,4	k x :<lt><lt><CR> j ''
          \n         \n    x	2,4	k 5| x :g/^/<lt><lt><CR> ''
          \n         \n    x	2,4	k 5| x :norm<Space>:<lt><lt><C-v><CR><CR> ''
+# H M L are the text's top, middle and bottom row however tall it is: vim is asked in a window taller than any text here, so that none rolls it (nv_scroll)
+)\n    \n]] ,)\n \n ] -c,[ (	4,0	3R<F5><CR>(a<Space><BS><BS><Esc> R<F5>y<CR><CR><CR><CR><CR>b<Esc> 2. y<C-v>H 2d'<lt>
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	gg L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	gg M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	dL
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	dH
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G dH
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G yH p
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	3H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	3L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G 3H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G 2L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	yyP H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	yyP L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	yyP M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	yyP G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	Gyyp H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	Gyyp L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	Gyyp M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	dd G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G dd H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G dd L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G dd M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G o<F5>a<Esc> H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G o<F5>a<Esc> M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	0,0	G o<F5>a<Esc> L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	gg L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	gg M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	dL
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	dH
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G dH
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G yH p
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	3H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	3L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G 3H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G 2L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	yyP H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	yyP L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	yyP M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	yyP G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	Gyyp H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	Gyyp L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	Gyyp M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	dd G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G dd H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G dd L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G dd M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G o<F5>a<Esc> H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G o<F5>a<Esc> M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	22,0	G o<F5>a<Esc> L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	gg L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	gg M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	dL
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	dH
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G dH
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G yH p
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	3H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	3L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G 3H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G 2L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	yyP H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	yyP L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	yyP M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	yyP G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	Gyyp H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	Gyyp L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	Gyyp M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	dd G H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G dd H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G dd L
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G dd M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G o<F5>a<Esc> H
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G o<F5>a<Esc> M
+r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G o<F5>a<Esc> L
