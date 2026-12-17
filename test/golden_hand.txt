@@ -31973,3 +31973,33 @@ abcdefgh\nab\nabcdefgh\n\nabcdefgh\nabcdefgh	0,4	:1,3norm<Space>jJx<CR>
   abc def\n  abc def\nabc\n  abc def gh\na\n  abc def	1,1	ma $ :1,3norm<Space>jx<CR> j x
   abc def\n  abc def\nabc\n  abc def gh\na\n  abc def	1,1	ma $ :2,5norm<Space>jdw<CR> j x
   abc def\n  abc def\nabc\n  abc def gh\na\n  abc def	1,1	ma $ :1,3norm<Space>jwx<CR> j x
+# a line an error cut short, with commands after a | still to run, is not the last line typed: @: and ": keep the one before. an error in a range leaves no rest, for vim finds the | only after the range (do_cmdline, do_one_cmd)
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|s/a/b/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|s/a/b/e<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :99s/a/b/|s/a/b/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :'zs/a/b/|s/a/b/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :/zz/d|s/a/b/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :k|s/a/b/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/a/q/|s/zz/y/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/a/q/|s/zz/y/|s/b/c/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :pu<Space>z|s/a/b/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/e|s/a/q/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :m9|s/a/q/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :&&|s/a/q/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :><Space>3|s/zz/q/|d<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :9|s/a/q/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|<Space><CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/||s/a/q/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :g/a/s/zz/y/|s/a/q/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :g/zz/d|s/a/q/<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|g/a/d<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :d<Space>x|s/zz/y/|d<CR> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|d<CR> @: @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|d<CR> ":p @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|d<CR> i<F5><C-r>:<Esc> @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/zz/y/|d<CR> 2@: @:
+abc\nabd\nabe	0,0	:2t3<CR> qa :s/zz/y/|d<CR> q @a @:
+abc\nabd\nabe	0,0	:2t3<CR> :s/a/q/|s/zz/y/|d<CR> u @:
+abc\nabd\nabe	0,0	:2t3<CR> :d|s/zz/y/|d<CR> . @:

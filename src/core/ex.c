@@ -344,7 +344,7 @@ static char *bar(char *arg) {
   return next;
 }
 
-static int run_line(Vi *v, char *line);
+static int run_line(Vi *v, char *line, bool *cut);
 
 // ---- the commands ----
 
@@ -827,7 +827,7 @@ static int global(Vi *v, Cmd *c) {
     if (got < 0) return gap(v);
     if (any && got != not) {
       v->cur = (Pos){r, 0};
-      return run_line(v, *cmd ? cmd : (char[]){"p"});
+      return run_line(v, *cmd ? cmd : (char[]){"p"}, NULL);
     }
     return 0;
   }
@@ -854,7 +854,7 @@ static int global(Vi *v, Cmd *c) {
     v->cur = (Pos){r, 0};
     char line[EXL_MAX + 1];
     memcpy(line, *cmd ? cmd : "p", strlen(*cmd ? cmd : "p") + 1);
-    ev |= run_line(v, line);
+    ev |= run_line(v, line, NULL);
     if (erred(v)) break; // an error stops it
   }
   if (!v->miss) v->miss = miss;
@@ -971,26 +971,29 @@ static int one(Vi *v, char *p, char **next, int *id) {
   return 0; // :noh: nothing is lit to put out
 }
 
-// a whole line, its commands one after another. after an error the rest is passed over (do_cmdline)
-static int run_line(Vi *v, char *line) {
+// a whole line, its commands one after another. after an error the rest is passed over (do_cmdline). cut: there was
+// a rest. vim finds the | only once a command's range is read, so an error in the range leaves none
+static int run_line(Vi *v, char *line, bool *cut) {
   int ev = 0, was = v->ex_err;
   v->ex_err = 0;
   for (char *p = line, *next; p; p = next) {
     ev |= one(v, p, &next, NULL);
-    if (v->ex_err) break;
+    if (!v->ex_err) continue;
+    if (cut) *cut = next && *next;
+    break;
   }
   if (!v->ex_err) v->ex_err = was;
   return ev;
 }
 
-int ex_do(Vi *v, const char *src) {
+static int line_do(Vi *v, const char *src, bool *cut) {
   char line[EXL_MAX + 1];
   size_t n = strlen(src);
   memcpy(line, src, n + 1);
   bool hold = v->uhold;
   Pos from = v->cur;
   if (!hold) v->uhold = true, v->uheld = false; // one change for u, however many the line makes (no u_sync)
-  int ev = run_line(v, line);
+  int ev = run_line(v, line, cut);
   if (!hold) {
     v->uhold = false;
     if (v->uheld) v->ucur = v->uhold_cur;
@@ -1001,18 +1004,23 @@ int ex_do(Vi *v, const char *src) {
   return vi_finish(v, ev);
 }
 
+int ex_do(Vi *v, const char *src) { return line_do(v, src, NULL); }
+
 int ex_enter(Vi *v) {
   char line[EXL_MAX + 1], look[EXL_MAX + 1], *next;
   memcpy(line, v->line, sizeof line); // a :normal in it may type lines of its own over v->line
   memcpy(look, line, sizeof look);
   bool keep = v->line_typed && line[0];
   int id, ev, lock;
+  bool cut = false;
   one(v, look, &next, &id);
   if (keep) v->cmd_new = true;
   if (id == X_NONE) ev = vi_finish(v, 0);
   else if (id != X_HOST && (lock = vi_gate(v, ':')) > 0) ev = lock; // the host's own words need no crown
-  else ev = ex_do(v, line);
-  if (keep && v->cmd_new) memcpy(v->cmd_last, line, sizeof line); // after it has run, so @: in it plays the one before
+  else ev = line_do(v, line, &cut);
+  // after it has run, so @: in it plays the one before. and only when it ran to its last command: a line an error
+  // cut short is not the last line typed, and @: plays the one before still (do_cmdline keeps it at the end)
+  if (keep && v->cmd_new && !cut) memcpy(v->cmd_last, line, sizeof line);
   if (keep) v->cmd_new = false; // a line a :normal in it types is not kept, and leaves the typed one be
   return ev;
 }
