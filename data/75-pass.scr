@@ -148,8 +148,8 @@ title the saddle
 zone pass
 at 1 1
 ragged
-say a horn of rock on either hand, each with a beacon. both must burn at once. a big letter lasts from room to room: mA on a spot, and `A flies back to it from anywhere.
-hint mA on one horn's beacon, mB on the other's. then `A`B: you must be there before the first one dies.
+say a horn of rock past the door on either hand, each with a beacon. both must burn at once. a big letter lasts from room to room: mA chalks a spot, `A flies back to it.
+hint west is one horn: mA on its beacon. east is the other: mB on that one. then `A`B: you must be there before the first one dies.
 map
 |  <     the west horn.      the east horn.     >
 |
