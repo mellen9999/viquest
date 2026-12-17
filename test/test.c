@@ -1710,6 +1710,31 @@ static void test_search(void) {
   TYPE(":1,2norm<Space>.<CR>");
   CHECK(v.wart, "repeat: a . of ~ ending a row of a :normal with a row to come was not set aside");
   v.wart = false;
+  // a count before v V ^V in a game where no operator has worked on a selection yet, which is every new game. the
+  // answer key cannot hold these: its vim always has such a selection. a vim with none was asked once, and said:
+  // V goes so many rows down to the column j and k aim for, v so many cells right, and each beeps with nowhere to go
+  const char *fresh = "abcdefghij\\nab\\nabcdefgh\\n\\nabcdef\\nabcdefghijklmn";
+  load_text(&v, fresh);
+  TYPE("$9V");
+  CHECK(v.vis == 'V' && v.cur.r == 5 && v.cur.c == 14 && v.vis_at.r == 0 && v.vis_at.c == 9, "count v: 9V after $ in a new game stopped at %d,%d", v.cur.r, v.cur.c);
+  load_text(&v, fresh);
+  TYPE("$1V");
+  CHECK(v.vis == 'V' && v.cur.r == 0 && v.cur.c == 9, "count v: 1V after $ in a new game stopped at %d,%d", v.cur.r, v.cur.c);
+  load_text(&v, fresh);
+  TYPE("llj2V");
+  CHECK(v.vis == 'V' && v.cur.r == 2 && v.cur.c == 2, "count v: 2V under a longer row in a new game stopped at %d,%d", v.cur.r, v.cur.c);
+  load_text(&v, fresh);
+  TYPE("llj1vj");
+  CHECK(v.vis == 'v' && v.cur.r == 2 && v.cur.c == 2, "count v: j after 1v in a new game stopped at %d,%d", v.cur.r, v.cur.c);
+  load_text(&v, fresh);
+  TYPE("3j$2");
+  CHECK((vi_key(&v, 'v') & EV_BELL) && v.vis == 'v' && v.cur.r == 3 && v.cur.c == 0, "count v: 2v on an empty row in a new game did not beep, or left the selection shut");
+  TYPE("j");
+  CHECK(v.cur.r == 4 && v.cur.c == 6, "count v: j after 2v on an empty row in a new game stopped at %d,%d", v.cur.r, v.cur.c);
+  load_text(&v, fresh);
+  TYPE("G3");
+  CHECK((vi_key(&v, 'V') & EV_BELL) && v.vis == 'V' && v.cur.r == 5 && v.cur.c == 0, "count v: 3V on the last row in a new game did not beep, or left the selection shut");
+  TYPE("<Esc>");
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never

@@ -343,11 +343,19 @@ static int again_n(Vi *v, int cmd, int n) {
   Pos from = v->cur;
   int mode = v->sel_mode, rows = v->sel_rows, cols = v->sel_cols;
   v->vis_at = v->cur;
-  if (!mode) {
+  if (!mode) { // no operator has worked on a selection yet: so many cells from here, or so many rows (nv_visual)
     v->vis = cmd;
-    if (cmd == 'V') v->cur.r = min(v->cur.r + n - 1, b->n - 1), v->cur.c = min(v->cur.c, b->row[v->cur.r].len);
-    else v->cur.c = min(v->cur.c + n - 1, b->row[v->cur.r].len), v->want = v->cur.c;
-    return vi_finish(v, moved(v, from));
+    bool stuck = n > 1 && (cmd == 'V' ? v->cur.r == b->n - 1 : !b->row[v->cur.r].len); // nowhere to go: it beeps, and the selection is open all the same
+    if (n > 1 && !stuck && cmd == 'V') { // down like j, to the column j and k aim for: a $ before it reaches the row's end (cursor_down)
+      v->cur.r = min(v->cur.r + n - 1, b->n - 1);
+      v->cur.c = min(v->want, b->row[v->cur.r].len);
+    } else if (n > 1 && !stuck) { // right like l, and like l it lets go of that column only if it moved
+      v->cur.c = min(v->cur.c + n - 1, b->row[v->cur.r].len);
+      v->want = v->cur.c;
+    }
+    int ev = vi_finish(v, moved(v, from) | (stuck ? EV_BELL : 0));
+    if (cmd == 'V') v->held = true;
+    return ev;
   }
   v->vis = mode;
   if (mode != 'v' || rows > 1) {
