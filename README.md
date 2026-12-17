@@ -77,7 +77,7 @@ everything after that is taught inside.
 
 ## the items
 
-each dungeon holds one. a gap you cannot cross yet opens when you come back with the item that crosses it.
+each dungeon holds one, and five more lie in the land above. a gap you cannot cross yet opens when you come back with the item that crosses it.
 
 | item | you can | first keys |
 |---|---|---|
