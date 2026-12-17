@@ -645,6 +645,15 @@ int main(int argc, char **argv) {
   mark = out_n;
   ioctl(fd, TIOCSWINSZ, &small);
   CHECK(shows("needs 60x20", mark, SOON), "resize: a terminal that shrank too far was not told what the game needs");
+  // narrower than the note's lines, each goes on in a row of its own, broken between two words: none is cut in two
+  // and none is written over. and with fewer rows than lines, only the rows there are get written
+  struct winsize thin = {6, 20, 0, 0}, flat = {2, 50, 0, 0};
+  mark = out_n;
+  ioctl(fd, TIOCSWINSZ, &thin);
+  CHECK(shows("\x1b[1;1Hneeds 60x20, this is\x1b[2;1H20x6\x1b[3;1Hmake it bigger\x1b[4;1Hkeys do nothing. q\x1b[5;1Hquits", mark, SOON), "resize: on a screen twenty wide the note is not broken between its words");
+  mark = out_n;
+  ioctl(fd, TIOCSWINSZ, &flat);
+  CHECK(shows("\x1b[2;1Hmake it bigger", mark, SOON) && find("\x1b[3;1H", 6, mark) < 0, "resize: on a screen two rows tall the note writes below the last row, or not at all");
   mark = out_n;
   ioctl(fd, TIOCSWINSZ, &big);
   CHECK(shows("enter", mark, SOON), "resize: the title was not drawn again when the terminal grew");

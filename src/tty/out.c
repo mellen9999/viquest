@@ -115,8 +115,36 @@ static void style(unsigned k) {
   emit(s);
 }
 
+// the note for a screen too small: three short lines, each begun on a row of its own. where the screen is narrower
+// than a line, the line goes on in the next row, broken between two words. the terminal's own wrap would cut a word
+// in two, and the row placed after it would write over what was carried down. rows the screen has no room for are
+// not sent, and under them nothing scrolls
+static void too_small(int w, int h) {
+  char note[80], part[40];
+  snprintf(note, sizeof note, "needs %dx%d, this is %dx%d\nmake it bigger\nkeys do nothing. q quits", SCR_W, SCR_H, w, h);
+  int row = 0, col = 0;
+  bool begin = true;
+  for (const char *p = note; *p; p += *p != 0) {
+    int n = (int)strcspn(p, " \n");
+    if (begin || col + 1 + n > w) {
+      if (++row > h) break;
+      snprintf(part, sizeof part, "\x1b[%d;1H", row);
+      emit(part);
+      col = 0;
+    } else {
+      emit(" ");
+      col++;
+    }
+    snprintf(part, sizeof part, "%.*s", n, p);
+    emit(part);
+    col += n;
+    p += n;
+    begin = *p == '\n';
+  }
+}
+
 void out_frame(const Screen *s, int w, int h, bool full) {
-  char mv[112];
+  char mv[32];
   if (w != prev_w || h != prev_h) full = true;
   prev_w = w;
   prev_h = h;
@@ -126,8 +154,7 @@ void out_frame(const Screen *s, int w, int h, bool full) {
     have = false;
   }
   if (w < SCR_W || h < SCR_H) {
-    snprintf(mv, sizeof mv, "\x1b[1;1Hneeds %dx%d, this is %dx%d\x1b[2;1Hmake it bigger\x1b[3;1Hkeys do nothing. q quits", SCR_W, SCR_H, w, h); // short lines, each placed: a narrow screen cuts no word in two, and one that does not wrap loses none
-    emit(mv);
+    too_small(w, h);
     have = false;
     flush();
     return;
