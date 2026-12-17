@@ -199,6 +199,92 @@ static bool left_clean(void) {
 // the terminfo database's word on every DEC and wyse terminal (TERMS, recorded by tools/terms.sh), held against
 // what the game reads from the name alone. and the names that are neither: colour, unless they say otherwise
 // a save of the test's own making, its sum made right: the hero is as the lines say
+// what the sanitizers say goes to the terminal too: a find of theirs is in what the game sent
+static bool sane(void) { return find("runtime error:", 14, 0) < 0 && find("ERROR: AddressSanitizer", 23, 0) < 0 && find("ERROR: LeakSanitizer", 20, 0) < 0; }
+
+// a storm on the line: every byte it can carry, thick with the ones that begin a key, a report or a character,
+// in bursts, with the screen made bigger and smaller under it, down to nothing. the game must stand whatever
+// comes: it may leave by its own door (a q that happened to fit), and is started again, but it never dies, and
+// when the storm is over it still answers and still goes when the terminal does. no save: a disk would only slow it
+static void storm(const char *term, int col, unsigned seed, int bytes) {
+  static const unsigned char hot[] = {0x1b, 0x1b, '[', 'O', ';', 'R', '0', '1', '9', 0x9b, 0x8f, 0xc2, 0xe2, 0xf0, 0x80, 0xbf, '\r', ':', 'q', 'i',
+                                      3, 12, 22, 18, 'A', '~', 'y', 'n', 'x', 'd', 'j', 'l', 'w', 'u', 'p', 'v', '/', '@', '.', 'G', 'K'};
+  unsigned x = seed ? seed : 1;
+  #define RND (x ^= x << 13, x ^= x >> 17, x ^= x << 5, x)
+  int runs = 0, went = 0;
+  bool ok = true;
+  homeless = true;
+  for (int sent = 0; ok && sent < bytes;) {
+    if (!runs || went) { // the first time, and after each time it left by its own door
+      start(term, "en_US.UTF-8", col, 0);
+      ok = shows("enter", 0, SOON);
+      fcntl(fd, F_SETFL, O_RDWR | O_NONBLOCK);
+      wire("\r", 1); // into the game: the title takes a q for the door
+      runs++, went = 0;
+    }
+    unsigned char burst[8];
+    size_t n = 1 + RND % sizeof burst;
+    for (size_t i = 0; i < n; i++) burst[i] = RND % 3 ? hot[RND % sizeof hot] : (unsigned char)RND;
+    for (size_t off = 0; off < n;) { // the line may be full: what the game sends is read meanwhile, or both would wait for ever
+      ssize_t w = write(fd, burst + off, n - off);
+      if (w > 0) off += (size_t)w;
+      else if (errno == EAGAIN || errno == EINTR) pump(1);
+      else break; // it has gone
+    }
+    sent += (int)n;
+    if (RND % 24 == 0) {
+      static const unsigned short rows[] = {24, 20, 19, 1, 0, 50, 300}, cols[] = {80, 60, 59, 1, 0, 132, 1000};
+      struct winsize ws = {rows[RND % 7], cols[RND % 7], 0, 0};
+      ioctl(fd, TIOCSWINSZ, &ws);
+    }
+    for (int i = 0; i < 64; i++) { // what it sends is read, so it never waits on a full line
+      struct pollfd p = {fd, POLLIN, 0};
+      if (poll(&p, 1, 0) <= 0) break;
+      pump(0);
+    }
+    if (out_n > sizeof out / 2) {
+      ok = ok && sane();
+      memmove(out, out + out_n - 64, 64); // the end of it is kept: a word of the sanitizers' may lie across the cut
+      out_n = 64, asked = 0;
+    }
+    int status = 0;
+    if (waitpid(pid, &status, WNOHANG) == pid) {
+      for (int i = 0; i < 10; i++) pump(10);
+      ok = ok && sane() && WIFEXITED(status) && WEXITSTATUS(status) == 0;
+      CHECK(ok, "storm on %s, seed %u: the game died %d bytes in (status %d)", term, seed, sent, WIFEXITED(status) ? WEXITSTATUS(status) : -WTERMSIG(status));
+      close(fd);
+      went = 1;
+    }
+  }
+  #undef RND
+  homeless = false;
+  if (went || !ok) return;
+  struct winsize ws = {24, 80, 0, 0}; // it still answers: a screen that fits, and a redraw asked for, bring the frame
+  ioctl(fd, TIOCSWINSZ, &ws);
+  for (int i = 0; i < 50; i++) pump(10);
+  size_t mark = out_n > sizeof out / 2 ? 0 : out_n;
+  if (!mark) out_n = asked = 0;
+  bool drew = false, left = false; // asked until it does: the game may still be working through the storm, and its last
+  int status = 0;                  // bytes may be the start of a key that takes the asking for its end. or a q for its door
+  for (long until = now_ms() + SOON; !drew && !left && now_ms() < until;) {
+    wire("\x0c", 1);
+    drew = shows("\x1b[2J", mark, 500);
+    left = waitpid(pid, &status, WNOHANG) == pid;
+  }
+  if (left) {
+    CHECK(sane() && WIFEXITED(status) && WEXITSTATUS(status) == 0, "storm on %s, seed %u: the game died at the end of the storm (status %d)", term, seed, WIFEXITED(status) ? WEXITSTATUS(status) : -WTERMSIG(status));
+    close(fd);
+    return;
+  }
+  CHECK(drew && sane(), "storm on %s, seed %u: after %d bytes the game is there and no longer draws when asked", term, seed, bytes);
+  close(fd); // and the terminal goes: so does the game, by the door
+  long end = now_ms() + SOON;
+  while (waitpid(pid, &status, WNOHANG) != pid && now_ms() < end) poll(NULL, 0, 2);
+  if (now_ms() >= end) kill(pid, SIGKILL), waitpid(pid, &status, 0);
+  CHECK(WIFEXITED(status) && WEXITSTATUS(status) == 0, "storm on %s, seed %u: the terminal went and the game did not go with it (status %d)", term, seed, WIFEXITED(status) ? WEXITSTATUS(status) : -WTERMSIG(status));
+  CHECK(runs > 0, "storm on %s: never ran", term);
+}
+
 static bool plant(const char *path, const char *lines) {
   unsigned h = 2166136261u;
   for (const char *s = lines; *s; s++) h = (h ^ (unsigned char)*s) * 16777619u;
@@ -533,6 +619,10 @@ int main(int argc, char **argv) {
   tcgetattr(fd, &after);
   CHECK(after.c_iflag == before.c_iflag && after.c_oflag == before.c_oflag && after.c_lflag == before.c_lflag && after.c_cflag == before.c_cflag, "line: the terminal was not put back how it was");
   close(fd);
+
+  storm("xterm", 2, 1, 12000);  // colour, utf-8
+  storm("vt320", 3, 2, 12000);  // no colour, the line drawing set
+  storm("xterm-mono", 3, 3, 12000); // no colour, plain ascii
 
   unlink(save);
   snprintf(save, sizeof save, "%s/viquest/save.tmp", state);
