@@ -119,6 +119,13 @@ static void fit(Vi *v) {
   if (v->cur.c > last) v->cur.c = last < 0 ? 0 : last;
 }
 
+// a row command is done. each ends by beginline, which lets go of the column j and k aim for and reads no new one:
+// the one from before it stands until something reads it, whatever the strokes it shares with normal mode made of it
+static int rows(Vi *v, int want, int ev) {
+  if (v->want_due) v->want = want;
+  return ev;
+}
+
 // a change made: if it is the first while keys play on, u will put the cursor back where it put the cursor for it
 static void held(Vi *v) {
   if (v->uopen && !v->uheld && (v->usaved_n || v->uforce)) v->uheld = true, v->uhold_cur = v->ucur;
@@ -953,19 +960,18 @@ static int one(Vi *v, char *p, char **next, int *id) {
     while (*c.arg && strchr("lp#", *c.arg)) c.arg = white(c.arg + 1);
   if (!(t & F_EXTRA) && *c.arg && *c.arg != '"' && !(*c.arg == '|' && (t & F_BAR))) return fail(v, EXE_TRAIL); // a | or " kept by a \ ends it all the same
   if ((t & F_NEED) && !*c.arg) return fail(v, EXE_ARG);
+  int want = v->want;
   switch (k) {
   case X_S: case X_AMP: case X_TILDE: return sub(v, &c, next);
   case X_G: case X_V: return global(v, &c);
   case X_NORM: return normal(v, &c);
   case X_K: return mark(v, &c);
-  case X_D: case X_Y: case X_M: case X_T: case X_J: case X_PU: case X_SORT: case X_SHIFT: {
-    // each ends by beginline, which lets go of the column j and k aim for and reads no new one: the old one stands
-    // until something reads it, whatever the strokes these share with normal mode made of it on the way
-    int want = v->want;
-    int ev = k == X_D || k == X_Y ? cut(v, &c) : k == X_M || k == X_T ? copymove(v, &c) : k == X_J ? join(v, &c) : k == X_PU ? put(v, &c) : k == X_SORT ? sort(v, &c, next) : shift(v, &c, *named == '<');
-    if (v->want_due) v->want = want;
-    return ev;
-  }
+  case X_D: case X_Y: return rows(v, want, cut(v, &c));
+  case X_M: case X_T: return rows(v, want, copymove(v, &c));
+  case X_J: return rows(v, want, join(v, &c));
+  case X_PU: return rows(v, want, put(v, &c));
+  case X_SORT: return rows(v, want, sort(v, &c, next));
+  case X_SHIFT: return rows(v, want, shift(v, &c, *named == '<'));
   case X_P:
     if (b->bare) return fail(v, EXE_EMPTY);
     mark_jump(v);
