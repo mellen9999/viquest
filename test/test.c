@@ -751,6 +751,40 @@ static void test_full(void) {
   strcpy(keys + 5 + EXL_MAX, "/<CR>");
   in_room("pass1", keys);
   CHECK(game_said(&g, "that line is too long"), "full: a line with no room is not called a line");
+  // the bottles share one shelf. full, it makes room: the cuts kept by number go first, then what was cut or copied
+  // with no name, and a bottle the kid named goes last of all. when one does go, the game says which
+  in_room("pass1", "ggyG\"ayG\"byG\"cyG");
+  int whole = g.vi.regs[REG_A].len, turns = 0;
+  for (; g.vi.rused + whole <= REG_POOL && turns < 99; turns++) feed("\"AyG");
+  CHECK(turns < 99 && g.vi.regs[0].rows && g.vi.regs[REG_A + 2].rows, "full: the shelf of bottles was not filled (%d of %d)", g.vi.rused, REG_POOL);
+  feed("\"dyG");
+  CHECK(g.vi.regs[REG_A + 3].rows && g.vi.regs[REG_A + 2].rows && !g.vi.regs[0].rows, "full: a named bottle went before the copy that had no name");
+  CHECK(!game_said(&g, "poured out"), "full: a copy with no name gave way, and the game spoke of a bottle");
+  feed("\"eyG");
+  CHECK(g.vi.regs[REG_A + 4].rows && !g.vi.regs[REG_A + 3].rows && g.vi.regs[REG_A + 2].rows, "full: the shelf did not give up bottle d, and d alone, for e");
+  CHECK(game_said(&g, "bottle d was poured out"), "full: a named bottle emptied to make room went unsaid");
+  feed("l");
+  CHECK(!game_said(&g, "poured out"), "full: a bottle emptied a key ago is still spoken of");
+  in_room("pass1", "3G\"byy\"cyy\"dyygg\"ayG");
+  int row = g.vi.regs[REG_A + 1].len;
+  for (turns = 0; g.vi.rused + whole <= REG_POOL && turns < 99; turns++) feed("\"AyG");
+  feed("3G");
+  for (; g.vi.rused + row <= REG_POOL && turns < 99; turns++) feed("\"Ayy"); // less than a row of room is left
+  feed("gg\"eyG"); // the whole room: more than the room left and any two of b, c and d together
+  CHECK(turns < 99 && 3 * row <= whole && g.vi.regs[REG_A + 4].rows && !g.vi.regs[REG_A + 1].rows && !g.vi.regs[REG_A + 2].rows && !g.vi.regs[REG_A + 3].rows, "full: the shelf did not give up b, c and d for e");
+  CHECK(game_said(&g, "the bottles are full: bottles ") && game_said(&g, " b c d were poured out"), "full: several bottles emptied at once are not each named");
+  // a cut the kid named is kept by number too, as vim keeps it. that second keeping never costs a bottle with a name,
+  // least of all the one just filled: with no room for it the cut is in its bottle alone, and p pours it from there
+  in_room("pass1", "gg\"ayG");
+  for (turns = 0; g.vi.rused + 2 * whole <= REG_POOL && turns < 99; turns++) feed("\"AyG");
+  feed("3G");
+  for (; g.vi.rused + 2 * row <= REG_POOL && turns < 99; turns++) feed("\"Ayy"); // room for the row once, not twice
+  int rows = g.vi.buf.n;
+  feed("\"bdd");
+  CHECK(turns < 99 && g.vi.regs[REG_A + 1].len == row && g.vi.regs[REG_A].rows && !g.vi.regs[1].rows, "full: a named cut's copy by number cost a named bottle its text");
+  CHECK(!game_said(&g, "poured out"), "full: a named cut that fits its bottle spoke of a bottle poured out");
+  feed("P");
+  CHECK(g.vi.buf.n == rows, "full: a named cut kept in its bottle alone is not what p pours");
 }
 
 // a taking back that finds nothing says so. the key still costs its tick, and a kid who presses u after a wave has

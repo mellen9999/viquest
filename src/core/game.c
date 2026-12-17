@@ -216,6 +216,14 @@ static void play_key(Game *g, int k) {
     [FULL_LINE] = "that line is too long. none of it ran.",
   };
   if (g->vi.full) game_say(g, "%s", full[g->vi.full]); // what had no room is named: a full row is not a full page
+  if (g->vi.spilt) { // a bottle with a name gave up its room to another: which is said, or it is found empty later
+    char names[2 * 26 + 1] = "";
+    int n = 0;
+    for (int i = 0; i < 26; i++)
+      if (g->vi.spilt >> i & 1) names[n++] = (char)('a' + i), names[n++] = ' ';
+    names[n - 1] = 0;
+    game_say(g, n > 2 ? "the bottles are full: bottles %s were poured out." : "the bottles are full: bottle %s was poured out.", names);
+  }
   bool gap = g->vi.gap; // vim's, and left out for good or for now: the line makes no promise
   if (gap) game_say(g, "that stroke is vim's, and this land has not learned it.");
   switch (g->vi.miss) {
@@ -249,6 +257,7 @@ static void play_key(Game *g, int k) {
   }
   g->wrote = (ev & EV_CHANGED) != 0;
   g->vi.full = g->vi.wart = g->vi.rewound = g->vi.unrow = g->vi.gap = false;
+  g->vi.spilt = 0;
   g->vi.miss = 0;
   if (g->vi.ex_err) game_say(g, "%s", ex_why(g->vi.ex_err));
   g->vi.ex_err = 0;

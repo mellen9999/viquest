@@ -146,6 +146,7 @@ typedef struct {
   int locked;          // SK_* the last key needed and did not have
   char show[12];       // pending keys, for the status line
   uint8_t full;        // a command was refused for lack of room, and what had none: FULL_ROW and the rest. whoever reads it clears it
+  uint32_t spilt;      // named registers emptied to make room for another, a bit each from a. whoever reads it clears it
   bool wart;           // a vim slip met, where this engine does the plain thing on purpose: . repeated a change whose
                        // command failed (vim would run the typed text as commands, this types nothing), or a block's
                        // c was written onto rows that a backspace had pulled up (vim's u then misses the last of them,

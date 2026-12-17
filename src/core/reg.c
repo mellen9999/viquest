@@ -40,13 +40,22 @@ static void drop(Vi *v, int i) {
   *g = (Reg){0};
 }
 
-// when the pool is full the oldest cuts go first, then the named ones from z down. kind: line, block and width
-static bool store(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kind) {
+// when the pool is full it makes room. the oldest cuts go first, then the small cut and the last copy, which nobody
+// named, and the named ones last of all, from z down: each of those that goes is noted. spare: the named ones are
+// not to go for this, and with no room without them nothing is kept, and nothing given up. kind: line, block and width
+static bool store(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kind, bool spare) {
+  static const int8_t unnamed[] = {9, 8, 7, 6, 5, 4, 3, 2, 1, REG_SMALL, 0};
   drop(v, i);
-  for (int k = 9; k >= 1 && v->rused + len > REG_POOL; k--)
-    if (k != i) drop(v, k);
-  for (int k = REG_N - 1; k >= 0 && v->rused + len > REG_POOL; k--)
-    if (k != i) drop(v, k);
+  int room = REG_POOL - v->rused;
+  for (size_t k = 0; spare && k < sizeof unnamed; k++) room += v->regs[unnamed[k]].len;
+  if (spare && room < len) return false;
+  for (size_t k = 0; k < sizeof unnamed && v->rused + len > REG_POOL; k++)
+    if (unnamed[k] != i) drop(v, unnamed[k]);
+  for (int k = REG_N - 1; k >= REG_A && v->rused + len > REG_POOL; k--) {
+    if (k == i || !v->regs[k].rows) continue;
+    v->spilt |= 1u << (k - REG_A);
+    drop(v, k);
+  }
   if (v->rused + len > REG_POOL || rows > 255) return false;
   memcpy(v->rpool + v->rused, data, (size_t)len);
   v->regs[i] = (Reg){(uint16_t)v->rused, (uint16_t)len, (uint8_t)rows, kind.line, kind.block && !kind.line, kind.width};
@@ -58,7 +67,7 @@ static bool store(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kind
 // it keeps its kind and width, unless whole rows join it: then it holds rows. false: no room, and it keeps what it had
 static bool append(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kind) {
   const Reg *g = &v->regs[i];
-  if (!g->rows) return store(v, i, data, len, rows, kind);
+  if (!g->rows) return store(v, i, data, len, rows, kind, false);
   uint8_t tmp[REG_POOL];
   if (g->len + len > REG_POOL || g->rows + rows > 255) return false;
   memcpy(tmp, v->rpool + g->off, g->len);
@@ -75,7 +84,7 @@ static bool append(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kin
     n += len - 1;
     total--;
   }
-  return store(v, i, tmp, n, total, (Reg){.line = g->line || kind.line, .block = g->block, .width = g->width});
+  return store(v, i, tmp, n, total, (Reg){.line = g->line || kind.line, .block = g->block, .width = g->width}, false);
 }
 
 void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line, int width) {
@@ -83,12 +92,12 @@ void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, 
   if (v->reg == REG_HOLE || v->reg == REG_COLON || v->reg == REG_SLASH || v->reg == REG_DOT) return; // the last three are read only: see run
   int named = v->reg == REG_QUOTE ? 0 : v->reg; // "" typed out writes to register 0
   if (named != REG_NONE) {
-    if (!(v->reg_up ? append(v, named, data, len, rows, kind) : store(v, named, data, len, rows, kind))) v->full = FULL_REG; // vim's registers have no end
+    if (!(v->reg_up ? append(v, named, data, len, rows, kind) : store(v, named, data, len, rows, kind, false))) v->full = FULL_REG; // vim's registers have no end
     v->reg_last = named;
   }
   if (!cut) {
     if (named == REG_NONE) {
-      store(v, 0, data, len, rows, kind);
+      store(v, 0, data, len, rows, kind, false);
       v->reg_last = 0;
     }
     return;
@@ -97,11 +106,11 @@ void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, 
     drop(v, 9);
     for (int k = 9; k > 1; k--) v->regs[k] = v->regs[k - 1];
     v->regs[1] = (Reg){0};
-    store(v, 1, data, len, rows, kind);
-    if (!v->reg_up) v->reg_last = 1;
+    // a cut that has its own bottle is kept here too, but never at a named bottle's cost: its own would be the next to go
+    if (store(v, 1, data, len, rows, kind, named != REG_NONE) && !v->reg_up) v->reg_last = 1;
   }
   if (named == REG_NONE && !line && rows == 1) { // a cut within one row with no register named: the small register
-    store(v, REG_SMALL, data, len, rows, kind);
+    store(v, REG_SMALL, data, len, rows, kind, false);
     v->reg_last = REG_SMALL;
   }
 }
@@ -125,7 +134,7 @@ bool reg_tape(Vi *v, int i, bool up, const uint8_t *keys, int n) {
   if (tmp[last] + n > BUF_COLS || len + n * (int)sizeof(Cell) > REG_POOL) return false;
   tmp[last] = (uint8_t)(tmp[last] + n);
   for (int k = 0; k < n; k++, len += (int)sizeof(Cell)) memcpy(tmp + len, &(Cell){(char)keys[k], 0, 0}, sizeof(Cell));
-  return store(v, i, tmp, len, rows, kind);
+  return store(v, i, tmp, len, rows, kind, false);
 }
 
 int reg_keys(const Vi *v, int i, int *out, int cap) {
