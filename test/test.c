@@ -2150,18 +2150,31 @@ static void test_fuzz(int rounds) {
   static const char keys[] = "hjklhjklwbeWBExX0123456789:K\r\x1b\x7f qze!$%~[dddDfftT;,gG{}^0or>~"
                              "iaIAoOcCsSyYpPuu..JJr~\"\"abiw()[]{}<>'`\x12\x12\x1b\x1b\x1b\x1b"
                              "//??nnNN**##\\+=\r\r" "mmmm''``" "vvVVoggv" "\x16\x16OOIA" "HML|_-" "RRr\x7f\x7f" "qqa@@a\n" "\x01\x01\x18\x18g?g?" "\\\\()|1{}" "[(])[[]][]";
+  // whole strokes, as a hand types them: single keys thrown at random almost never spell a line after :, a reel
+  // and its playing, a mark and the flight to it, or a thing taken whole. each is fed a key at a time, like the rest
+  static const char *const words[] = {
+    ":s/a/b/g\r", ":%s/e//g\r", ":g/a/d\r", ":g/r/norm x\r", ":%norm Ax\r", ":g/a/norm dw\r", ":1,3m$\r", ":2t.\r", ":sort\r", ":%sort!\r",
+    ":d\r", ":2,4d\r", ":>\r", ":e!\r", ":g/a/s/a/b/\r", ":'a,'bd\r", ":3\r", ":$\r", ":g/e/norm `A\r", ":norm @a\r", ":g/a/norm @a\r", "&", "g&", "@:",
+    "qaxjq", "@a", "@@", "qbdwq3@b", "qa`Aq", "qc:s/a/b/\rq@c", "ma", "`a", "'a", "mA", "`A", "'A", "mB", "`B", "d`a", "y'a", "d`A", "``", "''",
+    "\"ayy", "\"ap", "\"Ayw", "\"aP", "yyp", "yiwP", "\"_dd", "vi(d", "va(d", "viwd", "vipd", "Vjd", "\x16jld", "\x16jIab\x1b", "\x16j$Ax\x1b", "vjy", "gv",
+    "vo", "v/a\rd", "v`Ad", "ciwab\x1b", "cwx\x1b", "dap", "dip", "di\"", "da[", "yi{", "ci(x\x1b", "/a\r", "?e\r", "/\r", "d/a\r", "dn", "gn", "dgn",
+    "cgnx\x1b", "3w", "5j", "2dd", "d2w", "10l", "dG", "dgg", "d}", "d{", "d%", "y$", "d0", "d^", "ixyz\x1b", "ohello\x1b", "Ox\x1b", "A!\x1b", "I#\x1b",
+    "Rabc\x1b", "r ", "rx", "g~w", "gUiw", "guu", ">>", "<<", "3J", "gJ", "U", "3.", "5\x01", "fa;", "tb,", "dfa", "ct x\x1b", "[(", "])", "[[", "]]",
+    "i\x12" "a\x1b", "i\x16" "065\x1b", "\x0f", "\x09", "gi", "g;", "2k$", "3k^", "G$", "gg0"};
   static Screen s;
   static Game begun;
   static Buf held;
   int tips = 0;
+  const char *word = NULL;
   game_init(&g);
   for (int i = 0; i < rounds; i++) {
     if (g.state == ST_QUIT || rng() % 5000 == 0) {
       game_init(&g);
       if (rng() % 2) g.items = ~0u;
     }
-    int k = rng() % 40 == 0 ? (int)(rng() % 300) : keys[rng() % (sizeof keys - 1)];
-    if (g.state != ST_PLAY && rng() % 2) k = K_ENTER;
+    if (!(word && *word) && g.state == ST_PLAY && rng() % 12 == 0) word = words[rng() % (sizeof words / sizeof *words)];
+    int k = word && *word ? (unsigned char)*word++ : rng() % 40 == 0 ? (int)(rng() % 300) : keys[rng() % (sizeof keys - 1)];
+    if (g.state != ST_PLAY && rng() % 2) k = K_ENTER, word = NULL;
     if (g.state == ST_PLAY && rng() % 3000 == 0) {
       int to = (int)(rng() % (uint32_t)g.w.n); // drawn one at a time: which of two arguments is worked out first is the compiler's choice
       room_enter(&g, to, (int)(rng() % 3));
