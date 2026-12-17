@@ -33,7 +33,7 @@ title the fork
 zone surface
 at 4 0
 say four ways on. 0 and $ ride a row to its ends, and the ends of this row are doors. ^ is the first thing in a row: on the top row, that is the door.
-hint north: 3k, then ^. south: 3j, then ^. the door east hangs over the void, and wants a hook you may not hold yet.
+hint north: 3k, then ^. south: 3j, then ^. the door east hangs over the void, and only a hook reaches it: on its row, f and then >.
 map
 |                            ^
 |      r
