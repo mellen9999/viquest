@@ -23,7 +23,7 @@ enum { F_RANGE = 1, F_BANG = 2, F_REG = 4, F_COUNT = 8, F_FLAGS = 16, F_BAR = 32
 static const uint16_t takes[X_N] = {
   [X_S] = F_RANGE | F_EXTRA, [X_AMP] = F_RANGE | F_EXTRA, [X_TILDE] = F_RANGE | F_EXTRA,
   [X_G] = F_RANGE | F_BANG | F_EXTRA | F_ALL, [X_V] = F_RANGE | F_EXTRA | F_ALL,
-  [X_D] = F_RANGE | F_REG | F_COUNT | F_FLAGS | F_BAR, [X_Y] = F_RANGE | F_REG | F_COUNT | F_BAR,
+  [X_D] = F_RANGE | F_REG | F_COUNT | F_BAR, [X_Y] = F_RANGE | F_REG | F_COUNT | F_BAR,
   [X_M] = F_RANGE | F_EXTRA | F_BAR, [X_T] = F_RANGE | F_EXTRA | F_BAR,
   [X_J] = F_RANGE | F_BANG | F_COUNT | F_FLAGS | F_BAR, [X_PU] = F_RANGE | F_BANG | F_REG | F_BAR | F_ZERO,
   [X_NORM] = F_RANGE | F_BANG | F_EXTRA | F_NEED, [X_K] = F_RANGE | F_EXTRA | F_BAR, [X_P] = F_RANGE | F_COUNT | F_FLAGS | F_BAR,
