@@ -34748,6 +34748,337 @@ one	0,1	ma :2|<CR> "ap ''	one	0,0
 one	0,1	ma :#<CR> ''	one	0,0
 one	0,1	ma :=<CR> ox<Esc> ''	one\nx	0,0
 one	0,1	ma :|k<Space>a<CR> "ap ''	one	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<C-v><C-v><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :d<C-v><C-v><Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<Space><C-v><C-v><Space>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<C-v><C-v><Space><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :d<C-v><C-v><Space><Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<C-v><C-v><Space><C-v><C-v><Space>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:><C-v><C-v><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :><C-v><C-v><Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :j<C-v><C-v><Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:y<C-v><C-v><Space>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<C-v><C-v><Space><CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :d<C-v><C-v><Space><CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<C-v><C-v><Space>"x<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:p<C-v><C-v><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :p<C-v><C-v><Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:u<C-v><C-v><Space>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:noh<C-v><C-v><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :noh<C-v><C-v><Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/d<C-v><C-v><Space>|s/b/X/<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<C-v><C-v><Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :d<C-v><C-v><Space>|d<CR> p	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<Space><C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<C-v><C-v><Space><Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :d<C-v><C-v><Space><Space>|d<CR> p	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<C-v><C-v><Space><C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:><C-v><C-v><Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :><C-v><C-v><Space>|d<CR> p	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :j<C-v><C-v><Space>|d<CR> p	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:y<C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<C-v><C-v><Space><CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :d<C-v><C-v><Space><CR> p	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<C-v><C-v><Space>"x<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:p<C-v><C-v><Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :p<C-v><C-v><Space>|d<CR> p	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:u<C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:noh<C-v><C-v><Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :noh<C-v><C-v><Space>|d<CR> p	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/d<C-v><C-v><Space>|s/b/X/<CR>	a b c\nb c\nc a\nabc\n\nb	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:k<C-v><C-v><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:m0<C-v><C-v><Space>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/b/<C-v><C-v><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :&&<C-v><C-v><Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<Space><C-v><C-v>a<Space>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:<C-v><C-v><Space>d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :d<C-v><C-v>|d<CR> p	ab cd ab\ngh ab cd\n  ef ab\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<Space><C-v><C-v><CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:2<C-v><C-v><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d\\<Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :d<Space>\\<Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:ma<C-v><C-v><Space>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	yy :k<Space><C-v><C-v><Space>|d<CR> p	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<Space>|<Space>d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:j<C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:t.<C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:&&<C-v><C-v><Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :d<Space>a<C-v><C-v><Space>|d<CR> p	c a\nb c\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<Space>2<C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<C-v><C-v>|d<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :d<C-v><C-v><C-v><C-v>|d<CR> p	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<C-v><C-v><CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:pu<C-v><C-v><Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<Space>\\<Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:norm!<Space>x<C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:k<Space><C-v><C-v><Space>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	yy :d<Space><Space>|d<CR> p	c a\nb c\nabc\n\nb	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dl<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dl<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:delp<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:delp<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:deletep<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:deletep<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dep<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dep<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:2dl<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:2dl<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:2,3dp<CR>	ab cd ab\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:2,3dp<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp<Space>a<CR> "ap	ab cd ab\ngh ab cd\n  ef ab\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp<Space>a<CR> "ap u	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dl<Space>2<CR>	ab cd ab\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dl<Space>2<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<Space>p<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<Space>p<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp<CR> ''	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp<CR> '' u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp<CR> j	ab cd ab\ngh ab cd\nab\n  cd ef	2,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp<CR> j u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dlp<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dlp<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dpl<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dpl<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp|d<CR>	ab cd ab\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dx<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dx<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:deletel<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:deletel<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dell<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dell<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d#<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d#<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp#<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:dp#<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/d<CR>	  cd ef	0,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/v/b/d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/v/b/d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/c/s/a/X/<CR>	Xb cd ab\n  ef ab\ngh Xb cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/c/s/a/X/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/b/g/zz/d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/b/g/zz/d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:v/a/g/b/d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	4,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:v/a/g/b/d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	4,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/norm!<Space>x<CR>	b cd ab\n ef ab\nh ab cd\nb\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/norm!<Space>x<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/v/b/<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/v/b/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/./g/a/g/b/d<CR>	  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/./g/a/g/b/d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g//d<CR>	  cd ef	0,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g//d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/2g/b/d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/2g/b/d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/m0<CR>	ab\ngh ab cd\n  ef ab\nab cd ab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/m0<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/c/t.<CR>	ab cd ab\nab cd ab\n  ef ab\ngh ab cd\ngh ab cd\nab\n  cd ef	5,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/c/t.<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/j<CR>	ab cd ab ef ab\ngh ab cd ab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/g/b/j<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/v/c/>|s/a/Z/<CR>	ab cd ab\n    ef Zb\ngh ab cd\n  Zb\n  cd ef	3,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g/a/v/c/>|s/a/Z/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g<Space>abad<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g<Space>abad<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g<Space>xbxd<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g<Space>xbxd<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:gabad<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:gabad<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g!/a/d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab	3,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g!/a/d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	4,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g<Space>/a/d<CR>	  cd ef	0,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g<Space>/a/d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g,a,d<CR>	  cd ef	0,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g,a,d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g;a;d<CR>	  cd ef	0,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:g;a;d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	0,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:v<Space>aba<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:v<Space>aba<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/x<C-v><C-v>|y/<CR>	ab cd ab\n  ef x|yb\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/x<C-v><C-v>|y/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<Space>a<C-v><C-v>|<CR>	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<Space>a<C-v><C-v>|<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:m<Space>0<C-v><C-v><CR>	  ef ab\nab cd ab\ngh ab cd\nab\n  cd ef	0,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:m<Space>0<C-v><C-v><CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:k<Space>a<C-v><C-v>|d<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:k<Space>a<C-v><C-v>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:><C-v><C-v>|d<CR>	ab cd ab\n    ef ab\ngh ab cd\nab\n  cd ef	1,4
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:><C-v><C-v>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:t.<C-v><C-v>|d<CR>	ab cd ab\n  ef ab\n  ef ab\ngh ab cd\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:t.<C-v><C-v>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:j<C-v><C-v>|d<CR>	ab cd ab\n  ef ab gh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:j<C-v><C-v>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:d<C-v><C-v><Space>|d<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:y<Space><C-v><C-v>a|d<CR> "ap	ab cd ab\ngh ab cd\n  ef ab\nab\n  cd ef	2,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:y<Space><C-v><C-v>a|d<CR> "ap u	ab cd ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\n/<CR>	ab cd ab\n  ef \nb\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\n/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\t/<CR>	ab cd ab\n  ef \tb\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\t/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\b/<CR>	ab cd ab\n  ef \bb\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\b/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\r/<CR>	ab cd ab\n  ef \rb\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\r/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/x\\ry/<CR>	ab cd ab\n  ef x\ryb\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/x\\ry/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\0\\0/<CR>	ab cd ab\n  ef \0\0b\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\0\\0/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/\\(a\\)/\\1\\2/<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/\\(a\\)/\\1\\2/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\\\/<CR>	ab cd ab\n  ef \\b\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\\\/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\&/<CR>	ab cd ab\n  ef \ab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\&/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\//<CR>	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\//<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\e/<CR>	ab cd ab\n  ef \eb\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\e/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\u&/<CR>	ab cd ab\n  ef \uab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\u&/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\U&\\E&/<CR>	ab cd ab\n  ef \Ua\Eab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\U&\\E&/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\L&/<CR>	ab cd ab\n  ef \Lab\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\L&/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\=1/<CR>	ab cd ab\n  ef \=1b\ngh ab cd\nab\n  cd ef	1,2
+ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,3	:s/a/\\=1/<CR> u	ab cd ab\n  ef ab\ngh ab cd\nab\n  cd ef	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dl<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dl<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:delp<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:delp<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:deletep<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:deletep<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dep<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dep<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:2dl<CR>	a b c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:2dl<CR> u	a b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:2,3dp<CR>	a b c\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:2,3dp<CR> u	a b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp<Space>a<CR> "ap	b c\na b c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp<Space>a<CR> "ap u	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dl<Space>2<CR>	c a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dl<Space>2<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<Space>p<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<Space>p<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp<CR> ''	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp<CR> '' u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp<CR> j	b c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp<CR> j u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dlp<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:dlp<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:dpl<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:dpl<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp|d<CR>	c a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dx<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:dx<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:deletel<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:deletel<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dell<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dell<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d#<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d#<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp#<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:dp#<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/d<CR>	b c\nc a\n\nb	2,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/v/b/d<CR>	a b c\nb c\nabc\n\nb	2,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/v/b/d<CR> u	a b c\nb c\nc a\nabc\n\nb	2,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/c/s/a/X/<CR>	X b c\nb c\nc X\nXbc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/c/s/a/X/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/b/g/zz/d<CR>	a b c\nb c\nc a\nabc\n\nb	5,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/b/g/zz/d<CR> u	a b c\nb c\nc a\nabc\n\nb	5,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:v/a/g/b/d<CR>	a b c\nc a\nabc\n	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:v/a/g/b/d<CR> u	a b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/norm!<Space>x<CR>	 b c\nb c\nc a\nbc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/norm!<Space>x<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/<CR>	a b c\nb c\nc a\nabc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/<CR> u	a b c\nb c\nc a\nabc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/v/b/<CR>	a b c\nb c\nc a\nabc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/v/b/<CR> u	a b c\nb c\nc a\nabc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/./g/a/g/b/d<CR>	b c\nc a\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/./g/a/g/b/d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g//d<CR>	b c\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g//d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/2g/b/d<CR>	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/2g/b/d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/m0<CR>	abc\na b c\nb c\nc a\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/m0<CR> u	a b c\nb c\nc a\nabc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/c/t.<CR>	a b c\na b c\nb c\nc a\nc a\nabc\nabc\n\nb	6,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/c/t.<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/j<CR>	a b c b c\nc a\nabc\nb	2,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/g/b/j<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/v/c/>|s/a/Z/<CR>	a b c\nb c\nc a\nabc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g/a/v/c/>|s/a/Z/<CR> u	a b c\nb c\nc a\nabc\n\nb	3,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g<Space>abad<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:g<Space>abad<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:g<Space>xbxd<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:g<Space>xbxd<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:gabad<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:gabad<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:g!/a/d<CR>	a b c\nc a\nabc	2,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g!/a/d<CR> u	a b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g<Space>/a/d<CR>	b c\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g<Space>/a/d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g,a,d<CR>	b c\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g,a,d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g;a;d<CR>	b c\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:g;a;d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:v<Space>aba<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:v<Space>aba<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/x<C-v><C-v>|y/<CR>	x|y b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/x<C-v><C-v>|y/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<Space>a<C-v><C-v>|<CR>	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<Space>a<C-v><C-v>|<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:m<Space>0<C-v><C-v><CR>	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:m<Space>0<C-v><C-v><CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:k<Space>a<C-v><C-v>|d<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:k<Space>a<C-v><C-v>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:><C-v><C-v>|d<CR>	  a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:><C-v><C-v>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:t.<C-v><C-v>|d<CR>	a b c\na b c\nb c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:t.<C-v><C-v>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:j<C-v><C-v>|d<CR>	a b c b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:j<C-v><C-v>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:d<C-v><C-v><Space>|d<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:y<Space><C-v><C-v>a|d<CR> "ap	b c\na b c\nc a\nabc\n\nb	1,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:y<Space><C-v><C-v>a|d<CR> "ap u	b c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\n/<CR>	\n b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\n/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\t/<CR>	\t b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\t/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\b/<CR>	\b b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\b/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\r/<CR>	\r b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\r/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/x\\ry/<CR>	x\ry b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/x\\ry/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\0\\0/<CR>	\0\0 b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\0\\0/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/\\(a\\)/\\1\\2/<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/\\(a\\)/\\1\\2/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\\\/<CR>	\\ b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\\\/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\&/<CR>	\a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\&/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\//<CR>	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\//<CR> u	a b c\nb c\nc a\nabc\n\nb	0,2
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\e/<CR>	\e b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\e/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\u&/<CR>	\ua b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\u&/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\U&\\E&/<CR>	\Ua\Ea b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\U&\\E&/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\L&/<CR>	\La b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\L&/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\=1/<CR>	\=1 b c\nb c\nc a\nabc\n\nb	0,0
+a b c\nb c\nc a\nabc\n\nb	0,2	:s/a/\\=1/<CR> u	a b c\nb c\nc a\nabc\n\nb	0,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

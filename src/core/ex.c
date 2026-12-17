@@ -350,7 +350,8 @@ static char *bar(char *arg) {
       break;
     }
   }
-  for (char *q = arg + strlen(arg); q > arg && (q[-1] == ' ' || q[-1] == '\t') && (q - 1 == arg || (q[-2] != '\\' && q[-2] != K_CTRL_V)); q--) q[-1] = 0;
+  // all but the first: a blank can stand there only if a ^V kept it, and then it is the command's to choke on (del_trailing_spaces)
+  for (char *q = arg + strlen(arg); q - 1 > arg && (q[-1] == ' ' || q[-1] == '\t') && q[-2] != '\\' && q[-2] != K_CTRL_V; q--) q[-1] = 0;
   return next;
 }
 
