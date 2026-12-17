@@ -32476,6 +32476,80 @@ ab\ncd\nef	0,0	/f/e+2<CR> n n ``	ab\ncd\nef	2,1
 	0,0	i<F5>ab<Esc> /./e2<CR> 0 N ``	ab	0,0
 	0,0	3c?\W?e2<CR><F5>)<Esc> i<F5>,<Space><Esc> N d`'	, 	0,1
 	0,0	# 3c?\W?e2<CR><F5>)<Esc> i<F5>,<Space><Esc> N . :?\/?+<CR> :/\\/+y<CR> "-c#<F5><Esc> "byN d`' :?\<lt>a\U?+1s/a/X/<CR>	,  	0,1
+aa \n_bb Ab a \nabb  Aab_	2,1	V c<F5>xyz<Esc> k 2l . U	aa \n_bb Ab a \nxyz	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	V c<F5>xyzw<Esc> k 3l . U	aa \n_bb Ab a \nxyzw	1,6
+aa \n_bb Ab a \nabb  Aab_	2,1	V s<F5>xyz<Esc> k 2l . U	aa \n_bb Ab a \nxyz	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	V r q k 2l . U	aa \n_BB AB A \nABB  AAB_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	v r q k 2l . U	aa \n_bb AB A \nABb  Aab_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	vl r q k 2l . U	aa \n_bb AB A \nABb  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	vl ~ k 2l . U	aa \n_bb Ab a \naBB  Aab_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	vl c<F5>xy<Esc> k 3l . U	aa \n_bb Ab a \naxy  Aab_	1,5
+aa \n_bb Ab a \nabb  Aab_	2,1	vl d k 3l . U	aa \n_bb Ab a \na  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	vl x k 3l . U	aa \n_bb Ab a \na  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	V g? k 2l . U	aa \n_bb Ab a \nnoo  Nno_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V gu k 2l . U	aa \n_bb Ab a \nabb  aab_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V < k 2l . U	aa \n_bb Ab a \nabb  Aab_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V > k 2l . U	aa \n_bb Ab a \n  abb  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	V J k 2l . U	aa \n_bb Ab a abb  Aab_	1,9
+aa \n_bb Ab a \nabb  Aab_	2,1	V gJ k 2l . U	aa \n_bb Ab a abb  Aab_	1,9
+aa \n_bb Ab a \nabb  Aab_	2,1	V = k 2l . U	aa \n_bb Ab a \nabb  Aab_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	Vk ~ gg 2l . U	AA \n_bb Ab a \nABB  aAB_	0,2
+aa \n_bb Ab a \nabb  Aab_	2,1	Vk ~ gg 2l . j U	AA \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	<C-v> ~ k 2l . U	aa \n_bb Ab a \naBb  Aab_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	<C-v>l ~ k 3l . U	aa \n_bb Ab a \naBB  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	<C-v>l c<F5>x<Esc> k 3l . U	aa \n_bb Ab a \nax  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	<C-v>l d k 3l . U	aa \n_bb Ab a \na  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	<C-v>l r q k 3l . U	aa \n_BB AB a \naBB  Aab_	1,1
+aa \n_bb Ab a \nabb  Aab_	2,1	<C-v> I<F5>x<Esc> k 3l . U	aa \n_bb Ab a \naxbb  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	<C-v> A<F5>x<Esc> k 3l . U	aa \n_bb Ab a \nabxb  Aab_	1,5
+aa \n_bb Ab a \nabb  Aab_	2,1	<C-v>$ A<F5>x<Esc> k 3l . U	aa \n_bb Ab a \nabb  Aab_x	1,8
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . U .	aa \n_BB aB A \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . U U .	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . h U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l 2. U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ gg l 2. U	aa \n_bb Ab a \nABB  aAB_	0,1
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ gg l 2. j U	aa \n_bb Ab a \nABB  aAB_	0,1
+aa \n_bb Ab a \nabb  Aab_	2,1	V <C-a> k 2l . U	aa \n_bb Ab a \nabb  Aab_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V p k 2l . U	_bb Ab a 	0,0
+aa \n_bb Ab a \nabb  Aab_	2,1	V y k V p 2l . U	aa \nabb  Aab_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	V D k 2l . U	_bb Ab a 	0,0
+aa \n_bb Ab a \nabb  Aab_	2,1	V C<F5>q<Esc> k 2l . U	aa \n_bb Ab a \nq	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V R<F5>q<Esc> k 2l . U	aa \n_bb Ab a \nq	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V S<F5>q<Esc> k 2l . U	aa \n_bb Ab a \nq	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V X k 2l . U	_bb Ab a 	0,0
+aa \n_bb Ab a \nabb  Aab_	2,1	V Y k 2l . U	aa \n_bb Ab a \nabb  Aab_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	v U k 2l . U	aa \n_bb Ab a \naBb  Aab_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	v u k 2l . U	aa \n_bb Ab a \nabb  Aab_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	v J k 2l . U	aa \n_bb Ab a abb  Aab_	1,9
+aa \n_bb Ab a \nabb  Aab_	2,1	v > k 2l . U	aa \n_bb Ab a \n  abb  Aab_	1,4
+aa \n_bb Ab a \nabb  Aab_	2,1	v < k 2l . U	aa \n_bb Ab a \nabb  Aab_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . 1U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l .	aa \n_BB aB A \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l V ~ U	aa \n_bb Ab a \nABB  aAB_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k l . U	aa \n_bb Ab a \nABB  aAB_	1,1
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k . U	aa \n_bb Ab a \nABB  aAB_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 3l . U	aa \n_bb Ab a \nABB  aAB_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k $ . U	aa \n_bb Ab a \nABB  aAB_	1,8
+aa \n_bb Ab a \nabb  Aab_	2,1	k 2l V ~ U	aa \n_bb Ab a \nabb  Aab_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	k 2l g~~ U	aa \n_bb Ab a \nabb  Aab_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	g~~ k 2l . U	aa \n_bb Ab a \nABB  aAB_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . U U	aa \n_BB aB A \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . u	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . 2l U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . j U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . k U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V u k 2l . U	aa \n_bb Ab a \nabb  aab_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V U k 2l . U	aa \n_bb Ab a \nABB  AAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . x U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l V ~ x U	aa \n_bb Ab a \nABB  aAB_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	v ~ k 2l . U	aa \n_bb Ab a \naBb  Aab_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ 2l . U	aa \n_bb Ab a \nabb  Aab_	2,0
+aa \n_bb Ab a \nabb  Aab_	2,1	k V ~ 2l . U	aa \n_bb Ab a \nabb  Aab_	1,0
+aa \n_bb Ab a \nabb  Aab_	2,1	Vk ~ 2l . U	aa \n_bb Ab a \nabb  Aab_	1,3
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . :s/A/Z/<CR> U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l 1. U	aa \n_bb Ab a \nABB  aAB_	1,2
+aa \n_bb Ab a \nabb  Aab_	2,1	:m+1<CR> V ~ k 2l . yyP 1U d# gg :s/a/Q/<CR>	Qa \nb Ab a \n_BB aB A \nABB  aAB_	0,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2

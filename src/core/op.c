@@ -164,7 +164,7 @@ int op_run(Vi *v, int op, Range g) {
       int last = b->row[a.r].len - 1; // where vim's cursor is when it first saves for undo: a row down, in a column of the first row
       v->ucur = (Pos){a.r + 1, g.vis || a.c <= last ? a.c : last < 0 ? 0 : last}; // a selection's cursor may stand one further
     }
-    undo_keep(v, a.r, g.vis ? (Pos){a.r, 0} : a);
+    undo_keep(v, a.r, g.vis && !v->vis_redo ? (Pos){a.r, 0} : a); // a selection's rows begin in the first column, but not when . lays them out: then where . was typed
     undo_save(v, a.r, 1, -1);
     if (rows > 1) undo_forget_line(v); // U cannot put back a 2cc
     changed = rows > 1 || b->row[a.r].len > 0;
@@ -411,7 +411,7 @@ int op_over(Vi *v, int op, int ch, Range g) {
   bool empty = !g.line && !g.incl && a.r == z.r && a.c == z.c;
   if (op == 'r' && (b->bare || empty)) return rest(v), 0; // nothing to do, and nothing for u to take back
   v->uforce = true;
-  if (a.r == z.r) undo_keep(v, a.r, g.line && g.vis ? (Pos){a.r, 0} : a); // u_save of one row: U keeps it, vim's cursor at the start (V's at 0)
+  if (a.r == z.r) undo_keep(v, a.r, g.line && g.vis && !v->vis_redo ? (Pos){a.r, 0} : a); // u_save of one row: U keeps it, vim's cursor at the start (V's at 0, but where . was typed when . lays the rows out)
   undo_save(v, a.r, z.r - a.r + 1, z.r - a.r + 1);
   bool changed = false;
   for (int r = a.r; r <= z.r; r++)
