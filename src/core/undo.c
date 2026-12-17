@@ -111,9 +111,12 @@ void undo_close(Vi *v) {
   v->uopen = false;
   const Buf *o = &v->ubase, *n = &v->buf;
   int top = 0, eo = o->n, en = n->n;
-  // rows that read the same above the change are skipped, but never past where the command began:
-  // among equal rows that is what says which of them changed
-  while (top < eo && top < en && top <= v->ucur.r && same(&o->row[top], &n->row[top])) top++;
+  // rows that read the same above the change are skipped, but never past where the command began, nor past the
+  // first row vim saved: among equal rows those are what say which of them changed
+  int first = BUF_ROWS;
+  for (int i = 0; i < v->usaved_n; i++)
+    if (v->usaved[i].top < first) first = v->usaved[i].top;
+  while (top < eo && top < en && top <= v->ucur.r && top < first && same(&o->row[top], &n->row[top])) top++;
   while (eo > top && en > top && same(&o->row[eo - 1], &n->row[en - 1])) eo--, en--;
   if (top == eo && top == en) { // the text is as it was
     if (!v->uforce) return;
@@ -181,14 +184,23 @@ bool undo_step(Vi *v, bool redo) {
     s += (size_t)l->len * sizeof(Cell);
   }
   // a row put back is a new row, and a :g that had marked it will not run on it: but vim puts back only the rows
-  // it saved (u_undoredo). where no row came or went, those are told apart from the rest of what is swapped here
-  bool even = e->nold == e->nnew;
-  for (int k = 0; k < e->nsaved; k++) even &= e->saved[k].nold == e->saved[k].nnew;
-  if (even) {
-    for (int i = 0; i < e->nold; i++) b->row[e->top + i].hit = before.row[e->top + i].hit;
-    for (int k = 0; k < e->nsaved; k++)
-      for (int r = e->saved[k].top; r < e->saved[k].top + e->saved[k].nold && r < b->n; r++) b->row[r].hit = false;
+  // it saved, piece by piece (u_undoredo), and every other row keeps its mark. the rows swapped here are told
+  // apart by walking vim's own saves, as the marks are below: among rows that read the same, which went matters
+  bool hit[BUF_ROWS];
+  int rows = before.n;
+  for (int i = 0; i < rows; i++) hit[i] = before.row[i].hit;
+  for (int k = 0; k < e->nsaved; k++) {
+    const Saved *sv = &e->saved[redo ? k : e->nsaved - 1 - k];
+    int here = redo ? sv->nold : sv->nnew, then = redo ? sv->nnew : sv->nold, top = sv->top;
+    if (top + here > rows || rows + then - here > BUF_ROWS) { // not a save this text can be walked by
+      rows = -1;
+      break;
+    }
+    memmove(&hit[top + then], &hit[top + here], (size_t)(rows - top - here) * sizeof *hit);
+    for (int i = 0; i < then; i++) hit[top + i] = false;
+    rows += then - here;
   }
+  for (int i = 0; e->nsaved && rows == b->n && i < rows; i++) b->row[i].hit = hit[i];
   // u and ^R are jumps: '' leads back to where the cursor stood. then the marks move as vim's own saves
   // say (u_undoredo), and a-z go back to where they stood before the change, those that stood anywhere.
   // the record keeps where they stand now, for the way back

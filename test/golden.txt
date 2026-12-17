@@ -32610,6 +32610,90 @@ x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> 2j 5l A<F5>xy<Esc> u <C-r>	x{"((])) 
 x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> j 9l A<F5>x<BS>y<Esc> u <C-r>	x{"((]))  y\nc{  {  y[ y\n) ")>(>c<baa	0,8
 x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> 5l A<F5>xy<Esc> u <C-r>	x{"((])) xy\nc{  {  y[\n) ")>(>c<baa	0,8
 x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> j $ A<F5>xy<Esc> u <C-r>	x{"((]))xy\nc{  {  y[xy\n) ")>(>c<baa	0,8
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR>	   \n\n'" x '"\n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> 3:g/[x]/norm<Space>nu<CR>	   \n\n'" x '"\n   b'	2,3
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :.,.+2g/[x]/norm<Space>nu<CR>	   \n\n'" x '"\n   b'	2,3
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :.,.+2g/[x]/norm<Space>n<CR>	   \n\n'" x '"\n\n'" x '"\n   b'	4,3
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :.,.+2g/[x]/norm<Space>u<CR>	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :g/[x]/norm<Space>u<CR>	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :g/[x]/u<CR>	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :3g/[x]/u<CR>	   \n\n'" x '"\n   b'	1,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :5g/[x]/u<CR>	   \n\n'" x '"\n   b'	1,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :3,5g/[x]/u<CR>	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :3,5g/[x]/norm<Space>u<CR>	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> u	   \n\n'" x '"\n   b'	1,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :u<CR>	   \n\n'" x '"\n   b'	1,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :3norm<Space>u<CR>	   \n\n'" x '"\n   b'	1,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :3,5norm<Space>u<CR>	   \n\n'" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :g/x/norm<Space>nu<CR>	   \n\n'" x '"\n   b'	2,3
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> :g/x/norm<Space>u<CR> p	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> x :g/x/norm<Space>u<CR>	   \n\n'" x '"\n   b'	1,0
+   \n\n'" x '"\n   b'	3,0	:2,3t1<CR> x :g/x/norm<Space>uu<CR>	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:3t1<CR> :g/x/norm<Space>u<CR>	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:3t0<CR> :g/x/norm<Space>u<CR>	   \n\n'" x '"\n   b'	2,0
+   \n\n'" x '"\n   b'	3,0	:3t$<CR> :g/x/norm<Space>u<CR>	   \n\n'" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	:3t3<CR> :g/x/norm<Space>u<CR>	   \n\n'" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	:3t3<CR> :g/x/u<CR>	   \n\n'" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	:3t3<CR> :g/x/d<CR>	   \n\n   b'	2,3
+   \n\n'" x '"\n   b'	3,0	:3t3<CR> :g/x/norm<Space>dd<CR>	   \n\n   b'	2,3
+   \n\n'" x '"\n   b'	3,0	:3t3<CR> :g/x/norm<Space>x<CR>	   \n\n" x '"\n" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	:3t3<CR> :g/x/norm<Space>xu<CR>	   \n\n'" x '"\n'" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	yyp :g/b/norm<Space>u<CR>	   \n\n'" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	yyP :g/b/norm<Space>u<CR>	   \n\n'" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	yyp :g/b/u<CR>	   \n\n'" x '"\n   b'	3,0
+   \n\n'" x '"\n   b'	3,0	ddP :g/b/u<CR>	   \n\n'" x '"	2,0
+   \n\n'" x '"\n   b'	3,0	yyp :g/b/norm<Space>xu<CR>	   \n\n'" x '"\n   b'\n   b'	4,0
+ab\nab\nab\ncd	0,0	dd :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	j dd :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	jj dd :g/a/u<CR>	ab\nab\nab\ncd	1,0
+ab\nab\nab\ncd	0,0	yyp :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yyP :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	j yyP :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	j yyp :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1t0<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1t2<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1t3<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:2d<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1d<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:3d<CR> :g/a/u<CR>	ab\nab\nab\ncd	1,0
+ab\nab\nab\ncd	0,0	x :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	j x :g/b/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	J :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1m2<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:3m0<CR> :g/a/u<CR>	ab\nab\nab\ncd	1,0
+ab\nab\nab\ncd	0,0	:1m3<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	ddp :g/a/norm<Space>u<CR>	ab\nab\nab\ncd	0,0
+ab\nab\nab\ncd	0,0	dd :g/a/norm<Space>u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	2dd :g/a/u<CR>	ab\nab\nab\ncd	0,0
+ab\nab\nab\ncd	0,0	j 2dd :g/a/u<CR>	ab\nab\nab\ncd	1,0
+ab\nab\nab\ncd	0,0	O<F5>ab<Esc> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	o<F5>ab<Esc> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	j O<F5>ab<Esc> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	jj o<F5>ab<Esc> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yyp :g/a/norm<Space>uu<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yy 2p :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yy 2P :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yj P :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yj jp :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1,2t0<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1,2t2<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1,2t1<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1y|2pu<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:1y|0pu<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	:2pu!<CR> :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	dd :g/a/red<CR>	ab\nab\ncd	1,0
+ab\nab\nab\ncd	0,0	dd u :g/a/red<CR>	ab\nab\ncd	1,0
+ab\nab\nab\ncd	0,0	yyp u :g/a/red<CR>	ab\nab\nab\nab\ncd	3,0
+ab\nab\nab\ncd	0,0	yyP u :g/a/red<CR>	ab\nab\nab\nab\ncd	3,0
+ab\nab\nab\ncd	0,0	j yyP u :g/a/norm<Space><C-v><C-r><CR>	ab\nab\nab\nab\ncd	3,0
+ab\nab\nab\ncd	0,0	:1t0<CR> u :g/a/red<CR>	ab\nab\nab\nab\ncd	3,0
+ab\nab\nab\ncd	0,0	dd :v/c/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yyP :2,$g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yyP :g/a/u|u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	dd :g/a/u|red<CR>	ab\nab\ncd	0,0
+ab\nab\nab\ncd	0,0	yyP G :g/a/u<CR>	ab\nab\nab\ncd	2,0
+ab\nab\nab\ncd	0,0	yyP G :g/a/norm<Space>u<CR> j	ab\nab\nab\ncd	3,0
+   \n\n'" x '"\n   b'	3,0	mb 1I<BS><Esc> 1R<F5><BS>yy<Esc> :.,+0p|<BS><CR> mb :2,3t1<CR> 3:g/[x]/norm<Space>nu<CR>	   \n\n'" x '"\n  b'	3,1
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2
