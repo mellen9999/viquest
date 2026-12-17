@@ -32075,6 +32075,53 @@ abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>	Xabxe\nghi\n
 abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS>x<Esc> gg :norm<Space>.dd<CR>	ghi\njkl	0,0
 abc\nde\nghi\njkl	1,1	R<F5><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>	Xbx\nde\nghi\njkl	0,1
 abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>	Xxe\nghi\njkl	0,1
+abc\nde\nfgh\n\nij	2,0	y0 v `]	abc\nde\nfgh\n\nij	1,1,v,2,0
+abc\nde\nfgh\n\nij	2,0	y0 `]	abc\nde\nfgh\n\nij	1,1
+abc\nde\nfgh\n\nij	2,0	y`' v `]	abc\nde\nfgh\n\nij	1,1,v,2,0
+abc\nde\nfgh\n\nij	2,0	y`' v o `]	abc\nde\nfgh\n\nij	1,1,v,2,0
+abc\nde\nfgh\n\nij	1,0	y0 v `]	abc\nde\nfgh\n\nij	0,2,v,1,0
+abc\nde\nfgh\n\nij	0,0	y0 v `]	abc\nde\nfgh\n\nij	0,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	y0 gg v `]	abc\nde\nfgh\n\nij	1,1,v,0,0
+abc\nde\nfgh\n\nij	2,0	y0 G v `]	abc\nde\nfgh\n\nij	1,1,v,4,0
+abc\nde\nfgh\n\nij	4,0	y0 v `]	abc\nde\nfgh\n\nij	3,0,v,4,0
+abc\nde\nfgh\n\nij	4,0	y0 gg v `]	abc\nde\nfgh\n\nij	3,0,v,0,0
+abc\nde\nfgh\n\nij	3,0	y0 v `]	abc\nde\nfgh\n\nij	2,2,v,3,0
+abc\nde\nfgh\n\nij	3,0	y0 gg v `]	abc\nde\nfgh\n\nij	2,2,v,0,0
+abc\nde\nfgh\n\nij	0,1	y/de<CR> v `]	abc\nde\nfgh\n\nij	0,2,v,0,1
+abc\nde\nfgh\n\nij	0,1	y/de<CR> G v `]	abc\nde\nfgh\n\nij	0,2,v,4,0
+abc\nde\nfgh\n\nij	0,1	y/fg<CR> G v `]	abc\nde\nfgh\n\nij	1,1,v,4,0
+abc\nde\nfgh\n\nij	0,0	y/de<CR> G v `]	abc\nde\nfgh\n\nij	0,3,v,4,0
+abc\nde\nfgh\n\nij	1,0	y?c<CR> G v `]	abc\nde\nfgh\n\nij	0,2,v,4,0
+abc\nde\nfgh\n\nij	1,0	y?b<CR> G v `]	abc\nde\nfgh\n\nij	0,2,v,4,0
+abc\nde\nfgh\n\nij	2,0	y?e<CR> gg v `]	abc\nde\nfgh\n\nij	1,1,v,0,0
+abc\nde\nfgh\n\nij	0,2	yw G v `]	abc\nde\nfgh\n\nij	0,2,v,4,0
+abc\nde\nfgh\n\nij	1,1	yw gg v `]	abc\nde\nfgh\n\nij	1,1,v,0,0
+abc\nde\nfgh\n\nij	0,0	y} G v `]	abc\nde\nfgh\n\nij	2,3,v,4,0
+abc\nde\nfgh\n\nij	4,0	y{ gg v `]	abc\nde\nfgh\n\nij	3,0,v,0,0
+abc\nde\nfgh\n\nij	2,1	y0 gg v `]	abc\nde\nfgh\n\nij	2,0,v,0,0
+abc\nde\nfgh\n\nij	2,1	yh gg v `]	abc\nde\nfgh\n\nij	2,0,v,0,0
+abc\nde\nfgh\n\nij	2,2	y0 gg v `]	abc\nde\nfgh\n\nij	2,1,v,0,0
+abc\nde\nfgh\n\nij	2,1	yl gg v `]	abc\nde\nfgh\n\nij	2,1,v,0,0
+abc\nde\nfgh\n\nij	2,0	y0 gg <C-v> `]	abc\nde\nfgh\n\nij	1,1,b,0,0
+abc\nde\nfgh\n\nij	2,0	y0 gg V `]	abc\nde\nfgh\n\nij	1,1,V,0,0
+abc\nde\nfgh\n\nij	2,0	y0 `] x	abc\nd\nfgh\n\nij	1,0
+abc\nde\nfgh\n\nij	2,0	y0 gg v `] d	\nfgh\n\nij	0,0
+abc\nde\nfgh\n\nij	2,0	d0 gg v `]	abc\nde\nfgh\n\nij	0,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	c0<F5><Esc> gg v `]	abc\nde\nfgh\n\nij	2,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	g~0 gg v `]	abc\nde\nFGH\n\nij	1,2,v,0,0
+abc\nde\nfgh\n\nij	2,0	gU0 gg v `]	abc\nde\nFGH\n\nij	1,2,v,0,0
+abc\nde\nfgh\n\nij	2,0	>0 gg v `]	abc\nde\n  fgh\n\nij	2,4,v,0,0
+abc\nde\nfgh\n\nij	2,0	y0 gg v `[	abc\nde\nfgh\n\nij	2,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	"ay0 gg v `]	abc\nde\nfgh\n\nij	1,1,v,0,0
+abc\nde\nfgh\n\nij	2,0	"_y0 gg v `]	abc\nde\nfgh\n\nij	0,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	yT< gg v `]	abc\nde\nfgh\n\nij	0,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	y`[ gg v `]	abc\nde\nfgh\n\nij	0,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	ma y`a gg v `]	abc\nde\nfgh\n\nij	1,1,v,0,0
+abc\nde\nfgh\n\nij	2,1	ma 0 y`a gg v `]	abc\nde\nfgh\n\nij	2,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	ma l y`a gg v `]	abc\nde\nfgh\n\nij	2,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	y0 gg v ']	abc\nde\nfgh\n\nij	1,0,v,0,0
+abc\nde\nfgh\n\nij	2,0	y0 gg y`] P	abc\ndabc\nde\nfgh\n\nij	0,0
+abc\nde\nfgh\n\nij	2,0	y0 gg d`]	e\nfgh\n\nij	0,0
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2
