@@ -167,7 +167,7 @@ static void play_key(Game *g, int k) {
     game_say(g, "arrows are dead here. walk with h j k l.");
     return;
   }
-  if (g->vi.mode != MODE_INSERT && !g->vi.vis) { // where a writing or a light began is where the hero stood
+  if (g->vi.mode != MODE_INSERT && g->vi.mode != MODE_SEARCH && !g->vi.vis) { // where a writing or a light began is where the hero stood, and a line typed under a light keeps that
     const Cell *at = buf_at(&g->vi.buf, g->vi.cur);
     g->feet = g->vi.cur;
     g->ground = at ? *at : (Cell){0};
@@ -188,7 +188,11 @@ static void play_key(Game *g, int k) {
   g->knock = out && g->vi.cur.r == was.r && g->vi.cur.c == was.c && !(ev & EV_CHANGED);
   char host[sizeof g->vi.line] = ""; // the game's own word, at the end of a line
   if (ev & EV_HOST) memcpy(host, g->vi.line, sizeof host);
-  if ((ev & EV_HOST) && !(ev & (EV_CHANGED | EV_MOVED))) {
+  // nothing lit, nothing being written or typed, and the hero stands where they have not landed: the landing is due
+  // now, whatever the key was. a light ends at the : typed under it, and that line may be dropped, or be a word of
+  // the game's own
+  bool loose = g->vi.mode != MODE_INSERT && g->vi.mode != MODE_SEARCH && !g->vi.vis && (g->vi.cur.r != g->feet.r || g->vi.cur.c != g->feet.c);
+  if ((ev & EV_HOST) && !(ev & (EV_CHANGED | EV_MOVED)) && !loose) {
     run_cmd(g, host);
     return; // no stroke of the world
   }
@@ -239,13 +243,13 @@ static void play_key(Game *g, int k) {
   else if (ev & EV_NOKEY && k > 32 && k < 127) game_say(g, "%c does nothing here yet.", k);
   // the world waits while a line is typed after / ? or :, and for one dropped. enter is the stroke
   bool typing = g->vi.mode == MODE_SEARCH || (lined && k != K_ENTER && k != K_NL);
-  if (!(ev & (EV_LOCKED | EV_NOKEY)) || (ev & (EV_REEL | EV_CHANGED))) { // a reel that met a key not yet held stops there, and what it did stands. so does a change a key made before it (^V42 and a key that is none)
+  if (!(ev & (EV_LOCKED | EV_NOKEY)) || (ev & (EV_REEL | EV_CHANGED)) || loose) { // a reel that met a key not yet held stops there, and what it did stands. so does a change a key made before it (^V42 and a key that is none)
     shade_typed(g, ev); // the shade counts every key, a line's letters too
-    if (!typing || (ev & EV_CHANGED)) room_tick(g); // every key that vi took is one tick of the world, and a reel that changed the text and left a line open is one too
+    if (!typing || (ev & EV_CHANGED) || loose) room_tick(g); // every key that vi took is one tick of the world, and a reel that changed the text and left a line open is one too
     shade_settle(g);
   }
   g->knock = false;
-  if (host[0]) run_cmd(g, host); // after what the line did before it: the room is mended first
+  if (host[0] && g->state != ST_CARD) run_cmd(g, host); // after what the line did before it: the room is mended first. a card the room put up meanwhile is read first, and the word is dropped
 }
 
 // wake where the save says, or in the hut

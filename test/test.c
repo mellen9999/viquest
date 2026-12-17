@@ -620,6 +620,15 @@ static void test_void(void) {
   CHECK(void_held(&first), "void: void copied and poured made more of it");
   feed("kjd3j");
   CHECK(void_held(&first) && whole_arena(), "void: cutting rows of it took it away");
+  // a light ends when a line after : is begun under it: the landing comes when that line is run, or dropped
+  in_room("stairhead", "3w<CR>vb:<Esc>");
+  CHECK(game_said(&g, "you fall into the void"), "void: a light ended by a line that was dropped left the hero standing in the void");
+  in_room("hut", "0vlB:<Esc>");
+  CHECK(g.state == ST_CARD, "void: a light ended by a line that was dropped left the hero on a chest not taken");
+  in_room("hut", "0vlB:s/x/y/<CR>");
+  CHECK(g.state == ST_CARD, "void: a light ended by a line that was run left the hero on a chest not taken");
+  in_room("hut", "0vlB:map<CR>");
+  CHECK(g.state == ST_CARD && g.card == CARD_ITEM, "void: a word of the game's own, typed under a light, hid the card of the chest the light ended on (card %d)", g.card);
 }
 
 // the grid's promises: walls that hold, doors that stay, sigils that open one door for good
