@@ -565,9 +565,14 @@ static int normal(Vi *v, Cmd *c) {
     vi_want(v);
     ev |= vi_norm(v, c->arg);
     if (!c->n || line > c->l2) break;
+    // nvim's slip: its . of ~ p P ends in a stray stroke (see again), and as a row's last that stroke reads the column
+    // where the cursor stands. vim reads it at the next row's start, and so does this
+    size_t len = strlen(c->arg);
+    if (len && c->arg[len - 1] == '.' && v->dot.n && !v->dot.vis && strchr("~pP", v->dot.key[0])) v->wart = true;
   }
   v->norm_depth--;
   fit(v);
+  v->held = true; // whatever the last stroke made of that column, vim reads it here, where the cursor stopped (update_topline_cursor)
   return ev & (EV_CHANGED | EV_YANKED | EV_LOCKED);
 }
 
@@ -1025,8 +1030,11 @@ static int line_do(Vi *v, const char *src, bool *cut) {
   }
   if (v->mode == MODE_NORMAL) fit(v);
   if (from.r != v->cur.r || from.c != v->cur.c) ev |= EV_MOVED;
+  bool kept = v->held && !v->want_due; // a line lets go of the column j and k aim for only where one of its commands does: :y and a :normal of j keep it
   vi_want(v);
-  return vi_finish(v, ev);
+  ev = vi_finish(v, ev);
+  v->held = kept;
+  return ev;
 }
 
 int ex_do(Vi *v, const char *src) { return line_do(v, src, NULL); }

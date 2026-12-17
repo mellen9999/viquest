@@ -874,7 +874,9 @@ static int normal(Vi *v, int k) {
         vi_commit(v);
         v->li[0] = k == K_ENTER ? K_NL : k, v->li_n = 1, v->li_has = 1;
       }
-      return vi_finish(v, ev);
+      ev = vi_finish(v, ev);
+      if (!(ev & EV_BELL)) v->held = false; // a letter written over itself changes nothing, and the column j and k aim for is let go all the same (nv_replace)
+      return ev;
     } else if (first == 'i' || first == 'a') {
       cmd = CMD_OBJ | first << 8 | k;
     } else if (first == 'Z') { // ZZ is :x and ZQ is :q! (nv_Zet): the host's to read. vim will not under a selection

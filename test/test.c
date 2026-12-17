@@ -1702,6 +1702,14 @@ static void test_search(void) {
   CHECK(v.wart && v.cur.r == 1 && v.cur.c == 3, "count v: in a :normal from a row's first column it was not set aside, or stopped in column %d", v.cur.c);
   v.wart = false;
   TYPE("<Esc>");
+  // and a . that types ~ or p again as the last stroke of a :normal's row, with another row to come: nvim ends that
+  // . in a stray stroke, which reads the column there and not at the next row's start. on a last row nothing follows
+  load_text(&v, "ab\\nab\\nab");
+  TYPE("~:1norm<Space>.<CR>");
+  CHECK(!v.wart, "repeat: a . of ~ ending a :normal of one row was set aside");
+  TYPE(":1,2norm<Space>.<CR>");
+  CHECK(v.wart, "repeat: a . of ~ ending a row of a :normal with a row to come was not set aside");
+  v.wart = false;
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never
