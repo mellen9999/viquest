@@ -46,8 +46,8 @@ enum { JUMPS_KEEP = 16, JL_N = 100 }; // the jumps an object keeps note of. the 
 // and the most it may play for one key typed: a register that plays itself without failing stops there
 enum { TAPE_MAX = BUF_COLS, AHEAD_MAX = 4096, PLAY_MAX = 1 << 16 };
 // what had no room: a row for more letters, the page for more rows, a reel for more keys, a register for what was
-// added to it, and a play for that many keys at once
-enum { FULL_ROW = 1, FULL_PAGE, FULL_REEL, FULL_REG, FULL_PLAY };
+// added to it, a play for that many keys at once, and the line after / ? or : for another key
+enum { FULL_ROW = 1, FULL_PAGE, FULL_REEL, FULL_REG, FULL_PLAY, FULL_LINE };
 enum { PACK_ROW = 1 + BUF_COLS * 3, PACK_MAX = BUF_ROWS * PACK_ROW }; // rows packed as: length byte, then the cells
 
 typedef struct { uint16_t off, len; uint8_t rows; bool line, block; uint8_t width; } Reg; // rows 0: empty. line: whole rows. block: a column of text, width + 1 wide
@@ -92,6 +92,7 @@ typedef struct {
   char line[EXL_MAX + 1]; // the line after / ? or : as typed so far, and the key that opened it
   int line_dir;
   bool line_typed, line_lit; // a key of it came from the hand (not a register, not :normal). lit: ^V, the next key goes in as it is
+  bool line_over;      // a key had no room on it and was dropped, and ^U has not emptied it since: enter runs none of it
   char pat[PAT_MAX + 1];  // the last pattern looked for, and which way (/ or ?), for n and N. it outlives the room
   int pat_dir;
   char spat[PAT_MAX + 1]; // the last pattern :s or :g used (vim's RE_SUBST)

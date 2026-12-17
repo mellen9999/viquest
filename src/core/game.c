@@ -212,6 +212,7 @@ static void play_key(Game *g, int k) {
     [FULL_REEL] = "the reel is full. it keeps no more strokes.",
     [FULL_REG] = "that bottle is full. it keeps what it had.",
     [FULL_PLAY] = "that is too many strokes to play at once.",
+    [FULL_LINE] = "that line is too long. none of it ran.",
   };
   if (g->vi.full) game_say(g, "%s", full[g->vi.full]); // what had no room is named: a full row is not a full page
   bool gap = g->vi.gap; // vim's, and left out for good or for now: the line makes no promise

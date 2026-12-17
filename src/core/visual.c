@@ -176,7 +176,7 @@ int vis_colon(Vi *v) {
   vi_reset(v);
   v->mode = MODE_SEARCH;
   v->line_dir = ':';
-  v->line_typed = v->line_lit = false;
+  v->line_typed = v->line_lit = v->line_over = false;
   memcpy(v->line, "'<,'>", 6);
   return EV_PENDING | moved(v, from);
 }

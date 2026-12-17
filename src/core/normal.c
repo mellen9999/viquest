@@ -813,7 +813,7 @@ static int colon(Vi *v) {
   vi_reset(v);
   v->mode = MODE_SEARCH;
   v->line_dir = ':';
-  v->line_typed = v->line_lit = false;
+  v->line_typed = v->line_lit = v->line_over = false;
   v->line[0] = 0;
   if (n == 1) memcpy(v->line, ".", 2);
   else if (n > 1) memcpy(v->line, ".,.+", 4), put_num(v->line, 4, n - 1);
@@ -971,7 +971,7 @@ static int normal(Vi *v, int k) {
       v->mode = MODE_SEARCH;
       v->line_dir = k;
       v->line[0] = 0;
-      v->line_typed = v->line_lit = false;
+      v->line_typed = v->line_lit = v->line_over = false;
       return EV_PENDING;
     }
     vi_rec(v, k);
@@ -1007,6 +1007,7 @@ static int line_key(Vi *v, int k) {
     return EV_PENDING;
   } else if (k == K_CTRL_U) { // all of it goes, and the line stays open
     v->line[0] = 0;
+    v->line_over = false; // empty here and in vim alike
     return EV_PENDING;
   } else if (k == K_CTRL_W) { // the word before goes, with the blanks after it. on an empty line nothing happens
     if (n) {
@@ -1019,6 +1020,9 @@ static int line_key(Vi *v, int k) {
     }
     return EV_PENDING;
   } else if (k == K_ENTER) {
+    // a key was dropped for lack of room: what stands is not what was typed, and vim's line has no end. none of it
+    // runs, even cut back by hand: vim's would still hold the keys dropped here. ^U empties both, and begins anew
+    if (v->line_over) return v->full = FULL_LINE, vi_finish(v, EV_BELL);
     v->mode = MODE_NORMAL;
     if (v->line_dir == ':') return ex_enter(v);
     for (const char *s = v->line; *s; s++) vi_rec(v, *s); // . types the line as it stood, not the slips on the way
@@ -1031,7 +1035,7 @@ static int line_key(Vi *v, int k) {
   } else if (k < 32 || k > 126) {
     return EV_NOKEY;
   }
-  if (n + 1 >= sizeof v->line) return EV_BELL;
+  if (n + 1 >= sizeof v->line) return v->line_over = true, EV_BELL;
   v->line[n] = (char)k;
   v->line[n + 1] = 0;
   return EV_PENDING;

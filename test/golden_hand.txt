@@ -36286,3 +36286,38 @@ llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll\naaaaaaaa
 llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nb c	0,0	"ay$ "Ay$ j 0 :@a<CR>
 llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nb c	0,0	"ad$ "Ap
 llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nb c	0,0	jj "ayl "Ay$ "Ay$ G "ap
+# the line after : / or ? has no end in vim. the engine's holds a hundred letters: one that lost a key for lack of room runs nothing, says so, and the case is set aside, cut back by hand or not. ^U empties both alike, and what is typed then is held to vim's answer (line_key)
+ab ac\nxa ya\n  aa bb\nend a	0,0	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	?xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	d/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:normal<Space>lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<BS><BS><BS><BS><BS><BS>/<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	V :s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:g/a/s//xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||d<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:                                                                                                     d<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	qa :s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR> q u @a
+ab ac\nxa ya\n  aa bb\nend a	1,3	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	?xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	d/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:normal<Space>lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<BS><BS><BS><BS><BS><BS>/<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	V :s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:g/a/s//xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||d<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:                                                                                                     d<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	qa :s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx/<CR> q u @a
+ab ac\nxa ya\n  aa bb\nend a	0,0	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<C-u>s/a/Q/<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<C-w>Q/<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<C-u>a<CR>
+ab ac\nxa ya\n  aa bb\nend a	0,0	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<C-u>d<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<C-u>s/a/Q/<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<C-w>Q/<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<C-u>a<CR>
+ab ac\nxa ya\n  aa bb\nend a	1,3	:s/a/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx<C-u>d<CR>

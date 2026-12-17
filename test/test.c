@@ -699,6 +699,11 @@ static void test_full(void) {
   strcat(keys, "q");
   in_room("pass1", keys);
   CHECK(game_said(&g, "the reel is full"), "full: a reel with no room is not called a reel");
+  strcpy(keys, ":s/a/");
+  memset(keys + 5, 'x', EXL_MAX);
+  strcpy(keys + 5 + EXL_MAX, "/<CR>");
+  in_room("pass1", keys);
+  CHECK(game_said(&g, "that line is too long"), "full: a line with no room is not called a line");
 }
 
 // cracked walls and what rises out of an emptied floor
@@ -1848,6 +1853,29 @@ static void test_search(void) {
   v.full = 0;
   TYPE("qblhq9999@");
   CHECK((vi_key(&v, 'b') & EV_BELL) && v.full == FULL_PLAY && vi_idle(&v), "full: more keys than can wait to be played were not laid to the play (%d)", v.full);
+  // a line after : / or ? that lost keys for lack of room runs none of what is left: it is not what was typed, and
+  // cut back by hand it is still not what vim holds. ^U empties it here and there alike, and what is typed then runs
+  char line[EXL_MAX + 16] = ":s/a/";
+  memset(line + 5, 'x', EXL_MAX);
+  line[5 + EXL_MAX] = 0;
+  load_text(&v, "ab");
+  v.full = 0;
+  TYPE(line);
+  CHECK((vi_key(&v, K_ENTER) & EV_BELL) && v.full == FULL_LINE && v.buf.row[0].len == 2 && v.mode == MODE_NORMAL && vi_idle(&v), "full: a line cut short for lack of room ran (%d)", v.full);
+  v.full = 0;
+  TYPE(line);
+  TYPE("<BS>/");
+  CHECK((vi_key(&v, K_ENTER) & EV_BELL) && v.full == FULL_LINE && v.buf.row[0].len == 2, "full: a line cut short, then cut back by hand, ran (%d)", v.full);
+  v.full = 0;
+  TYPE(line);
+  TYPE("<C-u>s/a/x/<CR>");
+  CHECK(!v.full && v.buf.row[0].c[0].ch == 'x' && v.buf.row[0].len == 2, "full: a line emptied by ^U and typed anew did not run");
+  line[0] = '/';
+  TYPE(line);
+  CHECK((vi_key(&v, K_ENTER) & EV_BELL) && v.full == FULL_LINE && vi_idle(&v), "full: a name cut short for lack of room was looked for (%d)", v.full);
+  v.full = 0;
+  TYPE(":s/x/y/<CR>");
+  CHECK(!v.full && v.buf.row[0].c[0].ch == 'y', "full: the line after one cut short did not run");
   v.full = 0;
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
