@@ -447,13 +447,13 @@ bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
   int sk = key_skill(tok);
   if (sk < 0 || !(v->keys & (1ull << sk)) || (counted && !(v->keys & (1ull << SK_COUNT)))) return false;
   int find = v->find, find_ch = v->find_ch, dir = v->pat_dir, miss = v->miss;
-  bool plast = v->plast;
+  bool plast = v->plast, star = in("*#", cmd);
   char pat[sizeof v->pat];
   if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
-  if (in("*#", cmd)) memcpy(pat, v->pat, sizeof pat);
+  if (star) memcpy(pat, v->pat, sizeof pat);
   Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false, {{{0}}, 0}, false};
-  if (!in("*#", cmd) || find_star(v, cmd, true)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
-  if (in("*#", cmd)) memcpy(v->pat, pat, sizeof pat), v->plast = plast;
+  if (!star || find_star(v, cmd, true)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
+  if (star) memcpy(v->pat, pat, sizeof pat), v->plast = plast;
   v->find = find;
   v->find_ch = find_ch;
   v->pat_dir = dir;

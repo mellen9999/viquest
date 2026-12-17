@@ -681,7 +681,7 @@ static void mend(Game *g) {
 // recount every thing's letters. letters are hit points, so the text is always the truth: what u brings
 // back lives again. also notice a door cut out of the world, and keep what vi cannot know in step with it
 static void census(Game *g) {
-  int cnt[MAX_THING] = {0}, was[MAX_THING];
+  int cnt[MAX_THING] = {0}, was[MAX_THING] = {0};
   bool door[MAX_DOOR + 1] = {false};
   Buf *b = &g->vi.buf;
   const ScrDef *d = &g->w.scr[g->scr];
