@@ -107,6 +107,7 @@ The frame, and the dot that is bare ground, are drawn in UTF-8 where the locale 
 A VT100 or any terminal that came after it, and a Wyse that speaks as one, is drawn with its own line drawing set:
 the same lines, and a dot in the middle of its cell, which no full stop of the text can be taken for.
 Anything else gets plain ascii.
+With no colour either, bare ground is then the same dot as a full stop of the text, and only its place tells the two apart.
 A locale that names UTF-8 and a name that is a VT's are only a guess at what the terminal reads, so
 .Nm
 asks it once, at the start.
