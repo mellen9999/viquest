@@ -38,6 +38,45 @@ static bool game_said(const Game *gm, const char *part) {
   return false;
 }
 
+// the registers share one pool and the undo records another, and each is kept packed as texts come and go. a slip
+// there breaks nothing at once: a register would pour another's letters, a u put back the wrong rows. so the
+// pools are read whole: every register and every record holds the rows it counts, none wider than a row, none
+// sharing a letter with another, and no letter in a pool is nobody's. NULL: all is well
+static const char *pools_wrong(const Vi *v) {
+  int sum = 0, end = 0;
+  for (int i = 0; i < REG_N; i++) {
+    const Reg *x = &v->regs[i];
+    if (!x->rows) continue;
+    if (x->off + x->len > v->rused) return "a register runs past what the pool holds";
+    int o = x->off;
+    for (int r = 0; r < x->rows; r++) {
+      if (o >= x->off + x->len) return "a register holds fewer rows than it counts";
+      if (v->rpool[o] > BUF_COLS) return "a register's row is wider than a row can be";
+      o += 1 + v->rpool[o] * (int)sizeof(Cell);
+    }
+    if (o != x->off + x->len) return "a register's rows do not fill it";
+    for (int k = 0; k < i; k++)
+      if (v->regs[k].rows && v->regs[k].off < x->off + x->len && x->off < v->regs[k].off + v->regs[k].len) return "two registers share letters";
+    sum += x->len;
+  }
+  if (sum != v->rused) return "the register pool holds letters no register owns";
+  if (v->un_at < 0 || v->un_at > v->un_n || v->un_n > UNDO_N) return "the undo records are miscounted";
+  for (int i = 0; i < v->un_n; i++) {
+    const Undo *e = &v->un[i];
+    if (e->off != end) return "an undo record does not begin where the one before it ends";
+    int o = e->off;
+    for (int r = 0; r < e->nold; r++) {
+      if (o >= e->off + e->len) return "an undo record holds fewer rows than it counts";
+      if (v->upool[o] > BUF_COLS) return "an undo record's row is wider than a row can be";
+      o += 1 + v->upool[o] * (int)sizeof(Cell);
+    }
+    if (o != e->off + e->len) return "an undo record's rows do not fill it";
+    end = e->off + e->len;
+  }
+  if (end > UNDO_POOL) return "the undo records run past their pool";
+  return NULL;
+}
+
 static uint32_t rng_state = 0x9e3779b9u;
 static uint32_t rng(void) {
   rng_state ^= rng_state << 13;
@@ -139,6 +178,7 @@ static void test_golden(const char *path, bool few) {
       }
     }
     if (v.mode != MODE_NORMAL || !vi_idle(&v)) vi_key(&v, K_ESC);
+    CHECK(!pools_wrong(&v), "golden: [%s] at %s keys [%s]: %s", fld[0], fld[1], fld[2], pools_wrong(&v)); // set aside or not
     if (v.full || v.wart || v.gap || odd) { // outgrew the engine's buffer, or met a vim habit or a pattern left out on purpose: proves nothing
       if (getenv("ASIDE")) printf("ASIDE %c%c%c%c %s\n", v.full ? 'f' : '-', v.wart ? 'w' : '-', v.gap ? 'g' : '-', odd ? 'o' : '-', fld[2]);
       full++;
@@ -2610,6 +2650,10 @@ static void test_fuzz(int rounds) {
         CHECK(false, "fuzz: round %d the arena %s lost its shape", i, g.w.scr[g.scr].name);
         return;
       }
+    }
+    if (pools_wrong(&g.vi)) {
+      CHECK(false, "fuzz: round %d key %d in %s: %s", i, k, g.scr >= 0 ? g.w.scr[g.scr].name : "no room", pools_wrong(&g.vi));
+      return;
     }
     // letters are lives, and nothing has more of them than it began with, whatever was typed: u and U bring back what
     // was there, a bottle pours plain text, and no stroke copies a thing into being
