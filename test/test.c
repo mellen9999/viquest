@@ -966,6 +966,7 @@ static void test_practice(void) {
   enum { HERE, FOE, THORN, LOCK };
   static const struct { const char *room; int at; const char *keys, *said; } by[] = {
     {"briar2", THORN, "5x", "gives only to the blade"},
+    {"briar2", THORN, "r<Space>", "gives only to the blade"}, // a blank written over a letter is a cut too, and no cut of the blade's
     {"briar3", THORN, "5x", "gives only to the blade"},
     {"briar4", THORN, "5x", "gives only to the blade"},
     {"briar5", THORN, "5x", "gives only to the blade"},
@@ -1246,6 +1247,23 @@ static bool card_says(const Screen *s, const char *t) {
     if (strstr(row, t)) return true;
   }
   return false;
+}
+
+// a blank written over a foe's letter takes that letter, as a cut does: r and a space left a rat no one could
+// see, that walked and bit all the same
+static void test_blanked(void) {
+  static const char *const ways[] = {"kkfrr<Space>", "kkfrR<Space><Esc>", "kkfrvr<Space>", "kkfr:norm r<Space><CR>"};
+  for (unsigned i = 0; i < sizeof ways / sizeof *ways; i++) {
+    in_room("field", "");
+    int rats = cells_of(KD_WALKER);
+    feed(ways[i]);
+    int blanks = 0;
+    for (int r = 0; r < g.vi.buf.n; r++)
+      for (int c = 0; c < g.vi.buf.row[r].len; c++) blanks += g.vi.buf.row[r].c[c].kind != KD_NONE && g.vi.buf.row[r].c[c].kind != KD_FRIEND && g.vi.buf.row[r].c[c].ch == ' ';
+    CHECK(rats == 2 && cells_of(KD_WALKER) == 1 && !blanks, "field: %s left %d rats of %d, %d of them a blank no one can see", ways[i], cells_of(KD_WALKER), rats, blanks);
+  }
+  in_room("field", "kkfrr<Space>u");
+  CHECK(cells_of(KD_WALKER) == 2, "field: u did not bring back a rat that a blank took");
 }
 
 // a card that asks is the only thing on the screen naming a key, and no line of any card touches its edge
@@ -3754,6 +3772,7 @@ int main(int argc, char **argv) {
     test_save();
     test_save_old();
     test_cards();
+    test_blanked();
     test_fuzz(400000);
     test_save_fuzz(400);
   }

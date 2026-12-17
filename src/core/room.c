@@ -469,7 +469,18 @@ static int turns(const Game *g, const Buf *was, int *who, bool *work, uint64_t *
   return TURN_NONE;
 }
 
+// a blank written over a foe's letter takes that letter, as it would in vim: what is left is bare ground. r and
+// a space, R, a lit r: each left a foe with a letter no one could see, that walked and bit all the same. so it
+// is a cut like any other, and weighed as one. a friend's name may hold a blank of its own, and keeps it
+static void blanked(Game *g) {
+  Buf *b = &g->vi.buf;
+  for (int r = 0; r < b->n; r++)
+    for (int c = 0; c < b->row[r].len; c++)
+      if (is_foe(b->row[r].c[c].kind) && blank(b->row[r].c[c].ch)) b->row[r].c[c] = (Cell){' ', KD_NONE, 0};
+}
+
 bool room_turned(Game *g) {
+  blanked(g);
   int who = 0;
   bool work = false;
   uint64_t row = 0;
