@@ -22,7 +22,9 @@ size_t game_save(const Game *g, char *out, size_t n) {
     o += (size_t)k; \
   } while (0)
   PUT("viquest save 2\n");
-  PUT("hearts %d\ndeaths %d\n", g->max_hearts, g->deaths);
+  // hearts: all the hero can have. now: what a resume wakes them with. the hearts they have, and no fewer
+  // than a death leaves, or dying would be the better way out of a fight
+  PUT("hearts %d\nnow %d\ndeaths %d\n", g->max_hearts, g->hearts < START_HEARTS ? START_HEARTS : g->hearts, g->deaths);
   for (int i = 0; i < IT_N; i++)
     if (g->items & (1u << i)) PUT("item %s\n", item_name[i]);
   PUT("at %s %d\n", g->w.scr[g->resp_scr].name, g->resp_door);
@@ -56,6 +58,7 @@ static bool apply(Game *g, const char *text) {
   if (sum(text, (size_t)(tail + 1 - text)) != want) return false;
 
   bool placed = false;
+  int now = -1; // the hearts the hero had. a save from before they were kept names none
   for (const char *s = text; s < tail;) {
     char line[120], a[20] = "", flags[80] = "";
     size_t len = strcspn(s, "\n");
@@ -66,6 +69,8 @@ static bool apply(Game *g, const char *text) {
     if (sscanf(line, "hearts %d", &v) == 1) {
       if (v < START_HEARTS || v > 40) return false;
       g->max_hearts = v;
+    } else if (sscanf(line, "now %d", &v) == 1) {
+      now = v < START_HEARTS ? START_HEARTS : v;
     } else if (sscanf(line, "deaths %d", &v) == 1) {
       g->deaths = v < 0 ? 0 : v;
     } else if (sscanf(line, "item %19s", a) == 1) {
@@ -107,7 +112,7 @@ static bool apply(Game *g, const char *text) {
     g->resp_scr = 0;
     g->resp_door = 0;
   }
-  g->hearts = g->max_hearts;
+  g->hearts = now < 0 || now > g->max_hearts ? g->max_hearts : now; // or :q and enter would heal for nothing
   g->resumed = true;
   return true;
 }

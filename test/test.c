@@ -468,6 +468,18 @@ static void test_save(void) {
   CHECK(!game_load(&h, a), "save: a damaged save was accepted");
   CHECK(h.items == (1u << IT_HANDS | 1u << IT_KNIFE) && !h.resumed, "save: a refused save still changed the game");
   CHECK(!game_load(&h, "") && !game_load(&h, "viquest save 1\n"), "save: junk was accepted");
+  // a resume wakes the hero with the hearts they had, not the full row: or :q and enter would heal for nothing
+  // what a death takes. and with no fewer than a death leaves, or dying would be the better way out
+  static const struct { int max, had, wakes; } left[] = {{17, 9, 9}, {17, 2, START_HEARTS}, {17, 0, START_HEARTS}, {3, 1, START_HEARTS}, {8, 8, 8}};
+  for (unsigned i = 0; i < sizeof left / sizeof *left; i++) {
+    g.max_hearts = left[i].max, g.hearts = left[i].had;
+    n = game_save(&g, a, sizeof a);
+    game_init(&h);
+    CHECK(n > 0 && game_load(&h, a) && h.max_hearts == left[i].max && h.hearts == left[i].wakes, "save: slept at %d of %d hearts, woke at %d of %d", left[i].had, left[i].max, h.hearts, h.max_hearts);
+    h.state = ST_PLAY;
+    room_enter(&h, h.resp_scr, h.resp_door);
+    CHECK(game_save(&h, b, sizeof b) == n && !strcmp(a, b), "save: slept at %d of %d hearts, and saving again on waking changed the save", left[i].had, left[i].max);
+  }
   game_init(&h);
   CHECK(game_save(&h, b, sizeof b) == 0, "save: a game not yet started was saved");
 }
@@ -484,9 +496,20 @@ static void test_save_old(void) {
   CHECK(game_load(&h, t), "save: a save from the last version does not load");
   CHECK((h.items >> IT_BOOTS & 1) && (h.items >> IT_TALLY & 1), "save: old boots did not bring the tally");
   CHECK(h.max_hearts == 4 && h.deaths == 2, "save: an old save lost its hearts or deaths");
+  CHECK(h.hearts == 4, "save: an old save, which kept no count of the hearts left, woke with %d of 4", h.hearts);
   CHECK(h.seen[world_find(&h.w, "hut")] && h.chest_taken[world_find(&h.w, "stair4")], "save: an old save lost its rooms");
   CHECK(h.resp_scr == world_find(&h.w, "field") && h.resp_door > 0 && h.w.scr[h.resp_scr].door[h.resp_door].used,
         "save: a save from before its room was rebuilt did not wake at a door that room has now (door %d)", h.resp_door);
+  // a count of hearts left that no game could have written is held to what the hero can have
+  static const struct { const char *now; int wakes; } odd[] = {{"now 99\n", 4}, {"now -7\n", START_HEARTS}, {"now x\n", 4}};
+  for (unsigned i = 0; i < sizeof odd / sizeof *odd; i++) {
+    n = snprintf(t, sizeof t, "viquest save 2\nhearts 4\n%sdeaths 2\nitem hands\nitem knife\nat hut 0\n", odd[i].now);
+    sum = 2166136261u;
+    for (int k = 0; k < n; k++) sum = (sum ^ (unsigned char)t[k]) * 16777619u;
+    snprintf(t + n, sizeof t - (size_t)n, "sum %08x\n", sum);
+    game_init(&h);
+    CHECK(game_load(&h, t) && h.hearts == odd[i].wakes && h.max_hearts == 4, "save: %.6s woke at %d of %d hearts", odd[i].now, h.hearts, h.max_hearts);
+  }
 }
 
 static void check_screen(const Screen *s);
