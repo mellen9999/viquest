@@ -691,6 +691,33 @@ int main(int argc, char **argv) {
     CHECK(gone() == 0 && left_clean(), "signal %d: the game did not put the terminal back and go", asks[i]);
   }
 
+  // stopped from outside and set going again, by a stop no program can see coming. the screen may have been written
+  // on meanwhile and the line set back: both are taken again, and the picture is drawn whole
+  struct termios line;
+  start("xterm", "C", 2, 0);
+  CHECK(shows("enter", 0, SOON), "stop: no title");
+  kill(pid, SIGSTOP);
+  pump(150);
+  mark = out_n;
+  kill(pid, SIGCONT);
+  CHECK(shows("\x1b[?1049h", mark, SOON) && shows("enter", mark, SOON), "stop: set going again, the game did not take the screen and draw it whole");
+  tcgetattr(fd, &line);
+  CHECK(!(line.c_lflag & (ECHO | ICANON)), "stop: set going again, the line is not the game's");
+  // asked to stop: no key asks here, a kill can. the terminal is given back first, as it was found. this game
+  // leads a group with no shell over it, and such a group may not stop: it goes straight on, and takes it again
+  mark = out_n;
+  kill(pid, SIGTSTP);
+  CHECK(shows("\x1b[?25h\x1b[?1049l", mark, SOON), "stop: asked to stop, the game did not give the terminal back first");
+  long given = find("\x1b[?1049l", 8, mark);
+  CHECK(given >= 0 && shows("\x1b[?1049h", (size_t)given, SOON) && shows("enter", (size_t)given, SOON), "stop: with no leave to stop, the game did not take the terminal again");
+  pump(150);
+  tcgetattr(fd, &line);
+  CHECK(!(line.c_lflag & (ECHO | ICANON)), "stop: with no leave to stop, the line is not the game's again");
+  type("\r");
+  CHECK(shows("the hut", mark, SOON), "stop: no key is played after it");
+  kill(pid, SIGTERM);
+  CHECK(gone() == 0 && left_clean(), "stop: killed after it, the game did not put the terminal back and go");
+
   // the line's own settings: seven bits and a parity stay (the stripping and the checking of them are the
   // line's), ^S is switched off on a pty and back on at the end, and nothing is left changed
   struct termios during, after;

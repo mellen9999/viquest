@@ -1,4 +1,4 @@
-.Dd December 16, 2026
+.Dd December 17, 2026
 .Dt VIQUEST 6
 .Os
 .Sh NAME
@@ -118,6 +118,9 @@ XON/XOFF handshake stay as the line has them, so a terminal that says wait is wa
 Arrow keys are known in both their 7-bit and their 8-bit form.
 Control-L draws the whole screen again, which also mends a terminal that was switched off and on.
 Leaving wipes the screen, since such a terminal has no second one to go back to.
+No key stops the game, control-Z neither.
+Stopped from outside, it gives the terminal back as it found it, and when it is set going again it takes the
+terminal and draws the screen whole.
 .Pp
 A terminal with no
 .Ql esc\ [

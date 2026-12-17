@@ -10,7 +10,7 @@
 #include <termios.h>
 #include <unistd.h>
 
-static struct termios saved;
+static struct termios saved, mine; // the line as it was found, and as the game sets it
 static volatile sig_atomic_t raw, resized;
 // bytes read and handed back, the next one to read first: the rest of a key that was no arrow after all, and
 // what was typed while the terminal was being asked a question
@@ -78,6 +78,47 @@ static void on_winch(int sig) {
   resized = 1;
 }
 
+static const char enter[] = "\x1b[?1049h\x1b[?25l\x1b[2J";
+
+// the line and the second screen are the game's again, and the next frame is drawn whole. from a signal, so what
+// it broke in on finds errno as it left it. a game set going in the background is stopped at the first of these
+// for writing to a terminal that is not its own, and goes on from there when it is brought forward
+static void take(void) {
+  int err = errno;
+  while (tcsetattr(STDIN_FILENO, TCSAFLUSH, &mine) && errno == EINTR) {}
+  raw = 1;
+  term_write(enter, sizeof enter - 1);
+  resized = 1;
+  errno = err;
+}
+
+// asked to stop, from outside: no key here asks, a kill -TSTP can. whoever has the terminal meanwhile has it as it
+// was found. then the game stops, there in the raise, and goes on from there when it is set going. a group with
+// no shell over it may not stop at all (posix drops the stop): that one goes straight on
+static void on_stop(int sig) {
+  int err = errno;
+  term_restore();
+  struct sigaction sa = {0};
+  sa.sa_handler = SIG_DFL;
+  sigaction(sig, &sa, NULL);
+  sigset_t it;
+  sigemptyset(&it);
+  sigaddset(&it, sig);
+  sigprocmask(SIG_UNBLOCK, &it, NULL);
+  raise(sig);
+  sa.sa_handler = on_stop;
+  sigaction(sig, &sa, NULL);
+  take();
+  errno = err;
+}
+
+// set going again after a stop that cannot be seen coming (SIGSTOP): the line may have been set back meanwhile
+// and the screen written on. not after the terminal was given back: then it is on_stop's to take, or nobody's
+static void on_cont(int sig) {
+  (void)sig;
+  if (raw) take();
+}
+
 // a line with modem wires is a real serial line, and the terminal at its far end says wait (xoff) when it
 // cannot keep up. a pty and a console have no wires, and nothing at their far end to overrun
 static bool wired(void) {
@@ -100,13 +141,19 @@ bool term_init(void) {
   t.c_lflag &= ~(tcflag_t)(ECHO | ICANON | IEXTEN | ISIG);
   t.c_cc[VMIN] = 1;
   t.c_cc[VTIME] = 0;
-  if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &t)) return false;
+  mine = t;
+  if (tcsetattr(STDIN_FILENO, TCSAFLUSH, &mine)) return false;
   raw = 1;
   atexit(term_restore);
 
   struct sigaction sa = {0};
   sa.sa_handler = on_winch; // no SA_RESTART: a resize must wake the read
   sigaction(SIGWINCH, &sa, NULL);
+  sa.sa_handler = on_stop; // neither restarts a read: the frame drawn whole is the main loop's to draw
+  sigaction(SIGTSTP, &sa, NULL);
+  sa.sa_handler = on_cont;
+  sigaction(SIGCONT, &sa, NULL);
+  sigaddset(&sa.sa_mask, SIGTSTP); // not stopped half way out: set going again, it would take the terminal and then go
   sa.sa_handler = on_gone;
   static const int gone[] = {SIGHUP, SIGTERM, SIGINT, SIGQUIT}; // no key sends the last two here, but a kill can
   for (unsigned i = 0; i < sizeof gone / sizeof *gone; i++) sigaction(gone[i], &sa, NULL);
@@ -114,7 +161,6 @@ bool term_init(void) {
   static const int fatal[] = {SIGSEGV, SIGABRT, SIGBUS, SIGFPE, SIGILL};
   for (unsigned i = 0; i < sizeof fatal / sizeof *fatal; i++) sigaction(fatal[i], &sa, NULL);
 
-  static const char enter[] = "\x1b[?1049h\x1b[?25l\x1b[2J";
   term_write(enter, sizeof enter - 1);
   return true;
 }
