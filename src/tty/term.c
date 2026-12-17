@@ -210,8 +210,9 @@ int term_key(void) {
       return K_ESC;
     }
     if (lead == '[') {
-      int d;
-      while ((d = byte(40)) >= 0 && (d < 0x40 || d > 0x7e)) {}
+      int d = byte(40);
+      if (d == '[') d = '~', byte(40); // the linux console's f1 to f5: a second [ and one letter, and the letter is no key
+      while (d >= 0 && (d < 0x40 || d > 0x7e)) d = byte(40);
       if (d == 'R') continue; // a cursor report that came late: an answer, not a key
       return K_OTHER;
     }

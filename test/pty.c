@@ -377,6 +377,10 @@ int main(int argc, char **argv) {
   mark = out_n;
   type("\xc3\xa9" "\xe2\x82\xac"); // letters that are not ascii: swallowed whole, tails and all
   CHECK(!shows("arrows", mark, 300) && find("INSERT", 6, mark) < 0, "8-bit keys: a utf-8 letter was typed as keys");
+  mark = out_n;
+  type("\x1b[[A"); // f1 on the linux console: esc [ [ and a letter
+  CHECK(shows("arrows", mark, SOON), "console keys: f1 was not taken for a key vi has not");
+  CHECK(!shows("you need the", mark, 300) && find("INSERT", 6, mark) < 0, "console keys: the A of f1 was typed as a key");
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "8-bit keys: :q did not leave cleanly");
 
