@@ -252,7 +252,8 @@ static void storm(const char *term, int col, unsigned seed, int bytes) {
     sent += (int)n;
     if (RND % 24 == 0) {
       static const unsigned short rows[] = {24, 20, 19, 1, 0, 50, 300}, cols[] = {80, 60, 59, 1, 0, 132, 1000};
-      struct winsize ws = {rows[RND % 7], cols[RND % 7], 0, 0};
+      unsigned short tall = rows[RND % 7], wide = cols[RND % 7]; // one after the other: in a list, which is reckoned first is the compiler's choice
+      struct winsize ws = {tall, wide, 0, 0};
       ioctl(fd, TIOCSWINSZ, &ws);
     }
     for (int i = 0; i < 64; i++) { // what it sends is read, so it never waits on a full line

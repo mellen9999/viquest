@@ -36,6 +36,14 @@ for f in src/core/*.c src/tty/*.c; do
   ${CC:-cc} -std=c11 -D_DEFAULT_SOURCE -Isrc/core -DVIQUEST_VERSION='"lint"' -DVIQUEST_COMMIT='"lint"' \
     -Wall -Wextra -Wshadow -Wvla -Wstrict-prototypes -O2 -Werror -c -o /dev/null "$f" || bad=1
 done
+# what one compiler lets through another stops at: two changes to one value in one list, which gcc reckons in its
+# own order and says nothing. so where clang is at hand too, every file must pass it, the tests among them
+if command -v clang >/dev/null 2>&1; then
+  for f in src/core/*.c src/tty/*.c test/*.c; do
+    clang -std=c11 -D_DEFAULT_SOURCE -Isrc/core -Isrc/tty -DVIQUEST_VERSION='"lint"' -DVIQUEST_COMMIT='"lint"' \
+      -Wall -Wextra -Wshadow -Wvla -Wstrict-prototypes -Werror -fsyntax-only "$f" || bad=1
+  done
+fi
 for f in tools/*.sh .githooks/pre-commit; do
   sh -n "$f" || bad=1
 done
