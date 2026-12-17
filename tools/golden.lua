@@ -27,9 +27,10 @@ for line in cases:gmatch('[^\n]+') do
     if vim.fn.reg_recording() ~= '' then feed('q') end
     vim.api.nvim_buf_set_lines(0, 0, -1, false, { 'a' })
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
-    -- a known :s before: QZQ was looked for and ZQZ was to be written, with no flags (& and ~ read them), and :"
-    -- was the last line typed (@: types it again)
-    vim.cmd('silent! s/QZQ/ZQZ/')
+    -- a known :s before: ZXZ was looked for and XZX was to be written, with no flags (& and ~ read them), and :"
+    -- was the last line typed (@: types it again). both can end up in the text and be played from a register:
+    -- neither may spell ZQ, which quits vim with cases still to ask
+    vim.cmd('silent! s/ZXZ/XZX/')
     vim.api.nvim_feedkeys(vim.keycode(':"<CR>'), 'xt', false)
     -- nothing on the replace stack: r leaves what it wrote over there, and only leaving insert mode empties it
     feed('i<Esc>')

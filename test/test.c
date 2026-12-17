@@ -52,9 +52,9 @@ static void load_text(Vi *v, const char *t) {
   buf_push(&v->buf, 0, (Cell){'a', 0, 0}); // as the answer key does it: every case starts with x as the last change
   vi_key(v, 'x');
   vi_fresh(v);
-  memcpy(v->spat, "QZQ", 4); // and the :s the answer key made before, which found nothing, and the line it typed
-  memcpy(v->sub_old, "ZQZ", 4);
-  memcpy(v->sub_prev, "ZQZ", 4);
+  memcpy(v->spat, "ZXZ", 4); // and the :s the answer key made before, which found nothing, and the line it typed
+  memcpy(v->sub_old, "XZX", 4);
+  memcpy(v->sub_prev, "XZX", 4);
   v->sub_had = v->sub_err = true;
   memcpy(v->cmd_last, "\"", 2);
   v->li_has = 1, v->li_n = 0; // and i<Esc>: the last writing is there, and empty
