@@ -3805,9 +3805,10 @@ int main(int argc, char **argv) {
   if (argc > 1 && !strcmp(argv[1], "solve")) return solve(argc, argv);
   if (argc > 1 && !strcmp(argv[1], "beam")) return beam(argc, argv);
   if (argc > 1 && !strcmp(argv[1], "run")) return run(argc, argv);
-  if (argc > 2 && !strcmp(argv[1], "fuzz")) { // a longer soak: fuzz KEYS [SEED]
+  if (argc > 2 && !strcmp(argv[1], "fuzz")) { // a longer soak: fuzz KEYS [SEED]. keys, then a damaged save for every 400 of them
     if (argc > 3) rng_state = (uint32_t)strtoul(argv[3], NULL, 0) | 1;
     test_fuzz(atoi(argv[2]));
+    if (!fails) test_save_fuzz(atoi(argv[2]) / 400);
     return fails ? 1 : 0;
   }
   test_world();
