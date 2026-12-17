@@ -201,7 +201,12 @@ static int over(Vi *v, int cmd, int ch) {
       ev = op_shift(v, op == '<', ch ? ch : 1, k.top, k.bot, v->cur, &k, false);
     } else if (op == 'J' || op == CMD_GJ) {
       int n = max(k.bot - k.top + 1, 2);
+      bool last = k.top + n == b->n; // the rows joined reach the text's last row
       ev = k.top + n > b->n ? EV_BELL : op_join(v, n, op == 'J');
+      // vim's slip: its cursor stood past the top row's end, just where the join leaves it, and the text's last row
+      // went. nothing tells vim to measure the column anew, and it takes the block's left edge for it: k and a
+      // count before ^V go by that until the cursor moves (coladvance in do_pending_operator, del_lines)
+      if (last && !(ev & EV_BELL) && v->cur.r == from.r && v->cur.c == from.c && k.sc != from.c) v->wart = true;
     } else {
       ev = blk_run(v, op, ch, 1, k);
       if (op == 'c' && !(ev & EV_BELL)) return (ev & ~EV_MOVED) | moved(v, from);

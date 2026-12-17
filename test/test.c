@@ -1644,6 +1644,15 @@ static void test_search(void) {
   TYPE("2'aM");
   CHECK(v.wart && v.cur.r == 2, "marks: M after a counted jump was not set aside, or landed on row %d", v.cur.r);
   v.wart = false;
+  // a block joined from past its top row's end, and the text's last row gone with it: vim's column goes stale there, and
+  // what follows is set aside. a row higher, where a row is left below, it is not
+  load_text(&v, "ab\\ncd\\nef");
+  TYPE("$<C-v>lJ");
+  CHECK(!v.wart && v.cur.r == 0 && v.cur.c == 2 && v.buf.n == 2, "join: a block join above the last row was set aside, or left the cursor at %d,%d", v.cur.r, v.cur.c);
+  load_text(&v, "ab\\ncd\\nef");
+  TYPE("j$<C-v>lJ");
+  CHECK(v.wart && v.cur.r == 1 && v.cur.c == 2 && v.buf.n == 2, "join: a block join of the last row from past the end was not set aside, or left the cursor at %d,%d", v.cur.r, v.cur.c);
+  v.wart = false;
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never
