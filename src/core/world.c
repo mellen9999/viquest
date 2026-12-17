@@ -98,7 +98,7 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
     if (w->nzone >= MAX_ZONE || !d->zone[0]) return fail(w, d, "no zone, or too many zones");
     strcpy(w->zone[d->zid = w->nzone++], d->zone);
   }
-  int posts = 0, picks = 0;
+  int posts = 0, picks = 0, walks = 0;
   for (int r = 0; r < d->rows; r++) {
     int ml = (int)strlen(d->map[r]);
     int tl = (int)strlen(d->tag[r]); // a ragged row ends where its map ends, or where its tags do: _ tags lay bare ground
@@ -115,26 +115,34 @@ static bool finish(World *w, ScrDef *d, int tag_rows) {
       }
       posts += kind == KD_LOCK;
       picks += kind == KD_PICK;
+      walks += kind == KD_WALKER;
       d->has_heart |= kind == KD_HEART;
     }
   }
   for (int k = 1; k <= MAX_DOOR; k++)
     if (d->door[k].crack && !(d->arena && k <= DR_W)) return fail(w, d, "only an arena's wall can crack");
   if (d->nwave && !d->arena) return fail(w, d, "only an arena has waves");
+  // u and ^R are never turned away, and a walker that has come into a row since it was changed goes when the row is
+  // taken back (census). where foes give to one way only, that would be a kill made no way at all: so nothing walks there
+  static const char no_walk[] = "a walker where foes are cut one way only: u would take it with its row";
+  if (walks && (d->cut || d->night || d->once)) return fail(w, d, no_walk);
   for (int i = 0; i < d->nwave; i++) { // a wave lays down foes, friends, scenery and void, and only where it tags
     Wave *v = &w->wave[d->wave + i];
+    walks = 0;
     for (int r = 0; r < ROOM_H; r++) {
       for (int c = (int)strlen(v->map[r]); c < ROOM_W; c++) v->map[r][c] = ' ';
       for (int c = (int)strlen(v->tag[r]); c < ROOM_W; c++) v->tag[r][c] = ' ';
       v->map[r][ROOM_W] = v->tag[r][ROOM_W] = 0;
       for (int c = 0; c < ROOM_W; c++) {
         int kind = tag_kind(v->tag[r][c]);
+        walks += kind == KD_WALKER;
         bool lays = kind == KD_VOID || kind == KD_FOE || kind == KD_WALKER || kind == KD_BOSS || kind == KD_SPIT || kind == KD_GROW ||
                     kind == KD_FRIEND || kind == KD_SCENE;
         if ((unsigned char)v->map[r][c] < 32 || (unsigned char)v->map[r][c] > 126) return fail(w, d, "a wave is not plain ascii");
         if (v->tag[r][c] == ' ' ? v->map[r][c] != ' ' : !lays || v->map[r][c] == ' ') return fail(w, d, "a wave lays only what it tags: void, foes, friends, scenery");
       }
     }
+    if (walks && (v->cut || d->night || d->once)) return fail(w, d, no_walk);
   }
   if (posts != 2 * d->nlock) return fail(w, d, "every lock line needs two L posts in the tag layer");
   unsigned kit = d->kit | (d->chest >= 0 ? 1u << d->chest : 0); // a room may ask only for what every hero in it holds, or finds in its chest

@@ -244,6 +244,13 @@ static void test_world(void) {
   src[at + TEXT_MAX - 1] = '\n';
   src[at + TEXT_MAX] = 0;
   CHECK(world_parse(&cut, src) || !strstr(cut.err, "too long"), "world: a say of %d letters, which fits, was refused", TEXT_MAX - 1);
+  // u is never turned away, and takes a walker with the row it walked into: so none walks where foes give to one way only
+  static const char *const gate[] = {"", "cut blade\n", "night\n", "once\n"};
+  for (int i = 0; i < 4; i++) {
+    snprintf(src, sizeof src, "screen a\nzone z\nkit blade echo\n%smap\n|@ r\ntag\n|@ W\n", gate[i]);
+    bool ok = world_parse(&cut, src);
+    CHECK(i ? !ok && strstr(cut.err, "a walker where") : ok || !strstr(cut.err, "a walker where"), "world: a walker and \"%.*s\": %s", (int)strcspn(gate[i], "\n"), gate[i], ok ? "taken" : cut.err);
+  }
   CHECK(game_init(&g), "world: %s", g.w.err);
   bool reach[MAX_SCR] = {true};
   for (bool more = true; more;) { // every screen can be walked to from the first
