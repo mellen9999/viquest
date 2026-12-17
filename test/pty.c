@@ -212,21 +212,30 @@ static void names(const char *path) {
   FILE *f = fopen(path, "r");
   CHECK(f, "%s: cannot be read", path);
   if (!f) return;
-  char line[128], name[64], says[16];
-  int n = 0;
+  char line[128], name[64], says[16], set[16];
+  int n = 0, drawn = 0;
   while (fgets(line, sizeof line, f)) {
     if (line[0] == '#') continue;
-    int want = -1;
-    if (sscanf(line, "%63s %15s", name, says) == 2)
+    int want = -1, got = sscanf(line, "%63s %15s %15s", name, says, set);
+    if (got < 3) set[0] = 0;
+    if (got >= 2)
       for (int t = 0; t < 3; t++)
         if (!strcmp(says, word[t])) want = t;
     CHECK(want >= 0, "%s: a line that is no terminal: %s", path, line);
     if (want < 0) continue;
     CHECK(tier_of(name) == want, "%s: the database says %s, the game says %s", name, says, word[tier_of(name)]);
+    // the vt100's line drawing set: drawn with wherever the database has it, and never where it names another
+    CHECK(!tier_lines(name) || strcmp(set, "chars"), "%s: the database gives it a line set of its own, and the game draws with the vt100's", name);
+    CHECK(want == TIER_NONE || strcmp(set, "lines") || tier_lines(name), "%s: the database gives it the vt100's line set, and the game does not draw with it", name);
+    drawn += tier_lines(name);
     n++;
   }
   fclose(f);
   CHECK(n >= 300, "%s: %d terminals in it, and there are over 300", path, n);
+  CHECK(drawn >= 150, "%s: %d terminals drawn with the vt100's line set, and over 150 have it", path, drawn);
+  static const char *const plain[] = {NULL, "", "xterm", "xterm-256color", "linux", "tmux-256color", "xterm-mono", "ansi", "vt52", "dumb", "wy60-AT", "wyse60-PC", "wy50"};
+  for (unsigned i = 0; i < sizeof plain / sizeof *plain; i++)
+    CHECK(!tier_lines(plain[i]), "%s: the game would draw with the vt100's line set", plain[i] ? plain[i] : "(no TERM)");
   static const struct { const char *term; int tier; } rest[] = {{NULL, TIER_COLOUR}, {"", TIER_COLOUR}, {"xterm", TIER_COLOUR}, {"xterm-256color", TIER_COLOUR}, {"foot", TIER_COLOUR}, {"linux", TIER_COLOUR}, {"tmux-256color", TIER_COLOUR}, {"screen", TIER_COLOUR}, {"alacritty", TIER_COLOUR}, {"xterm-kitty", TIER_COLOUR}, {"vte-256color", TIER_COLOUR}, {"ansi", TIER_COLOUR}, {"vt-utf8", TIER_COLOUR}, {"xterm-mono", TIER_MONO}, {"linux-m", TIER_MONO}, {"ansi-mono", TIER_MONO}, {"vt241", TIER_MONO}, {"vt1000", TIER_MONO}, {"vt55", TIER_NONE}, {"dumb", TIER_NONE}};
   for (unsigned i = 0; i < sizeof rest / sizeof *rest; i++)
     CHECK(tier_of(rest[i].term) == rest[i].tier, "%s: the game says %s", rest[i].term ? rest[i].term : "(no TERM)", word[tier_of(rest[i].term)]);
@@ -285,15 +294,29 @@ int main(int argc, char **argv) {
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "8-bit keys: :q did not leave cleanly");
 
-  // old glass under a utf-8 locale: not asked, no colour, nothing past ascii, and the hero is its cursor
+  // old glass under a utf-8 locale: asked once, and it does not read utf-8. no colour, nothing past ascii but
+  // the question, and the hero is its cursor. the frame and the bare ground come from its own line drawing set:
+  // a dot mid-cell, where ascii's dot would be a full stop of the text
   start("vt320", "en_US.UTF-8", 3, 0);
   CHECK(shows("enter", 0, SOON), "vt320: no title");
-  CHECK(find("\x1b[6n", 4, 0) < 0, "vt320: old glass was asked about utf-8, which costs a slow line time");
+  q = find("\x1b[6n", 4, 0);
+  CHECK(q >= 0 && find("\x1b[6n", 4, (size_t)q + 1) < 0, "vt320: old glass was not asked once whether it reads utf-8");
+  CHECK(find("\x1b(0\x1b[0mlqq", 10, 0) >= 0 && find("+--", 3, 0) < 0, "vt320: the frame is not drawn with the terminal's own lines");
   type("\r");
   CHECK(shows("the hut", 0, SOON), "vt320: enter did not start");
   CHECK(shows("\x1b[?25h", 0, SOON), "vt320: the cursor was not switched on to be the hero");
-  CHECK(!high_after(0), "vt320: bytes past ascii");
+  CHECK(q >= 0 && !high_after((size_t)q), "vt320: bytes past ascii");
   CHECK(!coloured(), "vt320: a colour was sent to a terminal with none");
+  CHECK(find("\x1b(0\x1b[0m~", 8, 0) >= 0 && find("\x1b[0m.", 5, 0) < 0, "vt320: bare ground is not the line set's dot, or is still ascii's");
+  { // every letter is sent with the letters in place: the line set is never left on under text
+    bool on = false, ok = true;
+    for (size_t i = 0; i + 2 < out_n && ok; i++) {
+      if (out[i] == 0x1b && out[i + 1] == '(') on = out[i + 2] == '0', i += 2;
+      else if (out[i] == 0x1b && out[i + 1] == '[') for (i += 2; i < out_n && (out[i] < '@' || out[i] > '~'); i++) {} // to the code's last byte
+      else if (on && out[i] >= 0x20 && !strchr("qxlkmjtuwv~", out[i])) ok = false;
+    }
+    CHECK(ok && !on, "vt320: text was sent while the line set stood where the letters go, or a frame ended with it there");
+  }
   // on a foe's letter the hero must not look like the foe, and a block cursor is reverse itself: on a letter
   // drawn plain it is the foe's look, on one drawn in reverse some terminals blot the letter out. so there
   // the cursor is put away and the letter is drawn plain and underlined. stepping off puts it all back
@@ -309,6 +332,21 @@ int main(int argc, char **argv) {
   CHECK(shows("\x1b[0;1m@", mark, SOON) && shows("\x1b[?25h", mark, SOON), "vt320: on bare ground the hero is not a plain @ under the cursor");
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "vt320: :q did not leave cleanly");
+  static const char back[] = "\x1b(B\x1b[0m\x1b[H\x1b[2J";
+  CHECK(find(back, sizeof back - 1, mark) >= 0, "vt320: leaving did not put the letters back before it wiped the screen");
+
+  // a terminal that only wears the name and reads utf-8 says so, and is drawn in utf-8: it may not know the set
+  start("vt320", "C", 2, 0);
+  CHECK(shows("enter", 0, SOON) && find(box, 3, 0) >= 0 && find("\x1b(0", 3, 0) < 0, "vt320 by name, utf-8 by its own word: no box glyphs, or the line set was sent");
+  type("q");
+  CHECK(gone() == 0 && left_clean(), "vt320 by name: q did not leave cleanly");
+  // and one that says nothing is taken at its name
+  t0 = now_ms();
+  start("vt220", "C", 0, 0);
+  CHECK(shows("enter", 0, SOON) && find("\x1b(0\x1b[0mlqq", 10, 0) >= 0, "silent vt220: not drawn with its own lines");
+  CHECK(now_ms() - t0 < 2000, "silent vt220: the title took %ld ms", now_ms() - t0);
+  type("q");
+  CHECK(gone() == 0, "silent vt220: q did not quit");
 
   start("xterm", "en_US.UTF-8", 2, 0);
   CHECK(shows("enter", 0, SOON) && coloured(), "xterm: no colour for a terminal that has it");
@@ -318,10 +356,15 @@ int main(int argc, char **argv) {
   // the name is no glob: vt520 and wy520 are mono glass, vt525 has colour, and none of them is a vt52
   static const struct { const char *term; bool colour; } plays[] = {{"vt420", false}, {"vt520", false}, {"wy520", false}, {"wyse520", false}, {"wy185", false}, {"vt100", false}, {"dec-vt220", false}, {"vt340", false}, {"wy99-ansi", false}, {"wy60-PC", false}, {"xterm-mono", false}, {"vt525", true}, {"wy370", true}, {"vte-256color", true}};
   for (unsigned i = 0; i < sizeof plays / sizeof *plays; i++) {
-    start(plays[i].term, "C", 2, 0);
+    start(plays[i].term, "C", 3, 0);
     CHECK(shows("enter", 0, SOON), "%s: no title", plays[i].term);
     CHECK(coloured() == plays[i].colour, "%s: colour is %s", plays[i].term, plays[i].colour ? "missing" : "sent to a terminal with none");
-    CHECK(!high_after(0), "%s: bytes past ascii under LANG=C", plays[i].term);
+    // a vt100's kin is asked once whether it reads utf-8, and only that question is past ascii. it does not,
+    // and is drawn with its own lines. any other name is not asked under this locale, and gets ascii alone
+    q = find("\x1b[6n", 4, 0);
+    bool kin = tier_lines(plays[i].term);
+    CHECK((q >= 0) == kin && !high_after(kin && q >= 0 ? (size_t)q : 0), "%s: bytes past ascii under LANG=C", plays[i].term);
+    CHECK((find("\x1b(0", 3, 0) >= 0) == kin && (find("mlqq", 4, 0) >= 0) == kin, "%s: the frame is %s", plays[i].term, kin ? "not drawn with the terminal's own lines" : "drawn with a line set it may not have");
     type("q");
     CHECK(gone() == 0, "%s: q did not quit", plays[i].term);
   }
@@ -410,14 +453,14 @@ int main(int argc, char **argv) {
   type("l");
   CHECK(shows("\x1b[0;1;4mh", mark, SOON), "the light: on the lit h of the hay the hero is not that letter plain and underlined");
   CHECK(find("\x1b[?25h", 6, mark) < 0, "the light: the cursor came back on the lit h of the hay");
-  CHECK(shows("\x1b[0;7m.", mark, SOON), "the light: the ground the hero lit and left is not in reverse");
+  CHECK(shows("\x1b[0;7m~", mark, SOON), "the light: the ground the hero lit and left is not in reverse");
   mark = out_n;
   type("l");
   CHECK(shows("\x1b[0;1;4;7mh", mark, SOON) && shows("\x1b[0;1;4ma", mark, SOON), "the light: the lit h is not in reverse and underlined, or the hero on the a not plain and underlined");
   CHECK(find("\x1b[?25h", 6, mark) < 0, "the light: the cursor came back while the hero stood on the lit hay");
   mark = out_n;
   type("\x1b");
-  CHECK(shows("\x1b[0;1;7mh", mark, SOON) && shows("\x1b[0m.", mark, SOON), "the light: put out, the h is not a foe's plain reverse again, or the ground not plain");
+  CHECK(shows("\x1b[0;1;7mh", mark, SOON) && shows("\x1b[0m~", mark, SOON), "the light: put out, the h is not a foe's plain reverse again, or the ground not plain");
   mark = out_n;
   type("V");
   CHECK(shows("\x1b[0;1;4;7mh", mark, SOON) && shows("\x1b[0;1;4;7my", mark, SOON), "the light: under V the hay either side of the hero is not in reverse and underlined");

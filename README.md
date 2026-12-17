@@ -104,7 +104,7 @@ the tower at the end wants keys from more than one item on every floor.
 
 ## terminals
 
-anything that reads a vt100's escape codes and is 60x20 or bigger: an emulator, the linux console, a real terminal on a serial line. where there is no colour (old glass, or `NO_COLOR=1`) marks say what the colours said: a foe is drawn in reverse, what is open or yours to take is underlined, and you are the terminal's own cursor. `viquest --ascii` draws with plain ascii, for a screen that garbles the frame. `man viquest` has the rest.
+anything that reads a vt100's escape codes and is 60x20 or bigger: an emulator, the linux console, a real terminal on a serial line. where there is no colour (old glass, or `NO_COLOR=1`) marks say what the colours said: a foe is drawn in reverse, what is open or yours to take is underlined, and you are the terminal's own cursor. a vt100 or anything after it is drawn with its own line drawing set, so bare ground is a dot mid-cell and never looks like a full stop. `viquest --ascii` draws with plain ascii, for a screen that garbles the frame. `man viquest` has the rest.
 
 ## dev
 

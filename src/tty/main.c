@@ -181,8 +181,10 @@ int main(int argc, char **argv) {
     return 2;
   }
   // box glyphs when the locale says utf-8, the terminal is not old glass (which is latin-1 at best), and the
-  // terminal itself does not say otherwise
+  // terminal itself does not say otherwise. a vt100 or its kin has its own line drawing set and is drawn with
+  // that. it is asked too: an emulator that only wears the name may read utf-8, and not know the set at all
   bool boxes = !ascii && tier == TIER_COLOUR && says_utf8();
+  bool lines = !ascii && tier_lines(term);
   if (nc && *nc) tier = TIER_MONO;
   save_where();
   save_read();
@@ -190,8 +192,12 @@ int main(int argc, char **argv) {
     fputs("viquest: could not take over the terminal\n", stderr);
     return 2;
   }
-  if (boxes && !term_utf8()) boxes = false;
-  out_setup(!boxes, tier == TIER_COLOUR);
+  if (boxes || lines) {
+    int reads = term_utf8();
+    boxes = reads > 0 || (reads < 0 && boxes); // it said nothing: the locale's word stands, and the name's
+  }
+  if (!boxes && lines) term_lines();
+  out_setup(boxes ? GLYPH_UTF8 : lines ? GLYPH_LINES : GLYPH_ASCII, tier == TIER_COLOUR);
   game_mono(tier != TIER_COLOUR);
   bool full = true;
   while (game.state != ST_QUIT) {

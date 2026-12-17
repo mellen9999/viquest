@@ -1,313 +1,314 @@
 # every DEC and wyse terminal in the terminfo database (ncurses 6.6.20251230), and what it says each can do.
 # colour: esc [ codes and colour. mono: esc [ codes, no colour. none: no esc [ codes. tools/terms.sh records this
-dec-vt100 mono
-dec-vt220 mono
-dec-vt330 mono
-dec-vt340 mono
-dec-vt400 mono
-vt100 mono
-vt100-am mono
+# then its line drawing set. lines: the vt100's own, letter for letter. chars: one of its own. nothing: none is named
+dec-vt100 mono lines
+dec-vt220 mono lines
+dec-vt330 mono lines
+dec-vt340 mono lines
+dec-vt400 mono lines
+vt100 mono lines
+vt100-am mono lines
 vt100-bm mono
 vt100-bm-o mono
-vt100-bot-s mono
-vt100-nam mono
-vt100-nam-w mono
-vt100-nav mono
-vt100-nav-w mono
-vt100-putty mono
-vt100-s mono
-vt100-s-bot mono
-vt100-s-top mono
-vt100-top-s mono
-vt100-vb mono
-vt100-w mono
-vt100-w-am mono
-vt100-w-nam mono
-vt100-w-nav mono
-vt100nam mono
-vt102 mono
-vt102-nsgr mono
-vt102-w mono
-vt125 mono
+vt100-bot-s mono lines
+vt100-nam mono lines
+vt100-nam-w mono lines
+vt100-nav mono lines
+vt100-nav-w mono lines
+vt100-putty mono lines
+vt100-s mono lines
+vt100-s-bot mono lines
+vt100-s-top mono lines
+vt100-top-s mono lines
+vt100-vb mono lines
+vt100-w mono lines
+vt100-w-am mono lines
+vt100-w-nam mono lines
+vt100-w-nav mono lines
+vt100nam mono lines
+vt102 mono lines
+vt102-nsgr mono lines
+vt102-w mono lines
+vt125 mono lines
 vt131 mono
-vt132 mono
-vt200 mono
-vt200-8 mono
-vt200-8bit mono
+vt132 mono lines
+vt200 mono lines
+vt200-8 mono lines
+vt200-8bit mono lines
 vt200-js mono
-vt200-old mono
-vt200-w mono
-vt220 mono
-vt220-8 mono
-vt220-8bit mono
-vt220-base mono
+vt200-old mono lines
+vt200-w mono lines
+vt220 mono lines
+vt220-8 mono lines
+vt220-8bit mono lines
+vt220-base mono lines
 vt220-js mono
-vt220-nam mono
-vt220-old mono
-vt220-w mono
-vt220d mono
-vt300 mono
-vt300-nam mono
-vt300-w mono
-vt300-w-nam mono
-vt320 mono
-vt320-k3 mono
-vt320-k311 mono
-vt320-nam mono
-vt320-w mono
-vt320-w-nam mono
-vt320nam mono
-vt330 mono
-vt340 mono
-vt400 mono
-vt400-24 mono
-vt420 mono
-vt420f mono
-vt420pc mono
-vt420pcdos mono
+vt220-nam mono lines
+vt220-old mono lines
+vt220-w mono lines
+vt220d mono lines
+vt300 mono lines
+vt300-nam mono lines
+vt300-w mono lines
+vt300-w-nam mono lines
+vt320 mono lines
+vt320-k3 mono lines
+vt320-k311 mono lines
+vt320-nam mono lines
+vt320-w mono lines
+vt320-w-nam mono lines
+vt320nam mono lines
+vt330 mono lines
+vt340 mono lines
+vt400 mono lines
+vt400-24 mono lines
+vt420 mono lines
+vt420f mono lines
+vt420pc mono lines
+vt420pcdos mono lines
 vt50 none
 vt50h none
-vt510 mono
-vt510pc mono
-vt510pcdos mono
-vt52 none
+vt510 mono lines
+vt510pc mono lines
+vt510pcdos mono lines
+vt52 none chars
 vt52-basic none
-vt520 mono
-vt520-w mono
-vt520ansi mono
-vt525 colour
-vt525-w colour
+vt520 mono lines
+vt520-w mono lines
+vt520ansi mono lines
+vt525 colour lines
+vt525-w colour lines
 vt61 none
 vt61.5 none
-wy-75ap mono
-wy-99fgt none
-wy-99fgta none
+wy-75ap mono lines
+wy-99fgt none chars
+wy-99fgta none chars
 wy100 none
 wy100q none
-wy120 none
-wy120-25 none
-wy120-25-w none
-wy120-vb none
-wy120-w none
-wy120-w-vb none
-wy120-wvb none
-wy150 none
-wy150-25 none
-wy150-25-w none
-wy150-vb none
-wy150-w none
-wy150-w-vb none
-wy160 none
-wy160-25 none
-wy160-25-w none
-wy160-42 none
-wy160-42-w none
-wy160-43 none
-wy160-43-w none
+wy120 none chars
+wy120-25 none chars
+wy120-25-w none chars
+wy120-vb none chars
+wy120-w none chars
+wy120-w-vb none chars
+wy120-wvb none chars
+wy150 none chars
+wy150-25 none chars
+wy150-25-w none chars
+wy150-vb none chars
+wy150-w none chars
+wy150-w-vb none chars
+wy160 none chars
+wy160-25 none chars
+wy160-25-w none chars
+wy160-42 none chars
+wy160-42-w none chars
+wy160-43 none chars
+wy160-43-w none chars
 wy160-tek none
-wy160-vb none
-wy160-w none
-wy160-w-vb none
-wy160-wvb none
-wy185 mono
-wy185-24 mono
-wy185-vb mono
-wy185-w mono
-wy185-wvb mono
-wy30 none
-wy30-mc none
-wy30-vb none
-wy325 none
-wy325-25 none
-wy325-25w none
-wy325-42 none
-wy325-42w none
-wy325-42w-vb none
-wy325-42wvb none
-wy325-43 none
-wy325-43w none
-wy325-43w-vb none
-wy325-43wvb none
-wy325-80 none
-wy325-vb none
-wy325-w none
-wy325-w-vb none
-wy325-wvb none
-wy325w-24 none
-wy350 none
-wy350-vb none
-wy350-w none
-wy350-wvb none
-wy370 colour
-wy370-101k colour
-wy370-105k colour
-wy370-EPC colour
-wy370-nk colour
-wy370-rv colour
+wy160-vb none chars
+wy160-w none chars
+wy160-w-vb none chars
+wy160-wvb none chars
+wy185 mono lines
+wy185-24 mono lines
+wy185-vb mono lines
+wy185-w mono lines
+wy185-wvb mono lines
+wy30 none chars
+wy30-mc none chars
+wy30-vb none chars
+wy325 none chars
+wy325-25 none chars
+wy325-25w none chars
+wy325-42 none chars
+wy325-42w none chars
+wy325-42w-vb none chars
+wy325-42wvb none chars
+wy325-43 none chars
+wy325-43w none chars
+wy325-43w-vb none chars
+wy325-43wvb none chars
+wy325-80 none chars
+wy325-vb none chars
+wy325-w none chars
+wy325-w-vb none chars
+wy325-wvb none chars
+wy325w-24 none chars
+wy350 none chars
+wy350-vb none chars
+wy350-w none chars
+wy350-wvb none chars
+wy370 colour lines
+wy370-101k colour lines
+wy370-105k colour lines
+wy370-EPC colour lines
+wy370-nk colour lines
+wy370-rv colour lines
 wy370-tek none
-wy370-vb colour
-wy370-w colour
-wy370-wvb colour
-wy50 none
-wy50-mc none
-wy50-vb none
-wy50-w none
-wy50-wvb none
-wy520 mono
-wy520-24 mono
-wy520-36 mono
-wy520-36pc mono
-wy520-36w mono
-wy520-36wpc mono
-wy520-48 mono
-wy520-48pc mono
-wy520-48w mono
-wy520-48wpc mono
-wy520-epc mono
-wy520-epc-24 mono
-wy520-epc-vb mono
-wy520-epc-w mono
-wy520-epc-wvb mono
-wy520-vb mono
-wy520-w mono
-wy520-wvb mono
-wy60 none
-wy60-25 none
-wy60-25-w none
-wy60-316X none
-wy60-42 none
-wy60-42-w none
-wy60-43 none
-wy60-43-w none
-wy60-AT mono
-wy60-PC mono
-wy60-vb none
-wy60-w none
-wy60-w-vb none
-wy60-wvb none
-wy75 mono
-wy75-mc mono
-wy75-vb mono
-wy75-w mono
-wy75-wvb mono
-wy75ap mono
-wy85 mono
-wy85-8bit mono
-wy85-vb mono
-wy85-w mono
-wy85-wvb mono
-wy99-ansi mono
-wy99a-ansi mono
-wy99f none
-wy99fa none
-wy99fgt none
-wy99fgta none
-wy99gt none
-wy99gt-25 none
-wy99gt-25-w none
+wy370-vb colour lines
+wy370-w colour lines
+wy370-wvb colour lines
+wy50 none chars
+wy50-mc none chars
+wy50-vb none chars
+wy50-w none chars
+wy50-wvb none chars
+wy520 mono lines
+wy520-24 mono lines
+wy520-36 mono lines
+wy520-36pc mono lines
+wy520-36w mono lines
+wy520-36wpc mono lines
+wy520-48 mono lines
+wy520-48pc mono lines
+wy520-48w mono lines
+wy520-48wpc mono lines
+wy520-epc mono lines
+wy520-epc-24 mono lines
+wy520-epc-vb mono lines
+wy520-epc-w mono lines
+wy520-epc-wvb mono lines
+wy520-vb mono lines
+wy520-w mono lines
+wy520-wvb mono lines
+wy60 none chars
+wy60-25 none chars
+wy60-25-w none chars
+wy60-316X none chars
+wy60-42 none chars
+wy60-42-w none chars
+wy60-43 none chars
+wy60-43-w none chars
+wy60-AT mono chars
+wy60-PC mono chars
+wy60-vb none chars
+wy60-w none chars
+wy60-w-vb none chars
+wy60-wvb none chars
+wy75 mono lines
+wy75-mc mono lines
+wy75-vb mono lines
+wy75-w mono lines
+wy75-wvb mono lines
+wy75ap mono lines
+wy85 mono lines
+wy85-8bit mono lines
+wy85-vb mono lines
+wy85-w mono lines
+wy85-wvb mono lines
+wy99-ansi mono lines
+wy99a-ansi mono lines
+wy99f none chars
+wy99fa none chars
+wy99fgt none chars
+wy99fgta none chars
+wy99gt none chars
+wy99gt-25 none chars
+wy99gt-25-w none chars
 wy99gt-tek none
-wy99gt-vb none
-wy99gt-w none
-wy99gt-w-vb none
-wy99gt-wvb none
-wyse-325 none
-wyse-75ap mono
+wy99gt-vb none chars
+wy99gt-w none chars
+wy99gt-w-vb none chars
+wy99gt-wvb none chars
+wyse-325 none chars
+wyse-75ap mono lines
 wyse-vp none
-wyse120 none
-wyse120-25 none
-wyse120-25-w none
-wyse120-vb none
-wyse120-w none
-wyse120-wvb none
-wyse150 none
-wyse150-25 none
-wyse150-25-w none
-wyse150-vb none
-wyse150-w none
-wyse150-w-vb none
-wyse160 none
-wyse160-25 none
-wyse160-25-w none
-wyse160-42 none
-wyse160-42-w none
-wyse160-43 none
-wyse160-43-w none
-wyse160-vb none
-wyse160-w none
-wyse160-wvb none
-wyse185 mono
-wyse185-24 mono
-wyse185-vb mono
-wyse185-w mono
-wyse185-wvb mono
-wyse30 none
-wyse30-mc none
-wyse30-vb none
-wyse325 none
-wyse325-25 none
-wyse325-25w none
-wyse325-42 none
-wyse325-42w none
-wyse325-43 none
-wyse325-43w none
-wyse325-vb none
-wyse325-w none
-wyse325-wvb none
-wyse350 none
-wyse350-vb none
-wyse350-w none
-wyse350-wvb none
-wyse370 colour
-wyse50 none
-wyse50-mc none
-wyse50-vb none
-wyse50-w none
-wyse50-wvb none
-wyse520 mono
-wyse520-24 mono
-wyse520-36 mono
-wyse520-36pc mono
-wyse520-36w mono
-wyse520-36wpc mono
-wyse520-48 mono
-wyse520-48pc mono
-wyse520-48w mono
-wyse520-48wpc mono
-wyse520-epc mono
-wyse520-epc-w mono
-wyse520-p-wvb mono
-wyse520-pc-24 mono
-wyse520-pc-vb mono
-wyse520-vb mono
-wyse520-w mono
-wyse520-wvb mono
-wyse60 none
-wyse60-25 none
-wyse60-25-w none
-wyse60-316X none
-wyse60-42 none
-wyse60-42-w none
-wyse60-43 none
-wyse60-43-w none
-wyse60-AT mono
-wyse60-PC mono
-wyse60-vb none
-wyse60-w none
-wyse60-wvb none
-wyse75 mono
-wyse75-mc mono
-wyse75-vb mono
-wyse75-w mono
-wyse75-wvb mono
-wyse75ap mono
-wyse85 mono
-wyse85-8bit mono
-wyse85-vb mono
-wyse85-w mono
-wyse85-wvb mono
-wyse99gt none
-wyse99gt-25 none
-wyse99gt-25-w none
-wyse99gt-vb none
-wyse99gt-w none
-wyse99gt-wvb none
+wyse120 none chars
+wyse120-25 none chars
+wyse120-25-w none chars
+wyse120-vb none chars
+wyse120-w none chars
+wyse120-wvb none chars
+wyse150 none chars
+wyse150-25 none chars
+wyse150-25-w none chars
+wyse150-vb none chars
+wyse150-w none chars
+wyse150-w-vb none chars
+wyse160 none chars
+wyse160-25 none chars
+wyse160-25-w none chars
+wyse160-42 none chars
+wyse160-42-w none chars
+wyse160-43 none chars
+wyse160-43-w none chars
+wyse160-vb none chars
+wyse160-w none chars
+wyse160-wvb none chars
+wyse185 mono lines
+wyse185-24 mono lines
+wyse185-vb mono lines
+wyse185-w mono lines
+wyse185-wvb mono lines
+wyse30 none chars
+wyse30-mc none chars
+wyse30-vb none chars
+wyse325 none chars
+wyse325-25 none chars
+wyse325-25w none chars
+wyse325-42 none chars
+wyse325-42w none chars
+wyse325-43 none chars
+wyse325-43w none chars
+wyse325-vb none chars
+wyse325-w none chars
+wyse325-wvb none chars
+wyse350 none chars
+wyse350-vb none chars
+wyse350-w none chars
+wyse350-wvb none chars
+wyse370 colour lines
+wyse50 none chars
+wyse50-mc none chars
+wyse50-vb none chars
+wyse50-w none chars
+wyse50-wvb none chars
+wyse520 mono lines
+wyse520-24 mono lines
+wyse520-36 mono lines
+wyse520-36pc mono lines
+wyse520-36w mono lines
+wyse520-36wpc mono lines
+wyse520-48 mono lines
+wyse520-48pc mono lines
+wyse520-48w mono lines
+wyse520-48wpc mono lines
+wyse520-epc mono lines
+wyse520-epc-w mono lines
+wyse520-p-wvb mono lines
+wyse520-pc-24 mono lines
+wyse520-pc-vb mono lines
+wyse520-vb mono lines
+wyse520-w mono lines
+wyse520-wvb mono lines
+wyse60 none chars
+wyse60-25 none chars
+wyse60-25-w none chars
+wyse60-316X none chars
+wyse60-42 none chars
+wyse60-42-w none chars
+wyse60-43 none chars
+wyse60-43-w none chars
+wyse60-AT mono chars
+wyse60-PC mono chars
+wyse60-vb none chars
+wyse60-w none chars
+wyse60-wvb none chars
+wyse75 mono lines
+wyse75-mc mono lines
+wyse75-vb mono lines
+wyse75-w mono lines
+wyse75-wvb mono lines
+wyse75ap mono lines
+wyse85 mono lines
+wyse85-8bit mono lines
+wyse85-vb mono lines
+wyse85-w mono lines
+wyse85-wvb mono lines
+wyse99gt none chars
+wyse99gt-25 none chars
+wyse99gt-25-w none chars
+wyse99gt-vb none chars
+wyse99gt-w none chars
+wyse99gt-wvb none chars

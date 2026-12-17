@@ -40,3 +40,13 @@ int tier_of(const char *term) {
   }
   return TIER_COLOUR;
 }
+
+// the line drawing set every dec terminal since the vt100 carries beside its letters, and every wyse that
+// speaks as one: frame lines, and a dot in the middle of its cell. a wyse in its pc mode has the pc's glyphs
+// in their place, and of any other name nothing is known
+bool tier_lines(const char *term) {
+  if (!term || tier_of(term) == TIER_NONE) return false;
+  if (starts(term, "dec-")) term += 4;
+  if (starts(term, "vt") && digit(term[2])) return true;
+  return starts(term, "wy") && !ends(term, "-AT") && !ends(term, "-PC");
+}

@@ -81,9 +81,8 @@ done
 start 80 24 LANG=en_US.UTF-8 TERM=vt320
 enter
 has "the hut" "plays on a vt320"
-n=$((n + 1))
-if $S capture-pane -p -t s | LC_ALL=C grep -q '[^ -~]'; then fail "vt320 got non-ascii bytes"; fi
-has "+--" "ascii frame on a vt320"
+# tmux only wears the name: asked, it says it reads utf-8, and is drawn in it. real glass is test/pty.c's
+has "┌" "a vt320 by name that reads utf-8 is not drawn with box glyphs"
 # no colour there, so the marks say it: what hurts is in reverse, what is open or yours to take is underlined,
 # and the hero is the terminal's own cursor
 drawn "7mhay" "vt320: the hay, a thing to cut, is not in reverse"

@@ -5,7 +5,9 @@
 #include <stdio.h>
 #include <string.h>
 
-static bool ascii, colour = true, have;
+static int glyphs = GLYPH_UTF8;
+static bool colour = true, have;
+static bool drawing;        // the vt100's line drawing set is where its letters go: only a glyph of that set may be sent
 static bool shown;          // the terminal's own cursor is on: where there is no colour, it is the hero
 static int park_r, park_c;  // and where it was last left
 static Screen prev;
@@ -13,8 +15,8 @@ static int prev_w, prev_h;
 static char buf[1 << 15];
 static size_t len;
 
-void out_setup(bool want_ascii, bool want_colour) {
-  ascii = want_ascii;
+void out_setup(int want_glyphs, bool want_colour) {
+  glyphs = want_glyphs;
   colour = want_colour;
 }
 
@@ -30,11 +32,32 @@ static void emit(const char *s) {
   len += n;
 }
 
+// the letter that is this glyph in the vt100's line drawing set, 0 when the set has none (a heart, a room).
+// its dot sits mid-cell: no full stop of the text can be taken for bare ground, which ascii's dot could be
+static int line_of(int ch) {
+  static const struct { int ch, as; } set[] = {{G_H, 'q'}, {G_V, 'x'}, {G_TL, 'l'}, {G_TR, 'k'}, {G_BL, 'm'}, {G_BR, 'j'},
+                                               {G_LT, 't'}, {G_RT, 'u'}, {G_TT, 'w'}, {G_BT, 'v'}, {G_DOT, '~'}};
+  for (unsigned i = 0; glyphs == GLYPH_LINES && i < sizeof set / sizeof *set; i++)
+    if (set[i].ch == ch) return set[i].as;
+  return 0;
+}
+
+// esc ( 0 puts the line drawing set where the letters are, esc ( B the letters back. a vt100 has both, and
+// neither is a byte a serial line's handshake could take for its own
+static void draw_with(bool lines) {
+  if (lines != drawing) emit(lines ? "\x1b(0" : "\x1b(B");
+  drawing = lines;
+}
+
 static void glyph(int ch) {
   char g[4] = {0};
-  if (ch < 0x80) {
+  int line = line_of(ch);
+  draw_with(line);
+  if (line) {
+    g[0] = (char)line;
+  } else if (ch < 0x80) {
     g[0] = (char)(ch >= 32 && ch < 127 ? ch : '?');
-  } else if (ascii) {
+  } else if (glyphs != GLYPH_UTF8) {
     g[0] = ch == G_H ? '-' : ch == G_V ? '|' : ch == G_HEART ? '*' : ch == G_DOT ? '.' : ch == G_ROOM ? '#' : '+';
   } else if (ch < 0x800) {
     g[0] = (char)(0xc0 | ch >> 6);
@@ -124,12 +147,14 @@ void out_frame(const Screen *s, int w, int h, bool full) {
         snprintf(mv, sizeof mv, "\x1b[%d;%dH", oy + r + 1, ox + c + 1);
         emit(mv);
       }
+      draw_with(line_of(p.ch)); // before the style: a letter follows its style with nothing between
       if (look(p, s->under) != last) style(last = look(p, s->under));
       glyph(p.ch);
       at = c + 1;
       drew = true;
     }
   }
+  draw_with(false); // between frames the terminal is as any program expects it
   if (drew) emit("\x1b[0m");
   if (!colour && you_r >= 0) { // back onto the hero after whatever was drawn, and on
     if (drew || !shown || you_r != park_r || you_c != park_c) {

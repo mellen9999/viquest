@@ -63,7 +63,7 @@ say what the colours said.
 Set to anything, the same as
 .Fl \-ascii .
 .It Ev LC_ALL , LC_CTYPE , LANG
-Box glyphs are drawn only when the first of these that is set names UTF-8,
+The frame is drawn in UTF-8 when the first of these that is set names it,
 and the terminal, asked, does not say otherwise.
 .It Ev TERM
 Says what kind of terminal this is.
@@ -102,11 +102,15 @@ the Wyse 75, 85, 185 and 520, an older Wyse named for its ANSI or PC mode, and a
 .Ql -mono
 or
 .Ql -nc .
-Those old terminals are drawn in plain ascii too.
 .Pp
-A terminal that does not read UTF-8 under a locale that says it does is found out:
+The frame, and the dot that is bare ground, are drawn in UTF-8 where the locale names it.
+A VT100 or any terminal that came after it, and a Wyse that speaks as one, is drawn with its own line drawing set:
+the same lines, and a dot in the middle of its cell, which no full stop of the text can be taken for.
+Anything else gets plain ascii.
+A locale that names UTF-8 and a name that is a VT's are only a guess at what the terminal reads, so
 .Nm
-asks it once, at the start, and draws in ascii if it says so.
+asks it once, at the start.
+One that says it reads UTF-8 is drawn in it, and one that says it does not is never sent it.
 .Pp
 On a serial line the speed, the size of a character, its parity and the
 XON/XOFF handshake stay as the line has them, so a terminal that says wait is waited for.

@@ -44,13 +44,18 @@ void term_write(const char *s, size_t n) {
   }
 }
 
+static volatile sig_atomic_t lines; // the vt100's line drawing set is drawn with
+
+void term_lines(void) { lines = 1; }
+
 // the picture is wiped before the screen is handed back: a terminal with no second screen (a vt320, a wyse)
 // would keep it under the prompt
 void term_restore(void) {
   if (!raw) return;
   raw = 0;
-  static const char leave[] = "\x1b[0m\x1b[H\x1b[2J\x1b[?25h\x1b[?1049l";
-  term_write(leave, sizeof leave - 1);
+  static const char leave[] = "\x1b(B\x1b[0m\x1b[H\x1b[2J\x1b[?25h\x1b[?1049l";
+  size_t skip = lines ? 0 : 3; // killed mid-frame, the line drawing set may be where the letters go: they are put back
+  term_write(leave + skip, sizeof leave - 1 - skip);
   tcsetattr(STDIN_FILENO, TCSAFLUSH, &saved);
 }
 
