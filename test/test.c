@@ -122,6 +122,10 @@ static void test_golden(const char *path, bool few) {
         if (v.mode != MODE_NORMAL || !vi_idle(&v)) vi_key(&v, K_ESC);
       } else if (!strncmp(s, "<F5>", 4)) { // typed text follows: skip it when the command did not start insert mode
         s += 4;
+        // a command still half typed (a in a selection, waiting for the thing to take, or a c for a selection that
+        // was no longer on, waiting for its move): vim takes <F5> for its next key, unmapped, and runs the text as
+        // commands. on a line being typed after : / ? the text only joins the line, which the <Esc> then drops
+        if (v.mode == MODE_NORMAL && (v.op || v.wait)) odd = true;
         if (v.mode != MODE_INSERT) s += strcspn(s, " ");
       } else {
         int key = keys_next(&s);
