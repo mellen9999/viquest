@@ -753,6 +753,31 @@ static void test_full(void) {
   CHECK(game_said(&g, "that line is too long"), "full: a line with no room is not called a line");
 }
 
+// a taking back that finds nothing says so. the key still costs its tick, and a kid who presses u after a wave has
+// wiped what could be taken back sees the world move and nothing else: told, they stop pressing it. as vim, a count
+// that took some back says nothing
+static void test_spent(void) {
+  in_room("pass1", "u");
+  CHECK(game_said(&g, "nothing left to take back"), "spent: u with nothing to take back went unsaid");
+  in_room("pass1", "U");
+  CHECK(game_said(&g, "nothing left to take back"), "spent: U with no row kept went unsaid");
+  in_room("pass1", "<C-r>");
+  CHECK(game_said(&g, "nothing left to redo"), "spent: ^R with nothing to redo went unsaid");
+  in_room("pass1", "kxuu"); // k: off the door the hero comes in by, which a u that puts it back leads through
+  CHECK(game_said(&g, "nothing left to take back"), "spent: a second u, past the oldest change, went unsaid");
+  in_room("pass1", "kxu<C-r><C-r>");
+  CHECK(game_said(&g, "nothing left to redo"), "spent: a second ^R, past the newest change, went unsaid");
+  in_room("pass1", ":u<CR>");
+  CHECK(game_said(&g, "nothing left to take back"), "spent: :u with nothing to take back went unsaid");
+  in_room("pass1", ":red<CR>");
+  CHECK(game_said(&g, "nothing left to redo"), "spent: :redo with nothing to redo went unsaid");
+  static const char *const some[] = {"kxu", "kx3u", "kxu<C-r>", "kxu3<C-r>", "kxU", "kxUU", "kx:u<CR>", "kx:u<CR>:red<CR>"};
+  for (size_t i = 0; i < sizeof some / sizeof *some; i++) {
+    in_room("pass1", some[i]);
+    CHECK(!game_said(&g, "nothing left"), "spent: %s took a change back and said there was none", some[i]);
+  }
+}
+
 // a row put back holds a walker where it stood then. one that has walked out of that row since is not there twice:
 // the living keep their place, by u and by U alike
 static void test_twice(void) {
@@ -4331,6 +4356,7 @@ int main(int argc, char **argv) {
     test_grid();
     test_waves();
     test_full();
+    test_spent();
     test_twice();
     test_bosses();
     test_turned();

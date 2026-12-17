@@ -244,6 +244,8 @@ static void play_key(Game *g, int k) {
     break;
   }
   case MISS_MARK_ODD: game_say(g, "the chalk writes a to z and A to Z. [ ] < > ^ chalk themselves."); break;
+  case MISS_BACK: game_say(g, "nothing left to take back."); break;
+  case MISS_REDO: game_say(g, "nothing left to redo."); break;
   }
   g->wrote = (ev & EV_CHANGED) != 0;
   g->vi.full = g->vi.wart = g->vi.rewound = g->vi.unrow = g->vi.gap = false;

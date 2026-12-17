@@ -596,6 +596,7 @@ int vi_undo(Vi *v, int n, bool redo) {
   }
   bool any = false, out = false; // out: asked for more than there was. it beeps, and a register playing stops (u_doit)
   while (n-- > 0 && !(out = !undo_step(v, redo))) any = true;
+  if (out && !any) v->miss = redo ? MISS_REDO : MISS_BACK; // said only when none was taken back at all (u_doit)
   return (any ? EV_CHANGED | EV_MOVED : 0) | (out ? EV_BELL : 0);
 }
 
@@ -737,6 +738,7 @@ static int run(Vi *v, int k, int cmd) {
     if (cmd == 'U') { // the row U keeps back as it was, a change u takes back. a count means nothing to it
       undo_open(v);
       int ev = undo_line(v);
+      if (ev & EV_BELL) v->miss = MISS_BACK;
       v->unrow = true;
       v->want = v->cur.c; // even when there is none: j and k aim at this column now (nv_Undo)
       v->held = false;    // and a :normal that goes on to another row reads it anew at that row's start

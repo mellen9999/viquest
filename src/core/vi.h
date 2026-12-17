@@ -33,8 +33,9 @@ enum { EXE_RANGE = 1, EXE_PAT, EXE_NOPAT, EXE_NOSUB, EXE_MARK, EXE_NAME, EXE_TRA
        EXE_GLOBAL, EXE_SLASH, EXE_MARKARG, EXE_EMPTY, EXE_INVARG, EXE_BADARG, EXE_NODELIM };
 // why a search failed: nothing matches, there is no pattern yet, no word is under the cursor,
 // or the pattern asks for something this engine does not read (see search.c).
-// and why a jump to a mark failed: it is not set (or its row is gone), or it is a mark this engine does not keep
-enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD, MISS_MARK, MISS_MARK_ODD };
+// and why a jump to a mark failed: it is not set (or its row is gone), or it is a mark this engine does not keep.
+// and a taking back that found nothing to take: u or U, and ^R
+enum { MISS_PAT = 1, MISS_OLD, MISS_WORD, MISS_ODD, MISS_MARK, MISS_MARK_ODD, MISS_BACK, MISS_REDO };
 
 // registers: 0 holds the last yank, 1-9 the last big cuts, then the small cut ("-), then a-z
 // quote: "" typed out. bad: no register. colon and slash: ": and "/, the last line typed after : and the last pattern,
@@ -108,7 +109,7 @@ typedef struct {
   int ex_err;          // why the last line after : failed, EXE_*. whoever reads it clears it
   int norm_depth;      // :normal running inside :normal, so many deep
   bool gbusy, gline;   // :g is running its command on each row it marked. gline: a :s in it means the cursor ends on a first thing
-  int miss;            // why a search or a jump to a mark just failed, MISS_*. whoever reads it clears it
+  int miss;            // why a search, a jump to a mark or a taking back just came to nothing, MISS_*. whoever reads it clears it
   int miss_mark;       // and the mark that jump named
   int miss_by;         // and the key that asked, ' or `, when it was a plain move. 0 when an operator was waiting on it
   Spot mark[MARK_N];   // a-z die with their row and come back with u. A-Z only move
