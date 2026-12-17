@@ -107,12 +107,14 @@ static int edge_write(Vi *v, int op, int n, Blk k) {
   Buf *b = &v->buf;
   Cut c = prep(b, k.top, k, op == 'A' ? 'A' : 'd');
   int at = v->cur.c, pre = b->row[k.top].len - c.col - (op == 'A' ? c.len : 0), ev = 0, ind = white(&b->row[k.top]);
+  Pos end = {-1, 0};
   if (op == 'A') {
     v->cur.c = c.col + c.len;
     if (c.shrt && !k.max) {
       if (b->row[k.top].len + c.pad > BUF_COLS) return v->full = true, EV_BELL;
       v->uforce = true;
       undo_save(v, k.top, 1, -1);
+      end = v->cur;
       put_in(b, k.top, v->cur.c, NULL, 0, c.pad);
       v->cur.c += c.pad;
       c.len += c.pad;
@@ -120,6 +122,7 @@ static int edge_write(Vi *v, int op, int n, Blk k) {
     }
   }
   ev |= ins_begin(v, 'i', n);
+  if (end.r >= 0) v->ucur = end; // vim saved for undo before the blanks went in: u and ^R come back to the row's old end
   v->bins.op = op;
   v->bins.col = c.col;
   v->bins.len = c.len;

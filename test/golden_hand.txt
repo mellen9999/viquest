@@ -32618,3 +32618,64 @@ aa \n_bb Ab a \nabb  Aab_	2,1	Vk ~ 2l . U
 aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l . :s/A/Z/<CR> U
 aa \n_bb Ab a \nabb  Aab_	2,1	V ~ k 2l 1. U
 aa \n_bb Ab a \nabb  Aab_	2,1	:m+1<CR> V ~ k 2l . yyP 1U d# gg :s/a/Q/<CR>
+# ^V A on a top row that ends short of the block first fills it out with blanks, and vim saved for undo before they went in: u and ^R come back to the row's old end, not to where the text was written (op_insert, coladvance_force)
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W 1A<F5>"<BS>"(<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W 1A<F5>"<BS>"(<Esc> u
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W 1A<F5>"<BS>"(<Esc>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>"(<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>x<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xyz<BS><Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>x<BS><BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5><BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> l A<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> l A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> $ A<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> $ A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> k A<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> k A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> k I<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> I<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> I<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	A<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	a<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	i<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> l c<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 2l A<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 2l A<F5>x<C-w>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 2l A<F5>x<C-u>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>x<BS>y<Esc> u <C-r> u
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>x<BS>y<Esc> u <C-r> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>x<BS>y<Esc> 0 u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>x<BS>y<Esc> k u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> h A<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> h A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> k $ h A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> k 3l A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> k 3l A<F5>xy<Esc> u
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> k 3l A<F5>xy<Esc> u <C-r> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 2k 3l A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 2k 3l A<F5>xy<Esc> u
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xy<Esc> u u <C-r> <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xy<Esc> U
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xy<Esc> U U
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xy<Esc> u <C-r> .
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xy<Esc> . u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xy<Esc> . u u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W 2A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5><Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5><Esc> u
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5><Esc>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5><CR>x<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> k 3W A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> gg 3l A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	2,8	<C-v> 3W A<F5>xy<Esc> :u<CR> :red<CR>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> j 5l A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> j 5l A<F5>xy<Esc> u
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> j 5l A<F5>xy<Esc> u <C-r> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> 2j 5l A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> j 9l A<F5>x<BS>y<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> 5l A<F5>xy<Esc> u <C-r>
+x{"((]))\nc{  {  y[\n) ")>(>c<baa	0,6	<C-v> j $ A<F5>xy<Esc> u <C-r>
