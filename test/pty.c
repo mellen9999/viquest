@@ -381,6 +381,16 @@ int main(int argc, char **argv) {
   type("\x1b[[A"); // f1 on the linux console: esc [ [ and a letter
   CHECK(shows("arrows", mark, SOON), "console keys: f1 was not taken for a key vi has not");
   CHECK(!shows("you need the", mark, 300) && find("INSERT", 6, mark) < 0, "console keys: the A of f1 was typed as a key");
+  static const char *const odd[] = {"\x1bOa", "\x1bOE", "\x8fM"}; // rxvt's up arrow with ctrl held, the keypad's middle key, enter on a keypad set to send its own
+  for (unsigned i = 0; i < sizeof odd / sizeof *odd; i++) {
+    mark = out_n;
+    type("K"); // the room's hint between two of these: said twice running, the second changes nothing on the screen
+    CHECK(shows("twice", mark, SOON), "odd keys: K gave no hint");
+    mark = out_n;
+    type(odd[i]);
+    CHECK(shows("arrows", mark, SOON), "odd keys: key %u was not taken for a key vi has not", i);
+    CHECK(!shows("you need the", mark, 300) && find("INSERT", 6, mark) < 0, "odd keys: the letter of key %u was typed as a key", i);
+  }
   type(":q\r");
   CHECK(gone() == 0 && left_clean(), "8-bit keys: :q did not leave cleanly");
 

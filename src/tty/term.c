@@ -201,9 +201,12 @@ int term_key(void) {
       }
       lead = d;
     }
-    if (lead == 'O') { // esc then O is also what a writer types. only the few keys a terminal sends this way count
+    // esc then O is also what a writer types. only the keys a terminal sends this way unasked count: the arrows, home,
+    // end and the keypad's middle key when a program before left the cursor keys set so, f1 to f4, and rxvt's arrows
+    // with ctrl held. the one byte is no writer's: whatever follows it is the key's
+    if (lead == 'O') {
       int e = byte(40);
-      if (e > 0 && strchr("ABCDHFPQRS", e)) return K_OTHER;
+      if (e > 0 && (c != 0x1b || strchr("ABCDEFHPQRSabcd", e))) return K_OTHER;
       unread(e);
       if (c != 0x1b) continue;
       unread('O');
