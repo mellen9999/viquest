@@ -221,7 +221,7 @@ static void play_key(Game *g, int k) {
     int n = 0;
     for (int i = 0; i < 26; i++)
       if (g->vi.spilt >> i & 1) names[n++] = (char)('a' + i), names[n++] = ' ';
-    names[n - 1] = 0;
+    names[n ? n - 1 : 0] = 0;
     game_say(g, n > 2 ? "the bottles are full: bottles %s were poured out." : "the bottles are full: bottle %s was poured out.", names);
   }
   bool gap = g->vi.gap; // vim's, and left out for good or for now: the line makes no promise
