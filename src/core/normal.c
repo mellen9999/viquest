@@ -558,7 +558,9 @@ static int again(Vi *v, int n, bool counted) {
   int ev = 0, lit = 0;
   for (int i = 0; i < d.n; i++) {
     if (d.ins && i == d.ins && v->mode != MODE_INSERT) break; // the command failed this time: its text is not typed
-    ev |= step(v, d.key[i]);
+    bool writing = v->mode == MODE_INSERT;
+    int got = step(v, d.key[i]);
+    ev |= writing ? got & ~EV_BELL : got; // a key that fails while writing only beeps, as when typed: the . has not failed
     if (v->lit) lit = v->lit;
   }
   if (v->mode != MODE_NORMAL) ev |= step(v, K_ESC);

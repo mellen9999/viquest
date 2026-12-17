@@ -32115,3 +32115,23 @@ ab\n\ncd\nef	0,1	vjy G v gP gv
 ab\n\ncd\nef	0,1	vjjhy G v gp gv
 ab\n\ncd\nef	0,1	vjjhy G gp `] x
 ab\n\ncd\nef	0,1	vjjhy G v 2gp gv d
+# a backspace, ^U or ^W that took something when it was typed and finds nothing when . types it again only beeps: the . has not failed, and what waits after it in a :normal or a register is still played (ins_bs, vim_beep)
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS><BS>x<Esc> :norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS><BS>x<Esc> :norm<Space>.dd<CR>
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> j :norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> :norm<Space>..~<CR>
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> :g/x/norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> . ~
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> 3. ~
+abc\ndef\nghi\njkl	0,0	j R<F5>xy<BS><BS><BS>z<Esc> gg :norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	j R<F5><CR><BS><BS>z<Esc> gg :norm<Space>.J<CR>
+abc\ndef\nghi\njkl	0,0	l i<F5><BS><BS>x<Esc> :norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	l i<F5><C-u>x<Esc> :norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	$ i<F5><C-w>x<Esc> 0 :norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	l cl<F5><BS><BS>x<Esc> :norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	j o<F5><BS><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>
+abc\ndef\nghi\njkl	0,0	l s<F5><BS><BS>x<Esc> :norm<Space>.~<CR>
+abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>
+abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS>x<Esc> gg :norm<Space>.dd<CR>
+abc\nde\nghi\njkl	1,1	R<F5><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>
+abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>

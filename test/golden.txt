@@ -32056,6 +32056,25 @@ ab\n\ncd\nef	0,1	vjy G v gP gv	ab\n\ncd\nb\n\nf	5,0,v,3,0
 ab\n\ncd\nef	0,1	vjjhy G v gp gv	ab\n\ncd\nb\n\ncf	5,1,v,3,0
 ab\n\ncd\nef	0,1	vjjhy G gp `] x	ab\n\ncd\neb\n\nc	5,0
 ab\n\ncd\nef	0,1	vjjhy G v 2gp gv d	ab\n\ncd\n	3,0
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS><BS>x<Esc> :norm<Space>.~<CR>	X\ndef\nghi\njkl	0,0
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS><BS>x<Esc> :norm<Space>.dd<CR>	def\nghi\njkl	0,0
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> j :norm<Space>.~<CR>	x\nX\nghi\njkl	1,0
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> :norm<Space>..~<CR>	X\ndef\nghi\njkl	0,0
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> :g/x/norm<Space>.~<CR>	X\ndef\nghi\njkl	0,0
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> . ~	X\ndef\nghi\njkl	0,0
+abc\ndef\nghi\njkl	0,0	A<F5><BS><BS><BS>x<Esc> 3. ~	X\ndef\nghi\njkl	0,0
+abc\ndef\nghi\njkl	0,0	j R<F5>xy<BS><BS><BS>z<Esc> gg :norm<Space>.~<CR>	Zbcz\ndef\nghi\njkl	0,1
+abc\ndef\nghi\njkl	0,0	j R<F5><CR><BS><BS>z<Esc> gg :norm<Space>.J<CR>	zbcz def\nghi\njkl	0,4
+abc\ndef\nghi\njkl	0,0	l i<F5><BS><BS>x<Esc> :norm<Space>.~<CR>	Xxbc\ndef\nghi\njkl	0,1
+abc\ndef\nghi\njkl	0,0	l i<F5><C-u>x<Esc> :norm<Space>.~<CR>	Xxbc\ndef\nghi\njkl	0,1
+abc\ndef\nghi\njkl	0,0	$ i<F5><C-w>x<Esc> 0 :norm<Space>.~<CR>	Xxc\ndef\nghi\njkl	0,1
+abc\ndef\nghi\njkl	0,0	l cl<F5><BS><BS>x<Esc> :norm<Space>.~<CR>	Xc\ndef\nghi\njkl	0,1
+abc\ndef\nghi\njkl	0,0	j o<F5><BS><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>	X\nx\nghi\njkl	0,0
+abc\ndef\nghi\njkl	0,0	l s<F5><BS><BS>x<Esc> :norm<Space>.~<CR>	Xc\ndef\nghi\njkl	0,1
+abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>	Xabxe\nghi\njkl	0,1
+abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS>x<Esc> gg :norm<Space>.dd<CR>	ghi\njkl	0,0
+abc\nde\nghi\njkl	1,1	R<F5><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>	Xbx\nde\nghi\njkl	0,1
+abc\nde\nghi\njkl	1,1	i<F5><BS><BS><BS><BS><BS><BS>x<Esc> gg :norm<Space>.~<CR>	Xxe\nghi\njkl	0,1
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2
