@@ -706,6 +706,21 @@ static void test_full(void) {
   CHECK(game_said(&g, "that line is too long"), "full: a line with no room is not called a line");
 }
 
+// a row put back holds a walker where it stood then. one that has walked out of that row since is not there twice:
+// the living keep their place, by u and by U alike
+static void test_twice(void) {
+  in_room("field", "lkkxjjjjllllllll");
+  CHECK(cells_of(KD_WALKER) == 2 && room_foes(&g) == 2, "twice: the field has not two rats to begin with (%d)", cells_of(KD_WALKER));
+  int rats = 0;
+  for (int c = 0; c < g.vi.buf.row[1].len; c++) rats += g.vi.buf.row[1].c[c].kind == KD_WALKER;
+  CHECK(!rats, "twice: the rat of the row that was changed has not walked out of it");
+  feed("u");
+  CHECK(cells_of(KD_WALKER) == 2 && room_foes(&g) == 2, "twice: u put a rat back in the row it had walked out of (%d rats)", cells_of(KD_WALKER));
+  in_room("field", "lkkxjjjjllllllllU");
+  CHECK(cells_of(KD_WALKER) == 2 && room_foes(&g) == 2, "twice: U put a rat back in the row it had walked out of (%d rats)", cells_of(KD_WALKER));
+  for (int i = 1; i <= g.nth; i++) CHECK(g.th[i].kind != KD_WALKER || g.th[i].hp == 1, "twice: a rat of one letter has %d after U", g.th[i].hp);
+}
+
 // cracked walls and what rises out of an emptied floor
 static void test_waves(void) {
   in_room("briar3", "");
@@ -4203,6 +4218,7 @@ int main(int argc, char **argv) {
     test_grid();
     test_waves();
     test_full();
+    test_twice();
     test_bosses();
     test_turned();
     test_cut();

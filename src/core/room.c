@@ -712,9 +712,10 @@ static void census(Game *g) {
       if (is_thing(x->kind)) cnt[x->id]++;
       if (x->kind == KD_DOOR && x->id <= MAX_DOOR) door[x->id] = true;
     }
-  // u and ^R put old rows back, and a walker that has moved since may stand in them a second time.
+  // u and ^R put old rows back, and U one. a walker that has moved since may stand in them a second time.
   // the living keep their place: the copies in the rows put back go
-  for (int r = g->vi.back_top; g->rewound && r < g->vi.back_top + g->vi.back_rows && r < b->n; r++)
+  int top = g->rewound ? g->vi.back_top : g->vi.uline_r, rows = g->rewound ? g->vi.back_rows : 1;
+  for (int r = top; (g->rewound || g->unrow) && r >= 0 && r < top + rows && r < b->n; r++)
     for (int c = 0; c < b->row[r].len; c++) {
       Cell *x = &b->row[r].c[c];
       if (x->kind != KD_WALKER || !g->th[x->id].hp || cnt[x->id] <= g->th[x->id].hp) continue;
