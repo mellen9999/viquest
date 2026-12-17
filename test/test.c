@@ -1773,6 +1773,27 @@ static void test_search(void) {
   CHECK(v.buf.n == 16 && v.buf.row[8].c[0].ch == 'd' && v.buf.row[15].c[99].ch == 'x', "registers: d did not come through the squeeze whole");
   TYPE("u\"e");
   CHECK((vi_key(&v, 'p') & EV_BELL) && v.buf.n == 8, "registers: e, pushed out, still put something");
+  // a register named in capitals takes more only while it fits: a last row no wider than a row of the page, no more
+  // than the pool holds, no more rows than it can count. vim's have no end. so what does not fit is said, never
+  // dropped in silence, and the register keeps what it had
+  v.full = false;
+  TYPE("gg\"ay70l\"Ay50l");
+  CHECK(!v.full && v.regs[REG_A].rows == 1 && v.rpool[v.regs[REG_A].off] == 120, "registers: a row made up to the page's width did not fit");
+  TYPE("\"Ayl");
+  CHECK(v.full && v.regs[REG_A].rows == 1 && v.rpool[v.regs[REG_A].off] == 120, "registers: a letter more than a row holds was not refused aloud, or the register lost what it had");
+  v.full = false;
+  TYPE("gg\"ayG\"AyG\"AyG\"AyG\"AyG");
+  CHECK(!v.full && v.regs[REG_A].rows == 40, "registers: five rooms added up in one register did not fit the pool");
+  TYPE("\"AyG");
+  CHECK(v.full && v.regs[REG_A].rows == 40, "registers: a sixth room added to one register was not refused aloud, or the register lost what it had");
+  load_text(&v, "");
+  v.full = false;
+  TYPE("\"ayy");
+  for (int i = 0; i < 254; i++) TYPE("\"Ayy");
+  CHECK(!v.full && v.regs[REG_A].rows == 255, "registers: 255 rows added up in one register did not fit");
+  TYPE("\"Ayy");
+  CHECK(v.full && v.regs[REG_A].rows == 255, "registers: a row past the 255 a register counts was not refused aloud, or the register lost what it had");
+  v.full = false;
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never

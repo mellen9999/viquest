@@ -55,15 +55,12 @@ static bool store(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kind
 }
 
 // a register named in capitals grows: rows are added, or the text runs on from its last row.
-// it keeps its kind and width, unless whole rows join it: then it holds rows
-static void append(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kind) {
+// it keeps its kind and width, unless whole rows join it: then it holds rows. false: no room, and it keeps what it had
+static bool append(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kind) {
   const Reg *g = &v->regs[i];
-  if (!g->rows) {
-    store(v, i, data, len, rows, kind);
-    return;
-  }
+  if (!g->rows) return store(v, i, data, len, rows, kind);
   uint8_t tmp[REG_POOL];
-  if (g->len + len > REG_POOL) return;
+  if (g->len + len > REG_POOL || g->rows + rows > 255) return false;
   memcpy(tmp, v->rpool + g->off, g->len);
   int n = g->len, total = g->rows + rows;
   if (g->line || kind.line || g->block) {
@@ -72,13 +69,13 @@ static void append(Vi *v, int i, const uint8_t *data, int len, int rows, Reg kin
   } else { // both are runs of text: the new one carries on from the old one's last row
     int last = 0;
     for (int r = 0; r < g->rows - 1; r++) last += 1 + tmp[last] * (int)sizeof(Cell);
-    if (tmp[last] + data[0] > BUF_COLS) return;
+    if (tmp[last] + data[0] > BUF_COLS) return false;
     tmp[last] = (uint8_t)(tmp[last] + data[0]);
     memcpy(tmp + n, data + 1, (size_t)(len - 1));
     n += len - 1;
     total--;
   }
-  store(v, i, tmp, n, total, (Reg){.line = g->line || kind.line, .block = g->block, .width = g->width});
+  return store(v, i, tmp, n, total, (Reg){.line = g->line || kind.line, .block = g->block, .width = g->width});
 }
 
 void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, bool line, int width) {
@@ -86,8 +83,7 @@ void reg_set(Vi *v, bool cut, bool big, const uint8_t *data, int len, int rows, 
   if (v->reg == REG_HOLE || v->reg == REG_COLON || v->reg == REG_SLASH || v->reg == REG_DOT) return; // the last three are read only: see run
   int named = v->reg == REG_QUOTE ? 0 : v->reg; // "" typed out writes to register 0
   if (named != REG_NONE) {
-    if (v->reg_up) append(v, named, data, len, rows, kind);
-    else store(v, named, data, len, rows, kind);
+    if (!(v->reg_up ? append(v, named, data, len, rows, kind) : store(v, named, data, len, rows, kind))) v->full = true; // vim's registers have no end
     v->reg_last = named;
   }
   if (!cut) {
