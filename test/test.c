@@ -1653,6 +1653,15 @@ static void test_search(void) {
   TYPE("j$<C-v>lJ");
   CHECK(v.wart && v.cur.r == 1 && v.cur.c == 2 && v.buf.n == 2, "join: a block join of the last row from past the end was not set aside, or left the cursor at %d,%d", v.cur.r, v.cur.c);
   v.wart = false;
+  // and after a guu that changes no letter, typed on the row's first thing while j and k aim for another column of
+  // it (a :g left them so): vim's column goes stale there too. where a letter does change, it does not
+  load_text(&v, "a(b\\ncd");
+  TYPE(":g/./norm<Space>f(x<CR>gUU");
+  CHECK(!v.wart && v.cur.r == 1 && v.cur.c == 0, "case: a gUU that changed letters was set aside, or left the cursor at %d,%d", v.cur.r, v.cur.c);
+  load_text(&v, "a(b\\ncd");
+  TYPE(":g/./norm<Space>f(x<CR>guu");
+  CHECK(v.wart && v.cur.r == 1 && v.cur.c == 0, "case: a guu that changed nothing, with another column aimed for, was not set aside, or left the cursor at %d,%d", v.cur.r, v.cur.c);
+  v.wart = false;
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never

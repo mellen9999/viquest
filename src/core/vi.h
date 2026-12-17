@@ -147,7 +147,9 @@ typedef struct {
                        // this one puts them all back), or a . of ~ p P played with keys still to come (nvim then drops
                        // them), or // ?? with only :s's pattern held (vim looks for that one, but keeps an empty
                        // pattern that n then finds everywhere, do_search), or g& after an operator (the :s runs, and
-                       // the operator takes the jump by the kind of whatever move came last). whoever reads it clears it
+                       // the operator takes the jump by the kind of whatever move came last), or a column of vim's
+                       // gone stale: after a block join took the last row, or a g~~ changed no letter (it goes on
+                       // by a column it measured on the way and never let go of). whoever reads it clears it
 
   bool gap;            // a command vim has and this engine leaves out on purpose was asked for. whoever reads it clears it
   bool rewound;        // u or ^R just put rows back, back_rows of them from row back_top. whoever reads it clears it

@@ -709,7 +709,13 @@ static int run(Vi *v, int k, int cmd) {
     if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
     if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
     else m.to.c = v->want < row_len(v, m.to.r) ? v->want : row_len(v, m.to.r) > 0 ? row_len(v, m.to.r) - 1 : 0; // y goes to the column j and k aim for, on its own row too (cursor_down): yv y^V read it
-    return operate(v, op, m);
+    // vim's slip: g~~ gu_ and the like first go to the column j and k aim for, then to the row's first thing. when
+    // that is where the cursor stood already and no letter changed, vim takes the column it measured on the way
+    // for the cursor's own, and j and k go on aiming there (coladvance in cursor_down, update_curswant)
+    bool stale = n == 1 && !in("dcy<>", op) && !v->want_due && v->cur.c == m.to.c && v->want != v->cur.c && v->want < row_len(v, v->cur.r);
+    int ev = operate(v, op, m);
+    if (stale && !(ev & (EV_CHANGED | EV_BELL))) v->wart = true;
+    return ev;
   }
 
   if (!op && (in("iaIAoOpPuU.J~R", cmd) || cmd == K_CTRL_R || cmd == CMD_GI || cmd == CMD_GJ || cmd == CMD_GP || cmd == CMD_GPP)) {
