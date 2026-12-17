@@ -2579,7 +2579,9 @@ static void test_fuzz(int rounds) {
     "Rabc\x1b", "r ", "rx", "g~w", "gUiw", "guu", ">>", "<<", "3J", "gJ", "U", "3.", "5\x01", "fa;", "tb,", "dfa", "ct x\x1b", "[(", "])", "[[", "]]",
     "i\x12" "a\x1b", "i\x16" "065\x1b", "\x0f", "\x09", "gi", "g;", "2k$", "3k^", "G$", "gg0",
     // a row changed, then time for what lives in it to walk out of it, then the row or the change taken back
-    "xjjjjU", "xkkkkU", "r jjjlllU", "xjjjju", "xkkkllu", "xjjjUU", "xkkkUu", "ix\x1bjjjjU", "xjjj\x12"};
+    "xjjjjU", "xkkkkU", "r jjjlllU", "xjjjju", "xkkkllu", "xjjjUU", "xkkkUu", "ix\x1bjjjjU", "xjjj\x12",
+    // more than one change taken back by one key, and a row changed, then rows above it joined or cut, then U
+    "xjjjxkkk2u", "xjxjx3u", "2u", "3\x12", "xjj2u\x12", "$xkkJU", "xkJU", "xkkJjU", "$xk:d\rU", "xjjxkkJ2u", "quuq@a", ":norm uu\r"};
   static Screen s;
   static Game begun;
   static Buf held;
