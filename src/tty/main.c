@@ -38,7 +38,8 @@ static bool says_utf8(void) {
 // a save that cannot be read or written is never an error: the game just runs without one.
 static char save_dir[400], save_file[420], save_tmp[420], saved[SAVE_MAX], fresh[SAVE_MAX];
 static size_t saved_len;
-static bool save_off; // a write failed, or there is nowhere to write: said once, and not tried again
+static bool save_off; // there is nowhere to write, or another game has the save: said once, and not tried again
+static bool save_bad; // the last write failed: said once, and tried again until one holds
 
 // where the save goes. nowhere (no home, or a path too long to hold): save_dir is left empty
 static void save_where(void) {
@@ -127,10 +128,21 @@ static bool save_sync(void) {
   if (save_dir[0] && save_put(fresh, n)) {
     memcpy(saved, fresh, n);
     saved_len = n;
-    return false;
+    if (!save_bad) return false;
+    save_bad = false;
+    game_say(&game, "the save is written again.");
+    return true;
   }
-  save_off = true;
-  game_say(&game, "no save this run: cannot write %.30s", save_dir[0] ? save_dir : "anywhere");
+  if (!save_dir[0]) { // nowhere to write one, and that will not change
+    save_off = true;
+    game_say(&game, "no save this run: cannot write anywhere");
+    return true;
+  }
+  // a write that failed may be a disk that is full for a moment or a share that went away: said once, and tried
+  // again at every change and on the way out, so one bad minute does not cost the whole sitting
+  if (save_bad) return false;
+  save_bad = true;
+  game_say(&game, "save failed: cannot write %.30s. the game will try again as you play.", save_dir);
   return true;
 }
 

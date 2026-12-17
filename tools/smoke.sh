@@ -175,7 +175,7 @@ rm -rf "$STATE/viquest"
 
 start 80 24 $UTF HOME=/nonexistent XDG_STATE_HOME=/proc/nowhere
 enter
-has "no save this run" "a save that cannot be written is a notice, not a crash"
+has "save failed" "a save that cannot be written is a notice, not a crash"
 keys "kklll"
 enter
 keys "www"

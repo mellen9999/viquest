@@ -517,6 +517,37 @@ int main(int argc, char **argv) {
   if (f) fclose(f);
   unlink(save);
 
+  // a write that fails is said once and tried again: a disk that was full for a minute does not cost the sitting.
+  // (who runs the tests as root writes where no one else can: nothing to see then)
+  if (geteuid()) {
+    char dir[96], kept[512] = "";
+    snprintf(dir, sizeof dir, "%s/viquest", state);
+    start("xterm", "C", 2, 0);
+    CHECK(shows("enter", 0, SOON), "bad disk: no title");
+    type("\r");
+    CHECK(shows("the hut", 0, SOON), "bad disk: enter did not start");
+    for (long end = now_ms() + SOON; now_ms() < end && access(save, F_OK);) pump(20);
+    chmod(dir, 0500); // nothing new can be written beside the save
+    type("kklll"); // the chest: something new to save
+    type("\r");
+    mark = out_n;
+    type("\x0c");
+    CHECK(shows("save failed", mark, SOON), "bad disk: a save that could not be written went unsaid");
+    chmod(dir, 0700);
+    type("www"); // the rat field: something new again
+    mark = out_n;
+    type("\x0c");
+    CHECK(shows("the rat field", mark, SOON) && shows("written again", mark, SOON), "bad disk: the disk came back and the game did not save again, or did not say so");
+    type(":q\r");
+    CHECK(gone() == 0 && left_clean(), "bad disk: :q did not leave cleanly");
+    f = fopen(save, "r");
+    size_t got = f ? fread(kept, 1, sizeof kept - 1, f) : 0;
+    kept[got] = 0;
+    CHECK(strstr(kept, "item boots") && strstr(kept, "at field"), "bad disk: the save does not hold what was done while the disk was bad: %s", kept);
+    if (f) fclose(f);
+    unlink(save);
+  }
+
   // the light where there is no colour. it is reverse, and so is a foe: a foe in the light keeps its reverse
   // and is underlined as far as the light reaches. the hero on it is, as on any foe, that letter plain and
   // underlined with the cursor put away. a save of the test's own hands the hero the lantern, in the hut
