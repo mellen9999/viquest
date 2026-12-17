@@ -132,7 +132,7 @@ static void tape(Vi *v, int k) {
 static int play_line(Vi *v, int n) {
   v->played = ':';
   if (!v->cmd_last[0]) return v->ex_err = EXE_NOCMD, vi_finish(v, EV_BELL);
-  v->cmd_new = false;
+  v->cmd_new[0] = 0;
   const char *s = v->cmd_last;
   if (v->vis && !strncmp(s, "'<,'>", 5)) s += 5; // the selection's range goes in by itself
   int keys[2 * EXL_MAX + 2], len = 0;
@@ -620,7 +620,10 @@ static int amp(Vi *v, int cmd) {
   else if (n == 1) memcpy(line, ".s", 3);
   else if (n > 1) memcpy(line, ".,.+", 4), memcpy(line + put_num(line, 4, n - 1), "s", 2);
   vi_reset(v);
-  if (cmd == '&' && !v->playing && !v->norm_depth) memcpy(v->cmd_last, line, sizeof line); // a typed & types its :s, and @: plays that
+  // & types its :s as a line: typed by hand that is the last line typed, and @: plays it. and the line runs to its
+  // end, so one a register played makes a line that waited the last one
+  if (cmd == '&' && !v->playing && !v->norm_depth) memcpy(v->cmd_new, line, sizeof line);
+  if (cmd == '&' && v->cmd_new[0]) memcpy(v->cmd_last, v->cmd_new, sizeof v->cmd_last), v->cmd_new[0] = 0;
   int ev = ex_do(v, line);
   if (v->vis) { // the row the light began in may be shorter now: past its end is its end
     if (v->vis_at.r >= v->buf.n) v->vis_at.r = v->buf.n - 1;
@@ -982,6 +985,8 @@ static int line_key(Vi *v, int k) {
     v->line_lit = true;
     return EV_PENDING;
   } else if (k == K_ESC || k == K_CTRL_C || (k == K_BS && !n)) {
+    // a line after : dropped with something on it still waits to become the last line typed (ex_enter)
+    if (v->line_dir == ':' && v->line_typed && n) memcpy(v->cmd_new, v->line, sizeof v->cmd_new);
     return vi_finish(v, 0);
   } else if (k == K_BS) {
     v->line[n - 1] = 0;

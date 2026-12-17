@@ -1029,13 +1029,17 @@ int ex_enter(Vi *v) {
   int id, ev, lock;
   bool cut = false;
   one(v, look, &next, &id);
-  if (keep) v->cmd_new = true;
+  if (keep) memcpy(v->cmd_new, line, sizeof line);
   if (id == X_NONE) ev = vi_finish(v, 0);
   else if (id != X_HOST && (lock = vi_gate(v, ':')) > 0) ev = lock; // the host's own words need no crown
   else ev = line_do(v, line, &cut);
   // after it has run, so @: in it plays the one before. and only when it ran to its last command: a line an error
-  // cut short is not the last line typed, and @: plays the one before still (do_cmdline keeps it at the end)
-  if (keep && v->cmd_new && !cut) memcpy(v->cmd_last, line, sizeof line);
-  if (keep) v->cmd_new = false; // a line a :normal in it types is not kept, and leaves the typed one be
+  // cut short is not the last line typed, and @: plays the one before still (do_cmdline keeps it at the end).
+  // but it waits: the next line that runs to its end makes it the last one, an empty line too, and one a
+  // register or a :normal typed. so does a line dropped with esc, which waits the same way (line_key)
+  if (v->cmd_new[0] && !cut) {
+    memcpy(v->cmd_last, v->cmd_new, sizeof v->cmd_last);
+    v->cmd_new[0] = 0;
+  }
   return ev;
 }

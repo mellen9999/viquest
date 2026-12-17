@@ -99,8 +99,8 @@ typedef struct {
   bool sub_had;
   char sub_prev[EXL_MAX + 1]; // and with its ~ filled in, for the next ~ (reg_prev_sub)
   bool sub_all, sub_err, sub_count, sub_ic; // the flags of the last :s, which & keeps: g, not e, n, i (I takes it off)
-  char cmd_last[EXL_MAX + 1]; // the last line typed after :, for @: (last_cmdline). cmd_new: the one now running is to become it
-  bool cmd_new;
+  char cmd_last[EXL_MAX + 1]; // the last line typed after :, for @: (last_cmdline)
+  char cmd_new[EXL_MAX + 1];  // a line typed after : that is to become it, when a line next runs to its end. empty: none (new_last_cmdline)
   int ex_err;          // why the last line after : failed, EXE_*. whoever reads it clears it
   int norm_depth;      // :normal running inside :normal, so many deep
   bool gbusy, gline;   // :g is running its command on each row it marked. gline: a :s in it means the cursor ends on a first thing

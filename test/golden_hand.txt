@@ -32948,3 +32948,127 @@ ab cd\n  ef gh\ni\n	0,3	dG >> U dd p u u u u <C-r> <C-r> dd p
 ab cd\n  ef gh\ni\n	0,3	dG >> U u U dd p
 ab cd\n  ef gh\ni\n	0,3	dG >> u U dd p
  bA_ bab a  \n    bba bbabb\nb\n	0,8	1d6G g~w $ U G U U S<F5>n<Esc> 2yyp
+# a line typed after : waits to be the last one until a line next runs to its end, and it waits whether it was run or let go with esc: @: straight after takes the line before it and drops the one waiting, and a typed & types its own :s (new_last_cmdline, do_cmdline, getcmdline)
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :y<BS><CR> 2@:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :d<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :<Esc> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> x :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :norm<Space>x<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> /cd<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> /cd<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> @: :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<CR> :m0<Esc> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<CR> :m0<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<CR> :m0<Esc> :<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :<CR> ":p
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> ":p
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :<CR> i<F5><C-r>:<Esc>
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> i<F5><C-r>:<Esc>
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<BS><BS><BS> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<BS><BS><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<BS><BS><BS><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :<CR> @: @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :<CR> 2@:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :2<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :2<CR> @: @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :norm<Space>:<lt>CR><CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> & :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> g& :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :g/cd/<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :g/cd/norm<Space>l<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> qa:<CR>q @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> qa:<CR>q @a @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :<Space><CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :|<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :"<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:d<Esc> :3<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl	1,3	:m0<Esc> :1<CR> j @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :norm<Space>:<lt>CR>@:<CR>
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :norm<Space>:2<lt>CR>@:<CR>
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :norm<Space>@:<CR>
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :norm<Space>:<lt>CR><CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	qa:<CR>q :d<Esc> @a @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	qa:2<CR>q :d<Esc> @a @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	qa:2<CR>q :d<Esc> @a :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :s/zz/y/|d<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :s/zz/y/|d<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :s/zz/y/<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :s/zz/y/<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :g/cd/norm<Space>:<lt>CR><CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :g/cd/norm<Space>:<lt>CR>@:<CR>
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :norm<Space>:<lt>CR>@:<CR>
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :norm<Space>:<lt>CR><CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :norm<Space>@:<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :norm<Space>@:<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<CR> :2<Esc> :norm<Space>@:<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	3:<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	3:d<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	v :<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	v :d<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	v :d<Esc> v :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<C-u><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<C-u>2<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<C-w><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :<C-u><CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> u :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> . :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :<CR> :<CR> @: @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :<CR> @: u @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> ":p
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :<CR> ":p
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> @: ":p :<CR> ":p
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:2<CR> :d<Esc> ":p
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :2|norm<Space>:<lt>CR>@:<CR>
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	qa&q :d<Esc> @a @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> & @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> & :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> 2& @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> g& @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:s/e/E/<CR> j :d<Esc> & @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:s/e/E/<CR> j qa&q :d<Esc> @a @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :2|s/zz/y/|3<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :2|s/zz/y/|3<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :2|s/zz/y/|3<CR> :4<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :2|s/zz/y/|3<CR> /kl<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :s/zz/y/|3<CR> :<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :s/zz/y/|3<CR> @: :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> j :<CR> k @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:t.<Esc> :<CR> @: @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:t.<Esc> :<CR> 3@:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:m$<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:s/e/E/<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:s/e/E/<Esc> :<CR> @: &
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:g/e/d<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:norm<Space>x<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:norm<Space>x<Esc> :<CR> 2@:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :norm<Space>l<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :g/kl/norm<Space>l<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :g/kl/<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :g/zz/d<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :g/zz/d<CR> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	qa:d<Esc>q :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	qa:d<Esc>q @a :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	qa:d<Esc>:<CR>q @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	qa:t.<CR>q :d<Esc> @a @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :<CR> @: :t.<Esc> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :<CR> @: :t.<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :t.<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :t.<Esc> :<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :t.<BS><BS><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :t.<BS><BS><BS> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :t.<C-u><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :t<C-w><C-w><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> i<F5>x<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> v :<Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> v j :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	2:d<Esc> j :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	2:<Esc> :<CR> j @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	V :<Esc> <Esc> j :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	V j :t.<Esc> <Esc> gg :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :<Space><Esc> :<CR> @:
+ab cd\n  ef gh\ni j\nkl\nmn\nop\nqr	1,3	:d<Esc> :3<CR> @: k @:
