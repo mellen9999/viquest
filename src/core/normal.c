@@ -17,6 +17,7 @@ typedef struct {
   bool keep; // see Range
   Jumps j;   // the jumps an object made on its way (is as)
   bool odd;  // vim's answer proves nothing: a search failed on a pattern this engine does not read, or ]] ran off the end
+  bool twice; // n or N landed where it began and went one further: two jumps from the one place (find_go)
 } Mo;
 
 static const char gkeys[] = "gvieEJpP~uU?&_I*#nN\x01\x18"; // the keys that may follow g. the last two are ^A ^X
@@ -231,7 +232,7 @@ static bool before(Pos a, Pos b) { return a.r < b.r || (a.r == b.r && a.c < b.c)
 // where a move would take the cursor, and how an operator should read it. op: the operator waiting, 0 none
 static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
   const Buf *b = &v->buf;
-  Mo m = {v->cur, v->cur, MO_OK, W_SET, false, false, false, 0, false, {{{0}}, 0}, false};
+  Mo m = {v->cur, v->cur, MO_OK, W_SET, false, false, false, 0, false, {{{0}}, 0}, false, false};
   Pos *p = &m.to;
   bool big = cmd == 'W' || cmd == 'B' || cmd == 'E';
   int last = row_len(v, p->r) - 1;
@@ -439,6 +440,7 @@ static Mo motion(const Vi *v, int cmd, int n, bool counted, int op) {
       m.odd = got < 0;
       *p = v->cur;
     }
+    m.twice = got == 2;
     m.line = rows;          // /pat/+N goes by rows
     m.incl = v->off_end;    // and /pat/e takes the letter it lands on
     break;
@@ -461,7 +463,7 @@ bool vi_peek(Vi *v, int cmd, int n, bool counted, int ch, Pos *to) {
   char pat[sizeof v->pat];
   if (in("ftFT", cmd)) v->find = cmd, v->find_ch = ch;
   if (star) memcpy(pat, v->pat, sizeof pat);
-  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false, {{{0}}, 0}, false};
+  Mo m = {v->cur, v->cur, MO_FAIL, W_SET, false, false, false, 0, false, {{{0}}, 0}, false, false};
   if (!star || find_star(v, cmd, true)) m = motion(v, cmd == 'g' ? CMD_GG : cmd, n, counted, 0);
   if (star) memcpy(v->pat, pat, sizeof pat), v->plast = plast;
   v->find = find;
@@ -700,7 +702,7 @@ static int run(Vi *v, int k, int cmd) {
     cmd = cmd == 'x' || cmd == 's' ? 'l' : cmd == 'X' ? 'h' : '$';
   }
   if (rows) { // dd cc yy: whole rows
-    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0, false, {{{0}}, 0}, false};
+    Mo m = {v->cur, v->cur, MO_OK, W_SET, false, true, false, 0, false, {{{0}}, 0}, false, false};
     if (n > 1 && !mot_down(&v->buf, &m.to, n - 1)) return vi_finish(v, EV_BELL);
     if (op != 'y') m.to.c = mot_first(&v->buf, m.to.r);
     else m.to.c = v->want < row_len(v, m.to.r) ? v->want : row_len(v, m.to.r) > 0 ? row_len(v, m.to.r) - 1 : 0; // y goes to the column j and k aim for, on its own row too (cursor_down): yv y^V read it
@@ -763,6 +765,7 @@ static int run(Vi *v, int k, int cmd) {
   }
   if (m.res != MO_FAIL && (in("G{}()%/?nN*#'`HML", cmd) || cmd == CMD_GG || cmd >> 8 == '[' || cmd >> 8 == ']')) mark_jump(v); // these are jumps: '' leads back
   if ((cmd & CMD_OBJ) && in("()b[]{}B<>", cmd & 0xff)) mark_jump(v); // and so is looking for a block, found or not (current_block)
+  if (m.twice) mark_jump(v); // the mark '' leads back to is then this very place, whatever it was before (setpcmark, twice)
   mark_jumps(v, &m.j); // and each step of looking for a sentence
   if (!op || m.res == MO_FAIL) return go(v, cmd, m); // an operator whose move fails is dropped: only the move's own effect stays
   return operate(v, op, m);

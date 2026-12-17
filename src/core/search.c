@@ -631,6 +631,7 @@ static bool seek(const Buf *b, const Hits *h, Pos *p, bool back, bool tail, bool
   int r = from.r;
   bool home = true;
   if (back && from.c == 0) r--, home = false;
+  if (!back && r < 0) r = 0, home = false; // from before the first row: the first row whole, and that is no trip round the end
   for (int lap = 0; lap < 2; lap++) {
     for (; r >= 0 && r < b->n; r += back ? -1 : 1, home = false) {
       int len = b->row[r].len, m = h->any[r] ? first(h, r, 0, len) : -1, at = -1;
@@ -812,7 +813,7 @@ static bool go_once(const Vi *v, const Hits *h, Pos *p, int n, bool rev, bool *l
 }
 
 // n and N that land where they began, by letters and with no wrap, go one further (nv_next): an offset could hold
-// them there for ever
+// them there for ever. 2: that second search found something too, and vim made a second jump of it, from the same place
 int find_go(const Vi *v, Pos *p, int n, bool rev, bool again, bool *line) {
   Hits h;
   if (!find_map(v, &h)) return -1;
@@ -820,7 +821,7 @@ int find_go(const Vi *v, Pos *p, int n, bool rev, bool again, bool *line) {
   bool wrapped = false;
   *line = false;
   if (!go_once(v, &h, p, n, rev, line, &wrapped)) return 0;
-  if (again && !*line && !wrapped && p->r == from.r && p->c == from.c) go_once(v, &h, p, n + 1, rev, line, &wrapped);
+  if (again && !*line && !wrapped && p->r == from.r && p->c == from.c) return 1 + go_once(v, &h, p, n + 1, rev, line, &wrapped);
   return 1;
 }
 

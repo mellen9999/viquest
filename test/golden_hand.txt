@@ -32480,3 +32480,66 @@ abc def\n ghi\njk	2,0	y<C-v>{ v `]
 -{].{a[ {b\n[{ _    ]\n 1[ }bca  	1,0	"13yv1<C-v>y '] <C-r> <C-v> '<lt> `]
 } ,[   () a1\n 1 [ {ab 	1,0	2yv1<C-v>4b <C-v> `] gv `>
 } ,[   () a1\n 1 [ {ab 	1,0	yaw 2yv1<C-v>4b <C-v> 4h `] gv O O `>
+# n and N that land where they began go one further, and a search that starts before the first row has not gone round the end to find a match in it: it goes one further too, and both searches leave a jump from the same place, so '' and `` lead back to it and not to where the jump before began (nv_next, searchit, setpcmark)
+ab\ncd\nef	0,1	?[a-f]?e+2<CR>
+ab\ncd\nef	0,0	?[a-f]?e+1<CR>
+ab\ncd\nef	0,1	?[a-f]?e+3<CR>
+ab\ncd\nef	0,0	?[a-f]?s+1<CR>
+ab\ncd\nef	0,1	?[a-f]?s+2<CR>
+ab\ncd\nef	0,1	?[a-f]?e+2<CR> n
+ab\ncd\nef	0,1	?[a-f]?e+2<CR> N
+ab\ncd\nef	0,1	?[a-f]?e+2<CR> ``
+ab\ncd\nef	0,1	/[a-f]/e+2<CR>
+ab\ncd\nef	0,1	/[a-f]/e+2<CR> ``
+ab\ncd\nef	0,0	/[a-f]/e+1<CR> gg N
+ab\ncd\nef	0,0	/[a-f]/e+1<CR> gg N ``
+ab\ncd\nef	0,0	/[a-f]/e+2<CR> gg n
+ab\ncd\nef	0,0	/[a-f]/e+2<CR> gg l n
+ab\ncd\nef	0,0	/[a-f]/e+2<CR> gg l n ``
+ab\ncd\nef	0,0	/[a-f]/e+2<CR> gg l N
+ab\ncd\nef	0,0	/[a-f]/e+2<CR> gg l N ``
+ab\ncd\nef	2,1	/[a-f]/e-2<CR>
+ab\ncd\nef	2,1	/[a-f]/s-2<CR>
+ab\ncd\nef	2,0	/[a-f]/s-1<CR>
+ab\ncd\nef	2,1	/[a-f]/s-3<CR>
+ab\ncd\nef	2,1	/[a-f]/s-2<CR> n
+ab\ncd\nef	2,1	/[a-f]/s-2<CR> ``
+ab\ncd\nef	2,1	?[a-f]?s-2<CR>
+ab\ncd\nef	2,1	?[a-f]?s-2<CR> ``
+ab\ncd\nef	2,1	?[a-f]?s-2<CR> G $ n
+ab\ncd\nef	2,1	?[a-f]?s-2<CR> G $ n ``
+ab\ncd\nef	2,1	?[a-f]?s-2<CR> G $ N
+ab\ncd\nef	2,1	?[a-f]?s-2<CR> G $ N ``
+ab\ncd\nef	2,1	/[a-f]/e+2<CR> G $ n
+ab\ncd\nef	2,1	/[a-f]/e+2<CR> G $ n ``
+ab\ncd\nef	2,1	/[a-f]/e+2<CR> G $ N
+ab\ncd\nef	1,0	/[a-f]/e+2<CR> G $ N ``
+ab\ncd\nef	1,1	?a?e+2<CR>
+ab\ncd\nef	1,1	?a?e+2<CR> ``
+ab\ncd\nef	1,1	?a?e+2<CR> n
+ab\ncd\nef	1,1	?a?e+2<CR> n ``
+ab\ncd\nef	1,1	?a?e+2<CR> N
+ab\ncd\nef	1,1	?a?e+2<CR> N ``
+ab\ncd\nef	0,0	/f/s-2<CR>
+ab\ncd\nef	0,0	/f/s-2<CR> n
+ab\ncd\nef	0,0	/f/s-2<CR> n ``
+ab\ncd\nef	0,0	/f/s-2<CR> N ``
+ab\ncd\nef	0,0	/f/e+2<CR> n ``
+ab\ncd\nef	0,0	/f/e+2<CR> N ``
+ab\ncd\nef	0,0	/f/e+2<CR> n n ``
+	0,0	i<F5>,<Space><Esc> /\W/e2<CR> ``
+	0,0	i<F5>,<Space><Esc> /\W/e2<CR> n ``
+	0,0	i<F5>,<Space><Esc> ?\W?e2<CR> N ``
+	0,0	i<F5>,<Space><Esc> ?\W?e2<CR> n ``
+	0,0	i<F5>,<Space><Esc> ?\W?e2<CR> ``
+	0,0	i<F5>,<Space><Esc> ?\W?e1<CR> N ``
+	0,0	i<F5>ab<Esc> /b/e1<CR> n ``
+	0,0	i<F5>ab<Esc> /b/e1<CR> ``
+	0,0	i<F5>ab<Esc> /b/e1<CR> N ``
+	0,0	i<F5>ab<Esc> /a/e2<CR> ``
+	0,0	i<F5>ab<Esc> /a/e2<CR> n ``
+	0,0	i<F5>ab<Esc> /./e2<CR> n ``
+	0,0	i<F5>ab<Esc> /./e2<CR> 0 n ``
+	0,0	i<F5>ab<Esc> /./e2<CR> 0 N ``
+	0,0	3c?\W?e2<CR><F5>)<Esc> i<F5>,<Space><Esc> N d`'
+	0,0	# 3c?\W?e2<CR><F5>)<Esc> i<F5>,<Space><Esc> N . :?\/?+<CR> :/\\/+y<CR> "-c#<F5><Esc> "byN d`' :?\<lt>a\U?+1s/a/X/<CR>
