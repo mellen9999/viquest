@@ -116,7 +116,7 @@ static void style(unsigned k) {
 }
 
 void out_frame(const Screen *s, int w, int h, bool full) {
-  char mv[96];
+  char mv[112];
   if (w != prev_w || h != prev_h) full = true;
   prev_w = w;
   prev_h = h;
@@ -126,7 +126,7 @@ void out_frame(const Screen *s, int w, int h, bool full) {
     have = false;
   }
   if (w < SCR_W || h < SCR_H) {
-    snprintf(mv, sizeof mv, "\x1b[1;1Hneeds %dx%d, this is %dx%d. make it bigger: keys do nothing here. q quits", SCR_W, SCR_H, w, h);
+    snprintf(mv, sizeof mv, "\x1b[1;1Hneeds %dx%d, this is %dx%d\x1b[2;1Hmake it bigger\x1b[3;1Hkeys do nothing. q quits", SCR_W, SCR_H, w, h); // short lines, each placed: a narrow screen cuts no word in two, and one that does not wrap loses none
     emit(mv);
     have = false;
     flush();

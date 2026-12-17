@@ -493,7 +493,7 @@ int main(int argc, char **argv) {
   type("\r");
   mark = out_n;
   ioctl(fd, TIOCSWINSZ, &small);
-  CHECK(shows("keys do nothing here. q quits", mark, SOON), "blind: a screen too small does not say that keys wait and q quits");
+  CHECK(shows("\x1b[2;1Hmake it bigger\x1b[3;1Hkeys do nothing. q quits", mark, SOON), "blind: a screen too small does not say, a short line each, to make it bigger and that q quits");
   type("K"); // the room's hint, were it played
   mark = out_n;
   ioctl(fd, TIOCSWINSZ, &big);
