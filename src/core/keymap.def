@@ -69,3 +69,5 @@ KEY(RELIT,  LANTERN, "o gv",    "",     "gv",          "o: swap ends. gv: light 
 KEY(MACRO,  REEL,   "q @",      "q@",   "q @",         "qa: keep strokes in a. q ends. @a plays")
 KEY(EX,     CROWN,  ":s & g&",  ":&",   ": & g&",      ":s/a/b/ enter: b for a. & again. g& all")
 KEY(GLOBAL, CROWN,  ":g :norm", "",     "",            ":g/a/d: on every row with a. :norm: keys")
+KEY(RMOVE,  CROWN,  ":m :t",    "",     "",            ":m0 moves your row to the top. :t0 copies it")
+KEY(RSORT,  CROWN,  ":sort :d", "",     "",            ":sort puts the rows in order. :d cuts yours")
