@@ -390,6 +390,16 @@ static int shift(Vi *v, Cmd *c, bool left) {
   begin(v, c->l1);
   undo_open(v);
   int ev = op_shift(v, left, c->amount, c->l1 - 1, c->l2 - 1, (Pos){c->l1 - 1, 0}, NULL, false);
+  // vim's cursor stands past the indent the shift left, and in a row of blanks alone that is past the row's end
+  // until the line is over. '' is looked at before then: the jump went nowhere only if it began just there
+  // (set_indent, checkpcmark)
+  const Line *l = &v->buf.row[v->cur.r];
+  int ind = 0;
+  while (ind < l->len && l->c[ind].ch == ' ') ind++;
+  if (!(ev & EV_BELL) && l->len && ind == l->len && v->pc_was.r >= 0) {
+    if (v->pc.r == v->cur.r && v->pc.c == l->len) v->pc = v->pc_was;
+    v->pc_was.r = -1;
+  }
   held(v);
   return ev & (EV_CHANGED | EV_BELL);
 }

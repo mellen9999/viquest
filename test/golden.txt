@@ -33240,6 +33240,191 @@ ab\n\nand another one\nxy z w v u t s	2,9	gUgg u <C-r>	AB\n\nAND ANOTHER ONE\nxy
 ab\n\nand another one\nxy z w v u t s	2,9	d{ u <C-r>	ab\ner one\nxy z w v u t s	1,0
 ab\n\nand another one\nxy z w v u t s	2,9	dH u <C-r>	xy z w v u t s	0,0
 ab\n\nand another one\nxy z w v u t s	2,9	gUH u <C-r>	AB\n\nAND ANOTHER ONE\nxy z w v u t s	0,0
+          \n  bab a	1,4	k 1>* . :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,4	k 1>* ''	          \n  bab a	1,2
+          \n  bab a	1,4	k >* ''	          \n  bab a	1,2
+          \n  bab a	1,4	k * ''	          \n  bab a	1,2
+          \n  bab a	1,4	k 1>* . ''	         \n  bab a	1,2
+          \n  bab a	1,4	k :<lt><lt><CR> ''	      \n  bab a	0,5
+          \n  bab a	1,4	k . ''	         \n  bab a	1,2
+          \n  bab a	1,4	k . :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,4	k 1>* :<lt><lt><CR> ''	      \n  bab a	0,5
+          \n  bab a	1,4	k x :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,4	k x :<lt><CR> ''	       \n  bab a	0,6
+          \n  bab a	1,4	k :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,4	k :><CR> ''	            \n  bab a	0,11
+          \n  bab a	1,4	k :2<lt><CR> ''	          \nbab a	0,9
+          \n  bab a	1,4	k x :><CR> ''	           \n  bab a	0,10
+          \n  bab a	1,4	x :<lt><CR> ''	          \nba a	1,0
+          \n  bab a	1,4	k ''	          \n  bab a	1,2
+          \n  bab a	1,4	k x ''	         \n  bab a	1,2
+          \n  bab a	1,4	k # ''	          \n  bab a	1,2
+          \n  bab a	1,4	k d* ''	          \n  bab a	1,2
+          \n  bab a	1,4	k l x :<lt><lt><CR> ''	     \n  bab a	1,2
+          \n  bab a	1,4	k :<lt><lt><lt><CR> ''	    \n  bab a	1,2
+          \n  bab a	1,4	k x :<lt><lt><CR> `` 	     \n  bab a	0,4
+          \n  bab a	1,4	k x :<lt><lt><CR> <C-o>	     \n  bab a	1,4
+          \n  bab a	1,4	k x :<lt><lt><CR> '' ''	     \n  bab a	0,4
+          \n  bab a	1,4	k l x :<lt><lt><CR> '' ''	     \n  bab a	0,4
+          \n  bab a	1,4	k $ :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,4	k $ :<lt><lt><CR> ''	      \n  bab a	0,5
+          \n  bab a	1,4	k 0 :<lt><lt><lt><lt><lt><CR> ''	\n  bab a	1,2
+          \n  bab a	1,4	k $ x :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,4	k hh :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,4	k h :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,4	k :<lt><lt><CR> :<lt><CR> ''	    \n  bab a	0,3
+          \n  bab a	1,4	k x :<lt><lt>|<lt><CR> ''	   \n  bab a	0,2
+          \n  bab a	1,4	k :.,+1<lt><CR> ''	        \nbab a	0,7
+          \n  bab a	1,4	j :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,4	j $ :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,4	j $ :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,4	j 4| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,4	j 5| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,4	j 6| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,4	j 7| :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,4	j 8| :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,4	j 7| :-1,.<lt><CR> ''	        \nbab a	1,0
+          \n  bab a	1,4	j :1,2<lt><lt><CR> ''	      \nbab a	1,0
+          \n  bab a	1,4	k x :<lt><lt><CR> u ''	         \n  bab a	0,8
+          \n  bab a	1,4	k x :<lt><lt><CR> j ''	     \n  bab a	0,4
+          \n  bab a	1,4	k 5| x :g/^/<lt><lt><CR> ''	     \nbab a	0,4
+          \n  bab a	1,4	k 5| x :norm<Space>:<lt><lt><C-v><CR><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,5	k x :<lt><lt><CR> ''	     \n  bab a	1,2
+          \n  bab a	1,5	k l x :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,5	k x :<lt><CR> ''	       \n  bab a	0,6
+          \n  bab a	1,5	k :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,5	k :<lt><lt><CR> ''	      \n  bab a	0,5
+          \n  bab a	1,5	k :<lt><lt><lt><CR> ''	    \n  bab a	0,3
+          \n  bab a	1,5	k :><CR> ''	            \n  bab a	0,11
+          \n  bab a	1,5	k x :<lt><lt><CR> `` 	     \n  bab a	1,5
+          \n  bab a	1,5	k x :<lt><lt><CR> <C-o>	     \n  bab a	1,5
+          \n  bab a	1,5	k x :<lt><lt><CR> '' ''	     \n  bab a	0,4
+          \n  bab a	1,5	k l x :<lt><lt><CR> '' ''	     \n  bab a	0,4
+          \n  bab a	1,5	k $ :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,5	k $ :<lt><lt><CR> ''	      \n  bab a	0,5
+          \n  bab a	1,5	k 0 :<lt><lt><lt><lt><lt><CR> ''	\n  bab a	1,2
+          \n  bab a	1,5	k $ x :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,5	k hh :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,5	k h :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,5	k :<lt><lt><CR> :<lt><CR> ''	    \n  bab a	0,3
+          \n  bab a	1,5	k x :<lt><lt>|<lt><CR> ''	   \n  bab a	0,2
+          \n  bab a	1,5	k :.,+1<lt><CR> ''	        \nbab a	0,7
+          \n  bab a	1,5	j :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,5	j $ :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,5	j $ :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,5	j 4| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,5	j 5| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,5	j 6| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,5	j 7| :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,5	j 8| :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,5	j 7| :-1,.<lt><CR> ''	        \nbab a	1,0
+          \n  bab a	1,5	j :1,2<lt><lt><CR> ''	      \nbab a	1,0
+          \n  bab a	1,5	k x :<lt><lt><CR> u ''	         \n  bab a	0,8
+          \n  bab a	1,5	k x :<lt><lt><CR> j ''	     \n  bab a	1,2
+          \n  bab a	1,5	k 5| x :g/^/<lt><lt><CR> ''	     \nbab a	0,4
+          \n  bab a	1,5	k 5| x :norm<Space>:<lt><lt><C-v><CR><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,3	k x :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,3	k l x :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,3	k x :<lt><CR> ''	       \n  bab a	0,6
+          \n  bab a	1,3	k :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,3	k :<lt><lt><CR> ''	      \n  bab a	0,5
+          \n  bab a	1,3	k :<lt><lt><lt><CR> ''	    \n  bab a	0,3
+          \n  bab a	1,3	k :><CR> ''	            \n  bab a	0,11
+          \n  bab a	1,3	k x :<lt><lt><CR> `` 	     \n  bab a	0,3
+          \n  bab a	1,3	k x :<lt><lt><CR> <C-o>	     \n  bab a	1,3
+          \n  bab a	1,3	k x :<lt><lt><CR> '' ''	     \n  bab a	0,4
+          \n  bab a	1,3	k l x :<lt><lt><CR> '' ''	     \n  bab a	0,4
+          \n  bab a	1,3	k $ :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,3	k $ :<lt><lt><CR> ''	      \n  bab a	0,5
+          \n  bab a	1,3	k 0 :<lt><lt><lt><lt><lt><CR> ''	\n  bab a	1,2
+          \n  bab a	1,3	k $ x :<lt><lt><CR> ''	     \n  bab a	0,4
+          \n  bab a	1,3	k hh :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,3	k h :<lt><CR> ''	        \n  bab a	0,7
+          \n  bab a	1,3	k :<lt><lt><CR> :<lt><CR> ''	    \n  bab a	0,3
+          \n  bab a	1,3	k x :<lt><lt>|<lt><CR> ''	   \n  bab a	0,2
+          \n  bab a	1,3	k :.,+1<lt><CR> ''	        \nbab a	0,7
+          \n  bab a	1,3	j :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,3	j $ :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,3	j $ :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,3	j 4| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,3	j 5| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,3	j 6| :<lt><lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,3	j 7| :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,3	j 8| :<lt><CR> ''	          \nbab a	1,0
+          \n  bab a	1,3	j 7| :-1,.<lt><CR> ''	        \nbab a	1,0
+          \n  bab a	1,3	j :1,2<lt><lt><CR> ''	      \nbab a	1,0
+          \n  bab a	1,3	k x :<lt><lt><CR> u ''	         \n  bab a	0,8
+          \n  bab a	1,3	k x :<lt><lt><CR> j ''	     \n  bab a	0,4
+          \n  bab a	1,3	k 5| x :g/^/<lt><lt><CR> ''	     \nbab a	0,4
+          \n  bab a	1,3	k 5| x :norm<Space>:<lt><lt><C-v><CR><CR> ''	     \n  bab a	0,4
+ab\n         \n      \ncd	0,1	k x :<lt><lt><CR> ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k l x :<lt><lt><CR> ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k x :<lt><CR> ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k :<lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k :<lt><lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k :<lt><lt><lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k :><CR> ''	  ab\n         \n      \ncd	0,2
+ab\n         \n      \ncd	0,1	k x :<lt><lt><CR> `` 	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k x :<lt><lt><CR> <C-o>	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k x :<lt><lt><CR> '' ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k l x :<lt><lt><CR> '' ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k $ :<lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k $ :<lt><lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k 0 :<lt><lt><lt><lt><lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k $ x :<lt><lt><CR> ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k hh :<lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k h :<lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k :<lt><lt><CR> :<lt><CR> ''	ab\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k x :<lt><lt>|<lt><CR> ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k :.,+1<lt><CR> ''	ab\n       \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	j :<lt><CR> ''	ab\n       \n      \ncd	1,6
+ab\n         \n      \ncd	0,1	j $ :<lt><CR> ''	ab\n       \n      \ncd	1,6
+ab\n         \n      \ncd	0,1	j $ :<lt><lt><CR> ''	ab\n     \n      \ncd	1,4
+ab\n         \n      \ncd	0,1	j 4| :<lt><lt><CR> ''	ab\n     \n      \ncd	1,4
+ab\n         \n      \ncd	0,1	j 5| :<lt><lt><CR> ''	ab\n     \n      \ncd	1,4
+ab\n         \n      \ncd	0,1	j 6| :<lt><lt><CR> ''	ab\n     \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	j 7| :<lt><CR> ''	ab\n       \n      \ncd	1,6
+ab\n         \n      \ncd	0,1	j 8| :<lt><CR> ''	ab\n       \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	j 7| :-1,.<lt><CR> ''	ab\n       \n      \ncd	1,6
+ab\n         \n      \ncd	0,1	j :1,2<lt><lt><CR> ''	ab\n     \n      \ncd	1,4
+ab\n         \n      \ncd	0,1	k x :<lt><lt><CR> u ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k x :<lt><lt><CR> j ''	a\n         \n      \ncd	0,0
+ab\n         \n      \ncd	0,1	k 5| x :g/^/<lt><lt><CR> ''	a\n     \n  \ncd	0,0
+ab\n         \n      \ncd	0,1	k 5| x :norm<Space>:<lt><lt><C-v><CR><CR> ''	a\n         \n      \ncd	0,0
+         \n         \n    x	2,4	k x :<lt><lt><CR> ''	         \n    \n    x	2,4
+         \n         \n    x	2,4	k l x :<lt><lt><CR> ''	         \n    \n    x	1,3
+         \n         \n    x	2,4	k x :<lt><CR> ''	         \n      \n    x	1,5
+         \n         \n    x	2,4	k :<lt><CR> ''	         \n       \n    x	1,6
+         \n         \n    x	2,4	k :<lt><lt><CR> ''	         \n     \n    x	1,4
+         \n         \n    x	2,4	k :<lt><lt><lt><CR> ''	         \n   \n    x	1,2
+         \n         \n    x	2,4	k :><CR> ''	         \n           \n    x	1,10
+         \n         \n    x	2,4	k x :<lt><lt><CR> `` 	         \n    \n    x	2,4
+         \n         \n    x	2,4	k x :<lt><lt><CR> <C-o>	         \n    \n    x	2,4
+         \n         \n    x	2,4	k x :<lt><lt><CR> '' ''	         \n    \n    x	1,3
+         \n         \n    x	2,4	k l x :<lt><lt><CR> '' ''	         \n    \n    x	1,3
+         \n         \n    x	2,4	k $ :<lt><CR> ''	         \n       \n    x	1,6
+         \n         \n    x	2,4	k $ :<lt><lt><CR> ''	         \n     \n    x	1,4
+         \n         \n    x	2,4	k 0 :<lt><lt><lt><lt><lt><CR> ''	         \n\n    x	2,4
+         \n         \n    x	2,4	k $ x :<lt><lt><CR> ''	         \n    \n    x	1,3
+         \n         \n    x	2,4	k hh :<lt><CR> ''	         \n       \n    x	1,6
+         \n         \n    x	2,4	k h :<lt><CR> ''	         \n       \n    x	1,6
+         \n         \n    x	2,4	k :<lt><lt><CR> :<lt><CR> ''	         \n   \n    x	1,2
+         \n         \n    x	2,4	k x :<lt><lt>|<lt><CR> ''	         \n  \n    x	1,1
+         \n         \n    x	2,4	k :.,+1<lt><CR> ''	         \n       \n  x	1,6
+         \n         \n    x	2,4	j :<lt><CR> ''	         \n         \n  x	2,2
+         \n         \n    x	2,4	j $ :<lt><CR> ''	         \n         \n  x	2,2
+         \n         \n    x	2,4	j $ :<lt><lt><CR> ''	         \n         \nx	2,0
+         \n         \n    x	2,4	j 4| :<lt><lt><CR> ''	         \n         \nx	2,0
+         \n         \n    x	2,4	j 5| :<lt><lt><CR> ''	         \n         \nx	2,0
+         \n         \n    x	2,4	j 6| :<lt><lt><CR> ''	         \n         \nx	2,0
+         \n         \n    x	2,4	j 7| :<lt><CR> ''	         \n         \n  x	2,2
+         \n         \n    x	2,4	j 8| :<lt><CR> ''	         \n         \n  x	2,2
+         \n         \n    x	2,4	j 7| :-1,.<lt><CR> ''	         \n       \n  x	2,2
+         \n         \n    x	2,4	j :1,2<lt><lt><CR> ''	     \n     \n    x	2,4
+         \n         \n    x	2,4	k x :<lt><lt><CR> u ''	         \n        \n    x	1,7
+         \n         \n    x	2,4	k x :<lt><lt><CR> j ''	         \n    \n    x	2,4
+         \n         \n    x	2,4	k 5| x :g/^/<lt><lt><CR> ''	     \n    \nx	1,3
+         \n         \n    x	2,4	k 5| x :norm<Space>:<lt><lt><C-v><CR><CR> ''	         \n    \n    x	2,4
  b    ]  -\n   . )\na ,-\n	0,6	d3{ 2f<Space> dl	 b    ] -\n   . )\na ,-\n	0,8
 .] \n1cb} 1 	1,5	3d8G dtc dk	.] 	0,0
 b)}( ).,	0,4	D dh	b)(	0,2
