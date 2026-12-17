@@ -24,6 +24,8 @@ no "a room's words name a colour or an underline, and no mono line follows to sa
        want && $1 != "mono" { print FILENAME ": " said; bad = 1 }
        { want = $1 == "say" && $0 ~ /[^a-z](red|green|yellow|blue|magenta|cyan|underlined)([^a-z]|$)/; said = $0 }
        END { exit !bad }' data/*.scr
+no "a function that gives nothing back returns a value all the same: gcc and clang let it by, the c standard does not" \
+  grep -nE 'return \(void\)' -r src
 no "build stamps that change between identical builds" \
   grep -nE '__DATE__|__TIME__|__TIMESTAMP__' -r src
 # the tests hand keys straight to the game, so only this sees a control key the terminal never lets through

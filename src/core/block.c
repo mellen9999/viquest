@@ -176,7 +176,10 @@ void blk_esc(Vi *v, bool stop) {
     at[r] = op == 'A' ? c.col + c.len : c.col;
     pad[r] = op == 'A' && c.shrt && !k.max ? k.ec - b->row[r].len + 1 : 0;
     if (c.shrt && op != 'A') at[r] = -1;
-    else if (b->row[r].len + n + pad[r] > BUF_COLS) return (void)(v->full = FULL_ROW);
+    else if (b->row[r].len + n + pad[r] > BUF_COLS) {
+      v->full = FULL_ROW;
+      return;
+    }
     // c, after a backspace pulled the rows up: vim saved the rows as they stood for u, and this one is past them
     else if (op == 'c' && r + v->bins.rows - b->n > k.bot) v->wart = true;
   }
