@@ -1845,6 +1845,9 @@ static void test_lode(void) {
   CHECK(g.scr == world_find(&g.w, "lode5"), "lode: 2# from the last sump did not reach the door");
   in_room("lode7", "/vein<CR>dw");
   CHECK(g.hearts == START_HEARTS && cells_of(KD_BOSS) == 44 && game_said(&g, "gives only to the lodestone"), "lode: a vein cut by hand was not turned away for want of the lodestone (%d hearts, %d letters)", g.hearts, cells_of(KD_BOSS));
+  // turned back to the step the hero came from: but not when the stroke took that step out of the text
+  in_room("lode3", "jjoabc<Esc>jjjddoqqqqqqqqqqqqqqqqqq<Esc>:%sort!<CR>");
+  CHECK(game_said(&g, "answers only to its name") && g.vi.cur.c <= g.vi.buf.row[g.vi.cur.r].len, "lode: a hero turned back from a called door stands past the end of row %d, at %d of %d", g.vi.cur.r, g.vi.cur.c, g.vi.buf.row[g.vi.cur.r].len);
 }
 
 // how a letter of the room is drawn: the first cell that shows it, from the map pane down

@@ -809,7 +809,7 @@ static void fall(Game *g, const char *why) {
 static bool step_back(Game *g) {
   const Buf *b = &g->vi.buf;
   const Cell *was = buf_at(b, g->feet);
-  bool empty = !was && g->feet.r >= 0 && g->feet.r < b->n && !b->row[g->feet.r].len && !g->ground.kind; // a row of nothing is ground too
+  bool empty = !was && !g->feet.c && g->feet.r >= 0 && g->feet.r < b->n && !b->row[g->feet.r].len && !g->ground.kind; // a row of nothing is ground too: its one step
   if (!empty && !(was && was->kind == g->ground.kind && was->id == g->ground.id)) return false;
   g->vi.cur = g->feet, g->vi.want = g->feet.c;
   return true;
