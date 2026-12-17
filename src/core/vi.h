@@ -209,7 +209,7 @@ int vi_key(Vi *v, int key);  // returns EV_* bits
 bool vi_hooked(const Vi *v); // the last command was a find (f t F T ; ,) that moved the cursor
 bool vi_called(const Vi *v); // the last command was a search (/ ? n N * #) that found its match, be it right where the cursor stood
 bool vi_marked(const Vi *v); // the last command was a jump to a mark (' or `) that got there, be it right where the cursor stood
-const char *ex_why(int err);  // EXE_* in vim's words
+const char *ex_why(int err);  // EXE_* in the game's words, vim's number for it last
 enum { SORT_GAP = -128 };
 // :sort's order for rows r1..r2: the rows to keep, counted from r1, into to. how many, or -EXE_* or SORT_GAP
 int sort_order(const Vi *v, int r1, int r2, bool rev, char *arg, char **next, uint8_t *to);

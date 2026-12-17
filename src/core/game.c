@@ -123,7 +123,7 @@ static void run_cmd(Game *g, const char *c) {
   } else if (!strcmp(c, "w")) {
     game_say(g, "the game saves itself as you go.");
   } else {
-    game_say(g, "E492: not an editor command: %.40s", c);
+    game_say(g, "no such command: %.40s. :keys lists the ones you hold. (vim: E492)", c);
   }
 }
 

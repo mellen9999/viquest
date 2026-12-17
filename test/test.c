@@ -1323,6 +1323,22 @@ static void test_cards(void) {
   }
 }
 
+// what a line after : could not do is said in the game's words, with vim's number for it last: a hero who has
+// never seen vim is not handed E492 as an answer
+static void test_whys(void) {
+  for (int e = EXE_RANGE; e <= EXE_NODELIM; e++) {
+    const char *w = ex_why(e);
+    size_t n = strlen(w);
+    bool raw = w[0] == 'E' && w[1] >= '0' && w[1] <= '9';
+    const char *num = strstr(w, "(vim: E");
+    CHECK(n > 20 && n < 110 && !raw && num && w[n - 1] == ')' && !strchr(num + 1, '('), "why: error %d is not said in plain words with vim's number last: %s", e, w);
+  }
+  in_room("hut", ":nosuch<CR>");
+  CHECK(game_said(&g, "no such command: nosuch") && game_said(&g, "(vim: E492)") && !game_said(&g, "E492:"), "why: a word the game does not know after : is answered in vim's words alone");
+  feed("p");
+  CHECK(game_said(&g, "that bottle is empty") && !game_said(&g, "E353:"), "why: p with nothing cut or copied is answered in vim's words alone");
+}
+
 static void test_grid(void) {
   static Buf first;
   static Screen s;
@@ -3820,6 +3836,7 @@ int main(int argc, char **argv) {
     test_save();
     test_save_old();
     test_cards();
+    test_whys();
     test_blanked();
     test_fuzz(400000);
     test_save_fuzz(400);

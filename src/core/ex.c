@@ -53,30 +53,30 @@ typedef struct {
 
 const char *ex_why(int err) {
   switch (err) {
-  case EXE_RANGE: return "E16: invalid range";
-  case EXE_PAT: return "E486: pattern not found";
-  case EXE_NOPAT: return "E35: no previous regular expression";
-  case EXE_NOSUB: return "E33: no previous substitute regular expression";
-  case EXE_MARK: return "E20: mark not set";
-  case EXE_NAME: return "E492: not an editor command";
-  case EXE_TRAIL: return "E488: trailing characters";
-  case EXE_ARG: return "E471: argument required";
-  case EXE_BANG: return "E477: no ! allowed";
-  case EXE_NORANGE: return "E481: no range allowed";
-  case EXE_SELF: return "E134: cannot move a range of lines into itself";
-  case EXE_DEEP: return "E192: recursive use of :normal too deep";
-  case EXE_REG: return "E353: nothing in register";
-  case EXE_NOCMD: return "E30: no previous command line";
-  case EXE_DELIM: return "E146: regular expressions can't be delimited by letters";
-  case EXE_NESTED: return "E147: cannot do :global recursive with a range";
-  case EXE_ZERO: return "E939: positive count required";
-  case EXE_GLOBAL: return "E148: regular expression missing from :global";
-  case EXE_SLASH: return "E10: \\ should be followed by /, ? or &";
-  case EXE_MARKARG: return "E191: argument must be a letter or forward/backward quote";
-  case EXE_EMPTY: return "E749: empty buffer";
-  case EXE_INVARG: return "E474: invalid argument";
-  case EXE_BADARG: return "E475: invalid argument";
-  case EXE_NODELIM: return "E654: missing delimiter after search pattern";
+  case EXE_RANGE: return "no such rows here. a range runs from an earlier row to a later one. (vim: E16)";
+  case EXE_PAT: return "nothing here is named that. (vim: E486)";
+  case EXE_NOPAT: return "no name to look for yet: none was given, and none was looked for before. (vim: E35)";
+  case EXE_NOSUB: return "nothing was swapped yet, so there is no swap to do again. :s/a/b/ first. (vim: E33)";
+  case EXE_MARK: return "no spot is marked with that letter. ma marks the one you stand on. (vim: E20)";
+  case EXE_NAME: return "no such command. :keys lists the ones you hold. (vim: E492)";
+  case EXE_TRAIL: return "there is more on that line than the command takes. (vim: E488)";
+  case EXE_ARG: return "that command wants something after it. (vim: E471)";
+  case EXE_BANG: return "that command takes no ! after it. (vim: E477)";
+  case EXE_NORANGE: return "that command takes no rows before it. (vim: E481)";
+  case EXE_SELF: return "rows cannot be moved into the middle of themselves. (vim: E134)";
+  case EXE_DEEP: return ":norm ran itself too many times over, and was stopped. (vim: E192)";
+  case EXE_REG: return "that bottle is empty. a cut or a copy fills one: d, x or y. (vim: E353)";
+  case EXE_NOCMD: return "no line was typed after : yet, so there is none to run again. (vim: E30)";
+  case EXE_DELIM: return "a letter cannot fence a name. use / or another sign: :s/a/b/ (vim: E146)";
+  case EXE_NESTED: return "a :g inside a :g takes no rows before it. (vim: E147)";
+  case EXE_ZERO: return "that count must be 1 or more. (vim: E939)";
+  case EXE_GLOBAL: return ":g wants a name to look for: :g/name/ and then a command. (vim: E148)";
+  case EXE_SLASH: return "after a \\ in a range comes /, ? or &. (vim: E10)";
+  case EXE_MARKARG: return "a mark is named by a letter, or by ' or `. (vim: E191)";
+  case EXE_EMPTY: return "there are no rows here to work on. (vim: E749)";
+  case EXE_INVARG: return "what follows that command is not something it takes. (vim: E474)";
+  case EXE_BADARG: return "what follows that command is not something it takes. (vim: E475)";
+  case EXE_NODELIM: return "the sign that ends the name is missing: /name/ (vim: E654)";
   }
   return "";
 }
