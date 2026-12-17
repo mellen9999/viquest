@@ -199,7 +199,9 @@ static void play_key(Game *g, int k) {
   }
   for (int i = 0; i < 26; i++) { // a capital chalked or moved in this room is remembered for every room
     Spot at = g->vi.mark[MARK_LOW + i];
-    if (at.r >= 0) g->warp[i] = (Warp){(int16_t)g->scr, at.r, at.c};
+    // as in vim, a big letter whose row was cut drifts on past the text's end, as far as rows come and go above it.
+    // it lands on the last row all the same (room_enter), so the row kept is one a save can hold and read back
+    if (at.r >= 0) g->warp[i] = (Warp){(int16_t)g->scr, (int16_t)(at.r < BUF_ROWS ? at.r : BUF_ROWS - 1), at.c};
   }
   if (ev & EV_MARKED) {
     if (k >= 'a' && k <= 'z') game_say(g, "%c is chalked here. `%c flies back to this spot, '%c to its row.", k, k, k);

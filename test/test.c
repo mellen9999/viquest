@@ -2666,6 +2666,24 @@ static void test_fuzz(int rounds) {
       game_draw(&g, &s);
       check_screen(&s);
     }
+    // wherever the game stands, what it saves loads, and the hero who wakes saves the same thing again: nothing is
+    // written that is not read back, and nothing is read that the next save would write otherwise
+    if (i % 512 == 0 && g.state == ST_PLAY && g.scr >= 0) {
+      static char sv[SAVE_MAX], sv2[SAVE_MAX];
+      static Game woke;
+      size_t n = game_save(&g, sv, sizeof sv);
+      game_init(&woke);
+      if (!n || !game_load(&woke, sv)) {
+        CHECK(false, "fuzz: round %d in %s: the game's own save did not load", i, g.w.scr[g.scr].name);
+        return;
+      }
+      woke.state = ST_PLAY;
+      room_enter(&woke, woke.resp_scr, woke.resp_door);
+      if (game_save(&woke, sv2, sizeof sv2) != n || strcmp(sv, sv2)) {
+        CHECK(false, "fuzz: round %d in %s: the hero who woke from a save saved another:\n%s---\n%s", i, g.w.scr[g.scr].name, sv, sv2);
+        return;
+      }
+    }
   }
   printf("fuzz: %d keys, the shade spoke %d times\n", rounds, tips);
 }
