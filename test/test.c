@@ -1690,6 +1690,18 @@ static void test_search(void) {
   TYPE(":g/./norm<Space>f(x<CR>guu");
   CHECK(v.wart && v.cur.r == 1 && v.cur.c == 0, "case: a guu that changed nothing, with another column aimed for, was not set aside, or left the cursor at %d,%d", v.cur.r, v.cur.c);
   v.wart = false;
+  // and a count before v in a :normal, typed on a row's first column: vim goes to the far end by the column and
+  // keeps that measure, and a :normal that begins on that row next reads it stale. typed by hand, or from any
+  // other column, nothing is stale
+  load_text(&v, "abcd\\nabcd");
+  TYPE("vly2v");
+  CHECK(!v.wart && v.vis == 'v' && v.cur.c == 3, "count v: typed by hand it was set aside, or stopped in column %d", v.cur.c);
+  TYPE("<Esc>:2norm<Space>l2v<CR>");
+  CHECK(!v.wart && v.cur.r == 1 && v.cur.c == 4, "count v: in a :normal from a row's second column it was set aside, or stopped in column %d", v.cur.c);
+  TYPE("<Esc>:2norm<Space>2v<CR>");
+  CHECK(v.wart && v.cur.r == 1 && v.cur.c == 3, "count v: in a :normal from a row's first column it was not set aside, or stopped in column %d", v.cur.c);
+  v.wart = false;
+  TYPE("<Esc>");
   vi_key(&v, 'd');
   CHECK((vi_key(&v, 'Z') & EV_BELL) && vi_idle(&v), "ZZ: dZ did not drop the d");
   // a writing of more keys than the engine keeps is not typed again by a count, nor by . , as vim's is: said, never

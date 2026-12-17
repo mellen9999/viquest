@@ -78,7 +78,9 @@ static int again(Vi *v) {
   v->want = want;
   v->vis_at = fit(v, a);
   v->cur = fit(v, z);
-  return vi_finish(v, moved(v, from));
+  int ev = vi_finish(v, moved(v, from));
+  v->held = true; // the column that selection had is the one aimed for now, and nothing reads it anew (nv_g_cmd)
+  return ev;
 }
 
 void vis_redo(Vi *v, const Rec *d) {
@@ -184,7 +186,9 @@ static int land(Vi *v, int ev, Pos from) {
   int last = v->buf.row[v->cur.r].len - 1;
   if (v->cur.c > last) v->cur.c = last < 0 ? 0 : last;
   v->want = v->cur.c;
-  return vi_finish(v, (ev & ~EV_MOVED) | moved(v, from));
+  ev = vi_finish(v, (ev & ~EV_MOVED) | moved(v, from));
+  v->held = false; // an operator lets go of the column j and k aim for, even one that changed nothing (do_pending_operator)
+  return ev;
 }
 
 // an operator typed over the selection. ch: the letter for r, the count typed before > < (0: none)
@@ -358,10 +362,17 @@ static int again_n(Vi *v, int cmd, int n) {
     v->want = min(c + cols * n - 1, WANT_END - 1); // far past any row, but never mistaken for $
     v->cur.c = min(v->want, len);
   } else {
-    v->cur.c = mode == 'V' ? c : min(rows > 1 ? cols : c + cols * n - 1, len);
+    int to = mode == 'V' ? c : rows > 1 ? cols : c + cols * n - 1;
+    // vim's slip: it goes there by the column and takes that column as measured, though the cursor's place was last
+    // checked at the stroke's start. a :normal that then puts the cursor back on that very spot, a row's first
+    // column, finds nothing moved and reads the stale measure for the column j and k aim for (coladvance, nv_visual)
+    if (v->norm_depth && !from.c && to && to <= len) v->wart = true;
+    v->cur.c = min(to, len);
     v->want = v->cur.c;
   }
-  return vi_finish(v, moved(v, from));
+  int ev = vi_finish(v, moved(v, from));
+  v->held = cols == WANT_END || mode == K_CTRL_V; // a block's far edge and a $ are aimed for outright. by the letter or the row, it is read anew (nv_visual)
+  return ev;
 }
 
 // O in a block: the cursor goes to the other corner of its own row (v_swap_corners)
@@ -408,7 +419,9 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
     if (!v->vis) v->vis = cmd, v->vis_at = v->cur;
     else if (v->vis == cmd) done(v);
     else v->vis = cmd;
-    return vi_finish(v, moved(v, from));
+    int ev = vi_finish(v, moved(v, from));
+    v->held = true; // off a row's end onto its last letter, and the column j and k aim for is as it was (end_visual_mode)
+    return ev;
   }
   if (cmd == CMD_GV) {
     if ((lock = vi_gate(v, cmd)) > 0) return lock;
@@ -418,7 +431,9 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
   if (cmd == K_ESC) {
     done(v);
     v->want = v->cur.c;
-    return vi_finish(v, moved(v, from));
+    int ev = vi_finish(v, moved(v, from));
+    v->held = false; // esc lets go of that column wherever the cursor is (nv_esc), and a :normal's next row reads it anew
+    return ev;
   }
   if (cmd == 'O' && v->vis == K_CTRL_V) {
     corner(v);
@@ -443,7 +458,9 @@ int vis_key(Vi *v, int cmd, int key, int n, bool counted) {
     v->vis_at = s.at;
     v->vis = s.mode;
     v->want = v->cur.c;
-    return vi_finish(v, (ok ? 0 : EV_BELL) | moved(v, from));
+    int ev = vi_finish(v, (ok ? 0 : EV_BELL) | moved(v, from));
+    v->held = false; // found or not, and wherever it ends (nv_object)
+    return ev;
   }
   if (cmd == '.' || cmd == K_CTRL_R) return vi_finish(v, EV_BELL); // vim will not repeat or redo with a selection open (checkclearopq)
   if (in("IA", cmd)) {

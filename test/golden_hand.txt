@@ -33597,3 +33597,578 @@ r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x
 r1 x\nr2 x\nr3 x\nr4 x\nr5 x\nr6 x\nr7 x\nr8 x\nr9 x\nr10 x\nr11 x\nr12 x\nr13 x\nr14 x\nr15 x\nr16 x\nr17 x\nr18 x\nr19 x\nr20 x\nr21 x\nr22 x\nr23 x	11,2	G o<F5>a<Esc> L
 # a text that vim lets grow past every bound is one line of the answer key still, ten thousand letters long: the engine refuses to grow and the case is set aside, but the line has to be read whole (test_golden)
 a	0,0	:s/./&&&&&&&&&&/g<CR> g& g& g&
+# the column j and k aim for is let go by more than a move: by an operator that ran, even one that changed nothing, by a text object in a selection, by esc out of one, by ~ on a row's last thing that is no letter, and by a count before v by the letter or the row. ending a selection with v V ^V off a row's end keeps it, and so does gv. a :normal that goes on to another row reads it anew by that alone (do_pending_operator, nv_object, nv_esc, n_swapchar, nv_visual, end_visual_mode)
+_[,( 1{a { {a\nb  [} ],(1 [\n  {b\nb{ {[..  _ (\n   ]ca{(,(	0,6	gJ :%norm!<Space>jv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jV<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>j<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>j<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>kv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>kV<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jv<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jvjv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jvjv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jvgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>jv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jv<CR> <Esc> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>jV<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jV<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jV<CR> <Esc> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>j<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v><CR> <Esc> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kV<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:%norm!<Space>jv<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:2,5norm!<Space>jv<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>jV<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:%norm!<Space>j<C-v><C-v><CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:2,5norm!<Space>j<C-v><C-v><CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:2,5norm!<Space>kv<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:2,5norm!<Space>kV<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:2,5norm!<Space>jv<C-v><Esc><CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:%norm!<Space>jvjv<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:2,5norm!<Space>jvjv<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>jvgv<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	$ :%norm!<Space>jv<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>jv<CR> j
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>jv<CR> <Esc> j
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	$ :%norm!<Space>jV<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>jV<CR> j
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>jV<CR> <Esc> j
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	$ :%norm!<Space>j<C-v><C-v><CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>j<C-v><C-v><CR> j
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>j<C-v><C-v><CR> <Esc> j
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	$ :%norm!<Space>kv<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	$ :%norm!<Space>kV<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jV<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>j<C-v><C-v><CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>j<C-v><C-v><CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>kv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>kV<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jv<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jvjv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jvjv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jvgv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>jv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jv<CR> j
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jv<CR> <Esc> j
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>jV<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jV<CR> j
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jV<CR> <Esc> j
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>j<C-v><C-v><CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>j<C-v><C-v><CR> j
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>j<C-v><C-v><CR> <Esc> j
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>kv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>kV<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,2norm!<Space>jv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jvl<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jvy<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	k :%norm!<Space>jvV<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>jvj<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:%norm!<Space>jvw<CR>
+abcdefghijklmnop\nabcd\n\nabcdefgh\nabc\nabcdefghijkl	0,9	:1,3norm!<Space>kV<CR> k
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jvv<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jvo<CR>
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	:g/b/norm!<Space>jv<CR> j
+ab\nabcdefghijkl\nabc\nabcdefghij\na\nabcdefgh	1,10	0 :%norm!<Space>jv<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jvgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,2norm!<Space>jvgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>jvgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :1,3norm!<Space>jvgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>jvgvgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :3,4norm!<Space>jvgvgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :1,3norm!<Space>jvgvgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,3norm!<Space>jvjgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>jvjgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :3,4norm!<Space>jvjgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :1,3norm!<Space>jvjgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>vjvgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :1,3norm!<Space>vjvgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,3norm!<Space>jVgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>jVgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :1,3norm!<Space>jVgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v>gv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>j<C-v><C-v>gv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>j<C-v><C-v>gv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :1,3norm!<Space>j<C-v><C-v>gv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :%norm!<Space>jvlgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,3norm!<Space>jvlgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>jvlgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :3,4norm!<Space>jvlgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>jvlgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :1,3norm!<Space>jvlgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :1,3norm!<Space>jvlgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jv<C-v><Esc>gv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,3norm!<Space>jgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>jgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jviw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jviw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jviw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,2norm!<Space>jviw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :%norm!<Space>jviw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :%norm!<Space>jviw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>jviw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,2norm!<Space>jvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :%norm!<Space>jvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :%norm!<Space>jvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>jvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jv<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,2norm!<Space>jv<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:3,4norm!<Space>jv<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>jv<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :1,3norm!<Space>jv<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,3norm!<Space>jV<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>jV<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,2norm!<Space>jV<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :3,4norm!<Space>jV<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :1,3norm!<Space>jV<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jv<C-v><C-c><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jv<C-v><C-c><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,2norm!<Space>jv<C-v><C-c><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:3,4norm!<Space>jv<C-v><C-c><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>jv<C-v><C-c><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :1,3norm!<Space>jv<C-v><C-c><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,3norm!<Space>jvu<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>jvu<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,2norm!<Space>jvu<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :3,4norm!<Space>jvu<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :1,3norm!<Space>jvu<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,2norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :3,4norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>j1v<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :1,3norm!<Space>j1v<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :1,3norm!<Space>j1v<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,3norm!<Space>jvo<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>jvo<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,2norm!<Space>jvo<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :3,4norm!<Space>jvo<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :1,3norm!<Space>jvo<C-v><Esc><CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jvgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jvgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,2norm!<Space>jvgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :1,3norm!<Space>jvgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :1,3norm!<Space>jvgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>jvgvgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :3,4norm!<Space>jvgvgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>jvgvgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,3norm!<Space>jvjgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>jvjgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :3,4norm!<Space>jvjgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>jvjgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :1,3norm!<Space>vjvgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :1,3norm!<Space>vjvgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,3norm!<Space>jVgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>jVgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>jVgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>j<C-v><C-v>gv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>j<C-v><C-v>gv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :1,3norm!<Space>j<C-v><C-v>gv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :1,3norm!<Space>j<C-v><C-v>gv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :%norm!<Space>jvlgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,3norm!<Space>jvlgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>jvlgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :3,4norm!<Space>jvlgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :1,3norm!<Space>jvlgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>jvlgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :1,3norm!<Space>jvlgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jv<C-v><Esc>gv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,3norm!<Space>jgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :1,3norm!<Space>jgv<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jviw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jviw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jviw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,2norm!<Space>jviw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :%norm!<Space>jviw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :%norm!<Space>jviw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>jviw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jvaw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jvaw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jvaw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,2norm!<Space>jvaw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :%norm!<Space>jvaw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :%norm!<Space>jvaw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>jvaw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jv<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jv<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,2norm!<Space>jv<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:3,4norm!<Space>jv<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :1,3norm!<Space>jv<C-v><Esc><CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :1,3norm!<Space>jv<C-v><Esc><CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,3norm!<Space>jV<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>jV<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,2norm!<Space>jV<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :3,4norm!<Space>jV<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>jV<C-v><Esc><CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jv<C-v><C-c><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jv<C-v><C-c><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,2norm!<Space>jv<C-v><C-c><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:3,4norm!<Space>jv<C-v><C-c><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :1,3norm!<Space>jv<C-v><C-c><CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :1,3norm!<Space>jv<C-v><C-c><CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,3norm!<Space>jvu<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>jvu<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,2norm!<Space>jvu<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :3,4norm!<Space>jvu<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>jvu<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>j1v<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>j1v<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>j1v<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,2norm!<Space>j1v<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :3,4norm!<Space>j1v<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :1,3norm!<Space>j1v<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>j1v<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :1,3norm!<Space>j1v<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,3norm!<Space>jvo<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>jvo<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :1,2norm!<Space>jvo<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :3,4norm!<Space>jvo<C-v><Esc><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>jvo<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jvgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :%norm!<Space>vjvgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>jv<C-v><Esc>gv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:g/b/norm!<Space>lgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,2norm!<Space>gvk<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :%norm!<Space>gvV<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>jvO<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>j<C-v><C-v>$<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :2,5norm!<Space>jvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>jv<C-v><C-c><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :%norm!<Space>jvJ<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:g/b/norm!<Space>jvU<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jv:<C-v><CR><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,2norm!<Space>jvP<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vj<Esc> :1,2norm!<Space>jvIx<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vj<Esc> :1,3norm!<Space>jvc<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:3,4norm!<Space>jvw<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	ll<C-v>jl<Esc> :%norm!<Space>jv^v<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :%norm!<Space>jvgvgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>j<C-v><C-v>gv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :%norm!<Space>jv<C-v><Esc>gvv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>gvj<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>gvv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:3,4norm!<Space>jvo<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :%norm!<Space>j<C-v><C-v>O<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:g/b/norm!<Space>j<C-v><C-v>$<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :%norm!<Space>jvip<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	ll<C-v>jl<Esc> :1,3norm!<Space>jv<C-v><C-c>j<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :g/b/norm!<Space>jvJ<CR> k
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>jv><CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jvp<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jv1v<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :2,5norm!<Space>jvAx<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	vj<Esc> :3,4norm!<Space>jvs<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,2norm!<Space>jv0v<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	Vj<Esc> :%norm!<Space>jv$<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jgul<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jgul<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jguw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jguw<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j~<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jgul<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jgul<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jguw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jguw<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>j~<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jgul<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jgul<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jguw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>jguw<CR> j
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:1,3norm!<Space>j~<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jguu<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jg??<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>krx<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>ku<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>j'a<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>j*<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>ktb<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>ja<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jyl<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kD<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jyj<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jL<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>j}<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jg_<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kcl<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jg?iw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>j3<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jgUU<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kgJ<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kP<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j`a<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>jN<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>ktz<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>ji<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>jY<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kdd<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jyw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>jM<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k3|<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j{<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>jk<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kdw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jg~iw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>j"a<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jg~~<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>kJ<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>kp<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jma<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jn<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>kfb<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jgv<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jyy<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>kci(<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jy$<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jH<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>k|<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>j)<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jl<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	$ :%norm!<Space>kdl<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:2,5norm!<Space>jguiw<CR>
+ab\nabcdefghijkl\nabc\n\nabcdefghij\na\nabcdefgh	1,10	:%norm!<Space>jg<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jvu<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jvu<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jv<C-v><C-a><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jv<C-v><C-a><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jv<C-v><C-x><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jv<C-v><C-x><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jvg<C-v><C-a><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jvg<C-v><C-a><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>jviw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jviw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kviw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jvaw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jvaw<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>jvi(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jvi(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kvi(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jva(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jva(<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jvgv<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jvgv<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jv<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jv<C-v><Esc><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jvaw<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jvaw<C-v><Esc><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jvhU<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jVi(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jVi(<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>jVa(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jVa(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kVa(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jVgv<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kVgv<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jV<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kV<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jVaw<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kVaw<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v>u<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v>u<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v><C-v><C-a><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v><C-v><C-a><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v><C-v><C-x><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v><C-v><C-x><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v>g<C-v><C-a><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v>g<C-v><C-a><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>j<C-v><C-v>iw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>j<C-v><C-v>iw<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>j<C-v><C-v>aw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v>aw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v>aw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>j<C-v><C-v>i(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>j<C-v><C-v>i(<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>j<C-v><C-v>a(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v>a(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v>a(<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v>gv<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v>gv<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v><C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v><C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v>aw<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>k<C-v><C-v>aw<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :%norm!<Space>j1v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :1,3norm!<Space>j1v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	v$y :%norm!<Space>j1v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	v$y :1,3norm!<Space>j1v<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	<C-v>j$y :1,3norm!<Space>j1v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :%norm!<Space>j1v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :%norm!<Space>j2v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :1,3norm!<Space>j2v<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	v$y :1,3norm!<Space>j2v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	<C-v>j$y :%norm!<Space>j2v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	<C-v>j$y :1,3norm!<Space>j2v<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :%norm!<Space>j3V<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :1,3norm!<Space>j3V<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	v$y :1,3norm!<Space>j3V<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	<C-v>j$y :%norm!<Space>j3V<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	<C-v>j$y :1,3norm!<Space>j3V<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :1,3norm!<Space>j1<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	v$y :%norm!<Space>j1<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	v$y :1,3norm!<Space>j1<C-v><C-v><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	<C-v>j$y :1,3norm!<Space>j1<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :%norm!<Space>j2<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :1,3norm!<Space>j2<C-v><C-v><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	v$y :1,3norm!<Space>j2<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	<C-v>j$y :%norm!<Space>j2<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	<C-v>j$y :1,3norm!<Space>j2<C-v><C-v><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :1,3norm!<Space>j1v<C-v><Esc><CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	l<C-v>jly :1,3norm!<Space>j1v<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jvu<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kvu<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jv<C-v><C-a><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kv<C-v><C-a><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jv<C-v><C-x><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kv<C-v><C-x><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jvg<C-v><C-a><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kvg<C-v><C-a><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jviw<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kvaw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jvi(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jvi(<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jva(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jva(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kva(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kvgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kv<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jvaw<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kvaw<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jVi(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>jVi(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>kVi(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jVa(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jVa(<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jVgv<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jVgv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jV<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jV<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jVaw<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jVaw<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v>u<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v>u<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v><C-v><C-a><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v><C-v><C-a><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v><C-v><C-x><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v><C-v><C-x><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v>g<C-v><C-a><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v>g<C-v><C-a><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>j<C-v><C-v>iw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>j<C-v><C-v>iw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>k<C-v><C-v>iw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v>aw<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v>aw<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>j<C-v><C-v>i(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:2,5norm!<Space>j<C-v><C-v>i(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>k<C-v><C-v>i(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v>a(<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v>a(<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v>gv<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v><C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v><C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v>aw<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>j<C-v><C-v>aw<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v>hU<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :%norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :1,3norm!<Space>j1v<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	v$y :1,3norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	<C-v>j$y :%norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	<C-v>j$y :1,3norm!<Space>j1v<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :%norm!<Space>j2v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :1,3norm!<Space>j2v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	v$y :%norm!<Space>j2v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	v$y :1,3norm!<Space>j2v<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	<C-v>j$y :1,3norm!<Space>j2v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :%norm!<Space>j2v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :1,3norm!<Space>j3V<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	v$y :%norm!<Space>j3V<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	v$y :1,3norm!<Space>j3V<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	<C-v>j$y :1,3norm!<Space>j3V<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :%norm!<Space>j1<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :1,3norm!<Space>j1<C-v><C-v><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	v$y :1,3norm!<Space>j1<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	<C-v>j$y :%norm!<Space>j1<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	<C-v>j$y :1,3norm!<Space>j1<C-v><C-v><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :1,3norm!<Space>j2<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	v$y :%norm!<Space>j2<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	v$y :1,3norm!<Space>j2<C-v><C-v><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	<C-v>j$y :1,3norm!<Space>j2<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :1,3norm!<Space>j1v<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :1,3norm!<Space>j1v<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>jv~<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kv><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jvAx<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,3norm!<Space>jvw<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kvX<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:1,4norm!<Space>jvl~<CR> j
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kVg?<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kVd<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kVAx<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	$ :%norm!<Space>kV$<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jVD<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>jV2v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>j<C-v><C-v>g?<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>j<C-v><C-v>d<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:2,5norm!<Space>j<C-v><C-v>o<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>j<C-v><C-v>V<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>j<C-v><C-v>R<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	:%norm!<Space>j<C-v><C-v>jy<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :1,3norm!<Space>j1<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	v$y :1,3norm!<Space>j2Vy<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jvJ<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jvc<C-v><Esc><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jvip<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jv<C-v><C-v><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jvx<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jvky<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jVr1<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jV<C-v><C-a><CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,4norm!<Space>jViw<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jVV<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>jVR<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:%norm!<Space>jVjy<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>k<C-v><C-v>rx<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>k<C-v><C-v>P<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	:1,3norm!<Space>j<C-v><C-v>$<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>k<C-v><C-v>Y<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	$ :%norm!<Space>k<C-v><C-v>1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	Vjy :%norm!<Space>j2v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	l<C-v>jly :1,3norm!<Space>j1vy<CR> j
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :1,3norm!<Space>j1v<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :%norm!<Space>j2v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :%norm!<Space>j2v<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :%norm!<Space>j3V<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :%norm!<Space>j3V<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :%norm!<Space>j1<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :%norm!<Space>j1<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :%norm!<Space>j2<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :%norm!<Space>j2<C-v><C-v><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :%norm!<Space>j1vy<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :%norm!<Space>j1vy<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :%norm!<Space>j2Vy<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :%norm!<Space>j2Vy<CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vly :%norm!<Space>j1v<C-v><Esc><CR>
+abc def ghi\n12 34\n\n  ab cd ef\nABC DEF\n(a b) c d\n12 345 678	0,8	vjly :%norm!<Space>j1v<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :%norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :%norm!<Space>j1v<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :%norm!<Space>j3V<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :%norm!<Space>j3V<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :%norm!<Space>j1<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :%norm!<Space>j1<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :%norm!<Space>j2<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :%norm!<Space>j2<C-v><C-v><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :%norm!<Space>j1vy<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :%norm!<Space>j1vy<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :%norm!<Space>j2Vy<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :%norm!<Space>j2Vy<CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vly :%norm!<Space>j1v<C-v><Esc><CR>
+abcdefghijklmnop\nab\nabcdefgh\nabc\nabcdefghijkl\nab	0,12	vjly :%norm!<Space>j1v<C-v><Esc><CR>

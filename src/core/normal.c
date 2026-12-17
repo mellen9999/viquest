@@ -521,7 +521,9 @@ static int operate(Vi *v, int op, Mo m) {
   int ev = op_run(v, op, (Range){m.from, m.to, m.incl, m.line, m.one, false, m.keep});
   if (op == 'c' && !(ev & EV_BELL)) return ev | ins_begin(v, 'c', 1);
   if (op != 'y' && !(ev & EV_BELL)) vi_commit(v);
-  return vi_finish(v, ev);
+  ev = vi_finish(v, ev);
+  if (!(ev & EV_BELL)) v->held = false; // an operator that ran lets go of the column j and k aim for, even one that changed nothing (do_pending_operator)
+  return ev;
 }
 
 // ". p P gp gP: the last writing typed again, after a (p) or i (P), count times over, then an esc (do_put). gp and
@@ -752,7 +754,9 @@ static int run(Vi *v, int k, int cmd) {
     if (put && v->reg == REG_DOT) return put_dot(v, cmd, n);
     int ev = cmd == 'J' || cmd == CMD_GJ ? op_join(v, counted ? n : 2, cmd == 'J') : cmd == '~' ? op_tilde(v, n) : op_put(v, cmd == 'P' || cmd == CMD_GPP, n, cmd >> 8 == 'g');
     if (!(ev & EV_BELL) || put) vi_commit(v);
-    return vi_finish(v, ev);
+    ev = vi_finish(v, ev);
+    if (cmd == '~' && !(ev & EV_BELL)) v->held = false; // on a row's last thing, and no letter: nothing moved or changed, and the column is let go all the same (n_swapchar)
+    return ev;
   }
 
   lock = vi_gate(v, cmd);
