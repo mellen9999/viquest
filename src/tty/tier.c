@@ -1,7 +1,9 @@
 // what a terminal's name says it can do. colour is the default, and the names here are only the terminals known
-// to lack it, or to lack esc [ itself: DEC's line and wyse's, both of which ended in the nineties, so the lists
-// are closed. every name the terminfo database has for the two is in test/terms.txt, and the tests hold this
-// file to each one. between colour and none the doubt goes to the marks: they say everything colour does.
+// to lack it, or to lack esc [ itself: the glass that spoke its own codes -- DEC's early line, wyse's, lear
+// siegler's adm, televideo's, hazeltine's, the heathkit h19, hp's block-mode terminals -- all of which ended
+// in the nineties, so the lists are closed. every name the terminfo database has for them is in test/terms.txt,
+// and the tests hold this file to each one. between colour and none the doubt goes to the marks: they say
+// everything colour does.
 #include "tier.h"
 #include <stdbool.h>
 #include <string.h>
@@ -38,6 +40,20 @@ int tier_of(const char *term) {
     if (ends(model, "-ansi") || ends(model, "-AT") || ends(model, "-PC")) return TIER_MONO;
     return TIER_NONE;
   }
+  if (starts(term, "adm"))                  // lear siegler: glass, bar the adm36 that speaks ansi
+    return starts(term, "adm36") ? TIER_MONO : TIER_NONE;
+  if (starts(term, "tvi"))                  // televideo: its own codes, bar the 955 and 970 in ansi
+    return starts(term, "tvi955") || starts(term, "tvi970") ? TIER_MONO : TIER_NONE;
+  if (starts(term, "hazel")) return TIER_MONO;   // the hazeltine generic entry drives it as ansi
+  if (starts(term, "hz")) return TIER_NONE;      // a numbered hazeltine (hz1500) speaks its own
+  if (starts(term, "h19"))                  // heathkit h19: vt52-like, bar its ansi mode (h19-a)
+    return starts(term, "h19a") || starts(term, "h19-a") ? TIER_MONO : TIER_NONE;
+  if (starts(term, "hp")) {                 // hp block-mode glass, bar hp700 and the hpansi entry
+    if (starts(term, "hpansi")) return TIER_MONO;
+    if (!strcmp(term, "hp700")) return TIER_MONO; // only this one; hp700-wy and hp70092 speak their own
+    return TIER_NONE;
+  }
+  if (!strcmp(term, "teleray")) return TIER_NONE;
   return TIER_COLOUR;
 }
 
@@ -48,5 +64,6 @@ bool tier_lines(const char *term) {
   if (!term || tier_of(term) == TIER_NONE) return false;
   if (starts(term, "dec-")) term += 4;
   if (starts(term, "vt") && digit(term[2])) return true;
+  if (starts(term, "adm36")) return true; // the one adm with the vt100's line set, not its own
   return starts(term, "wy") && !ends(term, "-AT") && !ends(term, "-PC");
 }

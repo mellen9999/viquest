@@ -1,11 +1,238 @@
-# every DEC and wyse terminal in the terminfo database (ncurses 6.6.20251230), and what it says each can do.
+# every glass terminal in the terminfo database (ncurses 6.6.20251230), and what it says each can do.
 # colour: esc [ codes and colour. mono: esc [ codes, no colour. none: no esc [ codes. tools/terms.sh records this
 # then its line drawing set. lines: the vt100's own, letter for letter. chars: one of its own. nothing: none is named
+adm1 none
+adm11 none
+adm1178 none
+adm12 none
+adm1a none
+adm2 none
+adm20 none
+adm21 none
+adm22 none
+adm3 none
+adm31 none
+adm31-old none
+adm36 mono lines
+adm3a none
+adm42 none
+adm42-ns none
+adm5 none
 dec-vt100 mono lines
 dec-vt220 mono lines
 dec-vt330 mono lines
 dec-vt340 mono lines
 dec-vt400 mono lines
+h19 none chars
+h19-a mono chars
+h19-b none chars
+h19-bs none chars
+h19-g none chars
+h19-smul none chars
+h19-u none chars
+h19-us none chars
+h19a mono chars
+h19g none chars
+h19k none chars
+h19kermit none chars
+h19us none chars
+hazel mono
+hp none
+hp110 none
+hp150 none chars
+hp2 none
+hp236 none
+hp2382 none
+hp2382a none
+hp2392 none
+hp2397 none chars
+hp2397a none chars
+hp2621 none
+hp2621-48 none
+hp2621-a none
+hp2621-ba none
+hp2621-fl none
+hp2621-k45 none
+hp2621-nl none
+hp2621-nt none
+hp2621-wl none
+hp2621A none
+hp2621a none
+hp2621a-a none
+hp2621b none
+hp2621b-kx none
+hp2621b-kx-p none
+hp2621b-p none
+hp2621k45 none
+hp2621p none
+hp2621p-a none
+hp2622 none chars
+hp2622a none chars
+hp2623 none chars
+hp2623a none chars
+hp2624 none chars
+hp2624-10p none chars
+hp2624a none chars
+hp2624a-10p none chars
+hp2624b none chars
+hp2624b-10p none chars
+hp2624b-10p-p none chars
+hp2624b-4p none chars
+hp2624b-4p-p none chars
+hp2624b-p none chars
+hp2626 none chars
+hp2626-12 none chars
+hp2626-12-s none chars
+hp2626-12x40 none chars
+hp2626-ns none chars
+hp2626-s none chars
+hp2626-x40 none chars
+hp2626a none chars
+hp2626p none chars
+hp2627a none
+hp2627a-rev none
+hp2627c none
+hp262x none
+hp2640a none
+hp2640b none
+hp2641a none
+hp2644a none
+hp2645 none
+hp2645a none
+hp2647a none
+hp2648 none
+hp2648a none
+hp300h none
+hp45 none
+hp700 mono chars
+hp700-wy none
+hp70092 none chars
+hp70092A none chars
+hp70092a none chars
+hp9837 none
+hp9845 none
+hp98550 none chars
+hp98550-color none chars
+hp98550a none chars
+hp98550a-color none chars
+hp98720 none
+hp98721 none
+hpansi mono chars
+hpex none
+hpex2 none
+hpgeneric none
+hpsub none
+hpterm none chars
+hpterm-color none chars
+hpterm-color2 none chars
+hz1000 none
+hz1420 none
+hz1500 none
+hz1510 none
+hz1520 none
+hz1520-noesc none
+hz1552 none chars
+hz1552-rv none chars
+hz2000 none
+teleray none
+tvi803 none chars
+tvi9065 none chars
+tvi910 none
+tvi912 none
+tvi912b none
+tvi912b-2p none
+tvi912b-2p-mc none
+tvi912b-2p-p none
+tvi912b-2p-unk none
+tvi912b-mc none
+tvi912b-mc-2p none
+tvi912b-mc-vb none
+tvi912b-p none
+tvi912b-p-2p none
+tvi912b-p-vb none
+tvi912b-unk none
+tvi912b-unk-2p none
+tvi912b-unk-vb none
+tvi912b-vb none
+tvi912b-vb-mc none
+tvi912b-vb-p none
+tvi912b-vb-unk none
+tvi912c none
+tvi912c-2p none
+tvi912c-2p-mc none
+tvi912c-2p-p none
+tvi912c-2p-unk none
+tvi912c-mc none
+tvi912c-mc-2p none
+tvi912c-mc-vb none
+tvi912c-p none
+tvi912c-p-2p none
+tvi912c-p-vb none
+tvi912c-unk none
+tvi912c-unk-2p none
+tvi912c-unk-vb none
+tvi912c-vb none
+tvi912c-vb-mc none
+tvi912c-vb-p none
+tvi912c-vb-unk none
+tvi912cc none
+tvi914 none
+tvi920 none
+tvi920b none
+tvi920b-2p none
+tvi920b-2p-mc none
+tvi920b-2p-p none
+tvi920b-2p-unk none
+tvi920b-mc none
+tvi920b-mc-2p none
+tvi920b-mc-vb none
+tvi920b-p none
+tvi920b-p-2p none
+tvi920b-p-vb none
+tvi920b-unk none
+tvi920b-unk-2p none
+tvi920b-unk-vb none
+tvi920b-vb none
+tvi920b-vb-mc none
+tvi920b-vb-p none
+tvi920b-vb-unk none
+tvi920c none
+tvi920c-2p none
+tvi920c-2p-mc none
+tvi920c-2p-p none
+tvi920c-2p-unk none
+tvi920c-mc none
+tvi920c-mc-2p none
+tvi920c-mc-vb none
+tvi920c-p none
+tvi920c-p-2p none
+tvi920c-p-vb none
+tvi920c-unk none
+tvi920c-unk-2p none
+tvi920c-unk-vb none
+tvi920c-vb none
+tvi920c-vb-mc none
+tvi920c-vb-p none
+tvi920c-vb-unk none
+tvi921 none chars
+tvi924 none
+tvi925 none
+tvi925-hi none
+tvi92B none chars
+tvi92D none chars
+tvi950 none chars
+tvi950-2p none chars
+tvi950-4p none chars
+tvi950-rv none chars
+tvi950-rv-2p none chars
+tvi950-rv-4p none chars
+tvi955 mono chars
+tvi955-hb mono chars
+tvi955-w mono chars
+tvi970 mono chars
+tvi970-2p mono chars
+tvi970-vb mono chars
+tvipt none
 vt100 mono lines
 vt100-am mono lines
 vt100-bm mono

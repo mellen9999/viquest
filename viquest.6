@@ -97,7 +97,9 @@ up to a
 .Ql vt520
 (not the
 .Ql vt525 ) ,
-the Wyse 75, 85, 185 and 520, an older Wyse named for its ANSI or PC mode, and any name that ends in
+the Wyse 75, 85, 185 and 520, an older Wyse named for its ANSI or PC mode,
+the Lear Siegler ADM 36, the TeleVideo 955 and 970, the Heathkit H19 in its ANSI mode,
+the HP 700 and the generic HP ANSI entry, and any name that ends in
 .Ql -m ,
 .Ql -mono
 or
@@ -125,7 +127,8 @@ terminal and draws the screen whole.
 A terminal with no
 .Ql esc\ [
 codes cannot draw it, and is told so: a VT52 and the others from before the VT100, a dumb terminal,
-a Wyse in its own mode (the 50, 60 and their kin).
+a Wyse in its own mode (the 50, 60 and their kin), a Lear Siegler ADM, a TeleVideo, a Hazeltine,
+an HP block-mode terminal, and the Heathkit H19 in its own mode.
 Set such a terminal to a VT100 mode or later, and
 .Ev TERM
 to match.
